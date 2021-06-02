@@ -46,6 +46,11 @@ export default {
       type: 'string',
     },
     {
+      name: 'vendorId',
+      title: 'Vendor ID',
+      type: 'string',
+    },
+    {
       name: 'assetURL',
       title: 'Asset URL / download URL',
       type: 'string',
