@@ -1,16 +1,21 @@
 import * as React from "react";
 import { Box, Button, Stack } from "@sanity/ui";
 import {
-  Root,
-  Label,
-  Key,
-  Value,
-  LineItem,
-  ErrorMessageText,
   CollapsibleContainer,
+  ErrorMessageText,
+  Key,
+  Label,
+  LineItem,
+  Root,
+  Value,
 } from "./JSONExplorer.styled";
 import { CopyIcon } from "@sanity/icons";
 import { useCopyDataAndNotify } from "../util/copyDataToClipboard";
+import {
+  addToPath,
+  formatPrimitiveData,
+  isObject,
+} from "../../../../shared/util/jsonExplorerUtils";
 
 type JSONExplorerDisplayProps = {
   data: unknown;
@@ -138,21 +143,6 @@ const JSONExplorerDisplay = ({
     </LineItem>
   );
 };
-
-const formatPrimitiveData = (data: unknown) => {
-  if (typeof data === "string") return `\"${data}\"`;
-  if (data instanceof Date) return `(Date) ${data}`;
-  return String(data);
-};
-
-const isObject = (data: unknown): data is Record<string, unknown> =>
-  typeof data === "object" &&
-  data !== null &&
-  !Array.isArray(data) &&
-  !(data instanceof Date);
-
-const addToPath = (existingPath: string, newSegment: string) =>
-  existingPath ? `${existingPath}.${newSegment}` : newSegment;
 
 const Collapsible = ({
   title,
