@@ -1,3 +1,4 @@
+<!-- >>>>>> BEGIN GENERATED FILE (include): SOURCE packages/types/_README.md -->
 # @sanity-typed/types
 
 [![NPM Downloads](https://img.shields.io/npm/dw/@sanity-typed/types?style=flat&logo=npm)](https://www.npmjs.com/package/@sanity-typed/types)
@@ -5,35 +6,50 @@
 [![GitHub Repo stars](https://img.shields.io/github/stars/saiichihashimoto/sanity-typed?style=flat&logo=github)](https://github.com/saiichihashimoto/sanity-typed/stargazers)
 [![GitHub contributors](https://img.shields.io/github/contributors/saiichihashimoto/sanity-typed?style=flat&logo=github)](https://github.com/saiichihashimoto/sanity-typed/graphs/contributors)
 [![Minified Size](https://img.shields.io/bundlephobia/min/@sanity-typed/types?style=flat)](https://www.npmjs.com/package/@sanity-typed/types?activeTab=code)
-[![License](https://img.shields.io/github/license/saiichihashimoto/sanity-typed?style=flat)](https://github.com/saiichihashimoto/sanity-typed/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/saiichihashimoto/sanity-typed?style=flat)](LICENSE)
 
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/saiichihashimoto?style=flat)](https://github.com/sponsors/saiichihashimoto)
 
-Typed Sanity Documents with zero schema changes!
+Infer Sanity types from your config without any explicit typing!
+
+## Page Contents
+- [Install](#install)
+- [Usage](#usage)
+- [Plugins](#plugins)
+  - [Writing typed plugins](#writing-typed-plugins)
+  - [Using external untyped plugins](#using-external-untyped-plugins)
+- [Migrations](#migrations)
+  - [Migrating from 3.x to 4.x](#migrating-from-3x-to-4x)
+    - [Referenced `_type` needs `as const`](#referenced-_type-needs-as-const)
+    - [Renamed `DocumentValue` to `SanityDocument`](#renamed-documentvalue-to-sanitydocument)
+  - [Migrating from 2.x to 3.x](#migrating-from-2x-to-3x)
+    - [InferSchemaValues](#inferschemavalues)
+    - [InferValue](#infervalue)
 
 ## Install
 
 ```bash
-npm install @sanity-typed/types sanity
+npm install sanity @sanity-typed/types
 ```
 
 ## Usage
 
-Use `defineConfig`, `defineType`, `defineField`, and `defineArrayMember` from this library exactly as you would from [sanity's own exports](https://www.sanity.io/docs/schema-field-types#e5642a3e8506). Then, you can `InferSchemaValues` to have the typescript types!
+Use `defineConfig`, `defineType`, `defineField`, and `defineArrayMember` from this library exactly as you would from [sanity's own exports](https://www.sanity.io/docs/schema-field-types#e5642a3e8506). Then, use `InferSchemaValues` to get the typescript types!
 
+<!-- >>>>>> BEGIN INCLUDED FILE (typescript): SOURCE packages/types/docs/schemas/product.ts -->
+```product.ts```:
 ```typescript
-// import { defineArrayMember, defineConfig, defineField, defineType } from "sanity";
+// import { defineArrayMember, defineField, defineType } from "sanity";
 import {
   defineArrayMember,
-  defineConfig,
   defineField,
   defineType,
 } from "@sanity-typed/types";
-import type { InferSchemaValues } from "@sanity-typed/types";
 
-// Corresponding example: https://www.sanity.io/docs/schema-field-types#e5642a3e8506
-// No changes using defineArrayMember, defineField, and defineArrayMember https://www.sanity.io/docs/schema-field-types
-const product = defineType({
+import type { SanityValues } from "./schema.config";
+
+/** No changes using defineType, defineField, and defineArrayMember https://www.sanity.io/docs/schema-field-types#e5642a3e8506 */
+export const product = defineType({
   name: "product",
   type: "document",
   title: "Product",
@@ -61,24 +77,8 @@ const product = defineType({
   ],
 });
 
-// No changes using defineConfig https://www.sanity.io/docs/config-api-reference
-const config = defineConfig({
-  // ...
-  schema: {
-    types: [
-      product,
-      // ...
-    ],
-  },
-});
-
-export default config;
-
-// This is where the magic happens!
-type Values = InferSchemaValues<typeof config>;
-
-// Import Product type into your application!
-export type Product = Values["product"];
+/** Typescript type of products! */
+export type Product = SanityValues["product"];
 /**
  *  Product === {
  *    _createdAt: string;
@@ -87,95 +87,79 @@ export type Product = Values["product"];
  *    _type: "product";
  *    _updatedAt: string;
  *    productName?: string;
- *    tags?: ({
+ *    tags?: {
+ *      _key: string;
  *      label?: string;
- *      value: string;
- *    })[];
- *  };
- **/
+ *      value?: string;
+ *    }[];
+ *  }
+ */
 ```
-
-### Named/Aliased Types
-
+<!-- <<<<<< END INCLUDED FILE (typescript): SOURCE packages/types/docs/schemas/product.ts -->
+<!-- >>>>>> BEGIN INCLUDED FILE (typescript): SOURCE packages/types/docs/sanity.config.ts -->
+```sanity.config.ts```:
 ```typescript
-const foo = defineType({
-  name: "foo",
-  type: "document",
-  fields: [
-    defineField({
-      name: "bar",
-      type: "bar",
-    }),
-  ],
-});
+import { deskTool } from "sanity/desk";
 
-const bar = defineType({
-  name: "bar",
-  type: "object",
-  fields: [
-    defineField({
-      name: "baz",
-      type: "boolean",
-    }),
-  ],
-});
+// import { defineConfig } from "sanity";
+import { defineConfig } from "@sanity-typed/types";
+import type { InferSchemaValues } from "@sanity-typed/types";
 
+import { product } from "./schemas/product";
+
+/** No changes using defineConfig https://www.sanity.io/docs/config-api-reference#dd1dc18716de */
 const config = defineConfig({
-  // ...
+  projectId: "your-project-id",
+  dataset: "your-dataset-name",
+  plugins: [deskTool()],
   schema: {
-    types: [
-      foo,
-      bar,
-      // ...
-    ],
+    types: [product],
   },
 });
 
 export default config;
 
-type Values = InferSchemaValues<typeof config>;
-
-export type Foo = Values["foo"];
+/** Typescript type of all types! */
+export type SanityValues = InferSchemaValues<typeof config>;
 /**
- *  Foo === {
- *    _createdAt: string;
- *    _id: string;
- *    _rev: string;
- *    _type: "foo";
- *    _updatedAt: string;
- *    bar?: {
- *      _type: "bar";
- *    } & {
- *      baz?: boolean;
+ *  SanityValues === {
+ *    product: {
+ *      _createdAt: string;
+ *      _id: string;
+ *      _rev: string;
+ *      _type: "product";
+ *      _updatedAt: string;
+ *      productName?: string;
+ *      tags?: {
+ *        _key: string;
+ *        label?: string;
+ *        value?: string;
+ *      }[];
  *    };
- *  };
- **/
+ *  }
+ */
 ```
+<!-- <<<<<< END INCLUDED FILE (typescript): SOURCE packages/types/docs/sanity.config.ts -->
 
-### Plugin Types
+## Plugins
+
+### Writing typed plugins
+
+Use `definePlugin` from this library exactly as you would from [sanity's own exports](https://www.sanity.io/docs/developing-plugins).
+
+`my-plugin.ts`:
 
 ```typescript
-// import { definePlugin } from "sanity";
-import { definePlugin } from "@sanity-typed/types";
-
-const foo = defineType({
-  name: "foo",
-  type: "document",
-  fields: [
-    defineField({
-      name: "bar",
-      type: "bar",
-    }),
-  ],
-});
+// import { defineField, definePlugin, defineType } from "sanity";
+import { defineField, definePlugin, defineType } from "@sanity-typed/types";
 
 // No changes using definePlugin https://www.sanity.io/docs/developing-plugins
-const barPlugin = definePlugin({
+export const myPlugin = definePlugin({
   name: "plugin",
   schema: {
     types: [
       defineType({
-        name: "bar",
+        name: "myPlugin",
         type: "object",
         fields: [
           defineField({
@@ -187,23 +171,40 @@ const barPlugin = definePlugin({
     ],
   },
 });
+```
+
+`sanity.config.ts`:
+
+```typescript
+// import { defineConfig, defineField, defineType } from "sanity";
+import { defineConfig, defineField, defineType } from "@sanity-typed/types";
+import type { InferSchemaValues } from "@sanity-typed/types";
+
+import { myPlugin } from "./my-plugin";
+
+const foo = defineType({
+  name: "foo",
+  type: "document",
+  fields: [
+    defineField({
+      name: "bar",
+      type: "myPlugin",
+    }),
+  ],
+});
 
 const config = defineConfig({
-  // ...
   schema: {
-    types: [
-      foo,
-      // ...
-    ],
+    types: [foo],
   },
-  plugins: [barPlugin()],
+  plugins: [myPlugin()],
 });
 
 export default config;
 
-type Values = InferSchemaValues<typeof config>;
+type SanityValues = InferSchemaValues<typeof config>;
 
-export type Foo = Values["foo"];
+export type Foo = SanityValues["foo"];
 /**
  *  Foo === {
  *    _createdAt: string;
@@ -212,7 +213,7 @@ export type Foo = Values["foo"];
  *    _type: "foo";
  *    _updatedAt: string;
  *    bar?: {
- *      _type: "bar";
+ *      _type: "myPlugin";
  *    } & {
  *      baz?: boolean;
  *    };
@@ -220,148 +221,48 @@ export type Foo = Values["foo"];
  **/
 ```
 
-### `castToTyped(arg: ReturnType<typeof definePluginNative | typeof defineTypeNative | typeof defineFieldNative | typeof defineArrayMemberNative>)`
-
-Types that are defined externally using `sanity` (ie imported plugins) can be included in your typed config. `castToTyped` casts the type to ignore typescript errors. This will make it's best effort at including those types, but won't magically type everything.
+However, this export won't work for users who are using sanity's default methods. So that you won't have to define your plugin twice, we provide a `castFromTyped` method, which converts the outputs of any `define*` method to their native `sanity` counterparts:
 
 ```typescript
-import {
-  defineField as defineFieldNative,
-  definePlugin as definePluginNative,
-  defineType as defineTypeNative,
-} from "sanity";
+import { castFromTyped, definePlugin } from "@sanity-typed/types";
 
-import { expectType } from "@sanity-typed/test-utils";
-
-import { castToTyped, defineConfig, defineField, defineType } from ".";
-import type { InferSchemaValues } from ".";
-
-const config = defineConfig({
-  dataset: "dataset",
-  projectId: "projectId",
+export const myTypedPlugin = definePlugin({
+  name: "plugin",
   schema: {
     types: [
-      defineType({
-        name: "foo",
-        type: "document",
-        fields: [
-          defineField({
-            name: "pluginValue",
-            type: "pluginValue",
-          }),
-        ],
-      }),
+      // ...
     ],
   },
-  plugins: [
-    // Plugin dependencies can be included this way!
-    castToTyped(
-      definePluginNative({
-        name: "plugin",
-        schema: {
-          types: [
-            defineTypeNative({
-              name: "pluginValue",
-              type: "object" as const,
-              fields: [
-                defineFieldNative({
-                  name: "baz",
-                  type: "boolean",
-                }),
-              ],
-            }),
-          ],
-        },
-      })()
-    ),
-  ],
 });
 
-type Values = InferSchemaValues<typeof config>;
-
-export type Foo = Values["foo"];
-
-/**
- *  Foo === {
- *    _createdAt: string;
- *    _id: string;
- *    _rev: string;
- *    _type: "foo";
- *    _updatedAt: string;
- *    pluginValue?: unknown;
- *  };
- */
+// You'll likely want this as a default export as well!
+export const myUntypedPlugin = castFromTyped(myTypedPlugin);
 ```
 
-### `castFromTyped(arg: ReturnType<typeof definePlugin | typeof defineType | typeof defineField | typeof defineArrayMember>)`
+### Using external untyped plugins
 
-Types that are defined `@sanity-typed` can be casted back (ie plugin authors wanting to provide the native plugin type). `castFromTyped` casts the type to ignore typescript errors. This will make it's best effort at including those types, but won't magically type everything.
+sanity-typed also works directly with untyped `definePlugin` directly, so you can import and use plugins directly (although they type as `unknown` values). It doesn't handle untyped `defineField`/`defineArrayMember`/`defineType` though, and some plugins export some for convenience. `castToTyped` similarly converts untyped `define*` methods to `sanity-typed` versions with `unknown` values:
 
 ```typescript
-import {
-  defineConfig as defineConfigNative,
-  defineField as defineFieldNative,
-  defineType as defineTypeNative,
-} from "sanity";
+import { orderRankField } from "@sanity/orderable-document-list";
 
-import { castFromTyped, defineField, definePlugin, defineType } from ".";
+import { castToTyped } from "@sanity-typed/types";
 
-const config = defineConfigNative({
-  dataset: "dataset",
-  projectId: "projectId",
-  schema: {
-    types: [
-      defineTypeNative({
-        name: "foo",
-        type: "document" as const,
-        fields: [
-          defineFieldNative({
-            name: "pluginValue",
-            type: "pluginValue",
-          }),
-        ],
-      }),
-    ],
-  },
-  plugins: [
-    // Plugin authors can export this return value for the natively typed plugin
-    castFromTyped(
-      // They COULD also export this type, for those who use @sanity-typed as well
-      definePlugin({
-        name: "plugin",
-        schema: {
-          types: [
-            defineType({
-              name: "pluginValue",
-              type: "object" as const,
-              fields: [
-                defineField({
-                  name: "baz",
-                  type: "boolean",
-                }),
-              ],
-            }),
-          ],
-        },
-      })()
-    ),
+const nav = defineType({
+  name: "nav",
+  type: "document",
+  title: "Navigation",
+  fields: [
+    castToTyped(orderRankField({ type: "nav" })),
+    defineField({
+      name: "name",
+      type: "string",
+      title: "Name",
+      validation: (Rule) => Rule.required(),
+    }),
   ],
 });
-
-export { config };
-
-/**
- *  typeof config === ReturnType<typeof defineConfig>;
- */
 ```
-
-## Goals
-
-Typescript was an after-the-fact concern with sanity, since the rise of typescript happened after sanity took off. The `define*` methods are a good start, but they only help restrict the schema, not type the document types. There's been attempts, namely [`sanity-codegen`](https://github.com/ricokahler/sanity-codegen) and [`@sanity-typed/schema-builder`](https://github.com/saiichihashimoto/sanity-typed/tree/%40sanity-typed/schema-builder%403.0.1/packages/schema-builder), but they take the approach of creating a new way of building schemas. The drop-in replacement approach allows for zero migration cost.
-
-The long term goal is to deprecate the monorepo altogether. Building this seperately was to move quickly and these features should be in sanity directly (and is likely one of their internal goals). The idea is to introduce these changes iteratively into sanity itself while removing them from this library, until it's reduced to simply passing through the `define*` methods directly, and will then be deprecated.
-
-This shouldn't deter you from using it! Under the hood, it's passing all the inputs to sanity's native `define*` methods, so you shouldn't have any runtime differences. With all the typings being attempting to make their way into sanity, you should keep all the benefits of just importing the `define*` methods and noticing no differences.
 
 ## Migrations
 
@@ -457,3 +358,4 @@ const product = defineType({
 - export type Product = InferValue<typeof product>;
 + export type Product = _InferValue<typeof product>;
 ```
+<!-- <<<<<< END GENERATED FILE (include): SOURCE packages/types/_README.md -->
