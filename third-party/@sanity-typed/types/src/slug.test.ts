@@ -1,11 +1,10 @@
 import { describe, it } from "@jest/globals";
-import type { SlugValue } from "sanity";
 import type { Simplify } from "type-fest";
 
 import { expectType } from "@sanity-typed/test-utils";
 
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
-import type { InferSchemaValues } from ".";
+import type { InferSchemaValues, SlugValue } from ".";
 
 describe("slug", () => {
   describe("defineArrayMember", () => {
