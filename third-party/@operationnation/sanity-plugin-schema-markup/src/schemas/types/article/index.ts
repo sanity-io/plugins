@@ -16,6 +16,7 @@ const article = defineType({
   name: 'article',
   type: 'object',
   title: 'Article',
+  icon: MdOutlineArticle,
   fields: [
     defineField({
       name: 'type',
