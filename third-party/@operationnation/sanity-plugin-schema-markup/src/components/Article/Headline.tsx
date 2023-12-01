@@ -5,6 +5,12 @@ const Headline = (props: StringInputProps) => {
   const { onChange, value } = props;
   const headline = useFormValue([`title`]);
 
-  return <FormInput onChange={onChange} value={value} formValue={headline as string} />;
+  return (
+    <FormInput
+      onChange={onChange}
+      value={value}
+      formValue={typeof headline === 'string' ? headline : undefined}
+    />
+  );
 };
 export default Headline;
