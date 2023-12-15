@@ -3,7 +3,7 @@ import { deskTool } from 'sanity/desk';
 import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './schemas';
 import { createPageTreeDocumentList } from 'sanity-plugin-page-tree';
-import { pageTreeConfig } from './page-tree-config';
+import { pageTreeConfig } from './page-tree.config';
 
 export default defineConfig({
   name: 'default',
