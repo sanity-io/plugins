@@ -81,27 +81,30 @@ return (
       <Inline>
         <ModalHeader title={'Cincopa Video & Image Gallery'} />
       </Inline>
-        <Inline paddingY={[4, 4, 4]} style={{ textAlign: 'center' }}>
-          <Button
-            fontSize={[2, 2, 3]}
-            icon={InsertAboveIcon}
-            padding={[3, 3, 4]}
-            text="Insert from Cincopa"
-            tone="primary"
-            onClick={() => setOpenEditor(true)}
-          />
-        </Inline>
+        {!openEditor && (
+          <Inline paddingY={[4, 4, 4]} style={{ textAlign: 'center' }}>
+            <Button
+              fontSize={[2, 2, 3]}
+              icon={InsertAboveIcon}
+              padding={[3, 3, 4]}
+              text="Insert from Cincopa"
+              tone="primary"
+              onClick={() => setOpenEditor(true)}
+            />
+          </Inline>
+        )}
 
         {openEditor && (
-          <div style={{ width: '100%', height: '600px' }}>
+          <div style={{ width: '100%', height: '600px', marginTop: '30px' }}>
             <iframe
-              src={`https://www.cincopa.com/media-platform/api/library-editor.aspx?disable_editor=y&api_token=${token}`}
-              title="Cincopa Library Editor"
-              width="100%"
-              height="100%"
-              allow="microphone *; camera *; display-capture *"
-              allowFullScreen
-            />
+                src={`https://www.cincopa.com/media-platform/api/library-editor.aspx?disable_editor=y&api_token=${token}`}
+                title="Cincopa Library Editor"
+                width="100%"
+                height="100%"
+                allow="fullscreen; microphone *; camera *; display-capture *"
+                allowFullScreen
+                style={{ border: 'none' }}
+              />
           </div>
         )}
       </>
