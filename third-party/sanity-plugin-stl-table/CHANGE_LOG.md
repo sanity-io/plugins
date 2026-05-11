@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-05-11
+
+### Added
+- **Dual storage** — the plugin now saves both `stlString` (raw STL) and `stlParsed` (pre-parsed `SanityTable` as a JSON string) on every keystroke. Frontend consumers can call `JSON.parse(value.stlParsed)` instead of running the STL parser at request time, which eliminates the parsing cost on every page render.
+- **Migration layer** — the custom input reads `stlParsed` first; if absent (documents created before v0.3.0), it falls back to `STL.parse(stlString)` automatically. No manual data migration needed.
+- **Object-level custom input** — `TableInput` is now registered at the `stlTableBlock` object level rather than on the `stlString` field. This allows it to patch multiple fields (`stlString`, `stlParsed`, `caption`) in a single `PatchEvent`, which is atomic and avoids partial-save edge cases.
+- **Caption field rendered inline** — the caption input is rendered directly inside `TableInput` using `@sanity/ui` components with proper path-based patching (`['caption']`), removing the dependency on Sanity's internal `renderField` plumbing.
+
+### Changed
+- `TableInputProps.value` type changed from `string` to `TableBlockValue` (`{ stlString?, stlParsed?, caption? }`).
+- `onFocus` and `onBlur` are now optional in `TableInputProps` (Sanity does not guarantee them at object level).
+
+### Migration Guide
+
+No breaking changes for existing content. Existing documents with only `stlString` continue to work — the migration layer handles them transparently.
+
+If you are reading table data on the frontend, update your component to prefer `stlParsed`:
+
+```tsx
+// Before (v0.2.x)
+const tableData = STL.parse(value.stlString);
+
+// After (v0.3.0) — faster, no parser at request time
+const tableData = value.stlParsed
+  ? JSON.parse(value.stlParsed)
+  : STL.parse(value.stlString);
+```
+
 ## [0.2.1] - 2026-02-24
 
 ### Added
@@ -106,9 +134,9 @@ Total {colSpan=2, align=center} | $1,028 |
 
 - [GitHub Repository](https://github.com/ameghcoder/sanity-plugin-stl-table)
 - [NPM Package](https://www.npmjs.com/package/sanity-plugin-stl-table)
-- [STL Playground](https://stl.fysk.dev/playground)
+- [STL Playground](https://stl-table.vercel.app/playground)
 - [Structured Table Language](https://github.com/ameghcoder/structured-table)
-- [Documentation](https://github.com/ameghcoder/sanity-plugin-stl-table#readme)
+- [Documentation](https://stl-table.vercel.app/docs)
 
 ## Support
 

@@ -1,33 +1,43 @@
 import React, { useCallback, useMemo } from 'react';
 import { PatchEvent, set, unset } from 'sanity';
-import { FormField } from 'sanity';
-import { Card, Text, TextArea, Stack } from '@sanity/ui';
+import { Card, Text, TextArea, TextInput, Stack, Label } from '@sanity/ui';
 import { STL, getRenderer, SanityTable } from 'structured-table';
 import { ReactRenderer, TableInputProps } from './type';
 
 const TableInput = React.forwardRef<HTMLTextAreaElement, TableInputProps>((props, ref) => {
-    const { schemaType, value, onChange, onFocus, onBlur, readOnly } = props;
+    const { value, onChange, onFocus, onBlur, readOnly } = props;
 
-    // 1. Convert the STL string (value) to JSON (SanityTable) for the preview
+    const stlString = value?.stlString ?? '';
+
+    // Migration layer: use stlParsed JSON string if available (fast path),
+    // otherwise parse stlString (for documents that predate this field).
     const tableData: SanityTable | null = useMemo(() => {
         try {
-            if (!value) return null;
-            return STL.parse(value);
+            if (value?.stlParsed) return JSON.parse(value.stlParsed) as SanityTable;
+            if (!stlString) return null;
+            return STL.parse(stlString);
         } catch (error) {
             console.error("STL Parsing Error:", error);
             return null;
         }
-    }, [value]);
+    }, [stlString, value?.stlParsed]);
 
-    // 2. Handle changes from the textarea
+    // Patch stlString AND stlParsed (JSON string) together on every keystroke.
     const handleTextChange = useCallback((event: React.ChangeEvent<HTMLTextAreaElement>) => {
         const nextValue = event.currentTarget.value;
-
-        // Using PatchEvent to update the Sanity document
         if (nextValue) {
-            onChange(PatchEvent.from(set(nextValue)));
+            let parsedJson: string | undefined;
+            try {
+                parsedJson = JSON.stringify(STL.parse(nextValue));
+            } catch {
+                parsedJson = undefined;
+            }
+            onChange(PatchEvent.from([
+                set(nextValue, ['stlString']),
+                parsedJson ? set(parsedJson, ['stlParsed']) : unset(['stlParsed']),
+            ]));
         } else {
-            onChange(PatchEvent.from(unset())); // Remove the field if empty
+            onChange(PatchEvent.from([unset(['stlString']), unset(['stlParsed'])]));
         }
     }, [onChange]);
 
@@ -41,46 +51,57 @@ const TableInput = React.forwardRef<HTMLTextAreaElement, TableInputProps>((props
 
     const { Table } = getRenderer<ReactRenderer>("react");
 
-    return (
-        <Stack space={3}>
-            <FormField
-                // description={schemaType?.description}
-                // title={schemaType?.title}
-                __unstable_presence={props['__unstable_presence' as keyof TableInputProps]} // Handle internal props safely
-                inputId={props['inputId' as keyof TableInputProps] || ''}
-            >
-                <Stack space={4}>
-                    {/* === A. Input Area for STL Text === */}
-                    <Card padding={0} border>
-                        <TextArea
-                            ref={ref}
-                            value={value || ''}
-                            onChange={handleTextChange}
-                            onFocus={onFocus}
-                            onBlur={onBlur}
-                            readOnly={readOnly}
-                            rows={10}
-                            placeholder="[header]... | ... [body]... | ..."
-                            style={{ fontFamily: 'monospace', fontSize: '0.9em' }}
-                        />
-                    </Card>
+    const handleCaptionChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+        const caption = e.currentTarget.value;
+        onChange(caption
+            ? PatchEvent.from(set(caption, ['caption']))
+            : PatchEvent.from(unset(['caption']))
+        );
+    }, [onChange]);
 
-                    {/* === B. Live Preview Area === */}
-                    <Card padding={3} border tone="transparent" radius={2}>
-                        <Stack space={3}>
-                            <Text size={1} weight="bold" muted>Live Preview</Text>
-                            {hasContent && tableData ? (
-                                // 3. Render the preview using your custom React component
-                                <Table className="border" data={tableData} />
-                            ) : (
-                                <Text size={1} muted>
-                                    Start by defining a section (e.g. <code>[header]</code> or <code>[body]</code>) to see the preview.
-                                </Text>
-                            )}
-                        </Stack>
-                    </Card>
+    return (
+        <Stack space={4}>
+            {/* A. STL textarea */}
+            <Card padding={0} border>
+                <TextArea
+                    ref={ref}
+                    value={stlString}
+                    onChange={handleTextChange}
+                    onFocus={() => onFocus?.(['stlString'])}
+                    onBlur={() => onBlur?.(['stlString'])}
+                    readOnly={readOnly}
+                    rows={10}
+                    placeholder="[header]... | ... [body]... | ..."
+                    style={{ fontFamily: 'monospace', fontSize: '0.9em' }}
+                />
+            </Card>
+
+            {/* B. Live preview */}
+            <Card padding={3} border tone="transparent" radius={2}>
+                <Stack space={3}>
+                    <Text size={1} weight="bold" muted>Live Preview</Text>
+                    {hasContent && tableData ? (
+                        <Table className="border" data={tableData} />
+                    ) : (
+                        <Text size={1} muted>
+                            Start by defining a section (e.g. <code>[header]</code> or <code>[body]</code>) to see the preview.
+                        </Text>
+                    )}
                 </Stack>
-            </FormField>
+            </Card>
+
+            {/* C. Caption — rendered directly; avoids renderField internals */}
+            <Stack space={2}>
+                <Label size={1}>Caption</Label>
+                <TextInput
+                    value={value?.caption ?? ''}
+                    onChange={handleCaptionChange}
+                    onFocus={() => onFocus?.(['caption'])}
+                    onBlur={() => onBlur?.(['caption'])}
+                    readOnly={readOnly}
+                    placeholder="Enter table caption..."
+                />
+            </Stack>
         </Stack>
     );
 });

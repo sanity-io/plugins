@@ -1,14 +1,21 @@
 import { PatchEvent } from "sanity";
 
+export interface TableBlockValue {
+  stlString?: string;
+  stlParsed?: string; // JSON.stringify(SanityTable) — use JSON.parse() to consume
+  caption?: string;
+}
+
 export interface TableInputProps {
-  schemaType?: any; // Schema type definition
-  value?: string; // The raw STL string value stored in Sanity
+  schemaType?: any;
+  value?: TableBlockValue;
   onChange: (patch: PatchEvent) => void;
-  // Sanity v3 injects these
+  members?: any[];
+  renderField?: (member: any) => React.ReactNode;
   elementProps?: any;
   readOnly?: boolean;
-  onFocus: () => void;
-  onBlur: () => void;
+  onFocus?: (path?: any) => void;
+  onBlur?: (path?: any) => void;
 }
 
 export type ReactRenderer = {
