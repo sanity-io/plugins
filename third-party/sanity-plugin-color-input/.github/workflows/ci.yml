@@ -26,8 +26,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Run lint/format check
+      - name: Run format check
         run: npm run format:check
+
+      - name: Run lint check
+        run: npm run lint
 
       - name: Run tests
         run: npm run test

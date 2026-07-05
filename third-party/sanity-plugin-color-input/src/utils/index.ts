@@ -1,5 +1,5 @@
 export function isValidHex(hex: string) {
-  return /^#([0-9A-F]{6})$/i.test(hex)
+  return /^#([0-9A-F]{6}|[0-9A-F]{8})$/i.test(hex)
 }
 
 export function getContrastColor(hex?: string) {
@@ -16,7 +16,8 @@ export function hexToRgba(hex: string) {
   const r = parseInt(hex.slice(1, 3), 16)
   const g = parseInt(hex.slice(3, 5), 16)
   const b = parseInt(hex.slice(5, 7), 16)
-  return `rgba(${r}, ${g}, ${b}, 1)`
+  const a = hex.length === 9 ? parseFloat((parseInt(hex.slice(7, 9), 16) / 255).toFixed(2)) : 1
+  return `rgba(${r}, ${g}, ${b}, ${a})`
 }
 
 export function hexToHsl(hex: string) {
@@ -50,7 +51,9 @@ export function hexToHsl(hex: string) {
     h /= 6
   }
 
-  return `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`
+  const a = hex.length === 9 ? parseFloat((parseInt(hex.slice(7, 9), 16) / 255).toFixed(2)) : 1
+
+  return `hsla(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%, ${a})`
 }
 
 export function getGradientString(angle: number, color1: string, color2: string) {
@@ -59,9 +62,9 @@ export function getGradientString(angle: number, color1: string, color2: string)
   return `linear-gradient(${angle}deg, ${c1}, ${c2})`
 }
 
-import type {SchemaType} from 'sanity'
+import type { SchemaType } from 'sanity'
 
-export type PresetColor = string | {hex: string; hex2?: string; angle?: number}
+export type PresetColor = string | { hex: string; hex2?: string; angle?: number }
 
 export function resolveOption<T>(
   schemaType: SchemaType | undefined,

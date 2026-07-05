@@ -1,1 +1,1 @@
-export {CustomColorPicker} from './colorInput/ColorInput'
+export { CustomColorPicker } from './colorInput/ColorInput'

@@ -1,5 +1,5 @@
-import {Button, Card, Flex, Text} from '@sanity/ui'
-import {hexToRgba, hexToHsl, getGradientString} from '../../utils'
+import { Button, Card, Flex, Text } from '@sanity/ui'
+import { hexToRgba, hexToHsl, getGradientString } from '../../utils'
 
 interface ValueOutputsProps {
   localValue: string
@@ -17,10 +17,10 @@ export function ValueOutputs({
   onCopy,
 }: ValueOutputsProps) {
   const outputs = [
-    {label: 'HEX', value: localValue.toUpperCase(), show: true},
-    {label: 'HEX 2', value: localValue2.toUpperCase(), show: isGradient},
-    {label: 'RGBA', value: hexToRgba(localValue), show: !isGradient},
-    {label: 'HSL', value: hexToHsl(localValue), show: !isGradient},
+    { label: 'HEX', value: localValue.toUpperCase(), show: true },
+    { label: 'HEX 2', value: localValue2.toUpperCase(), show: isGradient },
+    { label: 'RGBA', value: hexToRgba(localValue), show: !isGradient },
+    { label: 'HSL', value: hexToHsl(localValue), show: !isGradient },
     {
       label: 'CSS Gradient',
       value: getGradientString(angle, localValue, localValue2),
@@ -38,7 +38,7 @@ export function ValueOutputs({
           .filter((item) => item.show)
           .map((item) => (
             <Flex key={item.label} justify="space-between" align="center" gap={3}>
-              <Flex direction="column" style={{minWidth: 0}}>
+              <Flex direction="column" style={{ minWidth: 0 }}>
                 <Text size={0} weight="semibold" muted>
                   {item.label}
                 </Text>
@@ -58,7 +58,7 @@ export function ValueOutputs({
                 fontSize={1}
                 padding={2}
                 text="Copy"
-                style={{flexShrink: 0}}
+                style={{ flexShrink: 0 }}
                 onClick={() => onCopy(item.value, item.label)}
               />
             </Flex>

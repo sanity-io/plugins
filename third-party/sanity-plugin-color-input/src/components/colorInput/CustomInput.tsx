@@ -1,7 +1,7 @@
-import {Box, Flex, TextInput} from '@sanity/ui'
-import type {ObjectInputProps} from 'sanity'
-import {EditIcon} from '../icons/EditIcon'
-import {isValidHex, getContrastColor} from '../../utils'
+import { Box, Flex, TextInput } from '@sanity/ui'
+import type { ObjectInputProps } from 'sanity'
+import { EditIcon } from '../icons/EditIcon'
+import { isValidHex, getContrastColor } from '../../utils'
 
 interface CustomInputProps {
   value: string
@@ -18,7 +18,7 @@ export function CustomInput({
 }: CustomInputProps) {
   return (
     <Flex align="center" gap={3}>
-      <Box style={{position: 'relative', width: 40, height: 40, flexShrink: 0}}>
+      <Box style={{ position: 'relative', width: 40, height: 40, flexShrink: 0 }}>
         <Flex
           align="center"
           justify="center"
@@ -32,11 +32,11 @@ export function CustomInput({
             pointerEvents: 'none',
           }}
         >
-          <EditIcon style={{color: getContrastColor(value), fontSize: 18}} />
+          <EditIcon style={{ color: getContrastColor(value), fontSize: 18 }} />
         </Flex>
         <input
           type="color"
-          value={isValidHex(value) ? value : '#000000'}
+          value={isValidHex(value) ? value.slice(0, 7) : '#000000'}
           onChange={onChange}
           style={{
             position: 'absolute',

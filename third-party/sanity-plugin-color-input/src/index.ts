@@ -1,1 +1,1 @@
-export {customColorPicker} from './plugin'
+export { customColorPicker, type ColorPickerPluginConfig } from './plugin'

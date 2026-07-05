@@ -1,5 +1,5 @@
-import {Box, Card, Flex, Text} from '@sanity/ui'
-import {getGradientString, type PresetColor} from '../../utils'
+import { Box, Card, Flex, Text } from '@sanity/ui'
+import { getGradientString, type PresetColor } from '../../utils'
 
 interface PresetsProps {
   colorsList: PresetColor[]

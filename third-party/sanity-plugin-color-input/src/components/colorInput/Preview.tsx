@@ -1,5 +1,5 @@
-import {Box, Card, Flex, Text} from '@sanity/ui'
-import {getGradientString} from '../../utils'
+import { Box, Card, Flex, Text } from '@sanity/ui'
+import { getGradientString } from '../../utils'
 
 interface PreviewProps {
   isGradient: boolean
@@ -8,7 +8,7 @@ interface PreviewProps {
   localValue2: string
 }
 
-export function Preview({isGradient, angle, localValue, localValue2}: PreviewProps) {
+export function Preview({ isGradient, angle, localValue, localValue2 }: PreviewProps) {
   return (
     <Card padding={3} border radius={3}>
       <Flex direction="column" gap={3}>

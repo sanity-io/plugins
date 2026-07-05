@@ -1,4 +1,4 @@
-import {webcrypto} from 'node:crypto'
+import { webcrypto } from 'node:crypto'
 
 if (typeof globalThis.crypto === 'undefined') {
   Object.defineProperty(globalThis, 'crypto', {
@@ -7,9 +7,9 @@ if (typeof globalThis.crypto === 'undefined') {
   })
 }
 
-import {describe, it, expect, vi} from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import React from 'react'
-import type {ObjectInputProps, ObjectSchemaType, SchemaType} from 'sanity'
+import type { ObjectInputProps, ObjectSchemaType, SchemaType } from 'sanity'
 import {
   isValidHex,
   getContrastColor,
@@ -19,12 +19,13 @@ import {
   resolveOption,
   resolveColors,
 } from './index'
-import {CustomInput} from '../components/colorInput/CustomInput'
-import {ModeToggle} from '../components/colorInput/ModeToggle'
-import {Preview} from '../components/colorInput/Preview'
-import {Presets} from '../components/colorInput/Presets'
-import {ValueOutputs} from '../components/colorInput/ValueOutputs'
-import {CustomColorPicker} from '../components/ColorInput'
+import { ColorPickerInputs } from '../components/colorInput/ColorPickerInputs'
+import { CustomInput } from '../components/colorInput/CustomInput'
+import { ModeToggle } from '../components/colorInput/ModeToggle'
+import { Preview } from '../components/colorInput/Preview'
+import { Presets } from '../components/colorInput/Presets'
+import { ValueOutputs } from '../components/colorInput/ValueOutputs'
+import { CustomColorPicker } from '../components/ColorInput'
 
 describe('Color Utilities', () => {
   describe('isValidHex', () => {
@@ -81,11 +82,11 @@ describe('Color Utilities', () => {
 
   describe('hexToHsl', () => {
     it('should correctly convert valid hex to hsl string', () => {
-      expect(hexToHsl('#ff0000')).toBe('hsl(0, 100%, 50%)')
-      expect(hexToHsl('#00ff00')).toBe('hsl(120, 100%, 50%)')
-      expect(hexToHsl('#0000ff')).toBe('hsl(240, 100%, 50%)')
-      expect(hexToHsl('#000000')).toBe('hsl(0, 0%, 0%)')
-      expect(hexToHsl('#ffffff')).toBe('hsl(0, 0%, 100%)')
+      expect(hexToHsl('#ff0000')).toBe('hsla(0, 100%, 50%, 1)')
+      expect(hexToHsl('#00ff00')).toBe('hsla(120, 100%, 50%, 1)')
+      expect(hexToHsl('#0000ff')).toBe('hsla(240, 100%, 50%, 1)')
+      expect(hexToHsl('#000000')).toBe('hsla(0, 0%, 0%, 1)')
+      expect(hexToHsl('#ffffff')).toBe('hsla(0, 0%, 100%, 1)')
     })
 
     it('should return empty string for invalid hex', () => {
@@ -203,6 +204,29 @@ describe('Color Utilities', () => {
   })
 
   describe('ColorInput Subcomponents', () => {
+    describe('ColorPickerInputs', () => {
+      it('renders correctly with default props', () => {
+        const element = React.createElement(ColorPickerInputs, {
+          localValue: '#ff0000',
+          localValue2: '',
+          localAlpha: 'ff',
+          localAlpha2: 'ff',
+          angle: 180,
+          isGradient: false,
+          enableAlpha: true,
+          elementProps: {} as unknown as ObjectInputProps['elementProps'],
+          handleInputChange: vi.fn(),
+          handleInput2Change: vi.fn(),
+          handleAlphaChange: vi.fn(),
+          handleAlpha2Change: vi.fn(),
+          handleAngleChange: vi.fn(),
+        })
+        expect(element.props.localValue).toBe('#ff0000')
+        expect(element.props.isGradient).toBe(false)
+        expect(element.props.enableAlpha).toBe(true)
+      })
+    })
+
     describe('CustomInput', () => {
       it('renders with correct props', () => {
         const onChange = vi.fn()
@@ -334,7 +358,7 @@ describe('Color Utilities', () => {
     describe('Presets (Edge Cases)', () => {
       it('should handle preset object with custom hex2 and angle', () => {
         const onPresetClick = vi.fn()
-        const colorsList = ['#ff9a9e', {hex: '#ff9a9e', hex2: '#fad0c4', angle: 90}]
+        const colorsList = ['#ff9a9e', { hex: '#ff9a9e', hex2: '#fad0c4', angle: 90 }]
         const element = React.createElement(Presets, {
           colorsList: colorsList,
           localValue: '#ff9a9e',
@@ -346,7 +370,7 @@ describe('Color Utilities', () => {
 
       it('should select only the solid preset when isGradient is false, even if a gradient starts with the same color', () => {
         const onPresetClick = vi.fn()
-        const colorsList = ['#ffffff', {hex: '#ffffff', hex2: '#000000', angle: 90}]
+        const colorsList = ['#ffffff', { hex: '#ffffff', hex2: '#000000', angle: 90 }]
         const result = Presets({
           colorsList,
           localValue: '#ffffff',
@@ -362,7 +386,7 @@ describe('Color Utilities', () => {
 
       it('should select only the gradient preset when isGradient is true, even if a solid preset matches the starting color', () => {
         const onPresetClick = vi.fn()
-        const colorsList = ['#ffffff', {hex: '#ffffff', hex2: '#000000', angle: 90}]
+        const colorsList = ['#ffffff', { hex: '#ffffff', hex2: '#000000', angle: 90 }]
         const result = Presets({
           colorsList,
           localValue: '#ffffff',
@@ -415,7 +439,7 @@ describe('Color Utilities', () => {
     it('should initialize with initial hex value', () => {
       const onChange = vi.fn()
       const element = React.createElement(CustomColorPicker, {
-        value: {hex: '#ff0000', isGradient: false},
+        value: { hex: '#ff0000', isGradient: false },
         onChange: onChange,
         schemaType: {
           name: 'color',

@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-07-05
+
+### Added
+
+- Feature: Added opacity/alpha channel support via `enableAlpha` configuration option.
+- When `enableAlpha` is true, colors are saved as 8-digit hex codes.
+- Added ESLint configuration extending the official `@sanity/eslint-config-studio` rules.
+- Added package scripts `npm run lint` and `npm run lint:fix` for style and error verification.
+- Integrated ESLint checking into the CI workflow (`ci.yml`) and `lefthook` pre-push git hook.
+
+### Changed
+
+- Modularized inputs into `ColorPickerInputs` for better code splitting.
+- Switched range sliders to input text boxes for Alpha/Angle to improve layout.
+
 ## [1.3.1] - 2026-06-25
 
 ### Changed

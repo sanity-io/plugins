@@ -6,3 +6,5 @@ pre-push:
       run: npm run build
     format:
       run: npm run format:check
+    lint:
+      run: npm run lint

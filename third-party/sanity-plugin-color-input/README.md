@@ -50,8 +50,8 @@ pnpm add sanity-plugin-color-input
 Initialize the plugin within your `sanity.config.ts` (or `sanity.config.js`) file:
 
 ```typescript
-import {defineConfig} from 'sanity'
-import {customColorPicker} from 'sanity-plugin-color-input'
+import { defineConfig } from 'sanity'
+import { customColorPicker } from 'sanity-plugin-color-input'
 
 export default defineConfig({
   plugins: [customColorPicker()],
@@ -61,14 +61,15 @@ export default defineConfig({
 OR
 
 ```typescript
-import {defineConfig} from 'sanity'
-import {customColorPicker} from 'sanity-plugin-color-input'
+import { defineConfig } from 'sanity'
+import { customColorPicker } from 'sanity-plugin-color-input'
 
 export default defineConfig({
   plugins: [
     customColorPicker({
       disablePresets: false,
       disableCopyValues: false,
+      enableAlpha: true, // Enable alpha channel for colors
       colors: [
         // Solid colors
         '#FF0000',
@@ -76,8 +77,8 @@ export default defineConfig({
         '#0000FF',
         '#FFFF00',
         // Gradient colors
-        {hex: '#FF007F', hex2: '#7F00FF', angle: 45},
-        {hex: '#00F2FE', hex2: '#4FACFE', angle: 180},
+        { hex: '#FF007F', hex2: '#7F00FF', angle: 45 },
+        { hex: '#00F2FE', hex2: '#4FACFE', angle: 180 },
       ],
     }),
   ],
@@ -135,16 +136,16 @@ export default {
       title: 'Accent Color',
       type: 'color',
       options: {
-        colors: ['#1A1A1A', '#F5F5F5', {hex: '#E91E63', hex2: '#2196F3', angle: 45}],
+        colors: ['#1A1A1A', '#F5F5F5', { hex: '#E91E63', hex2: '#2196F3', angle: 45 }],
       },
     },
   ],
 }
 ```
 
-### Hiding Presets and Copy Values
+### Hiding Presets, Copy Values, and Enabling Alpha
 
-You can disable the presets section or the copy value outputs section either globally via the plugin configuration, or individually on a per-field basis:
+You can disable the presets section or the copy value outputs section, or enable the alpha channel globally via the plugin configuration, or individually on a per-field basis:
 
 ```typescript
 export default {
@@ -159,6 +160,7 @@ export default {
       options: {
         disablePresets: true,
         disableCopyValues: true,
+        enableAlpha: true, // Show opacity sliders
       },
     },
   ],
@@ -169,7 +171,11 @@ export default {
 
 ## Return Data Structure
 
-The returned database schema adapts dynamically to the selected mode:
+The returned database schema adapts dynamically to the selected mode.
+
+### Without Alpha (Default)
+
+When `enableAlpha` is `false`, the `hex` strings will be standard 6-digit hex codes.
 
 ```json
 {
@@ -181,6 +187,23 @@ The returned database schema adapts dynamically to the selected mode:
   "hex2": "#000000",
   "angle": 180,
   "css": "linear-gradient(180deg, #f44336, #000000)"
+}
+```
+
+### With Alpha
+
+When `enableAlpha` is `true`, the `hex` strings will be 8 digits, including the alpha channel value at the end.
+
+```json
+{
+  "_type": "color",
+  "hex": "#f44336d6",
+  "rgba": "rgba(244, 67, 54, 0.84)",
+  "hsl": "hsla(4, 90%, 58%, 0.84)",
+  "isGradient": true,
+  "hex2": "#000000ff",
+  "angle": 180,
+  "css": "linear-gradient(180deg, #f44336d6, #000000ff)"
 }
 ```
 
@@ -248,6 +271,17 @@ export default {
   ]
 }
 ```
+
+---
+
+## Development & Contribution
+
+To work on this plugin locally or submit contributions, use the following developer commands:
+
+- **Run Linting**: `npm run lint` (or auto-fix with `npm run lint:fix`)
+- **Run Tests**: `npm run test`
+- **Format Code**: `npm run format` (checks with `npm run format:check`)
+- **Build Production Bundle**: `npm run build`
 
 ---
 

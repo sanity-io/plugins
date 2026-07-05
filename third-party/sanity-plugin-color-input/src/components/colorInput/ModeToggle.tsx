@@ -1,11 +1,11 @@
-import {Card, Flex, Switch, Label} from '@sanity/ui'
+import { Card, Flex, Switch, Label } from '@sanity/ui'
 
 interface ModeToggleProps {
   isGradient: boolean
   onChange: () => void
 }
 
-export function ModeToggle({isGradient, onChange}: ModeToggleProps) {
+export function ModeToggle({ isGradient, onChange }: ModeToggleProps) {
   return (
     <Card padding={3} border radius={3}>
       <Flex align="center" gap={3}>
