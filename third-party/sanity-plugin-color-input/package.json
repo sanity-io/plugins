@@ -1,7 +1,7 @@
 {
   "name": "sanity-plugin-color-input",
-  "version": "1.4.0",
-  "description": "Color input plugin for Sanity Studio with advanced gradient support that stores selected colors in hex, hsl, hsv and rgb formats.",
+  "version": "1.4.1",
+  "description": "Color input plugin for Sanity Studio with advanced gradient support that stores selected colors in hex, hsl, oklch, hsv and rgb formats.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -41,6 +41,7 @@
     "linear-gradient",
     "rgba",
     "hsl",
+    "oklch",
     "hsv",
     "hex",
     "rgb",

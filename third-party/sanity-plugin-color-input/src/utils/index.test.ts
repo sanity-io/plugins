@@ -15,6 +15,7 @@ import {
   getContrastColor,
   hexToRgba,
   hexToHsl,
+  hexToOklch,
   getGradientString,
   resolveOption,
   resolveColors,
@@ -92,6 +93,25 @@ describe('Color Utilities', () => {
     it('should return empty string for invalid hex', () => {
       expect(hexToHsl('invalid')).toBe('')
       expect(hexToHsl('#123')).toBe('')
+    })
+  })
+
+  describe('hexToOklch', () => {
+    it('should correctly convert valid hex to oklch string', () => {
+      expect(hexToOklch('#ff0000')).toBe('oklch(62.8% 0.258 29.2)')
+      expect(hexToOklch('#00ff00')).toBe('oklch(86.6% 0.295 142.5)')
+      expect(hexToOklch('#0000ff')).toBe('oklch(45.2% 0.313 264.1)')
+      expect(hexToOklch('#000000')).toBe('oklch(0% 0 0)')
+      expect(hexToOklch('#ffffff')).toBe('oklch(100% 0 0)')
+    })
+
+    it('should include alpha in oklch string when alpha is less than 1', () => {
+      expect(hexToOklch('#ff000080')).toBe('oklch(62.8% 0.258 29.2 / 0.5)')
+    })
+
+    it('should return empty string for invalid hex', () => {
+      expect(hexToOklch('invalid')).toBe('')
+      expect(hexToOklch('#123')).toBe('')
     })
   })
 

@@ -1,5 +1,5 @@
 import { Button, Card, Flex, Text } from '@sanity/ui'
-import { hexToRgba, hexToHsl, getGradientString } from '../../utils'
+import { hexToRgba, hexToHsl, hexToOklch, getGradientString } from '../../utils'
 
 interface ValueOutputsProps {
   localValue: string
@@ -21,6 +21,7 @@ export function ValueOutputs({
     { label: 'HEX 2', value: localValue2.toUpperCase(), show: isGradient },
     { label: 'RGBA', value: hexToRgba(localValue), show: !isGradient },
     { label: 'HSL', value: hexToHsl(localValue), show: !isGradient },
+    { label: 'OKLCH', value: hexToOklch(localValue), show: !isGradient },
     {
       label: 'CSS Gradient',
       value: getGradientString(angle, localValue, localValue2),

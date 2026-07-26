@@ -18,7 +18,7 @@ For full setup guides, configuration options, visit our [In-depth Documentation]
 
 - **Visual Color Picker**: A sleek, modern user interface for precise color selection.
 - **Dual Modes**: Seamlessly toggle between solid colors and gorgeous, linear gradients.
-- **Rich Format Outputs**: Computes and displays `HEX`, `RGBA`, and `HSL` formats, plus full CSS `linear-gradient` strings for gradients.
+- **Rich Format Outputs**: Computes and displays `HEX`, `RGBA`, `HSL`, and `OKLCH` formats, plus full CSS `linear-gradient` strings for gradients.
 - **One-Click Clipboard**: Instant copying of any color format to your clipboard.
 - **Branded Presets**: Choose between our built-in curated presets or supply custom, brand-specific color arrays.
 - **Studio Optimized**: Fully integrated with Sanity Studio's design tokens and responsive layout system.
@@ -183,6 +183,7 @@ When `enableAlpha` is `false`, the `hex` strings will be standard 6-digit hex co
   "hex": "#f44336",
   "rgba": "rgba(244, 67, 54, 1)",
   "hsl": "hsl(4, 90%, 58%)",
+  "oklch": "oklch(62.8% 0.258 29.2)",
   "isGradient": true,
   "hex2": "#000000",
   "angle": 180,
@@ -200,6 +201,7 @@ When `enableAlpha` is `true`, the `hex` strings will be 8 digits, including the 
   "hex": "#f44336d6",
   "rgba": "rgba(244, 67, 54, 0.84)",
   "hsl": "hsla(4, 90%, 58%, 0.84)",
+  "oklch": "oklch(62.8% 0.258 29.2 / 0.84)",
   "isGradient": true,
   "hex2": "#000000ff",
   "angle": 180,
@@ -264,6 +266,7 @@ export default {
         "_type": "color",
         "hex": "#cddc39",
         "hsl": "hsl(66, 70%, 54%)",
+        "oklch": "oklch(84.7% 0.199 119.5)",
         "isGradient": false,
         "rgba": "rgba(205, 220, 57, 1)"
       }

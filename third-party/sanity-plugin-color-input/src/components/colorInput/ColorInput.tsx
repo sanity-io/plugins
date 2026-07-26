@@ -6,6 +6,7 @@ import {
   isValidHex,
   hexToRgba,
   hexToHsl,
+  hexToOklch,
   getGradientString,
   resolveColors,
   resolveOption,
@@ -87,11 +88,13 @@ export function CustomColorPicker(props: ObjectInputProps) {
         patches.push(set(finalHex1, ['hex']))
         patches.push(set(hexToRgba(finalHex1), ['rgba']))
         patches.push(set(hexToHsl(finalHex1), ['hsl']))
+        patches.push(set(hexToOklch(finalHex1), ['oklch']))
         patches.push(unset(['alpha']))
       } else {
         patches.push(unset(['hex']))
         patches.push(unset(['rgba']))
         patches.push(unset(['hsl']))
+        patches.push(unset(['oklch']))
         patches.push(unset(['alpha']))
       }
 
