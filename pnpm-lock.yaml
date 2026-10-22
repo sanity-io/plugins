@@ -320,6 +320,10 @@ snapshots:
 					"specifier": "^6.1.0",
 					"version": "6.1.0",
 				},
+				"clsx": {
+					"specifier": "^2.1.1",
+					"version": "2.1.1",
+				},
 				"date-fns": {
 					"specifier": "^4.4.0",
 					"version": "4.4.0",
@@ -2042,13 +2046,19 @@ snapshots:
 			"name": "sanity-plugin-dashboard-widget-netlify",
 			"dependencies": {
 				"@sanity/ui": "catalog:",
+				"clsx": "catalog:",
 			},
 			"devDependencies": {
 				"@sanity/dashboard": "workspace:*",
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
+				"@tsdown/css": "catalog:",
 				"@types/react": "catalog:",
 				"@types/react-dom": "catalog:",
+				"lightningcss": {
+					"specifier": "^1.33.0",
+					"version": "1.33.0",
+				},
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
