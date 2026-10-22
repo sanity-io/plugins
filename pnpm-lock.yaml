@@ -2714,8 +2714,13 @@ snapshots:
 			"devDependencies": {
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
+				"@tsdown/css": "catalog:",
 				"@types/react": "catalog:",
 				"@types/react-dom": "catalog:",
+				"lightningcss": {
+					"specifier": "^1.33.0",
+					"version": "1.33.0",
+				},
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
