@@ -2343,17 +2343,24 @@ snapshots:
 			"devDependencies": {
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
+				"@tsdown/css": "catalog:",
 				"@types/node": {
 					"specifier": "^24.19.4",
 					"version": "24.19.4",
 				},
 				"@types/react": "catalog:",
+				"@types/react-dom": "catalog:",
 				"easymde": {
 					"specifier": "^2.21.0",
 					"version": "2.21.0",
 				},
+				"lightningcss": {
+					"specifier": "^1.33.0",
+					"version": "1.33.0",
+				},
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
+				"react-dom": "catalog:",
 				"sanity": {
 					"specifier": "next-major",
 					"version": "7.0.0-next-major.20261207232504",
