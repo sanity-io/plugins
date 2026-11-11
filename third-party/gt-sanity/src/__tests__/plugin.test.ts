@@ -1,8 +1,54 @@
+import { defineField } from 'sanity';
 import { describe, expect, test } from 'vitest';
+import { gtPlugin } from '../index';
+import { pluginConfig } from '../adapter/core';
 import {
   buildInternationalizedArrayPlugin,
   resolveFieldLevelConfig,
-} from '../fieldLevelConfig';
+} from '../schema/fieldLevelConfig';
+import '../schema/schemaOptions';
+import { allowsNonDefaultSourceLocales } from '../utils/translationSource';
+
+// These suites all need the real `sanity` package, which takes about a second
+// to load, so they share one file.
+
+const configure = (options: Partial<Parameters<typeof gtPlugin>[0]> = {}) =>
+  gtPlugin({
+    locales: ['fr'],
+    sourceLocale: 'en',
+    showDocumentInternationalization: false,
+    ...options,
+  });
+
+describe('allowNonDefaultSourceLocales', () => {
+  test('is off by default', () => {
+    configure();
+    expect(pluginConfig.getAllowNonDefaultSourceLocales()).toBe(false);
+    expect(allowsNonDefaultSourceLocales()).toBe(false);
+  });
+
+  test('is on only when set to true', () => {
+    configure({ allowNonDefaultSourceLocales: true });
+    expect(allowsNonDefaultSourceLocales()).toBe(true);
+
+    configure({ allowNonDefaultSourceLocales: false });
+    expect(allowsNonDefaultSourceLocales()).toBe(false);
+  });
+});
+
+test('options.gt.exclude is accepted by defineField', () => {
+  // Compile-time check: the module augmentation must make `options.gt`
+  // type-check on ordinary field definitions.
+  const field = defineField({
+    name: 'internalNotes',
+    type: 'string',
+    options: { gt: { exclude: true } },
+  });
+
+  expect((field.options as { gt?: { exclude?: boolean } }).gt?.exclude).toBe(
+    true
+  );
+});
 
 type SchemaTypeLike = {
   name: string;
@@ -107,9 +153,9 @@ describe('buildInternationalizedArrayPlugin', () => {
       'en',
       ['en', 'es']
     );
-    // The plugin stores its languages in the value object's language field
-    // list options; the simplest observable contract is that building does
-    // not throw and still yields the standard types.
-    expect(schemaTypeNames(plugin)).toContain('internationalizedArrayString');
+    expect(languageOptions(plugin).map((language) => language.id)).toEqual([
+      'en',
+      'es',
+    ]);
   });
 });
