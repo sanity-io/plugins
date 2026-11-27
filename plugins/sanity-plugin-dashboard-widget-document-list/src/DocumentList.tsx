@@ -2,14 +2,11 @@ import {DashboardWidgetContainer} from '@sanity/dashboard'
 import {Card, Flex, Spinner, Stack} from '@sanity/ui'
 import intersection from 'lodash-es/intersection.js'
 import {type ReactNode, useEffect, useMemo, useState} from 'react'
+import {IntentButton, type SanityDocument, useClient, useSchema} from 'sanity'
 import {
   getPublishedId,
-  IntentButton,
   Preview,
-  type SanityDocument,
-  useClient,
-  useSchema,
-} from 'sanity'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {getSubscription} from './sanityConnector'
 
