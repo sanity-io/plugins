@@ -1,8 +1,12 @@
+import {lazy} from 'react'
 import {defineType} from 'sanity'
 
-import AssetDiff from '../components/AssetDiff'
 import AssetPreview from '../components/AssetPreview'
 import CloudinaryInput from '../components/CloudinaryInput'
+
+// It imports `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2`, which must stay
+// out of what the studio shell loads.
+const AssetDiff = lazy(() => import('../components/AssetDiff'))
 
 export const cloudinaryAssetSchema = defineType({
   type: 'object',
