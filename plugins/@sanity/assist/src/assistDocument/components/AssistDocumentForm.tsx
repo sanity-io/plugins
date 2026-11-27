@@ -2,12 +2,8 @@ import {Card, Stack, Text} from '@sanity/ui'
 import {useContext, useEffect, useMemo, useRef} from 'react'
 import {
   type FieldError,
-  FormCallbacksProvider,
-  type FormCallbacksValue,
-  FormInput,
   insert,
   type KeyedSegment,
-  MemberFieldError,
   type ObjectInputProps,
   type ObjectSchemaType,
   PatchEvent,
@@ -15,11 +11,19 @@ import {
   type SchemaType,
   set,
   setIfMissing,
-  stringToPath,
-  typed,
-  useFormCallbacks,
   useSchema,
 } from 'sanity'
+import {
+  stringToPath,
+  typed,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  FormCallbacksProvider,
+  type FormCallbacksValue,
+  FormInput,
+  MemberFieldError,
+  useFormCallbacks,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 
 import {useAiPaneRouter} from '../../assistInspector/helpers'
 import {useAiAssistanceConfig} from '../../assistLayout/AiAssistanceConfigContext'

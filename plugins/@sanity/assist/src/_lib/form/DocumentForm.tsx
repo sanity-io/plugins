@@ -3,15 +3,17 @@ import type React from 'react'
 import {type HTMLProps, useEffect, useEffectEvent, useMemo, useRef} from 'react'
 import {tap} from 'rxjs/operators'
 import {
-  createPatchChannel,
   type DocumentMutationEvent,
   type DocumentRebaseEvent,
-  FormBuilder,
-  fromMutationPatches,
   type PatchMsg,
-  useDocumentPresence,
   useDocumentStore,
 } from 'sanity'
+import {useDocumentPresence} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  createPatchChannel,
+  FormBuilder,
+  fromMutationPatches,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 import {useDocumentPane} from 'sanity/structure'
 
 import {assistFormId} from './constants'
