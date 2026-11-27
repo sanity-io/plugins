@@ -4,14 +4,16 @@ import {type CSSProperties, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {
   DefaultPreview,
-  getPreviewStateObservable,
-  getPreviewValueWithFallback,
-  SanityDefaultPreview,
   type SanityDocument,
   type SchemaType,
   useDocumentPreviewStore,
   useSchema,
 } from 'sanity'
+import {
+  getPreviewStateObservable,
+  getPreviewValueWithFallback,
+  SanityDefaultPreview,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useIntentLink} from 'sanity/router'
 
 interface ResultPreviewProps {
