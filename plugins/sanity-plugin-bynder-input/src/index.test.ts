@@ -12,7 +12,7 @@ test('package exports', {timeout: 30_000}, async () => {
   expect(manifest.exports).toMatchInlineSnapshot(`
       {
         ".": {
-          "BynderDiff": "function",
+          "BynderDiff": "object",
           "BynderInput": "function",
           "bynderAssetSchema": "object",
           "bynderInputPlugin": "function",
