@@ -1,6 +1,6 @@
 /* oxlint-disable typescript-eslint/no-unsafe-type-assertion */
 import {cleanup, render, screen} from '@testing-library/react'
-import type {DocumentLayoutProps} from 'sanity'
+import type {DocumentLayoutProps} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {CONFIG_DEFAULT} from '../constants'
