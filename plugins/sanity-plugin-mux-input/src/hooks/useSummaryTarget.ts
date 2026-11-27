@@ -1,10 +1,9 @@
+import {useFormValue, useSchema} from 'sanity'
 import {
   getPublishedId,
   getVersionFromId,
   useDocumentOperation,
-  useFormValue,
-  useSchema,
-} from 'sanity'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {type SummaryTargetField, summaryTargetFields} from '../robots/applySummary'
 
