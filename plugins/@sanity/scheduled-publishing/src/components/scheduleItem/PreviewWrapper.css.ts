@@ -1,5 +1,5 @@
-import {css} from '#styled-system/css'
+import {style} from '@vanilla-extract/css'
 
-export const statusDotPlaceholder = css({
+export const statusDotPlaceholder = style({
   width: '9px',
 })

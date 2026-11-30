@@ -1,22 +1,16 @@
 import {ElementQuery} from '@sanity/ui'
-import {styled} from 'styled-components'
+import {type ComponentProps} from 'react'
 
-const TimeZoneButtonElementQuery = styled(ElementQuery)`
-  .button-small {
-    display: block;
-  }
-  .button-large {
-    display: none;
-  }
+import {timeZoneButtonElementQuery} from './TimeZoneButtonElementQuery.css'
 
-  &[data-eq-min~='2'] {
-    .button-small {
-      display: none;
-    }
-    .button-large {
-      display: block;
-    }
-  }
-`
-
-export default TimeZoneButtonElementQuery
+export default function TimeZoneButtonElementQuery(props: ComponentProps<typeof ElementQuery>) {
+  const {className, ...rest} = props
+  return (
+    <ElementQuery
+      {...rest}
+      className={
+        className ? `${timeZoneButtonElementQuery} ${className}` : timeZoneButtonElementQuery
+      }
+    />
+  )
+}

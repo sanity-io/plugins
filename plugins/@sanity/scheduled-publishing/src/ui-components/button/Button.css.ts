@@ -1,5 +1,5 @@
-import {css} from '#styled-system/css'
+import {style} from '@vanilla-extract/css'
 
-export const tooltipButtonWrapper = css({
+export const tooltipButtonWrapper = style({
   display: 'inline-flex',
 })

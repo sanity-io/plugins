@@ -1,42 +1,18 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {_responsive, Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import {Card} from '@sanity/ui'
 import {
   UpsellDescriptionSerializer,
   type UpsellDataResult,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {css, styled} from 'styled-components'
 import {Flex, Box, type FlexParentProps} from 'ui5'
 
 import {Button} from '../ui-components/button/Button'
 
+import {descriptionRoot, imageLayout} from './UpsellPanel.css'
+
 type UpsellData = NonNullable<UpsellDataResult['upsellData']>
 
 type Layout = 'vertical' | 'horizontal'
-const Image = styled.img<{$direction: FlexParentProps['flexDirection']}>((props) => {
-  const {media} = getTheme_v2(props.theme)
-
-  const responsiveStyles = _responsive(
-    media,
-    Array.isArray(props.$direction) ? props.$direction : [props.$direction],
-    (val) => {
-      return {
-        width: val === 'row' ? '50%' : '100%',
-        height: val === 'row' ? 'auto' : '180px',
-      }
-    },
-  )
-
-  return css`
-    object-fit: cover;
-    ${responsiveStyles}
-  `
-})
-
-const DescriptionRoot = styled(Box)`
-  margin: auto 0;
-`
-
 interface CommentsUpsellPanelProps {
   data: UpsellData
   onPrimaryClick: () => void
@@ -70,13 +46,17 @@ export function UpsellPanel(props: CommentsUpsellPanelProps) {
     <Card radius={3} overflow={'hidden'} border={border}>
       <Flex flexDirection={direction} gap={2}>
         {data.image && (
-          <Image
+          <img
+            className={imageLayout[layout]}
             src={data.image.asset.url}
             alt={data.image.asset.altText ?? ''}
-            $direction={direction}
           />
         )}
-        <DescriptionRoot paddingX={3} paddingY={layout === 'horizontal' ? HORIZONTAL_PADDING_Y : 3}>
+        <Box
+          className={descriptionRoot}
+          paddingX={3}
+          paddingY={layout === 'horizontal' ? HORIZONTAL_PADDING_Y : 3}
+        >
           <Flex gap={4} flexDirection={'column'} alignItems={align}>
             <UpsellDescriptionSerializer blocks={data.descriptionText} />
           </Flex>
@@ -108,7 +88,7 @@ export function UpsellPanel(props: CommentsUpsellPanelProps) {
               onClick={onPrimaryClick}
             />
           </Flex>
-        </DescriptionRoot>
+        </Box>
       </Flex>
     </Card>
   )

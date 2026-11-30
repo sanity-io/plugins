@@ -7,7 +7,6 @@ import {
 import {TimeZoneButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2'
 import {useTranslation} from 'sanity/i18n'
 import {Link, type RouterContextValue, useRouter} from 'sanity/router'
-import {styled} from 'styled-components'
 import {Text, Container, Box, Flex} from 'ui5'
 
 import TimeZoneButtonElementQuery from '../components/dialogs/TimeZoneButtonElementQuery'
@@ -33,11 +32,7 @@ import {Schedules} from './schedules'
 import SchedulesContextMenu from './schedulesContextMenu/SchedulesContextMenu'
 import {ToolCalendar} from './toolCalendar'
 
-const Column = styled(Flex).attrs({flexDirection: 'column'})`
-  &:not(:last-child) {
-    border-right: 1px solid var(--card-border-color);
-  }
-`
+import {column} from './Tool.css'
 
 function ScheduledDraftsBanner() {
   const router = useRouter()
@@ -128,7 +123,9 @@ export default function Tool() {
       <Flex flexDirection="column" height="100%" flexBasis="0%" flexGrow={1} overflow="hidden">
         <Flex flexBasis="0%" flexGrow={1} height="100%">
           {/* LHS Column */}
-          <Column
+          <Flex
+            className={column}
+            flexDirection="column"
             display={['none', null, null, 'flex']}
             style={{
               position: 'sticky',
@@ -141,9 +138,15 @@ export default function Tool() {
               timeZoneScope={timeZoneScope}
               selectedDate={selectedDate}
             />
-          </Column>
+          </Flex>
           {/* RHS Column */}
-          <Column flexBasis="0%" flexGrow={1} overflow="hidden">
+          <Flex
+            className={column}
+            flexDirection="column"
+            flexBasis="0%"
+            flexGrow={1}
+            overflow="hidden"
+          >
             <ScheduledDraftsBanner />
             <TimeZoneButtonElementQuery
               style={{
@@ -211,7 +214,7 @@ export default function Tool() {
                 )}
               </Box>
             </Flex>
-          </Column>
+          </Flex>
         </Flex>
       </Flex>
     </SchedulesProvider>

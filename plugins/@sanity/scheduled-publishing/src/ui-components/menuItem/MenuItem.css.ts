@@ -1,14 +1,16 @@
-import {css} from '#styled-system/css'
+import {style} from '@vanilla-extract/css'
 
 /* Using px value here to make title/subtitles align with icon */
-export const subtitleText = css({
+export const subtitleText = style({
   // Text sets `margin: 0` on itself
-  '&&': {
-    marginTop: '2px',
+  selectors: {
+    '&&': {
+      marginTop: '2px',
+    },
   },
 })
 
-export const previewWrapper = css({
+export const previewWrapper = style({
   height: '25px',
   width: '25px',
   overflow: 'hidden',

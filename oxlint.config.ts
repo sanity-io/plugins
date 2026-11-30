@@ -1,6 +1,10 @@
 import sanityPluginKitOxlint from '@sanity/plugin-kit/oxlint'
 import {defineConfig} from 'oxlint'
 
+const [restrictedImportsLevel, restrictedImportsOptions] = sanityPluginKitOxlint.rules?.[
+  'eslint/no-restricted-imports'
+] as [string, {paths: object[]; patterns: object[]}]
+
 // Shared Sanity plugin rules (plugins, options, categories, rules) live in the
 // @sanity/plugin-kit config; only workspace-specific ignores and overrides belong here.
 export default defineConfig({
@@ -67,6 +71,23 @@ export default defineConfig({
         'react/no-array-index-key': 'off',
         // Uses the same deprecated Studio and @sanity/ui APIs as core
         'typescript/no-deprecated': 'off',
+        'eslint/no-restricted-imports': [
+          restrictedImportsLevel,
+          {
+            ...restrictedImportsOptions,
+            paths: [
+              ...restrictedImportsOptions.paths,
+              {
+                name: 'styled-components',
+                message: 'Style with vanilla-extract (`*.css.ts`) instead.',
+              },
+              {
+                name: 'ui5/styles.css',
+                message: 'Studio loads the @sanity/ui v5 stylesheet, so the plugin must not.',
+              },
+            ],
+          },
+        ],
       },
     },
     {
