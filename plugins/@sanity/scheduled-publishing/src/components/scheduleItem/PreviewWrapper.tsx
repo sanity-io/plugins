@@ -215,11 +215,6 @@ function PreviewWrapper<TLink extends ElementType | undefined = undefined>(props
           )}
         </Flex>
 
-        {/* Failed state reason (only displayed on cancelled schedules) */}
-        {schedule.state === 'cancelled' && (
-          <StateReasonFailedInfo stateReason={schedule.stateReason} />
-        )}
-
         {/* Context menu */}
         {contextMenu && (
           <Box style={{flexShrink: 0}} paddingRight={2}>
