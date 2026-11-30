@@ -391,6 +391,7 @@ snapshots:
 					"version": "0.23.5",
 				},
 				"typescript": "7.0.2",
+				"ui5": "npm:@sanity/ui@5.0.0-alpha.28",
 				"valibot": {
 					"specifier": "^1.5.0",
 					"version": "1.5.0",
@@ -594,6 +595,7 @@ snapshots:
 					"version": "10.6.0",
 				},
 				"styled-components": "catalog:",
+				"ui5": "catalog:",
 				"vite": {
 					"specifier": "^8.3.4",
 					"version": "8.4.0",
@@ -624,6 +626,7 @@ snapshots:
 				"@sanity/presets": "workspace:*",
 				"@sanity/rich-date-input": "workspace:*",
 				"@sanity/sanity-plugin-async-list": "workspace:*",
+				"@sanity/scheduled-publishing": "workspace:*",
 				"@sanity/sfcc": "workspace:*",
 				"@sanity/studio-secrets": "workspace:*",
 				"@sanity/table": "workspace:*",
@@ -662,7 +665,7 @@ snapshots:
 				"sanity-plugin-workspace-home": "workspace:*",
 				"sanity-translations-tab": "workspace:*",
 				"styled-components": "catalog:",
-				"ui5": "npm:@sanity/ui@5.0.0-alpha.28",
+				"ui5": "catalog:",
 			},
 			"devDependencies": {
 				"@tsconfig/vite-react": {
@@ -1647,6 +1650,89 @@ snapshots:
 						"@vitejs/devtools": "0.4.12",
 					},
 				},
+			},
+		},
+
+		"plugins/@sanity/scheduled-publishing": {
+			"name": "@sanity/scheduled-publishing",
+			"dependencies": {
+				"@date-fns/tz": "catalog:",
+				"@sanity/color": "catalog:",
+				"@sanity/icons": "catalog:",
+				"@sanity/ui": "catalog:",
+				"@sanity/util": "6.26.0",
+				"@tanstack/react-virtual": {
+					"specifier": "^3.14.28",
+					"version": "3.14.28",
+				},
+				"date-fns": "catalog:",
+				"lodash-es": "catalog:",
+				"react-focus-lock": {
+					"specifier": "^2.13.7",
+					"version": "2.13.7",
+				},
+				"react-rx": "catalog:",
+				"rxjs": "catalog:",
+				"swr": {
+					"specifier": "^2.5.1",
+					"version": "2.5.1",
+				},
+			},
+			"devDependencies": {
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
+				"@sanity/tsconfig": "catalog:",
+				"@sanity/tsdown-config": {
+					"specifier": "catalog:",
+					"with": {
+						"@babel/core": {
+							"version": "7.29.7",
+							"with": {
+								"supports-color": "10.2.2",
+							},
+						},
+						"@rolldown/plugin-babel": "0.3.2",
+						"@tsdown/css": "0.23.5",
+						"tsdown": {
+							"version": "0.23.5",
+							"with": {
+								"@tsdown/css": "0.23.5",
+								"@vitejs/devtools": "0.4.12",
+							},
+						},
+					},
+				},
+				"@sanity/types": "6.26.0",
+				"@sanity/vanilla-extract-vite-plugin": "catalog:",
+				"@testing-library/react": "catalog:",
+				"@types/lodash-es": "catalog:",
+				"@types/node": {
+					"specifier": "^24.19.2",
+					"version": "24.19.2",
+				},
+				"@types/react": "catalog:",
+				"@vanilla-extract/css": "catalog:",
+				"jsdom": "catalog:",
+				"oxc-transform-react": "catalog:",
+				"react": "catalog:",
+				"react-dom": "catalog:",
+				"sanity": {
+					"specifier": "6.26.0",
+					"with": {
+						"@rolldown/plugin-babel": "0.3.2",
+						"supports-color": "10.2.2",
+					},
+				},
+				"tsdown": {
+					"specifier": "catalog:",
+					"with": {
+						"@tsdown/css": "0.23.5",
+						"@vitejs/devtools": "0.4.12",
+					},
+				},
+				"ui5": "catalog:",
 			},
 		},
 
@@ -16077,6 +16163,35 @@ snapshots:
 							"below": true,
 						},
 						"supports-color": {
+							"version": "10.2.2",
+							"below": true,
+						},
+					},
+					"unboundPeerDependencies": [
+						"@babel/plugin-transform-runtime",
+						"@vitejs/devtools",
+						"bare-abort-controller",
+						"bare-buffer",
+						"bufferutil",
+						"canvas",
+						"less",
+						"react-native-b4a",
+						"sass",
+						"sass-embedded",
+						"stylus",
+						"sugarss",
+						"terser",
+						"utf-8-validate",
+						"vue-tsc",
+					],
+				},
+				{
+					"peerDependencies": {
+						"@rolldown/plugin-babel": {
+							"version": "0.3.2",
+							"below": true,
+						},
+						"supports-color": {
 							"version": "8.1.1",
 							"below": true,
 						},
@@ -17454,7 +17569,6 @@ snapshots:
 				},
 				"@rolldown/plugin-babel": {
 					"specifier": "*",
-					"version": "0.2.4",
 					"optional": true,
 				},
 				"@sanity/pandacss-tsdown-plugin": {
@@ -17516,6 +17630,9 @@ snapshots:
 								"supports-color": "5.5.0",
 							},
 						},
+						"@rolldown/plugin-babel": {
+							"version": "0.2.4",
+						},
 						"@tsdown/css": {
 							"version": "0.23.5",
 						},
@@ -17536,6 +17653,9 @@ snapshots:
 								"supports-color": "10.2.2",
 							},
 						},
+						"@rolldown/plugin-babel": {
+							"version": "0.2.4",
+						},
 						"@tsdown/css": {
 							"version": "0.23.7",
 						},
@@ -17543,6 +17663,29 @@ snapshots:
 							"version": "0.23.5",
 							"with": {
 								"@tsdown/css": "0.23.7",
+							},
+						},
+					},
+				},
+				{
+					"peerDependencies": {
+						"@babel/core": {
+							"version": "7.29.7",
+							"with": {
+								"supports-color": "10.2.2",
+							},
+						},
+						"@rolldown/plugin-babel": {
+							"version": "0.3.2",
+						},
+						"@tsdown/css": {
+							"version": "0.23.5",
+						},
+						"tsdown": {
+							"version": "0.23.5",
+							"with": {
+								"@tsdown/css": "0.23.5",
+								"@vitejs/devtools": "0.4.12",
 							},
 						},
 					},
@@ -33118,6 +33261,40 @@ snapshots:
 							"below": true,
 						},
 					},
+				},
+				{
+					"peerDependencies": {
+						"@rolldown/plugin-babel": {
+							"version": "0.3.2",
+							"below": true,
+						},
+						"supports-color": {
+							"version": "10.2.2",
+							"below": true,
+						},
+					},
+					"unboundPeerDependencies": [
+						"@babel/plugin-transform-runtime",
+						"@napi-rs/canvas",
+						"@vitejs/devtools",
+						"bare-abort-controller",
+						"bare-buffer",
+						"bufferutil",
+						"canvas",
+						"less",
+						"prismjs",
+						"react-native",
+						"react-native-b4a",
+						"react-router",
+						"remix",
+						"sass",
+						"sass-embedded",
+						"stylus",
+						"sugarss",
+						"terser",
+						"utf-8-validate",
+						"vue-tsc",
+					],
 				},
 				{
 					"peerDependencies": {

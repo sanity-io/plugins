@@ -14,12 +14,12 @@ Schedule your content for future publication and organise upcoming releases – 
 
 - [Features](#features)
 - [Getting started](#getting-started)
-  - [Install](#install)
+  - [Installation](#installation)
   - [Usage](#usage)
-    - [Manually configuring the Schedule document action](#manually-configuring-the-schedule-document-action)
-    - [Manually configuring the Schedule document badge](#manually-configuring-the-scheduled-document-badge)
+    - [Customize input date formatting](#customize-input-date-formatting)
+    - [Configure the document action](#configure-the-document-action)
+    - [Configure the document badge](#configure-the-document-badge)
 - [FAQ](#faq)
-- [Changes from Sanity Studio v2 version](#changes-from-sanity-studio-v2-version)
 
 ## Features
 
@@ -47,9 +47,38 @@ Schedule your content for future publication and organise upcoming releases – 
 
 ## Installation
 
-This feature is included by default in your studio.
+```sh
+npm install @sanity/scheduled-publishing
+```
+
+The plugin renders `@sanity/ui` v5, which Sanity Studio already ships under the `ui5` alias. Add the same alias to your studio, at the version your `sanity` uses, so both resolve one copy:
+
+```sh
+# Prints the version, for example npm:@sanity/ui@5.0.0-alpha.28
+npm view sanity@<your sanity version> dependencies.ui5
+
+npm install ui5@npm:@sanity/ui@<that version>
+# pnpm add ui5@npm:@sanity/ui@<that version>
+# yarn add ui5@npm:@sanity/ui@<that version>
+```
+
+Update the alias whenever you upgrade `sanity`.
+
+Earlier Studio versions included scheduled publishing in `sanity` itself. If your studio config sets the `scheduledPublishing` workspace option, remove it and pass its `inputDateTimeFormat` to the plugin instead.
 
 ## Usage
+
+Add it as a plugin in `sanity.config.ts` (or .js):
+
+```ts
+import {scheduledPublishing} from '@sanity/scheduled-publishing'
+import {defineConfig} from 'sanity'
+
+export default defineConfig({
+  // ...
+  plugins: [scheduledPublishing()],
+})
+```
 
 **This will automatically:**
 
@@ -64,11 +93,12 @@ To change the date formatting used when creating and editing schedules, pass a [
 ```js
 defineConfig({
   ...yourConfig,
-  scheduledPublishing: {
-    enabled: true,
-    // E.g. 12/25/2000 6:30 AM, make sure to specify minutes and hours if you are specifying a custom format.
-    inputDateTimeFormat: 'MM/dd/yyyy h:mm a',
-  },
+  plugins: [
+    scheduledPublishing({
+      // E.g. 12/25/2000 6:30 AM, make sure to specify minutes and hours if you are specifying a custom format.
+      inputDateTimeFormat: 'MM/dd/yyyy h:mm a',
+    }),
+  ],
 })
 ```
 
@@ -118,7 +148,7 @@ export default defineConfig({
   // ...
   plugins: [scheduledPublishing()],
   document: {
-    actions: (previousBadges, {schemaType}) => {
+    badges: (previousBadges, {schemaType}) => {
       if (schemaType.name !== 'movie') {
         // Remove the schedule badge from any documents that is not 'movie'.
         return previousBadges.filter((badge) => badge !== ScheduledBadge)
@@ -162,3 +192,9 @@ More information can be found on the [Scheduling API][scheduling-api] page.
 - **Yes.** Documents scheduled to publish in future will do so, even if they contain validation errors. This also applies to scheduled documents that you manually opt to publish immediately via the tool.
 
 </details>
+
+[document-actions]: https://www.sanity.io/docs/document-actions
+[document-badges]: https://www.sanity.io/docs/custom-document-badges
+[scheduling-api]: https://www.sanity.io/docs/scheduling-api
+[@vvo/dztb]: https://github.com/vvo/tzdb
+[pricing]: https://www.sanity.io/pricing

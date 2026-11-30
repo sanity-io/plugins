@@ -32,6 +32,7 @@
     "@sanity/presets": "workspace:*",
     "@sanity/rich-date-input": "workspace:*",
     "@sanity/sanity-plugin-async-list": "workspace:*",
+    "@sanity/scheduled-publishing": "workspace:*",
     "@sanity/sfcc": "workspace:*",
     "@sanity/studio-secrets": "workspace:*",
     "@sanity/table": "workspace:*",
@@ -70,7 +71,7 @@
     "sanity-plugin-workspace-home": "workspace:*",
     "sanity-translations-tab": "workspace:*",
     "styled-components": "catalog:",
-    "ui5": "npm:@sanity/ui@5.0.0-alpha.28"
+    "ui5": "catalog:"
   },
   "devDependencies": {
     "@tsconfig/vite-react": "^8.1.1",

@@ -135,6 +135,9 @@
     "plugins/sanity-plugin-workspace-home": {
       "project": ["src/**/*.{ts,tsx}"],
     },
+    "plugins/@sanity/scheduled-publishing": {
+      "project": ["src/**/*.{ts,tsx}"],
+    },
     "plugins/@sanity/sfcc": {
       "project": ["src/**/*.{ts,tsx}"],
     },

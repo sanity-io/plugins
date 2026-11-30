@@ -47,6 +47,7 @@ import {personalizationExample} from '#personalization'
 import {presetsWorkspace} from '#presets'
 import {richDateInputExample} from '#rich-date-input'
 import {sanityNaiveHtmlSerializerExample} from '#sanity-naive-html-serializer'
+import {scheduledPublishingExample} from '#scheduled-publishing'
 import {scriptRunnerTool} from '#script-runner'
 import {sfccExample} from '#sfcc'
 import {shopifyAssetsExample} from '#shopify-assets'
@@ -172,6 +173,13 @@ export default defineConfig([
     name: 'sfcc',
     title: 'sfcc: Salesforce Commerce Cloud',
     plugins: [sfccExample(), themerTool()],
+  }),
+  // On Studio v6 releases without sanity#16704 the built-in scheduled publishing would show next
+  // to the plugin, so it gets a workspace of its own instead of joining Home.
+  createWorkspace({
+    name: 'scheduled-publishing',
+    title: 'scheduled-publishing: Scheduled Publishing',
+    plugins: [structureTool(), scheduledPublishingExample(), themerTool()],
   }),
   // Defines `product`/`article`; `product` collides with the sfcc workspace.
   createWorkspace({

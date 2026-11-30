@@ -1,4 +1,6 @@
 import '@sanity/ui/styles.css'
+// Studio loads the @sanity/ui v5 stylesheet, which plugins that render `ui5` rely on
+import 'ui5/styles.css'
 import {presets} from '@sanity/themer'
 import type {Preview} from '@storybook/react-vite'
 import {themes} from 'storybook/theming'
