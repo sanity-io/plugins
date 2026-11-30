@@ -20,7 +20,7 @@ import {PauseIcon, PlayIcon, SpinnerIcon, VolumeHighIcon, VolumeOffIcon} from '@
 import type {CSSProperties, ReactNode} from 'react'
 import {styled} from 'styled-components'
 
-import {AudioIcon} from './icons/Audio'
+import {AudioArtwork} from './AudioArtwork'
 
 const Root = styled(Container)`
   position: relative;
@@ -102,19 +102,6 @@ const AudioBar = styled(Bar)`
   position: absolute;
   inset: auto 0 0;
   background: rgb(0 0 0 / 0.6);
-`
-
-const ArtworkRoot = styled.div`
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-
-  svg {
-    width: auto;
-    height: 45%;
-  }
 `
 
 const IconButton = styled.button`
@@ -221,9 +208,11 @@ const Fill = styled(TimeSlider.Fill)`
 
 // Follows the pointer with the storyboard thumbnail, the hovered chapter's title and the time
 // at that point, on the same frosted surface as the Video.js skin's popups. The thumbnail
-// fills the preview and the text sits over its bottom edge.
+// fills the preview and the text sits over its bottom edge. It never takes pointer events, so
+// while hidden it doesn't block clicks on the card above the timeline.
 const PointerPreview = styled(TimeSlider.Preview)`
   bottom: calc(100% + 0.25rem);
+  pointer-events: none;
   display: grid;
   max-width: 100%;
   overflow: hidden;
@@ -553,15 +542,6 @@ export function PreviewVideoSkin({children, style}: PreviewSkinProps) {
       <PreviewError />
       <Announcer />
     </Root>
-  )
-}
-
-/** Audio file icon centered in its container, standing in for a poster on audio cards. */
-export function AudioArtwork() {
-  return (
-    <ArtworkRoot>
-      <AudioIcon aria-hidden />
-    </ArtworkRoot>
   )
 }
 
