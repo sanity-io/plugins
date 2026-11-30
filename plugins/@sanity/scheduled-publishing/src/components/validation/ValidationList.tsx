@@ -1,14 +1,12 @@
+import {type ObjectSchemaType, type Path, type ValidationMarker} from '@sanity/types'
+import {useCallback} from 'react'
+import {Container} from 'ui5'
+
 import {
   isValidationErrorMarker,
   isValidationInfoMarker,
   isValidationWarningMarker,
-  type ObjectSchemaType,
-  type Path,
-  type ValidationMarker,
-} from '@sanity/types'
-import {useCallback} from 'react'
-import {Container} from 'ui5'
-
+} from '../../utils/validationUtils'
 import {ValidationListItem} from './ValidationListItem'
 
 /** @internal */

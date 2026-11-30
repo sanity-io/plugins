@@ -1,12 +1,21 @@
-import {
-  isValidationErrorMarker,
-  isValidationWarningMarker,
-  type ValidationMarker,
-} from '@sanity/types'
+import {type ValidationMarker} from '@sanity/types'
 import {type ButtonTone} from '@sanity/ui'
 import {useMemo} from 'react'
 
 import {type ValidationStatus} from '../types'
+
+// Same as the `@sanity/types` helpers, which `sanity` exports from different entries on v6 and v7
+export function isValidationErrorMarker(marker: ValidationMarker): boolean {
+  return marker.level === 'error'
+}
+
+export function isValidationWarningMarker(marker: ValidationMarker): boolean {
+  return marker.level === 'warning'
+}
+
+export function isValidationInfoMarker(marker: ValidationMarker): boolean {
+  return marker.level === 'info'
+}
 
 export const EMPTY_VALIDATION_STATUS: ValidationStatus = {
   validation: [],
