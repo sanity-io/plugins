@@ -130,9 +130,23 @@ const ICON_SIZE_VALUES = AIOA_ICON_SIZES.map((size) => size[0])
 const isSet = (value: unknown) => value !== null && value !== undefined && value !== ''
 const isOn = (value: unknown) => Number(value) === 1
 const num = (value: unknown) => wholeNumber(value, 0)
-/** The first value above 0, otherwise 0 */
-const firstPositive = (...values: number[]) => values.find((value) => value > 0) ?? 0
 const clampOffset = (value: unknown) => String(Math.min(Math.max(num(value), 0), OFFSET_MAX))
+
+/**
+ * Which side of an axis the saved offsets use: right / left, bottom / top. A save sends only the
+ * chosen side; the API stores the other one as null. A side above 0 wins (the first one when both
+ * are). When neither is above 0, the side that holds a value wins, so "0 px from the left" loads
+ * as left again; with nothing saved it is the first side (right, bottom).
+ */
+function savedSide(first: unknown, second: unknown): 'first' | 'second' {
+  if (num(first) > 0) {
+    return 'first'
+  }
+  if (num(second) > 0) {
+    return 'second'
+  }
+  return isSet(second) && !isSet(first) ? 'second' : 'first'
+}
 
 /** A grid value, or Bottom right for anything the grid doesn't have */
 function gridPosition(value: unknown): string {
@@ -152,10 +166,9 @@ export function appearanceFrom(result: JsonObject): AppearanceState {
   const iconType = String(result.widget_icon_type || AIOA_DEFAULTS.widget_icon_type)
   const iconSize = String(result.widget_icon_size || AIOA_DEFAULTS.widget_icon_size)
 
-  const right = num(result.widget_position_right)
-  const left = num(result.widget_position_left)
-  const bottom = num(result.widget_position_bottom)
-  const top = num(result.widget_position_top)
+  // Exact offsets: right or left, bottom or top (see savedSide)
+  const useLeft = savedSide(result.widget_position_right, result.widget_position_left) === 'second'
+  const useTop = savedSide(result.widget_position_bottom, result.widget_position_top) === 'second'
 
   return {
     colorText: hex,
@@ -164,11 +177,10 @@ export function appearanceFrom(result: JsonObject): AppearanceState {
     widgetSize: String(result.widget_size) === '1' ? '1' : '0',
     customPosition: Number(result.is_widget_custom_position) === 1,
     position: gridPosition(result.widget_position || AIOA_DEFAULTS.widget_position),
-    // Exact horizontal offset: right wins over left; exact vertical offset: bottom wins over top
-    x: String(firstPositive(right, left)),
-    xDir: right > 0 || !(left > 0) ? 'cust-pos-to-the-right' : 'cust-pos-to-the-left',
-    y: String(firstPositive(bottom, top)),
-    yDir: bottom > 0 || !(top > 0) ? 'cust-pos-to-the-lower' : 'cust-pos-to-the-upper',
+    x: clampOffset(useLeft ? result.widget_position_left : result.widget_position_right),
+    xDir: useLeft ? 'cust-pos-to-the-left' : 'cust-pos-to-the-right',
+    y: clampOffset(useTop ? result.widget_position_top : result.widget_position_bottom),
+    yDir: useTop ? 'cust-pos-to-the-upper' : 'cust-pos-to-the-lower',
     positionCheck: false,
     iconType: /^aioa-icon-type-([1-9]|1\d|2\d)$/.test(iconType) ? iconType : 'aioa-icon-type-1',
     customSize: Number(result.is_widget_custom_size) === 1,
@@ -182,21 +194,23 @@ export function appearanceFrom(result: JsonObject): AppearanceState {
 export function paidFrom(result: JsonObject): PaidState {
   const r = result || {}
 
-  // Horizontal: center offset first, then right wins over left (as on desktop)
+  // Horizontal: center offset first, then right or left (as on desktop, see savedSide)
   let mxDir: MobileXDir = 'right'
   let mx = clampOffset(r.widget_position_right_mobile)
   if (isSet(r.widget_position_horizontal_center_offset_mobile)) {
     mxDir = 'center'
     mx = clampOffset(r.widget_position_horizontal_center_offset_mobile)
-  } else if (num(r.widget_position_left_mobile) > 0 && !(num(r.widget_position_right_mobile) > 0)) {
+  } else if (
+    savedSide(r.widget_position_right_mobile, r.widget_position_left_mobile) === 'second'
+  ) {
     mxDir = 'left'
     mx = clampOffset(r.widget_position_left_mobile)
   }
 
-  // Vertical: bottom wins over top (as on desktop)
+  // Vertical: bottom or top (as on desktop, see savedSide)
   let myDir: MobileYDir = 'bottom'
   let my = clampOffset(r.widget_position_bottom_mobile)
-  if (num(r.widget_position_top_mobile) > 0 && !(num(r.widget_position_bottom_mobile) > 0)) {
+  if (savedSide(r.widget_position_bottom_mobile, r.widget_position_top_mobile) === 'second') {
     myDir = 'top'
     my = clampOffset(r.widget_position_top_mobile)
   }
