@@ -1,10 +1,10 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {SortIcon} from '@sanity/icons/Sort'
+import {ContextMenuButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {Menu} from '../../../../ui-components/menu/Menu'
-import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
-import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
-import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
+import {Menu} from '../../ui-components/menu/Menu'
+import {MenuButton} from '../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../ui-components/menuItem/MenuItem'
 import {useSchedules} from '../contexts/schedules'
 
 const SchedulesContextMenu = () => {

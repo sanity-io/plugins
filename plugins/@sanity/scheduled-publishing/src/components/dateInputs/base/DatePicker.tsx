@@ -1,6 +1,9 @@
 import {type ComponentProps, useCallback, useState, type RefAttributes} from 'react'
+import {
+  useTimeZone,
+  type TimeZoneScope,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
 import {Calendar} from './calendar/Calendar'
 
 export function DatePicker(

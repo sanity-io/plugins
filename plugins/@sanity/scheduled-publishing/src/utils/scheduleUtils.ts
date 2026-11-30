@@ -10,6 +10,6 @@ import {type Schedule} from '../types'
  * Note that it's possible for both `executedAt` and `executeAt` to be null
  * (if creating Schedules via the Scheduling API without dates).
  */
-export function getLastExecuteDate(schedule: Schedule): string | null {
-  return schedule?.executedAt || schedule?.executeAt
+export function getLastExecuteDate(schedule: Schedule | undefined): string | null {
+  return schedule?.executedAt || schedule?.executeAt || null
 }

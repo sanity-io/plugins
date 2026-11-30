@@ -1,10 +1,8 @@
-/* oxlint-disable no-restricted-imports */
 import {Button as UIButton, Dialog as UIDialog, type DialogProps as UIDialogProps} from '@sanity/ui'
 import {type ComponentProps, type HTMLProps, type ReactNode, type RefAttributes} from 'react'
-import {useTranslation} from 'react-i18next'
+import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box, type BoxProps} from 'ui5'
 
-/** @internal */
 export type DialogProps = Pick<
   UIDialogProps,
   | '__unstable_autoFocus'
@@ -45,8 +43,6 @@ export type DialogProps = Pick<
 
 /**
  * Customized Sanity UI <Dialog> that enforces an opinionated footer layout with a max of two buttons (confirm and cancel).
- *
- * @internal
  */
 export function Dialog({
   ref,
@@ -105,7 +101,6 @@ export function Dialog({
     >
       <Box
         height={bodyHeight}
-        //  oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
         minHeight={bodyHeight === undefined ? 'min-content' : undefined}
         padding={padding ? 4 : 0}
       >

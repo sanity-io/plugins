@@ -1,9 +1,13 @@
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type ObservablePromise, preloadObservablePromise, useObservablePromise} from 'react-rx'
+import {
+  type UpsellDialogViewedInfo,
+  type UpsellDataResult,
+  type UpsellTelemetryLogs,
+  useUpsellData,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {type UpsellDialogViewedInfo} from '../studio/upsell/__telemetry__/upsell.telemetry'
-import {type UpsellData, type UpsellDataResult} from '../studio/upsell/types'
-import {type UpsellTelemetryLogs, useUpsellData} from './useUpsellData'
+type UpsellData = NonNullable<UpsellDataResult['upsellData']>
 
 interface UseUpsellContextOptions {
   dataUri: string

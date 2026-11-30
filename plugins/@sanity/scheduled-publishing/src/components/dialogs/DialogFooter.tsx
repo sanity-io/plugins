@@ -2,7 +2,7 @@ import {type ButtonTone} from '@sanity/ui'
 import {type ComponentType, type ReactNode} from 'react'
 import {Flex} from 'ui5'
 
-import {Button} from '../../../../ui-components/button/Button'
+import {Button} from '../../ui-components/button/Button'
 
 interface Props {
   buttonText?: string

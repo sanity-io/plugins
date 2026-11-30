@@ -1,13 +1,12 @@
 import {useToast} from '@sanity/ui/toast'
-import {lazy, use, useEffect} from 'react'
+import {use, useEffect} from 'react'
+import {
+  type InterpolationProp,
+  UpsellDialog,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useTranslation} from 'sanity/i18n'
 
-import {type UpsellContextValue} from '../../hooks/useUpsellContext'
-import {useTranslation} from '../../i18n/hooks/useTranslation'
-import {type InterpolationProp} from './upsellDescriptionSerializer/UpsellDescriptionSerializer'
-
-// Every upsell provider renders this, and the dialog (its Portable Text serializer and the icon set
-// the content can name) only once it opens, so it loads then, under the provider's boundary
-const UpsellDialog = lazy(() => import('./UpsellDialog.lazy'))
+import {type UpsellContextValue} from './useUpsellContext'
 
 interface UpsellContextDialogProps {
   contextValue: UpsellContextValue

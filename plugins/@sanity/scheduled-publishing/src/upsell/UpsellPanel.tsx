@@ -1,12 +1,16 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {_responsive, Card} from '@sanity/ui'
 import {getTheme_v2} from '@sanity/ui/theme'
+import {
+  UpsellDescriptionSerializer,
+  type UpsellDataResult,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {css, styled} from 'styled-components'
 import {Flex, Box, type FlexParentProps} from 'ui5'
 
-import {Button} from '../../../ui-components/button/Button'
-import {type UpsellData} from './types'
-import {UpsellDescriptionSerializer} from './upsellDescriptionSerializer/UpsellDescriptionSerializer'
+import {Button} from '../ui-components/button/Button'
+
+type UpsellData = NonNullable<UpsellDataResult['upsellData']>
 
 type Layout = 'vertical' | 'horizontal'
 const Image = styled.img<{$direction: FlexParentProps['flexDirection']}>((props) => {

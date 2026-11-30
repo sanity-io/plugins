@@ -1,20 +1,18 @@
-/* oxlint-disable no-restricted-imports */
 import {Badge} from '@sanity/ui'
 import {MenuItem as UIMenuItem, type MenuItemProps as UIMenuItemProps} from '@sanity/ui/menu'
 import {type ElementType, type ReactNode, useMemo} from 'react'
 import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
 
-import {Hotkeys} from '../../core/components/Hotkeys'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
+
 import {previewWrapper, subtitleText} from './MenuItem.css'
 
 const FONT_SIZE = 1
 const SUBTITLE_FONT_SIZE = 0
 
-/** @internal */
 export type MenuItemProps<E extends ElementType = 'button'> = Omit<
   UIMenuItemProps<E>,
-  'children' | 'icon' | 'iconRight' | 'text'
+  'children' | 'hotkeys' | 'icon' | 'iconRight' | 'text'
 > & {
   badgeText?: string
   /**
@@ -54,15 +52,12 @@ export type MenuItemProps<E extends ElementType = 'button'> = Omit<
  * This is only an escape hatch for the workspace menu button and is not recommended for general use.
  *
  * It also accepts a prop to attach tooltips as well as custom badges too.
- *
- * @internal
  */
 export function MenuItem<E extends ElementType = 'button'>({
   ref,
   badgeText,
   children: childrenProp,
   disabled,
-  hotkeys,
   icon: IconComponent,
   iconRight: IconRightComponent,
   preview = null,
@@ -133,10 +128,8 @@ export function MenuItem<E extends ElementType = 'button'>({
             )}
           </Flex>
         )}
-        {(badgeText || hotkeys || IconRightComponent) && (
+        {(badgeText || IconRightComponent) && (
           <Flex alignItems="center" gap={3} marginLeft={3}>
-            {hotkeys && <Hotkeys keys={hotkeys} style={{marginTop: -4, marginBottom: -4}} />}
-
             {badgeText && (
               <Badge fontSize={0} style={{marginTop: -4, marginBottom: -4}}>
                 {badgeText}
@@ -162,7 +155,6 @@ export function MenuItem<E extends ElementType = 'button'>({
     text,
     __unstable_subtitle,
     badgeText,
-    hotkeys,
     IconRightComponent,
   ])
 
@@ -174,6 +166,7 @@ export function MenuItem<E extends ElementType = 'button'>({
       paddingY={preview ? 1 : 3}
       ref={ref}
       // UIMenuItem is not invoked with E, so forwarded `as` props need a wide cast.
+      // oxlint-disable-next-line typescript/no-unnecessary-type-assertion -- the type check needs it
       {...(rest as UIMenuItemProps)}
     >
       {typeof childrenProp === 'undefined' && typeof renderMenuItem === 'function'

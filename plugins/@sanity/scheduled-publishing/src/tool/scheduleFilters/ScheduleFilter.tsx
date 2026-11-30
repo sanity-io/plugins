@@ -1,7 +1,4 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-} from '@sanity/ui'
+import {Button} from '@sanity/ui'
 import {useStateLink} from 'sanity/router'
 import {Text, Flex} from 'ui5'
 

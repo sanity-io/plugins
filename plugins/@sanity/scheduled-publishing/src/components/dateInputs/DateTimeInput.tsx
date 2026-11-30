@@ -5,10 +5,13 @@ import {isValid} from 'date-fns/isValid'
 import {parse} from 'date-fns/parse'
 import {parseISO} from 'date-fns/parseISO'
 import {setMinutes} from 'date-fns/setMinutes'
-import {useCallback, type RefAttributes} from 'react'
+import {use, useCallback, type RefAttributes} from 'react'
+import {
+  useTimeZone,
+  type TimeZoneScope,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {type TimeZoneScope, useTimeZone} from '../../../hooks/useTimeZone'
-import {useWorkspace} from '../../../studio/workspace'
+import {ScheduledPublishingOptionsContext} from '../../contexts/pluginContexts'
 import {CommonDateTimeInput} from './CommonDateTimeInput'
 import {type CommonProps, type ParseResult} from './types'
 import {isValidDate} from './utils'
@@ -82,8 +85,7 @@ export function DateTimeInput(props: Props & RefAttributes<HTMLInputElement>) {
   const {ref: forwardedRef, type, onChange, timeZoneScope, ...rest} = props
   const {title, description, placeholder} = type
 
-  const {scheduledPublishing} = useWorkspace()
-  const inputDateTimeFormat = scheduledPublishing.inputDateTimeFormat
+  const {inputDateTimeFormat} = use(ScheduledPublishingOptionsContext)
 
   const {getCurrentZoneDate, timeZone} = useTimeZone(timeZoneScope)
 
@@ -103,20 +105,20 @@ export function DateTimeInput(props: Props & RefAttributes<HTMLInputElement>) {
   )
 
   const formatInputValue = useCallback(
-    (date: Date) => format(date, `${inputDateTimeFormat}`, {in: tzHelper(timeZone.name)}),
+    (date: Date) => format(date, inputDateTimeFormat, {in: tzHelper(timeZone.name)}),
     [inputDateTimeFormat, timeZone.name],
   )
 
   const parseInputValue = useCallback(
-    (inputValue: string) => {
-      const parsed = parse(inputValue, `${inputDateTimeFormat}`, getCurrentZoneDate())
+    (inputValue: string): ParseResult => {
+      const parsed = parse(inputValue, inputDateTimeFormat, getCurrentZoneDate())
 
       // Check is value is a valid date
       if (!isValid(parsed)) {
         return {
           isValid: false,
           error: `Invalid date. Must be in the format "${inputDateTimeFormat}"`,
-        } as ParseResult
+        }
       }
 
       // Check if value adheres to custom validation rules
@@ -124,13 +126,13 @@ export function DateTimeInput(props: Props & RefAttributes<HTMLInputElement>) {
         return {
           isValid: false,
           error: customValidationMessage,
-        } as ParseResult
+        }
       }
 
       return {
         isValid: true,
         date: parsed,
-      } as ParseResult
+      }
     },
     [customValidation, customValidationMessage, getCurrentZoneDate, inputDateTimeFormat],
   )

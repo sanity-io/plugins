@@ -21,7 +21,7 @@ export const HOURS_24 = range(0, 24)
 
 export const ARROW_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
 
-export const DEFAULT_TIME_PRESETS = [
+export const DEFAULT_TIME_PRESETS: [hours: number, minutes: number][] = [
   [0, 0],
   [6, 0],
   [12, 0],

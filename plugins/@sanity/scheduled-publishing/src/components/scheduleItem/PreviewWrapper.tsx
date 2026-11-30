@@ -1,30 +1,34 @@
 import {type SchemaType} from '@sanity/types'
 import {Badge, Card} from '@sanity/ui'
 import {type ComponentPropsWithoutRef, type ElementType, type ReactNode, use, useState} from 'react'
-import {ScheduledPublishingModePromiseContext} from 'sanity/_singletons'
+import {type DocumentPairPermissionsListener, useDocumentVersions} from 'sanity'
+import {
+  SanityDefaultPreview,
+  useTimeZone,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  DocumentVersionsStatus,
+  DocumentVersionsStatusIndicator,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2'
 import {Text, Box, Flex, VStack} from 'ui5'
 
-import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
-import {DocumentVersionsStatus} from '../../../components/documentStatus/DocumentVersionsStatus'
-import {DocumentVersionsStatusIndicator} from '../../../components/documentStatusIndicator/DocumentVersionsStatusIndicator'
-import {useTimeZone} from '../../../hooks/useTimeZone'
-import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPreview'
-import {useDocumentVersions} from '../../../releases/hooks/useDocumentVersions'
-import {type DocumentPairPermissionsListener} from '../../../store/document/types'
 import {
   DOCUMENT_HAS_ERRORS_TEXT,
   DOCUMENT_HAS_WARNINGS_TEXT,
   SCHEDULE_ACTION_DICTIONARY,
 } from '../../constants'
+import {ScheduledPublishingModePromiseContext} from '../../contexts/pluginContexts'
 import {type Schedule} from '../../types'
+import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {getLastExecuteDate} from '../../utils/scheduleUtils'
 import {EMPTY_VALIDATION_STATUS, useValidationState} from '../../utils/validationUtils'
 import {ValidateScheduleDoc} from '../validation/SchedulesValidation'
 import {ValidationInfo} from '../validation/ValidationInfo'
 import DateWithTooltip from './dateWithTooltip/DateWithTooltip'
-import {statusDotPlaceholder} from './PreviewWrapper.css'
 import StateReasonFailedInfo from './StateReasonFailedInfo'
 import User from './User'
+
+import {statusDotPlaceholder} from './PreviewWrapper.css'
 
 interface Props<TLink extends ElementType | undefined = undefined> {
   children?: ReactNode
@@ -84,6 +88,7 @@ function PreviewWrapper<TLink extends ElementType | undefined = undefined>(props
           <Card
             {...(linkProps as object | undefined)}
             __unstable_focusRing
+            // oxlint-disable-next-line typescript/no-unnecessary-type-assertion -- the type check needs it
             as={linkComponent ? (linkComponent as ElementType) : undefined}
             data-as={onClick || linkComponent ? 'a' : undefined}
             flex={1}

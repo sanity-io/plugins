@@ -1,11 +1,11 @@
 import {TrashIcon} from '@sanity/icons/Trash'
+import {ContextMenuButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {Menu} from '../../../../ui-components/menu/Menu'
-import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
-import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
-import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
 import {type Schedule} from '../../types'
+import {Menu} from '../../ui-components/menu/Menu'
+import {MenuButton} from '../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../ui-components/menuItem/MenuItem'
 
 interface Props {
   onDelete?: () => void

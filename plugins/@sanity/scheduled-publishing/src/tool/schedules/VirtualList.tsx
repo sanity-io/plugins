@@ -3,9 +3,9 @@ import {useVirtualizer} from '@tanstack/react-virtual'
 import {useEffect, useMemo, useRef} from 'react'
 import {Flex, Box} from 'ui5'
 
-import {Button} from '../../../../ui-components/button/Button'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
 import {type Schedule, type ScheduleSort} from '../../types'
+import {Button} from '../../ui-components/button/Button'
 import {getLastExecuteDate} from '../../utils/scheduleUtils'
 import {useSchedules} from '../contexts/schedules'
 import {type ListItem, VirtualListItem} from './VirtualListItem'
@@ -102,7 +102,7 @@ function useVirtualizedSchedules(activeSchedules: Schedule[], sortBy?: ScheduleS
   })
 
   const virtualList: ListItem[] = virtualizer.getVirtualItems().map((virtualRow) => {
-    const item = listSourceItems[virtualRow.index]
+    const item = listSourceItems[virtualRow.index]!
     return {
       content: item,
       key: typeof item === 'string' ? item : item.id,

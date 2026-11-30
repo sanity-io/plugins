@@ -1,8 +1,11 @@
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
+import {
+  useTimeZone,
+  type TimeZoneScope,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {Text, Grid, Box} from 'ui5'
 
-import {type TimeZoneScope, useTimeZone} from '../../../../../hooks/useTimeZone'
 import {CalendarDay} from './CalendarDay'
 import {WEEK_DAY_NAMES} from './constants'
 import {getWeeksOfMonth} from './utils'

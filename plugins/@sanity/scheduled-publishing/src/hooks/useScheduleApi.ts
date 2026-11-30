@@ -1,11 +1,8 @@
 import {type SanityClient} from '@sanity/client'
 import {useMemo} from 'react'
+import {useClient} from 'sanity'
 
-import {useClient} from '../../hooks/useClient'
-import {debugWithName} from '../../studio/timezones/utils/debug'
 import {type Schedule} from '../types'
-
-const debug = debugWithName('useScheduleOperation')
 
 export function useScheduleApi(): ReturnType<typeof createScheduleApi> {
   const client = useClient({apiVersion: '2022-09-01'})
@@ -15,8 +12,6 @@ export function useScheduleApi(): ReturnType<typeof createScheduleApi> {
 function createScheduleApi(client: SanityClient) {
   const {dataset, projectId} = client.config()
   function _create({date, documentId}: {date: string; documentId: string}) {
-    debug('_create:', documentId)
-
     // Round date to nearest second (mutate)
     const roundedDate = new Date(date)
     roundedDate.setSeconds(0)
@@ -34,7 +29,6 @@ function createScheduleApi(client: SanityClient) {
   }
 
   function _delete({scheduleId}: {scheduleId: string}) {
-    debug('_delete:', scheduleId)
     return client.request<void>({
       method: 'DELETE',
       url: `/schedules/${projectId}/${dataset}/${scheduleId}`,
@@ -42,14 +36,11 @@ function createScheduleApi(client: SanityClient) {
   }
 
   function _deleteMultiple({scheduleIds}: {scheduleIds: string[]}) {
-    debug('_deleteMultiple:', scheduleIds)
     const requests = scheduleIds.map((scheduleId) => _delete({scheduleId}))
     return Promise.allSettled(requests)
   }
 
   function _publish({scheduleId}: {scheduleId: string}) {
-    debug('_publish:', scheduleId)
-
     return client.request<{transactionId: string}>({
       method: 'POST',
       url: `/schedules/${projectId}/${dataset}/${scheduleId}/publish`,
@@ -63,7 +54,6 @@ function createScheduleApi(client: SanityClient) {
     documentSchedule: Partial<Schedule>
     scheduleId: string
   }) {
-    debug('_update:', scheduleId, documentSchedule)
     return client.request<{transactionId: string}>({
       body: documentSchedule,
       method: 'PATCH',

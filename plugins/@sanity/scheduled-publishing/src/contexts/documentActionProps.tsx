@@ -1,7 +1,7 @@
 import {type ReactNode, use} from 'react'
-import {DocumentActionPropsContext} from 'sanity/_singletons'
+import {type DocumentActionProps} from 'sanity'
 
-import {type DocumentActionProps} from '../../config/document/actions'
+import {DocumentActionPropsContext} from './pluginContexts'
 
 function DocumentActionPropsProvider({
   children,

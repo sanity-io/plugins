@@ -1,18 +1,13 @@
 import {format} from 'date-fns/format'
+import {type DocumentBadgeComponent} from 'sanity'
 
-import {type DocumentBadgeComponent} from '../../../../config/document/badges'
-import {DATE_FORMAT} from '../../../../studio/timezones/constants'
-import {debugWithName} from '../../../../studio/timezones/utils/debug'
-import {SCHEDULE_ACTION_DICTIONARY} from '../../../constants'
+import {DATE_FORMAT, SCHEDULE_ACTION_DICTIONARY} from '../../../constants'
 import usePollSchedules from '../../../hooks/usePollSchedules'
-
-const debug = debugWithName('ScheduledBadge')
 
 // React Compiler needs functions that are hooks to have the `use` prefix, pascal case are treated as a component, these are hooks even though they're confusingly named `DocumentBadgeComponent`
 const useScheduledBadge: DocumentBadgeComponent = (props) => {
   // Poll for document schedules
   const {schedules} = usePollSchedules({documentId: props.id, state: 'scheduled'})
-  debug('schedules', schedules)
 
   const upcomingSchedule = schedules?.[0]
 
@@ -33,7 +28,6 @@ const useScheduledBadge: DocumentBadgeComponent = (props) => {
 useScheduledBadge.displayName = 'ScheduledBadge'
 
 /**
- * @deprecated we will be dropping support for scheduled publishing on a future major version
  * @beta
  */
 export const ScheduledBadge = useScheduledBadge

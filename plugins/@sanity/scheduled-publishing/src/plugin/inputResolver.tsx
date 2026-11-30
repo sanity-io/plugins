@@ -1,4 +1,5 @@
-import {type InputProps} from '../../form/types/inputProps'
+import {type InputProps} from 'sanity'
+
 import {ScheduledDocumentInput} from '../components/documentWrapper/ScheduledDocumentInput'
 
 export default function DocumentBannerInput(props: InputProps) {

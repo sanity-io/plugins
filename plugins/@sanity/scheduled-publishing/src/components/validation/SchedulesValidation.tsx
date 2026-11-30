@@ -1,8 +1,10 @@
 import {useEffect, useState} from 'react'
+import {type DocumentPairPermissionsListener} from 'sanity'
+import {
+  useValidationStatus,
+  getDraftId,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {useValidationStatus} from '../../../hooks/useValidationStatus'
-import {type DocumentPairPermissionsListener} from '../../../store/document/types'
-import {getDraftId} from '../../../util/draftUtils'
 import {useScheduleSchemaType} from '../../hooks/useSchemaType'
 import {type Schedule, type ValidationStatus} from '../../types'
 import {getScheduledDocumentId} from '../../utils/paneItemHelpers'

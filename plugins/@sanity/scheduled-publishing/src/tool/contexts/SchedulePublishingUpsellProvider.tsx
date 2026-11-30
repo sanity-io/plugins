@@ -1,12 +1,12 @@
 import {Suspense, use} from 'react'
+
 import {
   ScheduledPublishingModePromiseContext,
   SchedulePublishUpsellContext,
   type SchedulePublishUpsellContextValue,
-} from 'sanity/_singletons'
-
-import {type UpsellContextValue, useUpsellContext} from '../../../hooks/useUpsellContext'
-import {UpsellContextDialog} from '../../../studio/upsell/UpsellContextDialog'
+} from '../../contexts/pluginContexts'
+import {UpsellContextDialog} from '../../upsell/UpsellContextDialog'
+import {type UpsellContextValue, useUpsellContext} from '../../upsell/useUpsellContext'
 
 /**
  * Mounted in both plan modes by the plugin's studio provider, so the studio never waits for the

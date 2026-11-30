@@ -4,10 +4,10 @@ import {type CardTone} from '@sanity/ui'
 import {type CSSProperties} from 'react'
 import {Text, Container, Flex, Icon} from 'ui5'
 
-import {Button} from '../../../../ui-components/button/Button'
-import {Menu} from '../../../../ui-components/menu/Menu'
-import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {SCHEDULE_FAILED_TEXT} from '../../constants'
+import {Button} from '../../ui-components/button/Button'
+import {Menu} from '../../ui-components/menu/Menu'
+import {MenuButton} from '../../ui-components/menuButton/MenuButton'
 
 interface Props {
   stateReason: string

@@ -88,6 +88,9 @@ catalog:
   tsdown: ^0.23.5
   tsx: ^4.23.15
   typescript: 7.0.2
+  # The exact @sanity/ui v5 alpha that `sanity` aliases as `ui5`, so the test studio and
+  # @sanity/scheduled-publishing resolve one instance and stylesheet. Bumped by hand, with `sanity`.
+  ui5: npm:@sanity/ui@5.0.0-alpha.28
   valibot: ^1.5.0
   validate-npm-package-name: ^8.0.0
   video.js: ^7.21.7

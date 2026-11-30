@@ -10,9 +10,12 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
+import {
+  useTimeZone,
+  type TimeZoneScope,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {FormField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2'
 
-import {FormField} from '../../../form/components/formField/FormField'
-import {type TimeZoneScope, useTimeZone} from '../../../hooks/useTimeZone'
 import {DateTimeInput} from './base/DateTimeInput'
 import {type CommonProps, type ParseResult} from './types'
 
@@ -117,7 +120,6 @@ export function CommonDateTimeInput(props: Props & RefAttributes<HTMLInputElemen
       markers.map((m) => ({
         level: m.level,
         path: m.path,
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
         message: m.message ?? m.item?.message,
       })),
     [markers],

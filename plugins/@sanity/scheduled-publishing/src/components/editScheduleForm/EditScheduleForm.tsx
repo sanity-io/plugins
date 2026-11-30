@@ -11,7 +11,6 @@ interface Props {
 
 /**
  * Form for editing a schedule for a document when scheduled publishing is enabled.
- * @deprecated we will be dropping support for scheduled publishing on a future major version
  * @internal
  */
 export function EditScheduleForm(props: PropsWithChildren<Props>) {

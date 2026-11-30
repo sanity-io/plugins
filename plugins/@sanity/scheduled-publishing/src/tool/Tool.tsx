@@ -1,29 +1,27 @@
 import {Card, useTheme} from '@sanity/ui'
 import {use, useEffect, useMemo, useRef} from 'react'
 import {
-  HasUsedScheduledPublishingPromiseContext,
-  ScheduledPublishingModePromiseContext,
-} from 'sanity/_singletons'
+  useScheduledDraftsEnabled,
+  useTimeZone,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {TimeZoneButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2'
+import {useTranslation} from 'sanity/i18n'
 import {Link, type RouterContextValue, useRouter} from 'sanity/router'
 import {styled} from 'styled-components'
 import {Text, Container, Box, Flex} from 'ui5'
 
-import {TimeZoneButton} from '../../components/timeZone/timeZoneButton/TimeZoneButton'
-import {useTimeZone} from '../../hooks/useTimeZone'
-import {useTranslation} from '../../i18n/hooks/useTranslation'
-import {useScheduledDraftsEnabled} from '../../singleDocRelease/hooks/useScheduledDraftsEnabled'
-import {RELEASES_SCHEDULED_DRAFTS_INTENT} from '../../singleDocRelease/plugin'
-import {useWorkspace} from '../../studio/workspace'
 import TimeZoneButtonElementQuery from '../components/dialogs/TimeZoneButtonElementQuery'
 import ErrorCallout from '../components/errorCallout/ErrorCallout'
-import InfoCallout from '../components/infoCallout/InfoCallout'
 import {
+  RELEASES_SCHEDULED_DRAFTS_INTENT,
   SCHEDULE_FILTERS,
   SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE,
   TOOL_HEADER_HEIGHT,
 } from '../constants'
+import {ScheduledPublishingModePromiseContext} from '../contexts/pluginContexts'
 import usePollSchedules from '../hooks/usePollSchedules'
-import {type Schedule, type ScheduleState} from '../types'
+import {scheduledPublishingLocaleNamespace} from '../i18n'
+import {type ScheduleState} from '../types'
 import {SchedulesProvider} from './contexts/schedules'
 import {ScheduleFilters} from './scheduleFilters'
 import {
@@ -40,8 +38,6 @@ const Column = styled(Flex).attrs({flexDirection: 'column'})`
     border-right: 1px solid var(--card-border-color);
   }
 `
-
-const NO_SCHEDULE: Schedule[] = []
 
 function ScheduledDraftsBanner() {
   const router = useRouter()
@@ -61,27 +57,23 @@ function ScheduledDraftsBanner() {
       </Card>
     )
   }
+  return null
 }
 
 export default function Tool() {
   const router = useRouter()
-  const {scheduledPublishing} = useWorkspace()
 
   const {sanity: theme} = useTheme()
-  const {error, isInitialLoading, schedules = NO_SCHEDULE} = usePollSchedules()
-  const {t} = useTranslation()
-  // Both settle under the tool's own loading block (`RenderTool` wraps each tool in a `Suspense`)
+  const {error, isInitialLoading, schedules} = usePollSchedules()
+  const {t} = useTranslation(scheduledPublishingLocaleNamespace)
+  // Settles under the tool's own loading block (`RenderTool` wraps each tool in a `Suspense`)
   const modePromise = use(ScheduledPublishingModePromiseContext)
-  const hasUsedPromise = use(HasUsedScheduledPublishingPromiseContext)
   const mode = modePromise ? use(modePromise) : null
-  // A failed feature check settles the answer on its own: the probe is not waited for then
-  const hasUsed = mode !== null && hasUsedPromise ? use(hasUsedPromise) : false
-  const enabled = mode !== null && hasUsed
 
   const lastScheduleState = useRef<ScheduleState | undefined>(undefined)
 
-  const scheduleState = getScheduleStateFromRouterState(router.state.state)
-  const selectedDate = getSelectedDateFromRouterState(router.state.date)
+  const scheduleState = getScheduleStateFromRouterState(router.state['state'])
+  const selectedDate = getSelectedDateFromRouterState(router.state['date'])
 
   //Store last active schedule state
   useEffect(() => {
@@ -117,24 +109,15 @@ export default function Tool() {
     }
   }
 
-  if (!enabled) {
-    if (scheduledPublishing.__internal__workspaceEnabled) {
-      return (
-        <Container size={1} paddingTop={4}>
-          <Box paddingTop={4} paddingX={4}>
-            <ErrorCallout
-              description="Something went wrong loading permissions, please try again."
-              title="Permissions check failed"
-            />
-          </Box>
-        </Container>
-      )
-    }
-    // This is for the case users lands in the tool rout without having the feature enabled.
+  // The feature check failed. Plans without the feature still get the tool, which shows the upsell
+  if (mode === null) {
     return (
       <Container size={1} paddingTop={4}>
         <Box paddingTop={4} paddingX={4}>
-          <InfoCallout />
+          <ErrorCallout
+            description="Something went wrong loading permissions, please try again."
+            title="Permissions check failed"
+          />
         </Box>
       </Container>
     )
@@ -164,7 +147,6 @@ export default function Tool() {
             <ScheduledDraftsBanner />
             <TimeZoneButtonElementQuery
               style={{
-                // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
                 background: theme.color.card.enabled.bg,
                 position: 'sticky',
                 top: 0,

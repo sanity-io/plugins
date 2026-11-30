@@ -1,8 +1,6 @@
-/* oxlint-disable no-restricted-imports */
 import {Menu as UIMenu} from '@sanity/ui/menu'
 import {type ComponentProps, type RefAttributes} from 'react'
 
-/** @internal */
 export type MenuProps = ComponentProps<typeof UIMenu> & RefAttributes<HTMLDivElement>
 
 // The studio menu inset: `{space-2}` (8px) on every side, so the highlight of the first and last
@@ -26,8 +24,6 @@ const PADDING_PROPS = [
  * Customized Sanity UI <Menu> that applies the studio menu inset, 8px on every side, instead of the
  * v4 default of 4px all round. A caller that passes any padding prop keeps full control of the
  * padding.
- *
- * @internal
  */
 export function Menu(props: MenuProps) {
   const {ref, ...rest} = props

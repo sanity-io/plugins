@@ -58,6 +58,18 @@ export default defineConfig({
       },
     },
     {
+      // Copied from sanity core, where these rules are not enforced
+      files: ['plugins/@sanity/scheduled-publishing/src/**/*.{ts,tsx}'],
+      rules: {
+        'no-unsafe-type-assertion': 'off',
+        'restrict-template-expressions': 'off',
+        'jsx-a11y/prefer-tag-over-role': 'off',
+        'react/no-array-index-key': 'off',
+        // Uses the same deprecated Studio and @sanity/ui APIs as core
+        'typescript/no-deprecated': 'off',
+      },
+    },
+    {
       files: ['plugins/sanity-naive-html-serializer/src/**/*.ts'],
       rules: {
         'no-unsafe-type-assertion': 'off',

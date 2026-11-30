@@ -1,4 +1,4 @@
-import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
+import {UserAvatar} from 'sanity'
 
 interface Props {
   id: string

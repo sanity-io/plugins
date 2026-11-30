@@ -1,8 +1,8 @@
-import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE} from '../../constants'
 import useScheduleForm from '../../hooks/useScheduleForm'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
 import {type Schedule} from '../../types'
+import {Dialog} from '../../ui-components/dialog/Dialog'
 import {EditScheduleForm} from '../editScheduleForm/EditScheduleForm'
 import DialogHeader from './DialogHeader'
 
@@ -45,7 +45,6 @@ const DialogScheduleEdit = (props: DialogScheduleEditProps) => {
       onClose={onClose}
       width={1}
     >
-      {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
       <EditScheduleForm onChange={onFormChange} value={formData} />
     </Dialog>
   )

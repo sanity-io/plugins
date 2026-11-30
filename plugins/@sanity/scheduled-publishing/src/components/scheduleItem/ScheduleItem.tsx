@@ -20,7 +20,7 @@ export const ScheduleItem = (props: Props) => {
   const firstDocument = getScheduledDocument(schedule)
 
   const schemaType = useScheduleSchemaType(schedule)
-  const previewState = usePreviewState(firstDocument?.documentId, schemaType)
+  const previewState = usePreviewState(firstDocument?.documentId as string, schemaType)
 
   const visibleDocument = previewState.draft || previewState.published
   const invalidDocument = !visibleDocument && !previewState.isLoading

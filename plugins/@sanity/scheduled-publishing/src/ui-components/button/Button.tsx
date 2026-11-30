@@ -1,9 +1,8 @@
-/* oxlint-disable no-restricted-imports */
-
 import {Button as UIButton, type ButtonProps as UIButtonProps} from '@sanity/ui'
 import {type ElementType, type HTMLProps, type RefAttributes} from 'react'
 
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
+
 import {tooltipButtonWrapper} from './Button.css'
 
 type BaseButtonProps = Pick<
@@ -40,7 +39,6 @@ type IconButton = {
   tooltipProps: TooltipProps | null
 }
 
-/** @internal */
 export type ButtonProps = BaseButtonProps & (ButtonWithText | IconButton)
 
 const LARGE_BUTTON_PROPS = {
@@ -54,8 +52,6 @@ const DEFAULT_BUTTON_PROPS = {
 
 /**
  * Customized Sanity UI <Button> with pre-defined layout options.
- *
- * @internal
  */
 export function Button({
   ref,

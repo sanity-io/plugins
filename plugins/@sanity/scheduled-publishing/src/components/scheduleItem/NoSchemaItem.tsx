@@ -1,8 +1,8 @@
 import {red} from '@sanity/color'
 import {UnknownIcon} from '@sanity/icons/Unknown'
+import {type DocumentPairPermissionsListener} from 'sanity'
+import {SanityDefaultPreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPreview'
-import {type DocumentPairPermissionsListener} from '../../../store/document/types'
 import {type Schedule} from '../../types'
 import {FallbackContextMenu} from '../scheduleContextMenu/FallbackContextMenu'
 import PreviewWrapper from './PreviewWrapper'

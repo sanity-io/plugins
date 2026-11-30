@@ -1,21 +1,10 @@
-import {type HotkeysProps} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Tooltip as UITooltip,
-  // oxlint-disable-next-line no-restricted-imports
-  type TooltipProps as UITooltipProps,
-} from '@sanity/ui/tooltip'
+import {Tooltip as UITooltip, type TooltipProps as UITooltipProps} from '@sanity/ui/tooltip'
 import {type RefAttributes} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
-import {Hotkeys} from '../../core/components/Hotkeys'
 import {TOOLTIP_DELAY_PROPS} from './constants'
 
-/** @internal */
-
-export type TooltipProps = Omit<UITooltipProps, 'arrow' | 'padding' | 'shadow'> & {
-  hotkeys?: HotkeysProps['keys']
-}
+export type TooltipProps = Omit<UITooltipProps, 'arrow' | 'padding' | 'shadow'>
 
 const TOOLTIP_SHARED_PROPS: UITooltipProps = {
   animate: true,
@@ -28,17 +17,12 @@ const TOOLTIP_SHARED_PROPS: UITooltipProps = {
 }
 
 /**
- * Customized Sanity UI <Tooltip> with limited layout options and support for showing hotkeys.
+ * Customized Sanity UI <Tooltip> with limited layout options, as Studio renders it.
  *
  * In just about all cases, its strongly recommended that you pass a string to the `content` prop.
- * This helps simplify i18n and encourages short and concise.
- *
- * Passing ReactNode values to `content` is supported, but discouraged.
- *
- * @internal
  */
 export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
-  const {ref, content, hotkeys, ...rest} = props
+  const {ref, content, ...rest} = props
 
   if (typeof content === 'string') {
     return (
@@ -51,11 +35,6 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
                 <Text size={1} as="div" trim={true}>
                   {content}
                 </Text>
-              </Box>
-            )}
-            {hotkeys && (
-              <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-                <Hotkeys keys={hotkeys} />
               </Box>
             )}
           </Flex>

@@ -1,10 +1,12 @@
 import {type SchemaType} from '@sanity/types'
 import {type ComponentType} from 'react'
+import {
+  Preview,
+  SanityDefaultPreview,
+  getPublishedId,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {IntentLink} from 'sanity/router'
 
-import {Preview} from '../../../preview/components/Preview'
-import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPreview'
-import {getPublishedId} from '../../../util/draftUtils'
 import {SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE} from '../../constants'
 import useDialogScheduleEdit from '../../hooks/useDialogScheduleEdit'
 import {type Schedule} from '../../types'

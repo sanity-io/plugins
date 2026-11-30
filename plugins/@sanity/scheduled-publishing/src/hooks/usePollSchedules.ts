@@ -1,11 +1,8 @@
 import {use, useCallback, useEffect, useMemo} from 'react'
-import {
-  HasUsedScheduledPublishingPromiseContext,
-  ScheduledPublishingModePromiseContext,
-} from 'sanity/_singletons'
+import {useClient} from 'sanity'
 import useSWR from 'swr'
 
-import {useClient} from '../../hooks/useClient'
+import {ScheduledPublishingModePromiseContext} from '../contexts/pluginContexts'
 import {type Schedule, type ScheduleState} from '../types'
 import {sortByExecuteDate} from '../utils/sortByExecuteDate'
 import {
@@ -54,12 +51,9 @@ function usePollSchedules({documentId, state}: {documentId?: string; state?: Sch
   schedules: Schedule[]
 } {
   const modePromise = use(ScheduledPublishingModePromiseContext)
-  const hasUsedPromise = use(HasUsedScheduledPublishingPromiseContext)
   const mode = modePromise ? use(modePromise) : null
-  // A failed feature check settles the answer on its own: the probe is not waited for then
-  const hasUsed = mode !== null && hasUsedPromise ? use(hasUsedPromise) : false
-  // Schedules exist to poll for only once the feature check passed and the dataset has used them
-  const enabled = mode !== null && hasUsed
+  // Schedules exist to poll for only once the feature check passed
+  const enabled = mode !== null
 
   const swrOptions = useMemo(() => {
     const SWR_OPTIONS = {
@@ -128,7 +122,7 @@ function usePollSchedules({documentId, state}: {documentId?: string; state?: Sch
             schedules: [
               ...currentSchedules.slice(0, index),
               {
-                ...currentSchedules[index],
+                ...currentSchedules[index]!,
                 executeAt: new Date().toISOString(),
                 state: 'succeeded',
               },
@@ -156,7 +150,7 @@ function usePollSchedules({documentId, state}: {documentId?: string; state?: Sch
             schedules: [
               ...currentSchedules.slice(0, index),
               {
-                ...currentSchedules[index],
+                ...currentSchedules[index]!,
                 executeAt: event.detail.date,
               },
               ...currentSchedules.slice(index + 1),

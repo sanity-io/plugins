@@ -1,6 +1,6 @@
 import {useToast} from '@sanity/ui/toast'
+import {useTimeZone} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {useTimeZone} from '../../hooks/useTimeZone'
 import ToastDescription from '../components/toastDescription/ToastDescription'
 import {type Schedule} from '../types'
 import getErrorMessage from '../utils/getErrorMessage'
@@ -184,11 +184,11 @@ export default function useScheduleOperation() {
       }>(
         (acc, v, index) => {
           if (v.status === 'fulfilled') {
-            acc.fulfilledIds.push(schedules[index].id)
+            acc.fulfilledIds.push(schedules[index]!.id)
           }
 
           if (v.status === 'rejected') {
-            acc.rejectedReasons.push(`[${schedules[index].id}]: ${v.reason}`)
+            acc.rejectedReasons.push(`[${schedules[index]!.id}]: ${v.reason}`)
           }
 
           return acc

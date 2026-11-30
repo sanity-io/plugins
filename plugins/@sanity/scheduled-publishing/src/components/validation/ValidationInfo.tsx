@@ -12,10 +12,10 @@ import {type ReactNode, useCallback, useId} from 'react'
 import {useRouter} from 'sanity/router'
 import {Container, VStack} from 'ui5'
 
-import {Button} from '../../../../ui-components/button/Button'
-import {Menu} from '../../../../ui-components/menu/Menu'
-import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {usePublishedId} from '../../hooks/usePublishedId'
+import {Button} from '../../ui-components/button/Button'
+import {Menu} from '../../ui-components/menu/Menu'
+import {MenuButton} from '../../ui-components/menuButton/MenuButton'
 import {useValidationState} from '../../utils/validationUtils'
 import {ValidationList} from './ValidationList'
 

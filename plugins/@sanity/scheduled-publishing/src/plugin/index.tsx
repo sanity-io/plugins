@@ -1,21 +1,18 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {lazy, useEffect, useMemo} from 'react'
 import {preloadObservablePromise, useObservablePromise} from 'react-rx'
-import {map} from 'rxjs'
-import {
-  HasUsedScheduledPublishingPromiseContext,
-  ScheduledPublishingEnabledContext,
-  ScheduledPublishingModePromiseContext,
-} from 'sanity/_singletons'
+import {definePlugin, type ProviderProps} from 'sanity'
 import {route} from 'sanity/router'
 
-import {definePlugin} from '../../config/definePlugin'
-import {type ProviderProps} from '../../config/studio/types'
-import {FEATURES, useFeatureEnabledObservable} from '../../hooks/useFeatureEnabled'
-import {type ScheduledPublishingMode} from '../../scheduledPublishing/contexts/types'
-import {useHasUsedScheduledPublishingObservable} from '../../scheduledPublishing/tool/contexts/useHasUsedScheduledPublishing'
-import {useWorkspace} from '../../studio/workspace'
 import {SCHEDULED_PUBLISHING_TOOL_NAME, TOOL_TITLE} from '../constants'
+import {
+  DEFAULT_INPUT_DATE_TIME_FORMAT,
+  ScheduledPublishingModePromiseContext,
+  ScheduledPublishingOptionsContext,
+  type ScheduledPublishingResolvedOptions,
+} from '../contexts/pluginContexts'
+import {useScheduledPublishingModeObservable} from '../hooks/useScheduledPublishingMode'
+import {scheduledPublishingUsEnglishLocaleBundle} from '../i18n'
 import {SchedulePublishingUpsellProvider} from '../tool/contexts/SchedulePublishingUpsellProvider'
 import resolveDocumentActions from './documentActions/schedule'
 import resolveDocumentBadges from './documentBadges/scheduled'
@@ -26,97 +23,108 @@ const lazyDocumentBannerInput = () => import('./inputResolver')
 const DocumentBannerInput = lazy(lazyDocumentBannerInput)
 
 /**
- * @internal
+ * Options for the `scheduledPublishing()` plugin.
+ *
+ * @public
  */
-const SCHEDULED_PUBLISHING_NAME = 'sanity/scheduled-publishing'
+export interface ScheduledPublishingPluginOptions {
+  /**
+   * Date format to use for input fields. This must be a valid `date-fns`
+   * {@link https://date-fns.org/docs/format | formatted string}.
+   *
+   * @defaultValue 'dd/MM/yyyy HH:mm'
+   */
+  inputDateTimeFormat?: string
+}
+
+// Studio core looks for a plugin with exactly this name: v6 leaves out its built-in scheduled
+// publishing when it is installed, and the `Workspace Features Observed` telemetry reports it.
+const SCHEDULED_PUBLISHING_NAME = '@sanity/scheduled-publishing'
 
 /**
- * @internal
+ * Adds the Schedules tool, the Schedule document action, the Scheduled document badge and the
+ * schedule banner on documents with an upcoming schedule.
+ *
+ * @public
  */
-export const scheduledPublishing = definePlugin({
-  // Renamed from 'scheduled-publishing' to 'sanity/scheduled-publishing' to avoid duplicates, see packages/sanity/src/core/config/flattenConfig.ts - DEPRECATED_PLUGINS.
-  name: SCHEDULED_PUBLISHING_NAME,
+export const scheduledPublishing = definePlugin<ScheduledPublishingPluginOptions | void>(
+  (options) => {
+    const resolvedOptions: ScheduledPublishingResolvedOptions = {
+      inputDateTimeFormat: options?.inputDateTimeFormat ?? DEFAULT_INPUT_DATE_TIME_FORMAT,
+    }
 
-  document: {
-    actions: (prev, context) => resolveDocumentActions(prev, context),
-    badges: (prev) => resolveDocumentBadges(prev),
-  },
+    function SchedulePublishingStudioProvider(props: ProviderProps) {
+      return <ScheduledPublishingProvider {...props} options={resolvedOptions} />
+    }
 
-  form: {
-    components: {
-      input: DocumentBannerInput,
-    },
-  },
-  studio: {
-    components: {
-      provider: SchedulePublishingStudioProvider,
-    },
-  },
+    return {
+      name: SCHEDULED_PUBLISHING_NAME,
 
-  tools: (prev) => {
-    return [
-      ...prev,
-      {
-        name: SCHEDULED_PUBLISHING_TOOL_NAME,
-        title: TOOL_TITLE,
-        icon: CalendarIcon,
-        component: Tool,
-        router: route.create('/', [route.create('/state/:state'), route.create('/date/:date')]),
-        __internalApplicationType: 'sanity/scheduled-publishing',
+      document: {
+        actions: (prev, context) => resolveDocumentActions(prev, context),
+        badges: (prev) => resolveDocumentBadges(prev),
       },
-    ]
+
+      form: {
+        components: {
+          input: DocumentBannerInput,
+        },
+      },
+
+      i18n: {
+        bundles: [scheduledPublishingUsEnglishLocaleBundle],
+      },
+
+      studio: {
+        components: {
+          provider: SchedulePublishingStudioProvider,
+        },
+      },
+
+      tools: (prev) => [
+        ...prev,
+        {
+          name: SCHEDULED_PUBLISHING_TOOL_NAME,
+          title: TOOL_TITLE,
+          icon: CalendarIcon,
+          component: Tool,
+          router: route.create('/', [route.create('/state/:state'), route.create('/date/:date')]),
+        },
+      ],
+    }
   },
-})
+)
 
 /**
- * The scheduled publishing contexts for the whole studio: whether the workspace has the feature
- * enabled, and the two answers that arrive later, as promises for `use()`: the mode (from the
- * feature check) and whether the dataset has ever scheduled anything (from the usage probe). Each
- * callsite combines them for its own purpose: the navbar's tool menu, which also renders where the
- * plugin is not loaded, lists the tool when `enabled && mode !== null && hasUsed`; the tool, the
- * document action and the schedule polling only render through the plugin, so they skip the
- * always-true flag and count the feature as on when `mode !== null && hasUsed`. The upsell
- * provider is mounted in both modes so the tree never waits for the feature check; its dialog
- * reads the mode at the leaf.
+ * The plugin options and the mode from the feature check, as a promise for `use()`, for the
+ * whole studio. The upsell provider is mounted in both modes so the tree never waits for the
+ * feature check; its dialog reads the mode at the leaf.
  */
-function SchedulePublishingStudioProvider(props: ProviderProps) {
-  const {scheduledPublishing} = useWorkspace()
-  const features$ = useFeatureEnabledObservable(FEATURES.scheduledPublishing)
-  // Derived inside the observable, so the context carries the promise that settles in place and
-  // `use()` reads it synchronously once it has (a `.then()`-derived promise suspends once more)
-  const mode$ = useMemo(
-    () =>
-      features$.pipe(
-        map(({enabled, error}): ScheduledPublishingMode => {
-          if (error) return null
-          return enabled ? 'default' : 'upsell'
-        }),
-      ),
-    [features$],
-  )
-  const hasUsed$ = useHasUsedScheduledPublishingObservable({
-    explicitEnabled: scheduledPublishing.__internal__workspaceEnabled,
-  })
+function ScheduledPublishingProvider(
+  props: ProviderProps & {options: ScheduledPublishingResolvedOptions},
+) {
+  const {options, ...providerProps} = props
+  const mode$ = useScheduledPublishingModeObservable()
   const modePromise = useObservablePromise(mode$)
-  const hasUsedPromise = useObservablePromise(hasUsed$)
   useEffect(() => {
     void preloadObservablePromise(mode$)
-    void preloadObservablePromise(hasUsed$)
-  }, [hasUsed$, mode$])
+  }, [mode$])
   useEffect(() => {
     // Preload lazy components (fire-and-forget: the lazy() render reports a failed import)
     void lazyDocumentBannerInput()
   }, [])
+  const optionsValue = useMemo(
+    () => ({inputDateTimeFormat: options.inputDateTimeFormat}),
+    [options.inputDateTimeFormat],
+  )
 
   return (
-    <ScheduledPublishingEnabledContext value={scheduledPublishing.enabled}>
+    <ScheduledPublishingOptionsContext value={optionsValue}>
       <ScheduledPublishingModePromiseContext value={modePromise}>
-        <HasUsedScheduledPublishingPromiseContext value={hasUsedPromise}>
-          <SchedulePublishingUpsellProvider>
-            {props.renderDefault(props)}
-          </SchedulePublishingUpsellProvider>
-        </HasUsedScheduledPublishingPromiseContext>
+        <SchedulePublishingUpsellProvider>
+          {providerProps.renderDefault(providerProps)}
+        </SchedulePublishingUpsellProvider>
       </ScheduledPublishingModePromiseContext>
-    </ScheduledPublishingEnabledContext>
+    </ScheduledPublishingOptionsContext>
   )
 }

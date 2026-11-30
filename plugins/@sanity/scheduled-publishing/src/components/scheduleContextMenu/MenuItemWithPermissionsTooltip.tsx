@@ -1,14 +1,14 @@
 import {type CurrentUser} from '@sanity/types'
 import {type SelectableTone} from '@sanity/ui'
 import {type ComponentType, type ReactNode} from 'react'
-import {Box} from 'ui5'
-
-import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
-import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {
   InsufficientPermissionsMessage,
   type InsufficientPermissionsMessageProps,
-} from '../../../components/InsufficientPermissionsMessage'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {Box} from 'ui5'
+
+import {MenuItem} from '../../ui-components/menuItem/MenuItem'
+import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 
 interface Props {
   currentUser?: CurrentUser

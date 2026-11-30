@@ -4,9 +4,12 @@ import {type SchemaType} from '@sanity/types'
 import {type ReactNode} from 'react'
 import {combineLatest, type Observable, of} from 'rxjs'
 import {map, startWith} from 'rxjs/operators'
+import {type DocumentPreviewStore} from 'sanity'
+import {
+  getDraftId,
+  getPublishedId,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {type DocumentPreviewStore} from '../../preview/documentPreviewStore'
-import {getDraftId, getPublishedId} from '../../util/draftUtils'
 import {type Schedule} from '../types'
 
 export interface PaneItemPreviewState {

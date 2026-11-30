@@ -28,7 +28,7 @@ type Week = {
 
 export const getWeeksOfMonth = (date: Date): Week[] =>
   getWeekDaysFromWeekStarts(getWeekStartsOfMonth(date)).map((days): Week => ({
-    number: getWeek(days[0]),
+    number: getWeek(days[0]!),
     days,
   }))
 

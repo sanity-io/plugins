@@ -3,7 +3,6 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type Path, type ValidationMarker} from '@sanity/types'
 import {type ButtonTone} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports
 import {MenuItem} from '@sanity/ui/menu'
 import {useCallback} from 'react'
 import {Text, Box, Flex, Icon} from 'ui5'
@@ -39,7 +38,6 @@ export function ValidationListItem(props: ValidationListItemProps) {
   }, [marker.path, onClick])
 
   const menuItemTone = MENU_ITEM_TONES[marker?.level] || undefined
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const message = marker.message ?? marker.item?.message
   const children = (
     <Flex>

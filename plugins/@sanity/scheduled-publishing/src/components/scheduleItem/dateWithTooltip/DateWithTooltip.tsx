@@ -1,9 +1,9 @@
 import {formatDistance} from 'date-fns/formatDistance'
+import {useTimeZone} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {Text} from 'ui5'
 
-import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
-import {useTimeZone} from '../../../../hooks/useTimeZone'
-import {DATE_FORMAT} from '../../../../studio/timezones/constants'
+import {DATE_FORMAT} from '../../../constants'
+import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 
 interface Props {
   date: Date // local date in UTC

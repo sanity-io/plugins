@@ -19,7 +19,6 @@ export function LazyTextInput({
   ref: forwardedRef,
   onChange,
   onBlur,
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   onKeyPress,
   value,
   ...rest
@@ -72,7 +71,6 @@ export function LazyTextInput({
       value={inputValue === undefined ? value : inputValue}
       onChange={handleChange}
       onBlur={handleBlur}
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
       onKeyPress={handleKeyPress}
     />
   )

@@ -2,28 +2,25 @@ import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {lazy, Suspense, use, useCallback, useState} from 'react'
 import {
-  HasUsedScheduledPublishingPromiseContext,
-  ScheduledPublishingModePromiseContext,
-} from 'sanity/_singletons'
-import {Text, Box} from 'ui5'
-
-import {InsufficientPermissionsMessage} from '../../../../components/InsufficientPermissionsMessage'
-import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
-import {
   type DocumentActionComponent,
   type DocumentActionDialogProps,
   type DocumentActionProps,
-} from '../../../../config/document/actions'
-import {getDefaultVariant} from '../../../../perspective/getDefaultVariant'
-import {usePerspective} from '../../../../perspective/usePerspective'
-import {useDocumentPairPermissions} from '../../../../store/grants/documentPairPermissions'
-import {useCurrentUser} from '../../../../store/user/hooks'
-import {debugWithName} from '../../../../studio/timezones/utils/debug'
+  useCurrentUser,
+  usePerspective,
+} from 'sanity'
+import {
+  getDefaultVariant,
+  InsufficientPermissionsMessage,
+  LoadingBlock,
+  useDocumentPairPermissions,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {Text, Box} from 'ui5'
+
 import DialogFooter from '../../../components/dialogs/DialogFooter'
-import DialogHeader from '../../../components/dialogs/DialogHeader'
 import ErrorCallout from '../../../components/errorCallout/ErrorCallout'
 import {SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE} from '../../../constants'
 import {DocumentActionPropsProvider} from '../../../contexts/documentActionProps'
+import {ScheduledPublishingModePromiseContext} from '../../../contexts/pluginContexts'
 import usePollSchedules from '../../../hooks/usePollSchedules'
 import useScheduleForm from '../../../hooks/useScheduleForm'
 import useScheduleOperation from '../../../hooks/useScheduleOperation'
@@ -37,8 +34,8 @@ const Schedules = lazy(() => import('./Schedules'))
 const EditScheduleForm = lazy(
   () => import('../../../components/editScheduleForm/EditScheduleForm.lazy'),
 )
-
-const debug = debugWithName('ScheduleAction')
+// The header's time zone button and its dialog only load once the dialog opens, too
+const DialogHeader = lazy(() => import('../../../components/dialogs/DialogHeader'))
 
 /*
  * NOTE: Document actions are re-run whenever `onComplete` is called.
@@ -57,11 +54,9 @@ const debug = debugWithName('ScheduleAction')
 
 // React Compiler needs functions that are hooks to have the `use` prefix, pascal case are treated as a component, these are hooks even though they're confusingly named `DocumentActionComponent`
 /**
- * @deprecated we will be dropping support for scheduled publishing on a future major version
  * @beta
  */
 export const useScheduleAction: DocumentActionComponent = (props: DocumentActionProps) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const {draft, id, liveEdit, onComplete, published, type} = props
   const timeZoneScope = SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE
 
@@ -74,12 +69,9 @@ export const useScheduleAction: DocumentActionComponent = (props: DocumentAction
   })
   const {createSchedule} = useScheduleOperation()
   const modePromise = use(ScheduledPublishingModePromiseContext)
-  const hasUsedPromise = use(HasUsedScheduledPublishingPromiseContext)
   const mode = modePromise ? use(modePromise) : null
-  // A failed feature check settles the answer on its own: the probe is not waited for then
-  const hasUsed = mode !== null && hasUsedPromise ? use(hasUsedPromise) : false
-  // The action exists once the feature check passed and the dataset has used scheduling
-  const enabled = mode !== null && hasUsed
+  // The action exists once the feature check passed
+  const enabled = mode !== null
   const {handleOpenDialog} = useSchedulePublishingUpsell()
   // Scheduling operates on the base draft, so it is not available while a variant is selected —
   // it would silently schedule the base document instead of the variant (SAPP-3986).
@@ -99,8 +91,6 @@ export const useScheduleAction: DocumentActionComponent = (props: DocumentAction
     documentId: id,
     state: 'scheduled',
   })
-
-  debug('schedules', schedules)
 
   const hasExistingSchedules = schedules && schedules.length > 0
 
@@ -185,7 +175,11 @@ export const useScheduleAction: DocumentActionComponent = (props: DocumentAction
         tone="primary"
       />
     ),
-    header: <DialogHeader timeZoneScope={timeZoneScope} title={title} />,
+    header: (
+      <Suspense fallback={title}>
+        <DialogHeader timeZoneScope={timeZoneScope} title={title} />
+      </Suspense>
+    ),
     onClose: onComplete,
     type: 'dialog',
   }
@@ -207,7 +201,5 @@ export const useScheduleAction: DocumentActionComponent = (props: DocumentAction
   }
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 useScheduleAction.action = 'schedule'
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 useScheduleAction.displayName = 'ScheduleAction'

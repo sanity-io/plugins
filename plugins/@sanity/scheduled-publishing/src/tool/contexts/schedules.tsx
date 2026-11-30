@@ -1,8 +1,8 @@
 import {isSameDay} from 'date-fns/isSameDay'
 import {type ReactNode, useCallback, use, useMemo, useState} from 'react'
-import {SchedulesContext} from 'sanity/_singletons'
+import {useTimeZone} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {useTimeZone} from '../../../hooks/useTimeZone'
+import {SchedulesContext} from '../../contexts/pluginContexts'
 import {type Schedule, type ScheduleSort, type ScheduleState} from '../../types'
 import {getLastExecuteDate} from '../../utils/scheduleUtils'
 import {sortByExecuteDate} from '../../utils/sortByExecuteDate'
@@ -125,12 +125,10 @@ function SchedulesProvider({
     ],
   )
 
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   return <SchedulesContext.Provider value={context}>{children}</SchedulesContext.Provider>
 }
 
 function useSchedules() {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const context = use(SchedulesContext)
   if (context === undefined) {
     throw new Error('useSchedules must be used within a SchedulesProvider')

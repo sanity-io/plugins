@@ -1,10 +1,6 @@
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  Select,
-} from '@sanity/ui'
+import {Button, Select} from '@sanity/ui'
 import {addDays} from 'date-fns/addDays'
 import {addMonths} from 'date-fns/addMonths'
 import {setDate} from 'date-fns/setDate'
@@ -23,9 +19,12 @@ import {
   useRef,
   type RefAttributes,
 } from 'react'
+import {
+  useTimeZone,
+  type TimeZoneScope,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {Text, Flex, Box} from 'ui5'
 
-import {type TimeZoneScope, useTimeZone} from '../../../../../hooks/useTimeZone'
 import {CalendarMonth} from './CalendarMonth'
 import {ARROW_KEYS, DEFAULT_TIME_PRESETS, HOURS_24, MONTH_NAMES} from './constants'
 import {features} from './features'
@@ -65,7 +64,7 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
     selectTime,
     onFocusedDateChange,
     selectedDate = getCurrentZoneDate(),
-    focusedDate = selectedDate,
+    focusedDate,
     timeStep = 1,
     onSelect,
     customValidation,
@@ -84,7 +83,6 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
   )
 
   const handleFocusedMonthChange = useCallback(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     (e: FormEvent<HTMLSelectElement>) => setFocusedDateMonth(Number(e.currentTarget.value)),
     [setFocusedDateMonth],
   )
@@ -111,7 +109,6 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
   )
 
   const handleMinutesChange = useCallback(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     (event: FormEvent<HTMLSelectElement>) => {
       const m = Number(event.currentTarget.value)
       onSelect(zoneDateToUtc(setMinutes(selectedDate, m)))
@@ -120,7 +117,6 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
   )
 
   const handleHoursChange = useCallback(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     (event: FormEvent<HTMLSelectElement>) => {
       const m = Number(event.currentTarget.value)
       onSelect(zoneDateToUtc(setHours(selectedDate, m)))
@@ -328,7 +324,6 @@ function CalendarTimePresetButton(props: {
 
 function CalendarMonthSelect(props: {
   moveFocusedDate: (by: number) => void
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   onChange: (e: FormEvent<HTMLSelectElement>) => void
   value?: number
 }) {
@@ -351,7 +346,6 @@ function CalendarMonthSelect(props: {
       <Box flexBasis="0%" flexGrow={1}>
         <Select radius={0} value={value} onChange={onChange}>
           {MONTH_NAMES.map((m, i) => (
-            // oxlint-disable-next-line no-array-index-key
             <option key={i} value={i}>
               {m}
             </option>

@@ -1,6 +1,6 @@
 import {type BadgeTone} from '@sanity/ui'
+import {type TimeZoneScope} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {type TimeZoneScope} from '../hooks/useTimeZone'
 import {type ScheduleAction, type ScheduleState} from './types'
 
 export const SCHEDULE_ACTION_DICTIONARY: Record<
@@ -55,11 +55,23 @@ export const SCHEDULE_FAILED_TEXT = 'This schedule failed to run.'
 
 export const TOOL_TITLE = 'Schedules'
 
-export const RELEASES_DOCS_URL = 'https://www.sanity.io/blog/introducing-content-releases'
-
 export const FORBIDDEN_RESPONSE_TEXT =
   'Forbidden. Please check that your project has access to Scheduled Publishing.'
 
 export const SCHEDULED_PUBLISHING_TOOL_NAME = 'schedules'
 
 export const SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE: TimeZoneScope = {type: 'scheduledPublishing'}
+
+// date-fns compatible date formats
+// https://date-fns.org/v2.28.0/docs/format
+export const DATE_FORMAT = {
+  // 1 Oct 22, 10:00 PM
+  SMALL: `d MMM yy',' p`,
+  // 1 October 2022, 10:00 PM
+  MEDIUM: `d MMMM yyyy',' p`,
+  // Saturday, 1 October 2022, 10:00 PM
+  LARGE: `iiii',' d MMMM yyyy',' p`,
+}
+
+// The intent the content releases tool registers for its scheduled drafts view
+export const RELEASES_SCHEDULED_DRAFTS_INTENT = 'releases-scheduled-drafts'

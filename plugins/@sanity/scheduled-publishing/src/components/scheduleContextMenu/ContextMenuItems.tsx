@@ -4,10 +4,10 @@ import {PublishIcon} from '@sanity/icons/Publish'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type SchemaType} from '@sanity/types'
 import {use} from 'react'
-import {ScheduledPublishingModePromiseContext} from 'sanity/_singletons'
+import {useCurrentUser} from 'sanity'
+import {useDocumentPairPermissions} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
-import {useDocumentPairPermissions} from '../../../store/grants/documentPairPermissions'
-import {useCurrentUser} from '../../../store/user/hooks'
+import {ScheduledPublishingModePromiseContext} from '../../contexts/pluginContexts'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
 import {type Schedule} from '../../types'
 import {getScheduledDocument} from '../../utils/paneItemHelpers'
@@ -44,7 +44,7 @@ const ContextMenuItems = (props: Props) => {
 
   const currentUser = useCurrentUser()
   const [permissions, isPermissionsLoading] = useDocumentPairPermissions({
-    id: firstDocument.documentId,
+    id: firstDocument!.documentId,
     type: schemaType?.name,
     permission: 'publish',
   })
