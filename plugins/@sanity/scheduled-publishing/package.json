@@ -53,6 +53,7 @@
   },
   "dependencies": {
     "@date-fns/tz": "catalog:",
+    "@sanity/client": "catalog:",
     "@sanity/color": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
@@ -66,7 +67,6 @@
     "swr": "^2.5.1"
   },
   "devDependencies": {
-    "@sanity/client": "catalog:",
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
     "@sanity/types": "catalog:",

@@ -1,9 +1,6 @@
+import {getDraftId, getPublishedId} from '@sanity/client/csm'
 import {Card} from '@sanity/ui'
-import {
-  useValidationStatus,
-  getDraftId,
-  getPublishedId,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {Text, Flex, VStack} from 'ui5'
 
 import {ValidationInfo} from '../../../components/validation/ValidationInfo'

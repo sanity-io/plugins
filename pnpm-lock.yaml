@@ -1656,6 +1656,10 @@ snapshots:
 			"name": "@sanity/scheduled-publishing",
 			"dependencies": {
 				"@date-fns/tz": "catalog:",
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/color": "catalog:",
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
@@ -1678,10 +1682,6 @@ snapshots:
 				},
 			},
 			"devDependencies": {
-				"@sanity/client": {
-					"specifier": "^8.17.0",
-					"version": "8.17.0",
-				},
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": {
 					"specifier": "catalog:",

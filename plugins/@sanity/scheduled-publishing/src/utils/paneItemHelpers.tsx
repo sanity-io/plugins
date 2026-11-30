@@ -1,14 +1,11 @@
 // Based off: https://github.com/sanity-io/sanity/blob/next/packages/@sanity/desk-tool/src/components/paneItem/helpers.tsx
 import {type SanityDocument} from '@sanity/client'
+import {getDraftId, getPublishedId} from '@sanity/client/csm'
 import {type SchemaType} from '@sanity/types'
 import {type ReactNode} from 'react'
 import {combineLatest, type Observable, of} from 'rxjs'
 import {map, startWith} from 'rxjs/operators'
 import {type DocumentPreviewStore} from 'sanity'
-import {
-  getDraftId,
-  getPublishedId,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {type Schedule} from '../types'
 

@@ -1,9 +1,9 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {type SchemaType} from '@sanity/types'
 import {type ComponentType} from 'react'
 import {
   Preview,
   SanityDefaultPreview,
-  getPublishedId,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {IntentLink} from 'sanity/router'
 
