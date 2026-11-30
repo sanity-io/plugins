@@ -37,7 +37,6 @@
     "react-dom": "catalog:",
     "storybook": "^10.6.0",
     "styled-components": "catalog:",
-    "ui5": "catalog:",
     "vite": "^8.3.4",
     "vitest": "catalog:"
   }

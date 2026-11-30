@@ -595,7 +595,6 @@ snapshots:
 					"version": "10.6.0",
 				},
 				"styled-components": "catalog:",
-				"ui5": "catalog:",
 				"vite": {
 					"specifier": "^8.3.4",
 					"version": "8.4.0",
