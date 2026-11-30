@@ -118,6 +118,9 @@ function usePollSchedules({documentId, state}: {documentId?: string; state?: Sch
           const index = currentSchedules.findIndex(
             (schedule) => schedule.id === event.detail.scheduleId,
           )
+          // Other polls (another document's, or the tool's filtered list) don't have this schedule
+          if (index < 0) return currentData
+
           return {
             schedules: [
               ...currentSchedules.slice(0, index),
@@ -145,6 +148,8 @@ function usePollSchedules({documentId, state}: {documentId?: string; state?: Sch
           const index = currentSchedules.findIndex(
             (schedule) => schedule.id === event.detail.scheduleId,
           )
+          // Other polls (another document's, or the tool's filtered list) don't have this schedule
+          if (index < 0) return currentData
 
           return {
             schedules: [
