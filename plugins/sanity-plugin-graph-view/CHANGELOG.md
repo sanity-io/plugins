@@ -1,5 +1,17 @@
 # sanity-plugin-graph-view
 
+## 5.0.32
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
+## 5.0.31
+
+### Patch Changes
+
+- [#2335](https://github.com/sanity-io/plugins/pull/2335) [`5888e0a`](https://github.com/sanity-io/plugins/commit/5888e0aec923e57d8d55b4c39a399ff65ebc0239) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `polished` dependency. Graph colours now use `rgba` from `@sanity/ui/theme`, which produces the same values.
+
 ## 5.0.30
 
 ### Patch Changes

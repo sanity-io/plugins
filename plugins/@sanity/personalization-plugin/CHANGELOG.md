@@ -1,5 +1,21 @@
 # @sanity/personalization-plugin
 
+## 3.1.14
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+- Updated dependencies [[`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e)]:
+  - @sanity/studio-secrets@4.0.26
+
+## 3.1.13
+
+### Patch Changes
+
+- [#2344](https://github.com/sanity-io/plugins/pull/2344) [`ecfb88e`](https://github.com/sanity-io/plugins/commit/ecfb88e8b7b6f49d40fb0263eef9e52de855312c) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `react-icons` dependency. The personalization and experiment fields now use icons from `@sanity/icons`, matching the rest of the Studio: "Add experiment" shows the tiers icon, and "Add personalization" shows the users icon.
+
 ## 3.1.12
 
 ### Patch Changes

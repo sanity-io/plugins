@@ -1,5 +1,21 @@
 # @sanity/form-toolkit
 
+## 3.0.26
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+- Updated dependencies [[`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e), [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e)]:
+  - @sanity/sanity-plugin-async-list@3.1.2
+
+## 3.0.25
+
+### Patch Changes
+
+- [#2344](https://github.com/sanity-io/plugins/pull/2344) [`ecfb88e`](https://github.com/sanity-io/plugins/commit/ecfb88e8b7b6f49d40fb0263eef9e52de855312c) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `react-icons` dependency. The form and form field schema types now use icons from `@sanity/icons`, matching the rest of the Studio.
+
 ## 3.0.24
 
 ### Patch Changes

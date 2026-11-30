@@ -1,5 +1,23 @@
 # sanity-plugin-media
 
+## 6.6.6
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/client to ^8.17.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
+## 6.6.5
+
+### Patch Changes
+
+- [#2337](https://github.com/sanity-io/plugins/pull/2337) [`140dbd5`](https://github.com/sanity-io/plugins/commit/140dbd57ef5e3b0f1de8c435bf97a44a8315509e) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `pluralize` dependency. The plugin only pluralizes "asset", "file" and "image", which a small local helper now handles.
+
+- [#2352](https://github.com/sanity-io/plugins/pull/2352) [`f6f9e04`](https://github.com/sanity-io/plugins/commit/f6f9e0420f9a1d7e83f1c7805afb5bef7883cc12) Thanks [@stipsan](https://github.com/stipsan)! - Replace the `WithReferringDocuments` component, which is removed in the next major version of `sanity`, with the `useReferringDocuments` hook.
+
 ## 6.6.4
 
 ### Patch Changes
