@@ -59,6 +59,15 @@ describe('useScheduledPublishingModeObservable', () => {
     }
   })
 
+  test('asks again after a failed feature check', async () => {
+    projectId = 'retry'
+    request.mockReturnValueOnce(throwError(() => new Error('nope')))
+    await expect(mode()).resolves.toBeNull()
+    request.mockReturnValueOnce(of(['scheduledPublishing']))
+    await expect(mode()).resolves.toBe('default')
+    expect(request).toHaveBeenCalledTimes(2)
+  })
+
   test('sends one request per project', async () => {
     projectId = 'cached'
     request.mockReturnValue(of(['scheduledPublishing']))

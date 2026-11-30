@@ -29,6 +29,11 @@ function getFeatures(client: SanityClient): Observable<string[]> {
               ),
           ),
       }),
+      // A failed request is not cached, so the next feature check asks again
+      catchError((error: unknown) => {
+        cachedFeatureRequest.delete(cacheKey)
+        return throwError(() => error)
+      }),
       shareReplay(),
     )
     cachedFeatureRequest.set(cacheKey, features)
