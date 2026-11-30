@@ -1,26 +1,71 @@
 name: Publish
-# Publish a GitHub release such as v1.2.0 to publish that version to npm.
+
+# Every push to main publishes the version in package.json to npm, unless that version is
+# already on npm (so merges without a version bump do nothing). It then tags v<version> and
+# creates a GitHub release. Versions with a prerelease part (1.2.0-beta.1) publish under the
+# `next` dist-tag. Run it by hand from the Actions tab to retry a failed publish.
+#
 # npm trusts this workflow directly (trusted publishing): no token or 2FA code is needed.
 # Set up once on npmjs.com: package Settings > Trusted publishing > GitHub Actions,
 # repository dennisregalado/sanity-plugin-link-picker, workflow publish.yml.
+
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
 permissions:
-  contents: read
+  contents: write
   id-token: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Node 24 ships an npm with trusted publishing (OIDC) support.
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
           cache: npm
-      - run: npm ci
-      - name: Check the tag matches package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
-      # prepublishOnly runs the typecheck and the build.
-      - run: npm publish --provenance --access public
+      - name: Check whether this version is already on npm
+        id: version
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$(npm view "$name@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "$name@$version is already published, nothing to do."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.publish == 'true'
+        run: npm ci
+      # prepublishOnly in package.json runs the checks and the build.
+      - name: Publish to npm
+        if: steps.version.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          tag=latest
+          case "$VERSION" in *-*) tag=next ;; esac
+          npm publish --provenance --access public --tag "$tag"
+      - name: Tag and create the GitHub release
+        if: steps.version.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists."
+            exit 0
+          fi
+          prerelease=""
+          case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "v$VERSION" --generate-notes --target "$GITHUB_SHA" $prerelease
