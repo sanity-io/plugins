@@ -1,13 +1,17 @@
 /**
- * The handful of VocalStack API calls the plugin needs, on plain fetch (the
- * SDK is not on npm yet). Contract: https://api.vocalstack.com/v1/openapi.json
+ * The handful of VocalStack API calls the plugin needs, made through the VocalStack
+ * JS SDK (`@vocalstack/js-sdk`). Only the server handler uses this: the API key, and
+ * the SDK, stay out of the Studio's bundle.
+ * Contract: https://api.vocalstack.com/v1/openapi.json
  */
+import { VocalStack } from '@vocalstack/js-sdk';
 import type { ConnectionWorkspace } from './wire.js';
 export declare const DEFAULT_API_URL = "https://api.vocalstack.com";
 /** Sent as the User-Agent of every call to VocalStack (they run in the
  *  handler, on the server): VocalStack lists the transcriptions it makes
  *  as made in Sanity. Keep it to package.json's version. */
-export declare const PLUGIN_VERSION = "0.3.0";
+export declare const PLUGIN_VERSION = "0.4.0";
+export declare const USER_AGENT = "VocalStack-Sanity/0.4.0";
 export declare const DEFAULT_DASHBOARD_URL = "https://app.vocalstack.com";
 export type JobState = 'cropping' | 'done' | 'failed' | 'fetching' | 'queued' | 'stopped' | 'transcribing';
 export type Job = {
@@ -57,22 +61,17 @@ export declare class VocalStackAPIError extends Error {
     status: number;
     constructor(status: number, code: string, message: string);
 }
+type JobOptions = {
+    idempotencyKey: string;
+    name: string;
+    spokenLanguage?: string;
+};
 export declare class VocalStackAPI {
-    private apiKey;
-    private baseURL;
+    readonly sdk: VocalStack;
     constructor(apiKey: string, baseURL?: string);
-    private request;
     me(): Promise<Record<string, unknown>>;
-    transcribeURL(url: string, opts: {
-        idempotencyKey: string;
-        name: string;
-        spokenLanguage?: string;
-    }): Promise<Transcription>;
-    transcribeFile(file: Blob, fileName: string, opts: {
-        idempotencyKey: string;
-        name: string;
-        spokenLanguage?: string;
-    }): Promise<Transcription>;
+    transcribeURL(url: string, opts: JobOptions): Promise<Transcription>;
+    transcribeFile(file: Blob, fileName: string, opts: JobOptions): Promise<Transcription>;
     job(transcriptionId: string): Promise<Job>;
     /** Stop a job before it is done. Its job fails with `stopped`; what was transcribed so far stays in VocalStack. */
     stop(transcriptionId: string, reason?: string): Promise<unknown>;
@@ -86,3 +85,4 @@ export declare function accountLabel(me: Record<string, unknown>): string | unde
  * when the API does not say (an older VocalStack).
  */
 export declare function workspaceOf(me: Record<string, unknown>, baseURL?: string): ConnectionWorkspace | undefined;
+export {};

@@ -1,6 +1,6 @@
 {
   "name": "@vocalstack/sanity",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "VocalStack for Sanity Studio: a Transcribe button next to every audio file.",
   "license": "MIT",
   "type": "module",
@@ -36,16 +36,16 @@
     }
   },
   "devDependencies": {
-    "@sanity/mutator": "4.22.1",
-    "@sanity/ui": "^3.1.11",
-    "@types/react": "^19.0.0",
-    "groq-js": "1.30.3",
-    "mendoza": "3.0.8",
-    "playwright-core": "1.64.1",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "sanity": "4.22.1",
-    "styled-components": "^6.1.15",
+    "@sanity/mutator": "6.25.0",
+    "@sanity/ui": "^4.4.14",
+    "@types/react": "^19.3.3",
+    "groq-js": "2.0.4",
+    "mendoza": "6.0.0",
+    "playwright-core": "1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "6.25.0",
+    "styled-components": "^6.7.0",
     "typescript": "^5.6.0"
   },
   "repository": {
@@ -54,5 +54,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@vocalstack/js-sdk": "2.3.1"
   }
 }

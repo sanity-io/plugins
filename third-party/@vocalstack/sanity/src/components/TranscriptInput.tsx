@@ -1,6 +1,6 @@
 import type { ObjectInputProps, Path, SanityDocument } from 'sanity'
 
-import { Box, Button, Card, Flex, Stack, Text, TextArea } from '@sanity/ui'
+import { Box, Button, Card, Flex, Text, TextArea } from '@sanity/ui'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { set, setIfMissing, unset, useFormValue } from 'sanity'
 
@@ -202,7 +202,7 @@ export function TranscriptInput(props: ObjectInputProps<VocalStackTranscript> & 
 
   return (
     <Card border padding={3} radius={2}>
-      <Stack space={3}>
+      <Flex direction="column" gap={3}>
         <Flex align="center" gap={3} justify="space-between" wrap="wrap">
           <Logo height={14} />
           {workspace && (
@@ -226,7 +226,7 @@ export function TranscriptInput(props: ObjectInputProps<VocalStackTranscript> & 
         )}
         {action}
         {busy && (
-          <Stack space={2}>
+          <Flex direction="column" gap={2}>
             <Text {...muted}>
               {PHASES[progress.phase ?? 'queued'] ?? progress.phase}
               {progress.progress ? ` · ${progress.progress}%` : '…'}
@@ -235,7 +235,7 @@ export function TranscriptInput(props: ObjectInputProps<VocalStackTranscript> & 
             <Card radius={1} style={{ height: 4, overflow: 'hidden' }} tone="transparent">
               <div style={{ background: accent, height: '100%', transition: 'width .4s', width: `${progress.progress || 2}%` }} />
             </Card>
-          </Stack>
+          </Flex>
         )}
         {notice && (
           <Card padding={2} radius={2} tone="positive">
@@ -266,7 +266,7 @@ export function TranscriptInput(props: ObjectInputProps<VocalStackTranscript> & 
             />
           </Box>
         )}
-      </Stack>
+      </Flex>
     </Card>
   )
 }

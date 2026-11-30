@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, mock, test } from 'node:test'
 
-import { accountLabel, workspaceOf } from '../dist/api.js'
+import { readFileSync } from 'node:fs'
+
+import { accountLabel, PLUGIN_VERSION, workspaceOf } from '../dist/api.js'
 import { CONNECTION_CACHE_MS, createVocalStackHandler } from '../dist/server/index.js'
 
 const API = 'https://api.vocalstack.test'
@@ -13,6 +15,9 @@ let meCalls
 let transcriptionStatus
 let apiPaths
 const realFetch = globalThis.fetch
+const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
+/** VocalStack's error body (the contract's `ApiErrorBody`). */
+const refusal = (status, code, message) => Response.json({ code, data: { retryable: false }, defined: true, message, requestId: 'req-1', status }, { status })
 
 beforeEach(() => {
   me = { key: { name: 'Sanity key' }, principal: { name: 'Sanity key' }, workspace: WORKSPACE }
@@ -26,6 +31,7 @@ beforeEach(() => {
     if (url.pathname.includes('/data/query/')) return Response.json({ result: new Date(Date.now()).toISOString() })
     assert.equal(url.origin, API)
     assert.equal(new Headers(init?.headers).get('authorization'), 'Bearer vs_key_test')
+    assert.equal(new Headers(init?.headers).get('user-agent'), `VocalStack-Sanity/${VERSION}`)
     if (url.pathname === '/v1/me') {
       meCalls++
       return Response.json(me)
@@ -35,8 +41,8 @@ beforeEach(() => {
       if (url.pathname.endsWith('/job')) return Response.json({ progress: { pct: 100 }, state: 'done', transcriptionId: 'tx-done' })
       if (url.pathname.endsWith('/transcript')) return Response.json({ lang: 'en', segments: [], sentences: [{ end: 1.5, sentenceId: 0, speaker: 0, start: 0, text: ' Hello there. ' }] })
     }
-    if (url.pathname.startsWith('/v1/transcriptions/')) return Response.json({ error: { code: 'not_found', message: 'transcription not found' } }, { status: transcriptionStatus })
-    return Response.json({ error: { code: 'not_found', message: 'no such route' } }, { status: 404 })
+    if (url.pathname.startsWith('/v1/transcriptions/')) return refusal(transcriptionStatus, 'not_found', 'transcription not found')
+    return refusal(404, 'not_found', 'no such route')
   }
 })
 
@@ -125,6 +131,54 @@ test('a job is followed and stopped by its transcription id', async () => {
   assert.equal(body.save.language, 'en')
   await ask(h, '/transcriptions/tx-1/stop', 'POST')
   assert.deepEqual(apiPaths, ['GET /v1/transcriptions/tx-done/job', 'GET /v1/transcriptions/tx-done/transcript', 'POST /v1/transcriptions/tx-1/stop'])
+})
+
+test('Stop sends its reason, and a job that ended meanwhile gives its outcome', async () => {
+  const stub = globalThis.fetch
+  const stops = []
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url)
+    if (url.pathname === '/v1/transcriptions/tx-done/stop') {
+      stops.push({ body: JSON.parse(init.body), type: new Headers(init.headers).get('content-type') })
+      return refusal(409, 'conflict', 'The transcription has already ended.')
+    }
+    return stub(input, init)
+  }
+  const { body, status } = await ask(handler(), '/transcriptions/tx-done/stop', 'POST')
+  assert.equal(status, 200)
+  assert.equal(body.kind, 'done')
+  assert.deepEqual(stops, [{ body: { reason: 'Stopped from Sanity' }, type: 'application/json' }])
+})
+
+test('an answer that is not VocalStack’s, and a VocalStack that cannot be reached', async () => {
+  const stub = globalThis.fetch
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url)
+    if (url.pathname === '/v1/transcriptions/tx-proxy/job') return new Response('<html>Bad gateway</html>', { status: 502 })
+    if (url.pathname === '/v1/transcriptions/tx-down/job') throw new TypeError('fetch failed')
+    return stub(input, init)
+  }
+  const proxy = await ask(handler(), '/transcriptions/tx-proxy/job')
+  assert.equal(proxy.status, 502)
+  assert.deepEqual(proxy.body, { code: 'http_error', error: 'VocalStack answered 502' })
+  const down = await ask(handler(), '/transcriptions/tx-down/job')
+  assert.equal(down.status, 500)
+  assert.equal(down.body.error, 'fetch failed')
+})
+
+test('a refused key reads as not connected', async () => {
+  globalThis.fetch = async (input) => {
+    const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url)
+    if (url.pathname.includes('/data/query/')) return Response.json({ result: new Date(Date.now()).toISOString() })
+    return refusal(401, 'invalid_token', 'unknown API key')
+  }
+  const { body, status } = await ask(handler(), '/connection')
+  assert.equal(status, 502)
+  assert.deepEqual(body, { code: 'not_connected', error: 'VocalStack refused the API key in VOCALSTACK_API_KEY.' })
+})
+
+test('the plugin says its own version to VocalStack', () => {
+  assert.equal(PLUGIN_VERSION, VERSION)
 })
 
 test('the old recording routes are gone', async () => {

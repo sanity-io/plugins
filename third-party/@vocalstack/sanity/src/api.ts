@@ -1,7 +1,11 @@
 /**
- * The handful of VocalStack API calls the plugin needs, on plain fetch (the
- * SDK is not on npm yet). Contract: https://api.vocalstack.com/v1/openapi.json
+ * The handful of VocalStack API calls the plugin needs, made through the VocalStack
+ * JS SDK (`@vocalstack/js-sdk`). Only the server handler uses this: the API key, and
+ * the SDK, stay out of the Studio's bundle.
+ * Contract: https://api.vocalstack.com/v1/openapi.json
  */
+
+import { VocalStack, VocalStackError } from '@vocalstack/js-sdk'
 
 import type { ConnectionWorkspace } from './wire.js'
 
@@ -9,7 +13,8 @@ export const DEFAULT_API_URL = 'https://api.vocalstack.com'
 /** Sent as the User-Agent of every call to VocalStack (they run in the
  *  handler, on the server): VocalStack lists the transcriptions it makes
  *  as made in Sanity. Keep it to package.json's version. */
-export const PLUGIN_VERSION = '0.3.0'
+export const PLUGIN_VERSION = '0.4.0'
+export const USER_AGENT = `VocalStack-Sanity/${PLUGIN_VERSION}`
 export const DEFAULT_DASHBOARD_URL = 'https://app.vocalstack.com'
 
 export type JobState = 'cropping' | 'done' | 'failed' | 'fetching' | 'queued' | 'stopped' | 'transcribing'
@@ -53,59 +58,67 @@ export class VocalStackAPIError extends Error {
   }
 }
 
-export class VocalStackAPI {
-  constructor(
-    private apiKey: string,
-    private baseURL = DEFAULT_API_URL,
-  ) {}
+/** The SDK's errors as the handler reads them: VocalStack's status, code and message. */
+function toAPIError(err: unknown): unknown {
+  if (!(err instanceof VocalStackError)) return err
+  // VocalStack was not reached: fetch's own error says why.
+  if (err.status === undefined) return (err as { cause?: unknown }).cause ?? err
+  // An answer that is not VocalStack's error body (a proxy's page, say).
+  if (err.code === 'internal' && /^unexpected error \(status \d+\)$/.test(err.message)) return new VocalStackAPIError(err.status, 'http_error', `VocalStack answered ${err.status}`)
+  return new VocalStackAPIError(err.status, err.code, err.message)
+}
 
-  private async request<T>(method: string, path: string, body?: BodyInit | object, headers: Record<string, string> = {}): Promise<T> {
-    const init: RequestInit = { headers: { accept: 'application/json', authorization: `Bearer ${this.apiKey}`, 'user-agent': `VocalStack-Sanity/${PLUGIN_VERSION}`, ...headers }, method }
-    if (body instanceof FormData) init.body = body
-    else if (body !== undefined) {
-      init.body = JSON.stringify(body)
-      ;(init.headers as Record<string, string>)['content-type'] = 'application/json'
-    }
-    const res = await fetch(`${this.baseURL}${path}`, init)
-    const data = await res.json().catch(() => undefined)
-    if (!res.ok) {
-      const err = (data?.error ?? data) as { code?: string; message?: string } | undefined
-      throw new VocalStackAPIError(res.status, err?.code ?? 'http_error', err?.message ?? `VocalStack answered ${res.status}`)
-    }
-    return data as T
+const call = async <T>(run: () => Promise<unknown>): Promise<T> => {
+  try {
+    return (await run()) as T
+  } catch (err) {
+    throw toAPIError(err)
+  }
+}
+
+type JobOptions = { idempotencyKey: string; name: string; spokenLanguage?: string }
+const createOptions = (opts: JobOptions) => ({ name: opts.name, settings: opts.spokenLanguage ? { spokenLanguage: opts.spokenLanguage } : undefined })
+
+export class VocalStackAPI {
+  readonly sdk: VocalStack
+
+  constructor(apiKey: string, baseURL = DEFAULT_API_URL) {
+    this.sdk = new VocalStack({
+      apiKey,
+      baseUrl: baseURL,
+      // The Studio asks again by itself (it polls), so a call is made once.
+      maxRetries: 0,
+      fetch: (input, init) => {
+        const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined))
+        headers.set('user-agent', USER_AGENT)
+        return fetch(input, { ...init, headers })
+      },
+    })
   }
 
   me() {
-    return this.request<Record<string, unknown>>('GET', '/v1/me')
+    return call<Record<string, unknown>>(() => this.sdk.me.get())
   }
 
-  transcribeURL(url: string, opts: { idempotencyKey: string; name: string; spokenLanguage?: string }) {
-    return this.request<Transcription>(
-      'POST',
-      '/v1/transcriptions',
-      { name: opts.name, settings: opts.spokenLanguage ? { spokenLanguage: opts.spokenLanguage } : undefined, url },
-      { 'idempotency-key': opts.idempotencyKey },
-    )
+  transcribeURL(url: string, opts: JobOptions) {
+    return call<Transcription>(() => this.sdk.transcriptions.create({ ...createOptions(opts), url }, { idempotencyKey: opts.idempotencyKey }))
   }
 
-  transcribeFile(file: Blob, fileName: string, opts: { idempotencyKey: string; name: string; spokenLanguage?: string }) {
-    const form = new FormData()
-    form.append('options', JSON.stringify({ name: opts.name, settings: opts.spokenLanguage ? { spokenLanguage: opts.spokenLanguage } : undefined }))
-    form.append('file', file, fileName)
-    return this.request<Transcription>('POST', '/v1/transcriptions', form, { 'idempotency-key': opts.idempotencyKey })
+  transcribeFile(file: Blob, fileName: string, opts: JobOptions) {
+    return call<Transcription>(() => this.sdk.transcriptions.create({ ...createOptions(opts), file, fileName }, { idempotencyKey: opts.idempotencyKey }))
   }
 
   job(transcriptionId: string) {
-    return this.request<Job>('GET', `/v1/transcriptions/${encodeURIComponent(transcriptionId)}/job`)
+    return call<Job>(() => this.sdk.transcriptions.job(transcriptionId))
   }
 
   /** Stop a job before it is done. Its job fails with `stopped`; what was transcribed so far stays in VocalStack. */
   stop(transcriptionId: string, reason?: string) {
-    return this.request<unknown>('POST', `/v1/transcriptions/${encodeURIComponent(transcriptionId)}/stop`, { reason: reason ?? null })
+    return call<unknown>(() => this.sdk.transcriptions.stop(transcriptionId, reason))
   }
 
   transcript(transcriptionId: string) {
-    return this.request<Transcript>('GET', `/v1/transcriptions/${encodeURIComponent(transcriptionId)}/transcript`)
+    return call<Transcript>(() => this.sdk.transcriptions.transcript(transcriptionId))
   }
 }
 

@@ -77,8 +77,11 @@ function view(perspective) {
   return [...byId.values()]
 }
 
+/** Studio 6's lists search with `text::query(…)`, which groq-js does not know: a plain `match` on the same words does here. */
+const known = (query) => query.replace(/\btext::query\(/g, '(')
+
 async function runQuery(query, params, perspective, identity) {
-  const tree = parse(query, { params })
+  const tree = parse(known(query), { params })
   const value = await evaluate(tree, { dataset: view(perspective), identity, params })
   return value.get()
 }
@@ -87,7 +90,7 @@ async function runQuery(query, params, perspective, identity) {
 async function matches(listener, doc) {
   if (!doc) return false
   try {
-    const tree = parse(listener.query, { params: listener.params })
+    const tree = parse(known(listener.query), { params: listener.params })
     const result = await (await evaluate(tree, { dataset: [doc], params: listener.params })).get()
     return Array.isArray(result) ? result.length > 0 : Boolean(result)
   } catch (err) {

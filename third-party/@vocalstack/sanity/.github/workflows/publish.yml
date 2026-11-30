@@ -57,6 +57,9 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm test
+          # The plugin in a real Sanity Studio, on a fake VocalStack (e2e/README.md).
+          pnpm exec playwright-core install --with-deps chromium
+          e2e/run.sh
       - name: npm publish
         if: steps.v.outputs.publish == 'true'
         run: |

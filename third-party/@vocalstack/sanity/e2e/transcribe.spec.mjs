@@ -1,7 +1,7 @@
 /**
  * The Studio, in a real browser, transcribing an audio file through the plugin's
- * handler on a real VocalStack. Run by e2e/run.sh, which starts the fake Content Lake,
- * the handler and `sanity dev` first.
+ * handler on VocalStack (the real one, or e2e/fake-vocalstack.mjs). Run by e2e/run.sh,
+ * which starts the fake Content Lake, the handler and `sanity dev` first.
  *
  * Env: STUDIO_URL, LAKE_INSPECT_URL, LAKE_PLAIN_URL, EDITOR_TOKEN, AUDIO, SHOTS, CHROME_PATH (optional).
  */
@@ -111,7 +111,7 @@ try {
     await stopButton.waitFor({ timeout: 30_000 })
     const t = await until('status "processing" on the draft', async () => {
       const v = (await stored(DRAFT))?.transcript
-      return v?.status === 'processing' && v.transcriptionId && !v.transcriptionId ? v : undefined
+      return v?.status === 'processing' && v.transcriptionId ? v : undefined
     })
     return `transcriptionId ${t.transcriptionId}`
   })

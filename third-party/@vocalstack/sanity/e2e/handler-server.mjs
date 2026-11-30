@@ -1,6 +1,7 @@
 /**
  * The plugin's real server handler (`@vocalstack/sanity/server`, from the committed
- * dist/), on a plain Node server, pointed at the fake Content Lake and a VocalStack API.
+ * dist/), on a plain Node server, pointed at the fake Content Lake and a VocalStack API
+ * (the real one, or e2e/fake-vocalstack.mjs).
  *
  *   VOCALSTACK_API_KEY=vs_key_… VOCALSTACK_API_URL=http://127.0.0.1:8090 node e2e/handler-server.mjs
  */
