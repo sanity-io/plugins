@@ -1,5 +1,5 @@
 import {type ValidationMarker} from '@sanity/types'
-import {type PropsWithChildren, useMemo} from 'react'
+import {type PropsWithChildren, Suspense, useMemo} from 'react'
 import {type InputProps} from 'sanity'
 
 import {ScheduleBanner} from './ScheduleBanner'
@@ -21,7 +21,12 @@ export function ScheduledDocumentInput(props: PropsWithChildren<InputProps>) {
 
   return (
     <>
-      {doc?._id ? <ScheduleBanner id={doc._id} markers={markers} /> : null}
+      {doc?._id ? (
+        // The banner waits for the feature check, which must not hold up the form
+        <Suspense fallback={null}>
+          <ScheduleBanner id={doc._id} markers={markers} />
+        </Suspense>
+      ) : null}
       {children}
     </>
   )
