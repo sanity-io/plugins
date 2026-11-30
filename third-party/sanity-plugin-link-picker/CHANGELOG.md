@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Label and URL stack into rows when the link field is narrower than 32rem, with Studio's usual
+  spacing between them.
+
 ## [2.5.0] - 2026-11-24
 
 ### Added
