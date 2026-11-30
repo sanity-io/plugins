@@ -1,5 +1,11 @@
 # sanity-plugin-iframe-pane
 
+## 5.0.45
+
+### Patch Changes
+
+- [#2323](https://github.com/sanity-io/plugins/pull/2323) [`b81b9cc`](https://github.com/sanity-io/plugins/commit/b81b9cc0aa82c050d114171e553a06b3131061a9) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Keep a loaded preview visible while the document is edited or the preview is reloaded, instead of fading it out and back in
+
 ## 5.0.44
 
 ### Patch Changes
