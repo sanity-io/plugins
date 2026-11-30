@@ -166,7 +166,7 @@ export function LinkInput(props: LinkInputProps) {
             {FIELDS_CSS}
           </style>
           <div className={FIELDS_CONTAINER_CLASS}>
-            <Grid className={FIELDS_GRID_CLASS} gapX={1} gapY={3}>
+            <Grid className={FIELDS_GRID_CLASS} gapX={1} gapY={6}>
               <Box>
                 {renderDefault({
                   ...props,
