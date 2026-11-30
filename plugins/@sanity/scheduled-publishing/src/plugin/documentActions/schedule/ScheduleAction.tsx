@@ -121,6 +121,9 @@ export const useScheduleAction: DocumentActionComponent = (props: DocumentAction
 
   const title = hasExistingSchedules ? 'Edit Schedule' : 'Schedule'
 
+  // Without a feature answer there is no action, whatever the user's permissions
+  if (!enabled) return null
+
   if (insufficientPermissions) {
     return {
       disabled: true,
@@ -184,7 +187,6 @@ export const useScheduleAction: DocumentActionComponent = (props: DocumentAction
     type: 'dialog',
   }
 
-  if (!enabled) return null
   return {
     dialog: dialogOpen && dialog,
     disabled: isInitialLoading || !documentExists || liveEdit || isVariantSelected,
