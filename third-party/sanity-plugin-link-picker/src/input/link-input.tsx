@@ -35,6 +35,18 @@ function resolveRoutes(routes: RouteConfig): LinkRouteDefinition[] {
 
 const BUILT_IN_FIELD_NAMES = new Set(['label', 'url', 'reference'])
 
+// Label and URL/reference sit side by side, and stack once the field itself (not the window) is
+// too narrow for both, e.g. in a split pane or inside an array item.
+const FIELDS_CONTAINER_CLASS = 'link-picker-fields'
+const FIELDS_GRID_CLASS = 'link-picker-fields-grid'
+const FIELDS_CSS = `
+.${FIELDS_CONTAINER_CLASS} { container-type: inline-size; }
+.${FIELDS_GRID_CLASS} { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@container (max-width: 32rem) {
+  .${FIELDS_GRID_CLASS} { grid-template-columns: minmax(0, 1fr); }
+}
+`
+
 export function LinkInput(props: LinkInputProps) {
   const {members, onChange, onPathFocus, readOnly, renderDefault, schemaType, value} = props
   const {t} = useTranslation(linkPickerLocaleNamespace)
@@ -149,20 +161,26 @@ export function LinkInput(props: LinkInputProps) {
     >
       {(setAnchorElement) => (
         <Stack gap={6}>
-          <Grid gridTemplateColumns={2} gapX={1} gapY={3}>
-            <Box>
-              {renderDefault({
-                ...props,
-                members: labelField,
-              })}
-            </Box>
-            <Box ref={setAnchorElement}>
-              {renderDefault({
-                ...props,
-                members: hasReference ? referenceField : urlField,
-              })}
-            </Box>
-          </Grid>
+          {/* React hoists this into <head> once, however many link fields are on screen */}
+          <style href="sanity-plugin-link-picker/fields" precedence="default">
+            {FIELDS_CSS}
+          </style>
+          <div className={FIELDS_CONTAINER_CLASS}>
+            <Grid className={FIELDS_GRID_CLASS} gapX={1} gapY={3}>
+              <Box>
+                {renderDefault({
+                  ...props,
+                  members: labelField,
+                })}
+              </Box>
+              <Box ref={setAnchorElement}>
+                {renderDefault({
+                  ...props,
+                  members: hasReference ? referenceField : urlField,
+                })}
+              </Box>
+            </Grid>
+          </div>
           {/* Same spacing Studio uses between fields */}
           {extraMembers.length > 0
             ? renderDefault({
