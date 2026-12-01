@@ -16,7 +16,7 @@ export default defineConfig({
       exclude: [
         "node_modules/",
         "src/__tests__/",
-        "src/__mocks__/",
+        "src/__mocks__/**",
         "**/*.d.ts",
         "**/*.config.*",
         "dist/",
