@@ -33,16 +33,17 @@ export function useAssistWriteDocumentId({
     }
     const target = {documentId, liveEdit, releaseId, variantId}
     let cancelled = false
-    getAssistVariantWriteDocumentId(target).then(
-      (id) => {
+    async function resolve() {
+      try {
+        const id = await getAssistVariantWriteDocumentId(target)
         if (!cancelled) {
           setResolved({target, id})
         }
-      },
-      (error: unknown) => {
+      } catch (error) {
         console.error('Failed to create the variant version id AI Assist writes to', error)
-      },
-    )
+      }
+    }
+    void resolve()
     return () => {
       cancelled = true
     }

@@ -15,7 +15,12 @@ vi.mock(import('../../helpers/ids'), async (importOriginal) => {
 
 type Target = Parameters<typeof useAssistWriteDocumentId>[0]
 
-const BASE: Target = {documentId: 'foo', liveEdit: false, releaseId: undefined, variantId: undefined}
+const BASE: Target = {
+  documentId: 'foo',
+  liveEdit: false,
+  releaseId: undefined,
+  variantId: undefined,
+}
 const FRENCH_DRAFT_ID = 'versions.k6ijCgF7N6CeiD62.foo'
 const GERMAN_DRAFT_ID = 'versions.dnsd42H6gwI2ArDk.foo'
 

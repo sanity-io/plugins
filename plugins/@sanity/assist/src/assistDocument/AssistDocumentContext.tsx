@@ -10,12 +10,17 @@ export type AssistDocumentContextValue = (
 ) & {
   documentIsNew: boolean
   /**
-   * This is the _actual_ id of the current document (ie the document loaded in the pane); it contains draft. versions. prefix ect depending on context
+   * Document id Assist write endpoints patch: `drafts.*`, the published id for
+   * live-edit types, or the `versions.*` id of the selected release or content
+   * variant.
+   *
+   * `undefined` while the variant version id of a newly selected variant is
+   * being created.
    */
-  assistableDocumentId: string
+  assistableDocumentId: string | undefined
   /**
    * True when a real write target exists: a `drafts.*` snapshot, the selected
-   * release version, or the published document for live-edit types.
+   * release or variant version, or the published document for live-edit types.
    *
    * After publish, the drafts perspective can still display published values
    * (a virtual draft) while this is false because `editState.draft` is null.
