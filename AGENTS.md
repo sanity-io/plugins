@@ -602,6 +602,7 @@ The shared rules (plugins, options, categories, rules) live in the `@sanity/plug
 plugins/
 ├── dev/storybook/        # React Storybook for plugin components (localhost:6006)
 ├── dev/test-studio/      # Test Sanity Studio (localhost:3333)
+├── dev/test-studio-legacy/ # Copy of test-studio on the latest stable `sanity` v6, the `legacy` catalog (localhost:3334, `pnpm dev:test-studio-legacy`)
 ├── packages/@repo/       # Internal shared packages
 ├── packages/@sanity/     # Published tooling packages (e.g. @sanity/plugin-kit)
 ├── plugins/              # Published plugins

@@ -10,6 +10,7 @@
     "css:types": "pnpm --filter @repo/css-modules-kit run generate",
     "dev": "pnpm turbo dev --filter=test-studio",
     "dev:storybook": "pnpm --filter plugins-storybook dev",
+    "dev:test-studio-legacy": "pnpm turbo dev --filter=test-studio-legacy",
     "devtools:test-studio": "pnpm devtools:test-studio:build && ENABLE_VITE_DEVTOOLS=true pnpm dev",
     "devtools:test-studio:build": "pnpm build && ENABLE_VITE_DEVTOOLS=true pnpm --filter=test-studio build",
     "e2e:build": "pnpm turbo build --filter=e2e-studio...",

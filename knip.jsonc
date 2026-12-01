@@ -38,6 +38,10 @@
       "entry": ["migrations/**/*.ts"],
       "project": ["src/**/*.{ts,tsx}"],
     },
+    "dev/test-studio-legacy": {
+      "entry": ["migrations/**/*.ts"],
+      "project": ["src/**/*.{ts,tsx}"],
+    },
     "e2e": {
       "entry": [
         "playwright.config.ts",
