@@ -16,7 +16,7 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', (
     timeZone: {alternativeName: 'Coordinated Universal Time', offset: '+00:00'},
   }),
 }))
-vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2', () => ({
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2', () => ({
   TimeZoneButton: () => null,
 }))
 vi.mock(import('sanity/i18n'), async (importOriginal) => ({

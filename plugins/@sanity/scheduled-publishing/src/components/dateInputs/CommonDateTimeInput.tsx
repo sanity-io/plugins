@@ -14,7 +14,7 @@ import {
   useTimeZone,
   type TimeZoneScope,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {FormField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2'
+import {FormField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 
 import {DateTimeInput} from './base/DateTimeInput'
 import {type CommonProps, type ParseResult} from './types'

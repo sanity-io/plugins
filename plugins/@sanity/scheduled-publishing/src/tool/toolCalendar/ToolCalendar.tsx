@@ -3,7 +3,7 @@ import {
   useTimeZone,
   type TimeZoneScope,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {CalendarFilter} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver-2'
+import {CalendarFilter} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 
 import {CalendarDay} from './CalendarDay'
 
