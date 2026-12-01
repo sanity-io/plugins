@@ -1681,26 +1681,7 @@ snapshots:
 			},
 			"devDependencies": {
 				"@sanity/tsconfig": "catalog:",
-				"@sanity/tsdown-config": {
-					"specifier": "catalog:",
-					"with": {
-						"@babel/core": {
-							"version": "7.29.7",
-							"with": {
-								"supports-color": "10.2.2",
-							},
-						},
-						"@rolldown/plugin-babel": "0.3.2",
-						"@tsdown/css": "0.23.5",
-						"tsdown": {
-							"version": "0.23.5",
-							"with": {
-								"@tsdown/css": "0.23.5",
-								"@vitejs/devtools": "0.4.12",
-							},
-						},
-					},
-				},
+				"@sanity/tsdown-config": "catalog:",
 				"@sanity/types": "6.26.0",
 				"@sanity/vanilla-extract-vite-plugin": "catalog:",
 				"@testing-library/react": "catalog:",
@@ -1714,13 +1695,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": {
-					"specifier": "6.26.0",
-					"with": {
-						"@rolldown/plugin-babel": "0.3.2",
-						"supports-color": "10.2.2",
-					},
-				},
+				"sanity": "6.26.0",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -16158,35 +16133,6 @@ snapshots:
 							"below": true,
 						},
 						"supports-color": {
-							"version": "10.2.2",
-							"below": true,
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@vitejs/devtools",
-						"bare-abort-controller",
-						"bare-buffer",
-						"bufferutil",
-						"canvas",
-						"less",
-						"react-native-b4a",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
-				},
-				{
-					"peerDependencies": {
-						"@rolldown/plugin-babel": {
-							"version": "0.3.2",
-							"below": true,
-						},
-						"supports-color": {
 							"version": "8.1.1",
 							"below": true,
 						},
@@ -17564,6 +17510,7 @@ snapshots:
 				},
 				"@rolldown/plugin-babel": {
 					"specifier": "*",
+					"version": "0.2.4",
 					"optional": true,
 				},
 				"@sanity/pandacss-tsdown-plugin": {
@@ -17625,9 +17572,6 @@ snapshots:
 								"supports-color": "5.5.0",
 							},
 						},
-						"@rolldown/plugin-babel": {
-							"version": "0.2.4",
-						},
 						"@tsdown/css": {
 							"version": "0.23.5",
 						},
@@ -17647,9 +17591,6 @@ snapshots:
 							"with": {
 								"supports-color": "10.2.2",
 							},
-						},
-						"@rolldown/plugin-babel": {
-							"version": "0.2.4",
 						},
 						"@tsdown/css": {
 							"version": "0.23.7",
@@ -17658,29 +17599,6 @@ snapshots:
 							"version": "0.23.5",
 							"with": {
 								"@tsdown/css": "0.23.7",
-							},
-						},
-					},
-				},
-				{
-					"peerDependencies": {
-						"@babel/core": {
-							"version": "7.29.7",
-							"with": {
-								"supports-color": "10.2.2",
-							},
-						},
-						"@rolldown/plugin-babel": {
-							"version": "0.3.2",
-						},
-						"@tsdown/css": {
-							"version": "0.23.5",
-						},
-						"tsdown": {
-							"version": "0.23.5",
-							"with": {
-								"@tsdown/css": "0.23.5",
-								"@vitejs/devtools": "0.4.12",
 							},
 						},
 					},
@@ -33256,40 +33174,6 @@ snapshots:
 							"below": true,
 						},
 					},
-				},
-				{
-					"peerDependencies": {
-						"@rolldown/plugin-babel": {
-							"version": "0.3.2",
-							"below": true,
-						},
-						"supports-color": {
-							"version": "10.2.2",
-							"below": true,
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@napi-rs/canvas",
-						"@vitejs/devtools",
-						"bare-abort-controller",
-						"bare-buffer",
-						"bufferutil",
-						"canvas",
-						"less",
-						"prismjs",
-						"react-native",
-						"react-native-b4a",
-						"react-router",
-						"remix",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
 				},
 				{
 					"peerDependencies": {
