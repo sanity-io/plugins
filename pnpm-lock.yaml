@@ -811,6 +811,10 @@ snapshots:
 				},
 				"@sanity/color": "catalog:",
 				"@sanity/icons": "catalog:",
+				"@sanity/id-utils": {
+					"specifier": "^2.0.0",
+					"version": "2.0.0",
+				},
 				"@sanity/mutator": {
 					"specifier": "next",
 					"version": "6.26.0-next.50",
@@ -15501,6 +15505,16 @@ snapshots:
 			"integrity": "sha512-A+DujVHCO3/+0DuzinmfCRQacIWVIherK0AHqFDoDOSgxx+Bur1kLhzX8fn7PdB2uZilxu2zWOr+UaGcj5zGbA==",
 			"engines": {"node": ">=18"},
 			"dependencies": {
+				"@sanity/uuid": "3.0.3",
+				"ts-brand": "0.2.0",
+			},
+		},
+
+		"@sanity/id-utils@2.0.0": {
+			"integrity": "sha512-9CygvVysLR10EQd55/3Q3XQbrE0sSZOUSptVzm/Wb6ZuJWT5qnop9z4XBTx1L5d1XdbW1pmon6g0v1t4b4T2Dg==",
+			"engines": {"node": ">=22"},
+			"dependencies": {
+				"@noble/hashes": "2.4.0",
 				"@sanity/uuid": "3.0.3",
 				"ts-brand": "0.2.0",
 			},
@@ -33448,6 +33462,7 @@ snapshots:
 				},
 				"jsdom": {
 					"specifier": "*",
+					"version": "29.1.1",
 					"optional": true,
 				},
 				"vite": {
@@ -33470,22 +33485,6 @@ snapshots:
 				"tinyglobby": "0.2.17",
 				"why-is-node-running": "3.2.1",
 			},
-			"snapshots": [
-				{
-					"peerDependencies": {
-						"jsdom": {
-							"version": "29.1.1",
-						},
-					},
-				},
-				{
-					"peerDependencies": {
-						"jsdom": {
-							"version": "31.0.1",
-						},
-					},
-				},
-			],
 		},
 
 		"vue-virtual-scroller@3.0.5": {
