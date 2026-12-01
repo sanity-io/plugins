@@ -18,7 +18,7 @@
       "enabled": false
     },
     {
-      "description": "The pnpm `legacy` catalog pins the Studio v5 that `dev/test-studio-legacy` runs, the latest stable v5 while `dev/test-studio` runs the prerelease, so it moves by hand",
+      "description": "The pnpm `legacy` catalog pins the oldest Studio the plugins support for `dev/test-studio-legacy`, so it moves by hand when the plugins' `sanity` peer floor moves",
       "matchDepTypes": ["pnpm.catalog.legacy"],
       "enabled": false
     },

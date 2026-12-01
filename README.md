@@ -11,7 +11,7 @@ This monorepo is the home for Sanity Studio plugins maintained by Sanity staff a
 │   └── @repo/          # Internal monorepo utilities (not published)
 └── dev/
     ├── test-studio         # Local Sanity Studio for testing plugins
-    └── test-studio-legacy  # Copy of test-studio on the latest stable `sanity` v5
+    └── test-studio-legacy  # Copy of test-studio on the oldest `sanity` the plugins support
 ```
 
 ### Plugins ([`./plugins`](./plugins))

@@ -110,16 +110,16 @@ catalogs:
   # the `yup@^1` peer of newer resolvers.
   media:
     '@hookform/resolvers': ^6.0.2
-  # The latest stable Studio v5, run by `dev/test-studio-legacy` while `dev/test-studio` runs the
-  # prerelease. Plugins stay ready for the next major while still supporting the latest stable v5.
+  # The oldest Studio the plugins support, run by `dev/test-studio-legacy`. Pinned to the
+  # highest v5 floor among the plugins' `sanity` peer ranges (`@sanity/block-insert-picker`).
   legacy:
-    '@sanity/mutator': 5.31.2
-    '@sanity/schema': 5.31.2
-    '@sanity/types': 5.31.2
-    '@sanity/util': 5.31.2
-    '@sanity/vision': 5.31.2
-    groq: 5.31.2
-    sanity: 5.31.2
+    '@sanity/mutator': 5.6.0
+    '@sanity/schema': 5.6.0
+    '@sanity/types': 5.6.0
+    '@sanity/util': 5.6.0
+    '@sanity/vision': 5.6.0
+    groq: 5.6.0
+    sanity: 5.6.0
 
 # Collapse compatible versions of the same dependency on every install, so the
 # lockfile stays deduped without waiting for the `Dedupe lockfile` workflow to
@@ -233,7 +233,7 @@ overrides:
   '@sanity/vision': next
   groq: next
   sanity: next
-  # `dev/test-studio-legacy` runs the latest stable Studio v5: keep it and the packages Studio pins
+  # `dev/test-studio-legacy` runs the oldest supported Studio v5: keep it and the packages Studio pins
   # in lockstep off the `next` overrides above. Scoped to parents so other packages' peer ranges
   # stay as is.
   test-studio-legacy>sanity: 'catalog:legacy'
@@ -246,20 +246,16 @@ overrides:
   '@sanity/schema@5>@sanity/types': 'catalog:legacy'
   '@sanity/util@5>@sanity/types': 'catalog:legacy'
   # The CLI and SDK that Studio v5 depends on, and their dependencies, at the versions only it uses
-  '@sanity/cli@6>@sanity/schema': 'catalog:legacy'
-  '@sanity/cli@6>@sanity/types': 'catalog:legacy'
-  '@sanity/cli-build@0>@sanity/schema': 'catalog:legacy'
-  '@sanity/cli-build@0>@sanity/types': 'catalog:legacy'
-  '@sanity/codegen@6>groq': 'catalog:legacy'
-  '@sanity/import@6>@sanity/mutator': 'catalog:legacy'
-  '@sanity/migrate@6>@sanity/types': 'catalog:legacy'
-  '@sanity/migrate@6>@sanity/util': 'catalog:legacy'
-  # @portabletext/sanity-bridge 3.1.2 and later depend on @sanity/schema and @sanity/types v6
-  sanity@5>@portabletext/sanity-bridge: 3.1.1
-  '@portabletext/sanity-bridge@3.1.1>@sanity/schema': 'catalog:legacy'
-  '@portabletext/sanity-bridge@3.1.1>@sanity/types': 'catalog:legacy'
-  # @sanity/sdk 2.14.0 and later depend on @sanity/types v6
-  sanity@5>@sanity/sdk: 2.13.0
+  '@sanity/codegen@5>groq': 'catalog:legacy'
+  '@sanity/import@4>@sanity/mutator': 'catalog:legacy'
+  '@sanity/migrate@5>@sanity/types': 'catalog:legacy'
+  '@sanity/migrate@5>@sanity/util': 'catalog:legacy'
+  # The versions Studio 5.6.0 itself declares, keeping them off the newer ones the tree resolves
+  sanity@5>@portabletext/sanity-bridge: ^2.0.0
+  # 2.x from `sanity` and 3.x from its `@portabletext/block-tools`; the other projects use 5.x
+  '@portabletext/sanity-bridge@<4>@sanity/schema': 'catalog:legacy'
+  '@portabletext/sanity-bridge@<4>@sanity/types': 'catalog:legacy'
+  sanity@5>@sanity/sdk: 2.1.2
   '@sanity/sdk@2>@sanity/types': 'catalog:legacy'
   # Exact `3.88.1-typegen-experimental.0` in every @sanity/sdk 2.x
   '@sanity/sdk@2>groq': 'catalog:legacy'
