@@ -64,8 +64,11 @@ import {defineConfig} from 'sanity'
 export default defineConfig({
   // ...
   plugins: [scheduledPublishing()],
+  scheduledDrafts: {enabled: false},
 })
 ```
+
+Turn off Scheduled Drafts, as above, to use the plugin's Schedule action. Studio's Scheduled Drafts is on by default, and while it's on it replaces any document action named `schedule` on drafts with its own Schedule action. The Schedules tool then shows a banner pointing to Scheduled Drafts.
 
 **This will automatically:**
 

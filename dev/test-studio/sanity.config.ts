@@ -180,6 +180,8 @@ export default defineConfig([
     name: 'scheduled-publishing',
     title: 'scheduled-publishing: Scheduled Publishing',
     plugins: [structureTool(), scheduledPublishingExample(), themerTool()],
+    // Scheduled Drafts replaces the plugin's Schedule action on drafts while it is on
+    scheduledDrafts: {enabled: false},
   }),
   // Defines `product`/`article`; `product` collides with the sfcc workspace.
   createWorkspace({
