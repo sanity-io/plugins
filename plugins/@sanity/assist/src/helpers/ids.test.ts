@@ -117,6 +117,17 @@ describe('getAssistVariantWriteDocumentId', () => {
     ).resolves.toBe(releaseVariantId)
   })
 
+  test('matches the ids Content Lake assigns to variant documents', async () => {
+    // From the test studio dataset: the drafts and published `assist-test` variants of one document
+    const documentId = 'assist-variants-published-variant'
+    await expect(
+      getAssistVariantWriteDocumentId({documentId, variantId: 'assist-test'}),
+    ).resolves.toBe('versions.hM3zWXZA25NzhcrD.assist-variants-published-variant')
+    await expect(
+      getAssistVariantWriteDocumentId({documentId, variantId: 'assist-test', liveEdit: true}),
+    ).resolves.toBe('versions.FGYUpAyL4tWuEwTZ.assist-variants-published-variant')
+  })
+
   test('rejects variants of system documents', async () => {
     await expect(
       getAssistVariantWriteDocumentId({documentId: '_.variants.french', variantId: 'french'}),
