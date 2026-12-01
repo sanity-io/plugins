@@ -1,7 +1,7 @@
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
+import {Flex, Box} from '@sanity/ui'
 import {useVirtualizer} from '@tanstack/react-virtual'
 import {useEffect, useMemo, useRef} from 'react'
-import {Flex, Box} from 'ui5'
 
 import useScheduleOperation from '../../hooks/useScheduleOperation'
 import {type Schedule, type ScheduleSort} from '../../types'
@@ -51,7 +51,7 @@ const VirtualList = () => {
       </Box>
       {/* Clear completed schedules */}
       {scheduleState === 'succeeded' && (
-        <Flex justifyContent="center" marginTop={6}>
+        <Flex justify="center" marginTop={6}>
           <Button
             icon={CheckmarkCircleIcon}
             mode="ghost"

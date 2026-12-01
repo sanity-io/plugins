@@ -1,4 +1,4 @@
-import {Card, useTheme} from '@sanity/ui'
+import {Card, useTheme, Text, Container, Box, Flex} from '@sanity/ui'
 import {use, useEffect, useMemo, useRef} from 'react'
 import {
   useScheduledDraftsEnabled,
@@ -7,7 +7,6 @@ import {
 import {TimeZoneButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 import {useTranslation} from 'sanity/i18n'
 import {Link, type RouterContextValue, useRouter} from 'sanity/router'
-import {Text, Container, Box, Flex} from 'ui5'
 
 import TimeZoneButtonElementQuery from '../components/dialogs/TimeZoneButtonElementQuery'
 import ErrorCallout from '../components/errorCallout/ErrorCallout'
@@ -43,8 +42,8 @@ function ScheduledDraftsBanner() {
   if (isScheduledDraftsEnabled) {
     return (
       <Card padding={4} tone="caution">
-        <Flex gap={3} alignItems="center" justifyContent="center">
-          <Text size={1} weight="medium" as="div" trim={true} tone="caution">
+        <Flex gap={3} align="center" justify="center">
+          <Text size={1} weight="medium" as="div">
             Scheduled Drafts is enabled for this Studio. All new Scheduled Drafts will be{' '}
             <Link href={releasesUrl}>available here</Link>
           </Text>
@@ -107,7 +106,7 @@ export default function Tool() {
   // The feature check failed. Plans without the feature still get the tool, which shows the upsell
   if (mode === null) {
     return (
-      <Container size={1} paddingTop={4}>
+      <Container width={1} paddingTop={4}>
         <Box paddingTop={4} paddingX={4}>
           <ErrorCallout
             description="Something went wrong loading permissions, please try again."
@@ -120,14 +119,14 @@ export default function Tool() {
 
   return (
     <SchedulesProvider value={schedulesContext}>
-      <Flex flexDirection="column" height="100%" flexBasis="0%" flexGrow={1} overflow="hidden">
-        <Flex flexBasis="0%" flexGrow={1} height="100%">
+      <Flex direction="column" height="fill" flex={1} overflow="hidden">
+        <Flex flex={1} height="fill">
           {/* LHS Column */}
-          <Flex
+          <Box
             className={column}
-            flexDirection="column"
-            display={['none', null, null, 'flex']}
+            display={['none', 'none', 'none', 'flex']}
             style={{
+              flexDirection: 'column',
               position: 'sticky',
               top: 0,
               width: '350px',
@@ -138,15 +137,9 @@ export default function Tool() {
               timeZoneScope={timeZoneScope}
               selectedDate={selectedDate}
             />
-          </Flex>
+          </Box>
           {/* RHS Column */}
-          <Flex
-            className={column}
-            flexDirection="column"
-            flexBasis="0%"
-            flexGrow={1}
-            overflow="hidden"
-          >
+          <Flex className={column} direction="column" flex={1} overflow="hidden">
             <ScheduledDraftsBanner />
             <TimeZoneButtonElementQuery
               style={{
@@ -158,7 +151,7 @@ export default function Tool() {
             >
               {/* Header */}
               <Flex
-                alignItems="center"
+                align="center"
                 paddingLeft={4}
                 paddingRight={3}
                 style={{
@@ -166,17 +159,12 @@ export default function Tool() {
                   minHeight: `${TOOL_HEADER_HEIGHT}px`,
                 }}
               >
-                <Flex
-                  alignItems="center"
-                  flexBasis="0%"
-                  flexGrow={1}
-                  justifyContent="space-between"
-                >
+                <Flex align="center" flex={1} justify="space-between">
                   {/* Filters */}
                   <ScheduleFilters onClearDate={handleClearDate} selectedDate={selectedDate} />
 
                   {/* Time zone select + context menu */}
-                  <Flex alignItems="center" gap={1}>
+                  <Flex align="center" gap={1}>
                     <TimeZoneButton
                       tooltipContent={t('time-zone.time-zone-tooltip-content-releases', {
                         alternativeName: timeZone.alternativeName,
@@ -190,7 +178,7 @@ export default function Tool() {
                 </Flex>
               </Flex>
             </TimeZoneButtonElementQuery>
-            <Flex flexDirection="column" flexBasis="0%" flexGrow={1}>
+            <Flex direction="column" flex={1}>
               {/* Error */}
               {error && (
                 <Box paddingTop={4} paddingX={4}>
@@ -201,10 +189,10 @@ export default function Tool() {
                 </Box>
               )}
 
-              <Box flexBasis="0%" flexGrow={1} overflow="auto">
+              <Box flex={1} overflow="auto">
                 {isInitialLoading ? (
                   <Box padding={4}>
-                    <Text muted as="div" trim={true}>
+                    <Text muted as="div">
                       Loading...
                     </Text>
                   </Box>

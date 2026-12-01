@@ -1,8 +1,7 @@
 import {red} from '@sanity/color'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {type CardTone} from '@sanity/ui'
+import {type CardTone, Text, Container, Flex} from '@sanity/ui'
 import {type CSSProperties} from 'react'
-import {Text, Container, Flex, Icon} from 'ui5'
 
 import {SCHEDULE_FAILED_TEXT} from '../../constants'
 import {Button} from '../../ui-components/button/Button'
@@ -43,13 +42,15 @@ const StateReasonFailedInfo = (props: Props) => {
       }
       menu={
         <Menu padding={1}>
-          <Container padding={2} size={0}>
-            <Text size={1} as="div" trim={true}>
+          <Container padding={2} width={0}>
+            <Text size={1} as="div">
               {SCHEDULE_FAILED_TEXT}
             </Text>
             <Flex gap={3} marginTop={4} padding={1}>
-              <Icon icon={ErrorOutlineIcon} size={1} style={FAILED_FOREGROUND_STYLE} />
-              <Text size={1} style={FAILED_FOREGROUND_STYLE} weight="medium" as="div" trim={true}>
+              <Text size={1} style={FAILED_FOREGROUND_STYLE}>
+                <ErrorOutlineIcon />
+              </Text>
+              <Text size={1} style={FAILED_FOREGROUND_STYLE} weight="medium" as="div">
                 {stateReason}
               </Text>
             </Flex>

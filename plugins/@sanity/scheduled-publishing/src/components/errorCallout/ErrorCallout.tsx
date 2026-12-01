@@ -1,6 +1,5 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card, Inline} from '@sanity/ui'
-import {Text, Flex, Icon} from 'ui5'
+import {Card, Inline, Text, Flex} from '@sanity/ui'
 
 interface Props {
   description?: string
@@ -12,14 +11,16 @@ const ErrorCallout = (props: Props) => {
 
   return (
     <Card overflow="hidden" padding={4} radius={2} shadow={1} tone="critical">
-      <Flex alignItems="center" gap={4}>
-        <Icon icon={ErrorOutlineIcon} size={2} tone="critical" />
+      <Flex align="center" gap={4}>
+        <Text size={2}>
+          <ErrorOutlineIcon />
+        </Text>
         <Inline gap={2}>
-          <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
+          <Text size={1} weight="semibold" as="div">
             {title}
           </Text>
           {description && (
-            <Text size={1} as="div" trim={true} tone="critical">
+            <Text size={1} as="div">
               {description}
             </Text>
           )}

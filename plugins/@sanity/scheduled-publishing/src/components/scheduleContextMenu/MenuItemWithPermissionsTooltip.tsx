@@ -1,11 +1,10 @@
 import {type CurrentUser} from '@sanity/types'
-import {type SelectableTone} from '@sanity/ui'
-import {type ComponentType, type ReactNode} from 'react'
+import {type SelectableTone, Box} from '@sanity/ui'
+import {type ComponentType} from 'react'
 import {
   InsufficientPermissionsMessage,
   type InsufficientPermissionsMessageProps,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {Box} from 'ui5'
 
 import {MenuItem} from '../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
@@ -13,7 +12,7 @@ import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 interface Props {
   currentUser?: CurrentUser
   hasPermission?: boolean
-  icon: ComponentType | ReactNode
+  icon: ComponentType
   onClick: () => void
   permissionsOperationLabel: InsufficientPermissionsMessageProps['context']
   title: string

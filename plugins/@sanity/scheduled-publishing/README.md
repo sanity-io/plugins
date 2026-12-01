@@ -51,19 +51,6 @@ Schedule your content for future publication and organise upcoming releases – 
 npm install @sanity/scheduled-publishing
 ```
 
-The plugin renders `@sanity/ui` v5, which Sanity Studio already ships under the `ui5` alias. Add the same alias to your studio, at the version your `sanity` uses, so both resolve one copy:
-
-```sh
-# Prints the version, for example npm:@sanity/ui@5.0.0-alpha.28
-npm view sanity@<your sanity version> dependencies.ui5
-
-npm install ui5@npm:@sanity/ui@<that version>
-# pnpm add ui5@npm:@sanity/ui@<that version>
-# yarn add ui5@npm:@sanity/ui@<that version>
-```
-
-Update the alias whenever you upgrade `sanity`.
-
 Earlier Studio versions included scheduled publishing in `sanity` itself. If your studio config sets the `scheduledPublishing` workspace option, remove it and pass its `inputDateTimeFormat` to the plugin instead.
 
 ## Usage

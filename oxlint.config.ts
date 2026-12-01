@@ -93,10 +93,6 @@ export default defineConfig({
                 name: 'styled-components',
                 message: 'Style with vanilla-extract (`*.css.ts`) instead.',
               },
-              {
-                name: 'ui5/styles.css',
-                message: 'Studio loads the @sanity/ui v5 stylesheet, so the plugin must not.',
-              },
             ],
           },
         ],

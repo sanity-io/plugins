@@ -1,6 +1,6 @@
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {Button, Select} from '@sanity/ui'
+import {Button, Select, Text, Flex, Box} from '@sanity/ui'
 import {addDays} from 'date-fns/addDays'
 import {addMonths} from 'date-fns/addMonths'
 import {setDate} from 'date-fns/setDate'
@@ -22,7 +22,6 @@ import {
   useTimeZone,
   type TimeZoneScope,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {Text, Flex, Box} from 'ui5'
 
 import {CalendarMonth} from './CalendarMonth'
 import {ARROW_KEYS, DEFAULT_TIME_PRESETS, HOURS_24, MONTH_NAMES} from './constants'
@@ -197,7 +196,7 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
       <Box padding={2}>
         {/* Select month and year */}
         <Flex>
-          <Box flexBasis="0%" flexGrow={1}>
+          <Box flex={1}>
             <CalendarMonthSelect
               moveFocusedDate={moveFocusedDate}
               onChange={handleFocusedMonthChange}
@@ -236,8 +235,8 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
       {/* Select time */}
       {selectTime && (
         <Box padding={2} style={{borderTop: '1px solid var(--card-border-color)'}}>
-          <Flex alignItems="center">
-            <Flex alignItems="center" flexBasis="0%" flexGrow={1}>
+          <Flex align="center">
+            <Flex align="center" flex={1}>
               <Box>
                 <Select
                   aria-label="Select hour"
@@ -253,9 +252,7 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
               </Box>
 
               <Box paddingX={1}>
-                <Text as="div" trim={true}>
-                  :
-                </Text>
+                <Text as="div">:</Text>
               </Box>
 
               <Box>
@@ -279,12 +276,7 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
           </Flex>
 
           {features.timePresets && (
-            <Flex
-              flexDirection="row"
-              justifyContent="center"
-              alignItems="center"
-              style={{marginTop: 5}}
-            >
+            <Flex direction="row" justify="center" align="center" style={{marginTop: 5}}>
               {DEFAULT_TIME_PRESETS.map(([hours, minutes]) => {
                 return (
                   <CalendarTimePresetButton
@@ -340,7 +332,7 @@ function CalendarMonthSelect(props: {
   const handleNextMonthClick = useCallback(() => moveFocusedDate(1), [moveFocusedDate])
 
   return (
-    <Flex flexBasis="0%" flexGrow={1}>
+    <Flex flex={1}>
       <Button
         aria-label="Go to previous month"
         onClick={handlePrevMonthClick}
@@ -349,7 +341,7 @@ function CalendarMonthSelect(props: {
         paddingX={2}
         radius={0}
       />
-      <Box flexBasis="0%" flexGrow={1}>
+      <Box flex={1}>
         <Select radius={0} value={value} onChange={onChange}>
           {MONTH_NAMES.map((m, i) => (
             <option key={i} value={i}>

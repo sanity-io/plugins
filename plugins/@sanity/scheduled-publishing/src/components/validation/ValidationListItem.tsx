@@ -2,10 +2,9 @@ import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type Path, type ValidationMarker} from '@sanity/types'
-import {type ButtonTone} from '@sanity/ui'
+import {type ButtonTone, Text, Box, Flex} from '@sanity/ui'
 import {MenuItem} from '@sanity/ui/menu'
 import {useCallback} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {wrappingText} from './ValidationListItem.css'
 
@@ -43,24 +42,29 @@ export function ValidationListItem(props: ValidationListItemProps) {
     <Flex>
       <Box>
         {marker.level === 'error' && (
-          <Icon icon={ErrorOutlineIcon} size={1} style={{color: 'var(--card-fg-color)'}} />
+          <Text size={1} style={{color: 'var(--card-fg-color)'}}>
+            <ErrorOutlineIcon />
+          </Text>
         )}
         {marker.level === 'warning' && (
-          <Icon icon={WarningOutlineIcon} size={1} style={{color: 'var(--card-fg-color)'}} />
+          <Text size={1} style={{color: 'var(--card-fg-color)'}}>
+            <WarningOutlineIcon />
+          </Text>
         )}
         {marker.level === 'info' && (
-          <Icon icon={InfoOutlineIcon} size={1} style={{color: 'var(--card-fg-color)'}} />
+          <Text size={1} style={{color: 'var(--card-fg-color)'}}>
+            <InfoOutlineIcon />
+          </Text>
         )}
       </Box>
 
-      <Flex gap={2} flexBasis="0%" flexGrow={1} paddingLeft={3} flexDirection="column">
+      <Flex gap={2} flex={1} paddingLeft={3} direction="column">
         {path && (
           <Text
             className={wrappingText}
             size={1}
             weight="semibold"
             as="div"
-            trim={true}
             style={{color: 'var(--card-fg-color)'}}
           >
             {path}
@@ -70,9 +74,8 @@ export function ValidationListItem(props: ValidationListItemProps) {
           <Text
             className={wrappingText}
             size={1}
-            truncate={truncate ? 1 : undefined}
+            textOverflow={truncate ? 'ellipsis' : undefined}
             as="div"
-            trim={true}
             style={{color: 'var(--card-muted-fg-color)'}}
           >
             {message}

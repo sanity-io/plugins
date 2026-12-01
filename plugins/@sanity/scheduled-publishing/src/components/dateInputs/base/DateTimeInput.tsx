@@ -1,5 +1,5 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Button, LayerProvider, useClickOutsideEvent, usePortal} from '@sanity/ui'
+import {Button, LayerProvider, useClickOutsideEvent, usePortal, Box} from '@sanity/ui'
 import {
   type FocusEvent,
   type KeyboardEvent,
@@ -11,7 +11,6 @@ import {
 } from 'react'
 import FocusLock from 'react-focus-lock'
 import {type TimeZoneScope} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {Box} from 'ui5'
 
 import {Popover} from '../../../ui-components/popover/Popover'
 import {LazyTextInput} from '../../lazyTextInput/LazyTextInput'

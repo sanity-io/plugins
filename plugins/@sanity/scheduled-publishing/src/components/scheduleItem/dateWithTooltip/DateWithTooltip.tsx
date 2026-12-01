@@ -1,6 +1,6 @@
+import {Text} from '@sanity/ui'
 import {formatDistance} from 'date-fns/formatDistance'
 import {useTimeZone} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {Text} from 'ui5'
 
 import {DATE_FORMAT} from '../../../constants'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
@@ -31,7 +31,7 @@ const DateWithTooltip = (props: Props) => {
 
   return (
     <Tooltip content={distance} portal>
-      <Text size={1} truncate={1} as="div" trim={true}>
+      <Text size={1} textOverflow="ellipsis" as="div">
         <span>
           {useElementQueries ? (
             <>

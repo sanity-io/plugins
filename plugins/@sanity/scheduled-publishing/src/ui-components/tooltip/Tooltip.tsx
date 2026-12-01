@@ -1,6 +1,6 @@
+import {Text, Flex, Box} from '@sanity/ui'
 import {Tooltip as UITooltip, type TooltipProps as UITooltipProps} from '@sanity/ui/tooltip'
 import {type RefAttributes} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {TOOLTIP_DELAY_PROPS} from './constants'
 
@@ -29,10 +29,10 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
       <UITooltip
         {...TOOLTIP_SHARED_PROPS}
         content={
-          <Flex alignItems="center">
+          <Flex align="center">
             {content && (
-              <Box flexBasis="0%" flexGrow={1} padding={1}>
-                <Text size={1} as="div" trim={true}>
+              <Box flex={1} padding={1}>
+                <Text size={1} as="div">
                   {content}
                 </Text>
               </Box>

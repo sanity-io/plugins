@@ -1,7 +1,6 @@
-import {Badge} from '@sanity/ui'
+import {Badge, Text, Flex, Box} from '@sanity/ui'
 import {MenuItem as UIMenuItem, type MenuItemProps as UIMenuItemProps} from '@sanity/ui/menu'
-import {type ElementType, type ReactNode, useMemo} from 'react'
-import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
+import {type ComponentType, type ElementType, type ReactNode, useMemo} from 'react'
 
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 
@@ -20,8 +19,8 @@ export type MenuItemProps<E extends ElementType = 'button'> = Omit<
    */
   children?: undefined
   disabled?: boolean
-  icon?: UIMenuItemProps['icon']
-  iconRight?: UIMenuItemProps['iconRight']
+  icon?: ComponentType
+  iconRight?: ComponentType
   /**
    * Previews should be 25x25.
    */
@@ -70,44 +69,32 @@ export function MenuItem<E extends ElementType = 'button'>({
 }: MenuItemProps<E>) {
   const menuItemContent = useMemo(() => {
     return (
-      <Flex alignItems="center" gap={2}>
+      <Flex align="center" gap={2}>
         {preview && (
           <Box
             className={previewWrapper}
             style={{opacity: disabled ? 0.25 : undefined}}
             paddingRight={__unstable_space ? 1 : 0}
           >
-            <Flex alignItems="center" height="100%" justifyContent="center">
+            <Flex align="center" height="fill" justify="center">
               {preview}
             </Flex>
           </Box>
         )}
         {IconComponent && (
           <Box paddingRight={1}>
-            <Icon
-              size={FONT_SIZE}
-              icon={IconComponent as IconProps['icon']}
-              style={{
-                marginInline: '-0.375rem',
-                marginBlock: '-0.5rem',
-                color: 'var(--card-icon-color)',
-              }}
-            />
+            <Text size={FONT_SIZE}>
+              <IconComponent />
+            </Text>
           </Box>
         )}
         {text && (
-          <Flex
-            flexBasis="0%"
-            flexGrow={1}
-            gap={__unstable_subtitle ? 1 : 2}
-            flexDirection="column"
-          >
+          <Flex flex={1} gap={__unstable_subtitle ? 1 : 2} direction="column">
             <Text
               size={FONT_SIZE}
-              truncate={1}
+              textOverflow="ellipsis"
               weight="medium"
               as="div"
-              trim={true}
               style={{color: 'var(--card-fg-color)'}}
             >
               {text}
@@ -116,11 +103,10 @@ export function MenuItem<E extends ElementType = 'button'>({
               <Text
                 className={subtitleText}
                 size={SUBTITLE_FONT_SIZE}
-                truncate={1}
+                textOverflow="ellipsis"
                 weight="medium"
                 muted
                 as="div"
-                trim={true}
                 style={{color: 'var(--card-muted-fg-color)'}}
               >
                 {__unstable_subtitle}
@@ -129,7 +115,7 @@ export function MenuItem<E extends ElementType = 'button'>({
           </Flex>
         )}
         {(badgeText || IconRightComponent) && (
-          <Flex alignItems="center" gap={3} marginLeft={3}>
+          <Flex align="center" gap={3} marginLeft={3}>
             {badgeText && (
               <Badge fontSize={0} style={{marginTop: -4, marginBottom: -4}}>
                 {badgeText}
@@ -137,11 +123,9 @@ export function MenuItem<E extends ElementType = 'button'>({
             )}
 
             {IconRightComponent && (
-              <Icon
-                size={FONT_SIZE}
-                icon={IconRightComponent as IconProps['icon']}
-                style={{margin: '-0.375rem', color: 'var(--card-icon-color)'}}
-              />
+              <Text size={FONT_SIZE}>
+                <IconRightComponent />
+              </Text>
             )}
           </Flex>
         )}

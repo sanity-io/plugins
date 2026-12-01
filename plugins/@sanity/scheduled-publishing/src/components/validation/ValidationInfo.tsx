@@ -6,11 +6,10 @@ import {
   type SchemaType,
   type ValidationMarker,
 } from '@sanity/types'
-import {type CardTone} from '@sanity/ui'
+import {type CardTone, Container, Stack} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {type ReactNode, useCallback, useId} from 'react'
 import {useRouter} from 'sanity/router'
-import {Container, VStack} from 'ui5'
 
 import {usePublishedId} from '../../hooks/usePublishedId'
 import {Button} from '../../ui-components/button/Button'
@@ -72,15 +71,15 @@ export function ValidationInfo(props: ValidationProps) {
       }
       menu={
         <Menu padding={1}>
-          <Container size={0}>
-            <VStack gap={1}>
+          <Container width={0}>
+            <Stack gap={1}>
               {menuHeader ?? null}
               <ValidationList
                 documentType={type as ObjectSchemaType}
                 validation={markers}
                 onFocus={onFocus}
               />
-            </VStack>
+            </Stack>
           </Container>
         </Menu>
       }

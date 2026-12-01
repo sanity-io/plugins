@@ -1,5 +1,6 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ClockIcon} from '@sanity/icons/Clock'
+import {Text, Box} from '@sanity/ui'
 import {lazy, Suspense, use, useCallback, useState} from 'react'
 import {
   type DocumentActionComponent,
@@ -14,7 +15,6 @@ import {
   LoadingBlock,
   useDocumentPairPermissions,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {Text, Box} from 'ui5'
 
 import DialogFooter from '../../../components/dialogs/DialogFooter'
 import ErrorCallout from '../../../components/errorCallout/ErrorCallout'
@@ -195,7 +195,7 @@ export const useScheduleAction: DocumentActionComponent = (props: DocumentAction
     onHandle: handleDialogOpen,
     title: tooltip && (
       <Box style={{maxWidth: '315px'}}>
-        <Text size={1} as="div" trim={true}>
+        <Text size={1} as="div">
           {tooltip}
         </Text>
       </Box>

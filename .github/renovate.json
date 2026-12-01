@@ -23,7 +23,7 @@
       "enabled": false
     },
     {
-      "description": "The `ui5` catalog entry (used by the test studio and @sanity/scheduled-publishing) pins the exact @sanity/ui v5 alpha that `sanity` aliases as `ui5`, so that both resolve one instance and stylesheet — it moves by hand, with `sanity`. The plugin's `ui5` peer range is never rewritten",
+      "description": "The test studio's `ui5` alias pins the exact @sanity/ui v5 alpha that `sanity` aliases as `ui5`, so that both resolve one instance and stylesheet — it moves by hand, with `sanity`",
       "matchDepNames": ["ui5"],
       "enabled": false
     }

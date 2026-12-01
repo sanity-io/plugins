@@ -1,10 +1,9 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type ValidationMarker} from '@sanity/types'
-import {Badge, Card, Inline} from '@sanity/ui'
+import {Badge, Card, Inline, Text, Box, Flex, Stack} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {use} from 'react'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
 import {DATE_FORMAT, DOCUMENT_HAS_ERRORS_TEXT} from '../../constants'
 import {ScheduledPublishingModePromiseContext} from '../../contexts/pluginContexts'
@@ -34,9 +33,11 @@ export function ScheduleBanner(props: Props) {
     <Box marginBottom={4}>
       {mode === 'upsell' && (
         <Card tone="caution" padding={3} radius={3} shadow={1} marginBottom={3}>
-          <Flex alignItems="center" gap={3} padding={1}>
-            <Icon icon={WarningOutlineIcon} muted size={1} tone="caution" />
-            <Text muted size={1} weight="medium" as="div" trim={true} tone="caution">
+          <Flex align="center" gap={3} padding={1}>
+            <Text size={1} muted>
+              <WarningOutlineIcon />
+            </Text>
+            <Text muted size={1} weight="medium" as="div">
               Scheduled publishing is not available on your current plan
             </Text>
           </Flex>
@@ -49,28 +50,26 @@ export function ScheduleBanner(props: Props) {
         tone={hasError ? 'critical' : 'primary'}
         style={mode === 'upsell' ? {opacity: 0.7} : undefined}
       >
-        <VStack gap={2}>
-          <Flex alignItems="center" gap={3} marginBottom={1} padding={1}>
-            <Icon
-              icon={CalendarIcon}
-              muted
+        <Stack gap={2}>
+          <Flex align="center" gap={3} marginBottom={1} padding={1}>
+            <Text
               size={1}
-              tone={hasError ? 'critical' : undefined}
+              muted
               style={hasError ? undefined : {color: 'var(--card-muted-fg-color)'}}
-            />
+            >
+              <CalendarIcon />
+            </Text>
             <Text
               muted
               size={1}
               as="div"
-              trim={true}
-              tone={hasError ? 'critical' : undefined}
               style={hasError ? undefined : {color: 'var(--card-muted-fg-color)'}}
             >
               <span style={{fontWeight: 600}}>Upcoming schedule</span> (local time)
             </Text>
           </Flex>
 
-          <VStack gap={2}>
+          <Stack gap={2}>
             {schedules.map((schedule) => {
               if (!schedule.executeAt) {
                 return null
@@ -82,8 +81,6 @@ export function ScheduleBanner(props: Props) {
                     muted
                     size={1}
                     as="div"
-                    trim={true}
-                    tone={hasError ? 'critical' : undefined}
                     style={hasError ? undefined : {color: 'var(--card-muted-fg-color)'}}
                   >
                     {formattedDateTime}
@@ -95,16 +92,16 @@ export function ScheduleBanner(props: Props) {
                 </Inline>
               )
             })}
-          </VStack>
+          </Stack>
 
           {hasError && (
             <Box marginTop={3}>
-              <Text muted size={1} weight="regular" as="div" trim={true} tone="critical">
+              <Text muted size={1} weight="regular" as="div">
                 {DOCUMENT_HAS_ERRORS_TEXT}
               </Text>
             </Box>
           )}
-        </VStack>
+        </Stack>
       </Card>
     </Box>
   )

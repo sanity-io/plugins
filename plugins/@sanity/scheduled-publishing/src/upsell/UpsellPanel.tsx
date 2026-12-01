@@ -1,10 +1,9 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card} from '@sanity/ui'
+import {Card, Flex, Box, type FlexDirection} from '@sanity/ui'
 import {
   UpsellDescriptionSerializer,
   type UpsellDataResult,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {Flex, Box, type FlexParentProps} from 'ui5'
 
 import {Button} from '../ui-components/button/Button'
 
@@ -36,7 +35,7 @@ export function UpsellPanel(props: CommentsUpsellPanelProps) {
     border = true,
     align = 'flex-start',
   } = props
-  const direction: FlexParentProps['flexDirection'] = [
+  const direction: FlexDirection[] = [
     'column',
     'column',
     layout === 'horizontal' ? 'row' : 'column',
@@ -44,7 +43,7 @@ export function UpsellPanel(props: CommentsUpsellPanelProps) {
 
   return (
     <Card radius={3} overflow={'hidden'} border={border}>
-      <Flex flexDirection={direction} gap={2}>
+      <Flex direction={direction} gap={2}>
         {data.image && (
           <img
             className={imageLayout[layout]}
@@ -57,10 +56,10 @@ export function UpsellPanel(props: CommentsUpsellPanelProps) {
           paddingX={3}
           paddingY={layout === 'horizontal' ? HORIZONTAL_PADDING_Y : 3}
         >
-          <Flex gap={4} flexDirection={'column'} alignItems={align}>
+          <Flex gap={4} direction={'column'} align={align}>
             <UpsellDescriptionSerializer blocks={data.descriptionText} />
           </Flex>
-          <Flex gap={2} justifyContent={align === 'center' ? 'center' : 'flex-end'} marginTop={5}>
+          <Flex gap={2} justify={align === 'center' ? 'center' : 'flex-end'} marginTop={5}>
             {data.secondaryButton.text && (
               <Button
                 mode="bleed"

@@ -1,10 +1,10 @@
+import {Text, Grid, Box} from '@sanity/ui'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
 import {
   useTimeZone,
   type TimeZoneScope,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {Text, Grid, Box} from 'ui5'
 
 import {CalendarDay} from './CalendarDay'
 import {WEEK_DAY_NAMES} from './constants'
@@ -28,7 +28,7 @@ export function CalendarMonth(props: CalendarMonthProps) {
       <Grid gap={1} style={{gridTemplateColumns: 'repeat(7, minmax(44px, 46px))'}}>
         {WEEK_DAY_NAMES.map((weekday) => (
           <Box key={weekday} paddingY={2}>
-            <Text size={1} weight="medium" style={{textAlign: 'center'}} as="div" trim={true}>
+            <Text size={1} weight="medium" style={{textAlign: 'center'}} as="div">
               {weekday}
             </Text>
           </Box>

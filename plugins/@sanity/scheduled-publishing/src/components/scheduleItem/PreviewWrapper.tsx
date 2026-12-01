@@ -1,5 +1,5 @@
 import {type SchemaType} from '@sanity/types'
-import {Badge, Card} from '@sanity/ui'
+import {Badge, Card, Text, Box, Flex, Stack} from '@sanity/ui'
 import {type ComponentPropsWithoutRef, type ElementType, type ReactNode, use, useState} from 'react'
 import {type DocumentPairPermissionsListener, useDocumentVersions} from 'sanity'
 import {
@@ -10,7 +10,6 @@ import {
   DocumentVersionsStatus,
   DocumentVersionsStatusIndicator,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {
   DOCUMENT_HAS_ERRORS_TEXT,
@@ -74,7 +73,7 @@ function PreviewWrapper<TLink extends ElementType | undefined = undefined>(props
       tone={validationTone}
       style={mode === 'upsell' && schedule.state === 'scheduled' ? {opacity: 0.7} : undefined}
     >
-      <Flex alignItems="center" gap={1} justifyContent="space-between">
+      <Flex align="center" gap={1} justify="space-between">
         <Tooltip
           delay={{open: 400}}
           placement="bottom-end"
@@ -98,12 +97,7 @@ function PreviewWrapper<TLink extends ElementType | undefined = undefined>(props
             tabIndex={0}
             tone={validationTone}
           >
-            <Flex
-              alignItems="center"
-              gap={3}
-              justifyContent="flex-start"
-              paddingLeft={children ? 0 : [1, 2]}
-            >
+            <Flex align="center" gap={3} justify="flex-start" paddingLeft={children ? 0 : [1, 2]}>
               {children && <Box style={{flexBasis: 'auto', flexGrow: 1}}>{children}</Box>}
 
               {/* Badge */}
@@ -117,28 +111,22 @@ function PreviewWrapper<TLink extends ElementType | undefined = undefined>(props
 
               {/* Schedule date */}
               <Box display={['block', 'none']} style={{flexShrink: 0, width: '90px'}}>
-                <VStack gap={2}>
+                <Stack gap={2}>
                   {scheduleDate ? (
                     <>
-                      <Text size={1} as="div" trim={true} tone={hasError ? 'critical' : undefined}>
+                      <Text size={1} as="div">
                         {formatDateTz({date: scheduleDate, format: 'dd/MM/yyyy'})}
                       </Text>
-                      <Text size={1} as="div" trim={true} tone={hasError ? 'critical' : undefined}>
+                      <Text size={1} as="div">
                         {formatDateTz({date: scheduleDate, format: 'p'})}
                       </Text>
                     </>
                   ) : (
-                    <Text
-                      muted
-                      size={1}
-                      as="div"
-                      trim={true}
-                      tone={hasError ? 'critical' : undefined}
-                    >
+                    <Text muted size={1} as="div">
                       <em>No date specified</em>
                     </Text>
                   )}
-                </VStack>
+                </Stack>
               </Box>
               <Box
                 display={['none', 'block']}
@@ -147,13 +135,7 @@ function PreviewWrapper<TLink extends ElementType | undefined = undefined>(props
                 {scheduleDate ? (
                   <DateWithTooltip date={scheduleDate} useElementQueries={useElementQueries} />
                 ) : (
-                  <Text
-                    muted
-                    size={1}
-                    as="div"
-                    trim={true}
-                    tone={hasError ? 'critical' : undefined}
-                  >
+                  <Text muted size={1} as="div">
                     <em>No date specified</em>
                   </Text>
                 )}
@@ -166,7 +148,7 @@ function PreviewWrapper<TLink extends ElementType | undefined = undefined>(props
                 </Box>
               )}
 
-              <Flex alignItems="center" style={{flexShrink: 0, marginLeft: 'auto'}}>
+              <Flex align="center" style={{flexShrink: 0, marginLeft: 'auto'}}>
                 {/* Avatar */}
                 <Box display={['none', 'none', 'block']} marginX={3} style={{flexShrink: 0}}>
                   <User id={schedule?.author} />
@@ -185,7 +167,7 @@ function PreviewWrapper<TLink extends ElementType | undefined = undefined>(props
           </Card>
         </Tooltip>
 
-        <Flex justifyContent="center" style={{width: '38px'}}>
+        <Flex justify="center" style={{width: '38px'}}>
           {/* Validation status (only displayed on upcoming schedules) */}
           {schedule.state === 'scheduled' && (
             <Box>
@@ -200,7 +182,7 @@ function PreviewWrapper<TLink extends ElementType | undefined = undefined>(props
                 documentId={publishedDocumentId}
                 menuHeader={
                   <Box padding={2}>
-                    <Text size={1} as="div" trim={true} tone={hasError ? 'critical' : undefined}>
+                    <Text size={1} as="div">
                       {hasError ? DOCUMENT_HAS_ERRORS_TEXT : DOCUMENT_HAS_WARNINGS_TEXT}
                     </Text>
                   </Box>

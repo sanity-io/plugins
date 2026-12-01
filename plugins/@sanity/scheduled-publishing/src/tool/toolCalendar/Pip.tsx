@@ -1,5 +1,5 @@
 import {gray, red} from '@sanity/color'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 interface Props {
   mode?: 'default' | 'failed'

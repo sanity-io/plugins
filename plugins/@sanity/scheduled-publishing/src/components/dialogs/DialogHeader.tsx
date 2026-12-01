@@ -1,10 +1,10 @@
+import {Flex, Box} from '@sanity/ui'
 import {
   useTimeZone,
   type TimeZoneScope,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {TimeZoneButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, Box} from 'ui5'
 
 import {scheduledPublishingLocaleNamespace} from '../../i18n'
 import TimeZoneButtonElementQuery from './TimeZoneButtonElementQuery'
@@ -20,7 +20,7 @@ const DialogHeader = (props: Props) => {
   const {t} = useTranslation(scheduledPublishingLocaleNamespace)
   return (
     <TimeZoneButtonElementQuery>
-      <Flex alignItems="center">
+      <Flex align="center">
         {title}
         {/*
         HACK: Sanity UI will attempt to focus the first 'focusable' descendant of any dialog.

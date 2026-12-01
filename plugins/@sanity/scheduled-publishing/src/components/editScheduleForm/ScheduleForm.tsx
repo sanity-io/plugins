@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
+import {Card, Stack} from '@sanity/ui'
 import {useState} from 'react'
 import {useTimeZone} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {VStack} from 'ui5'
 
 import {SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE} from '../../constants'
 import {type ScheduleFormData} from '../../types'
@@ -36,7 +35,7 @@ const ScheduleForm = (props: Props) => {
   }
 
   return (
-    <VStack gap={4}>
+    <Stack gap={4}>
       <Card>
         <DateTimeInput
           level={0}
@@ -54,7 +53,7 @@ const ScheduleForm = (props: Props) => {
           timeZoneScope={timeZoneScope}
         />
       </Card>
-    </VStack>
+    </Stack>
   )
 }
 

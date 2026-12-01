@@ -1,10 +1,9 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Badge, Card, type CardTone, Inline, Label} from '@sanity/ui'
+import {Badge, Card, type CardTone, Inline, Label, Text, Box, Flex, Stack} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {isWeekend} from 'date-fns/isWeekend'
 import {useCallback, useMemo} from 'react'
 import {useTimeZone} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
 import {SCHEDULE_ACTION_DICTIONARY, SCHEDULE_STATE_DICTIONARY} from '../../constants'
 import {type Schedule, type ScheduleState} from '../../types'
@@ -82,17 +81,18 @@ export function CalendarDay(props: CalendarDayProps) {
           style={{position: 'relative'}}
           tone={tone}
         >
-          <Flex justifyContent="center">
+          <Flex justify="center">
             {selected ? (
-              <Icon
-                icon={CloseIcon}
+              <Text
                 size={1}
                 style={{
                   margin: '-0.375rem',
                   display: 'block',
                   color: 'var(--card-fg-color)',
                 }}
-              />
+              >
+                <CloseIcon />
+              </Text>
             ) : (
               <Text
                 size={1}
@@ -101,7 +101,6 @@ export function CalendarDay(props: CalendarDayProps) {
                   color: 'var(--card-fg-color)',
                 }}
                 as="div"
-                trim={true}
               >
                 {date.getDate()}
               </Text>
@@ -117,7 +116,7 @@ export function CalendarDay(props: CalendarDayProps) {
               right: 2,
             }}
           >
-            <Flex alignItems="center" gap={1} justifyContent="center">
+            <Flex align="center" gap={1} justify="center">
               {completed.length > 0 && <Pip selected={selected} />}
               {upcoming.length > 0 && <Pip selected={selected} />}
               {failed.length > 0 && <Pip mode="failed" selected={selected} />}
@@ -155,22 +154,22 @@ function TooltipContent(props: TooltipContentProps) {
   return (
     <Box padding={3}>
       <Box marginBottom={4}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+        <Text size={1} weight="medium" as="div">
           {format(date, 'd MMMM yyyy')}
         </Text>
       </Box>
-      <VStack gap={3}>
+      <Stack gap={3}>
         {(Object.keys(schedulesByState) as Array<keyof typeof schedulesByState>).map((key) => {
           const stateSchedules = schedulesByState[key]
           if (stateSchedules.length === 0) {
             return null
           }
           return (
-            <VStack key={key} gap={2}>
+            <Stack key={key} gap={2}>
               <Label muted size={0}>
                 {SCHEDULE_STATE_DICTIONARY[key].title}
               </Label>
-              <VStack gap={1}>
+              <Stack gap={1}>
                 {stateSchedules
                   .filter((schedule) => schedule.executeAt)
                   .map((schedule) => {
@@ -182,13 +181,13 @@ function TooltipContent(props: TooltipContentProps) {
                     return (
                       <Inline key={schedule.id} gap={2}>
                         <Box style={{width: '60px'}}>
-                          <Text size={1} weight="regular" as="div" trim={true}>
+                          <Text size={1} weight="regular" as="div">
                             {formatDateTz({date: new Date(executeDate), format: 'p'})}
                           </Text>
                         </Box>
                         {/* HACK: Hide non unpublish schedules to maintain layout */}
                         <Flex
-                          alignItems="center"
+                          align="center"
                           style={{flexShrink: 0, opacity: schedule.action === 'unpublish' ? 1 : 0}}
                         >
                           <Badge
@@ -201,11 +200,11 @@ function TooltipContent(props: TooltipContentProps) {
                       </Inline>
                     )
                   })}
-              </VStack>
-            </VStack>
+              </Stack>
+            </Stack>
           )
         })}
-      </VStack>
+      </Stack>
     </Box>
   )
 }
