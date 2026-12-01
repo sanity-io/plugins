@@ -1,5 +1,3 @@
-import range from 'lodash-es/range.js'
-
 export const MONTH_NAMES = [
   'January',
   'February',
@@ -17,7 +15,7 @@ export const MONTH_NAMES = [
 
 export const WEEK_DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
-export const HOURS_24 = range(0, 24)
+export const HOURS_24 = Array.from({length: 24}, (_, hour) => hour)
 
 export const ARROW_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
 

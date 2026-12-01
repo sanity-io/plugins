@@ -1669,7 +1669,6 @@ snapshots:
 					"version": "3.14.28",
 				},
 				"date-fns": "catalog:",
-				"lodash-es": "catalog:",
 				"react-focus-lock": {
 					"specifier": "^2.13.7",
 					"version": "2.13.7",
@@ -1706,7 +1705,6 @@ snapshots:
 				"@sanity/types": "6.26.0",
 				"@sanity/vanilla-extract-vite-plugin": "catalog:",
 				"@testing-library/react": "catalog:",
-				"@types/lodash-es": "catalog:",
 				"@types/node": {
 					"specifier": "^24.19.2",
 					"version": "24.19.2",

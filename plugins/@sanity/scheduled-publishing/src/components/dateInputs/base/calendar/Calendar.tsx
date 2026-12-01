@@ -8,7 +8,6 @@ import {setHours} from 'date-fns/setHours'
 import {setMinutes} from 'date-fns/setMinutes'
 import {setMonth} from 'date-fns/setMonth'
 import {setYear} from 'date-fns/setYear'
-import range from 'lodash-es/range.js'
 import {
   type ComponentProps,
   type FormEvent,
@@ -30,6 +29,13 @@ import {ARROW_KEYS, DEFAULT_TIME_PRESETS, HOURS_24, MONTH_NAMES} from './constan
 import {features} from './features'
 import {formatTime} from './utils'
 import {YearInput} from './YearInput'
+
+// The minutes 0–59 in steps of `step`. No step counts by 1, a step of 0 repeats 0 sixty times,
+// and a negative step lists nothing
+function getMinuteOptions(step = 1): number[] {
+  const length = Math.max(Math.ceil(60 / (step || 1)), 0)
+  return Array.from({length}, (_, index) => index * step)
+}
 
 export type CalendarProps = Omit<ComponentProps<'div'>, 'onSelect'> & {
   selectTime?: boolean
@@ -258,7 +264,7 @@ export function Calendar(props: CalendarProps & RefAttributes<HTMLDivElement>) {
                   value={selectedDate?.getMinutes()}
                   onChange={handleMinutesChange}
                 >
-                  {range(0, 60, timeStep).map((m) => (
+                  {getMinuteOptions(timeStep).map((m) => (
                     <option key={m} value={m}>
                       {`${m}`.padStart(2, '0')}
                     </option>
