@@ -6,13 +6,14 @@
  * Web-standard: `(Request) => Promise<Response>`, for a Next.js route handler,
  * any Node server with a Fetch adapter, or an edge function.
  */
-import type { ConnectionResponse, ErrorResponse, JobOutcome, StartRequest, StartResponse } from '../wire.js'
+import type { ConnectionResponse, DetailsResponse, ErrorResponse, JobOutcome, StartRequest, StartResponse, SyncRequest } from '../wire.js'
 
 import { accountLabel, DEFAULT_API_URL, VocalStackAPI, VocalStackAPIError, workspaceOf } from '../api.js'
 import { NOT_IN_WORKSPACE, SESSION_MAX_AGE_MS, SESSION_PREFIX, SESSION_TYPE, sha256Hex } from '../wire.js'
 import { checkJob, stopJob } from './jobs.js'
+import { createWithMetadata, syncTags, updateMetadata } from './meta.js'
 
-export type { ConnectionResponse, ConnectionWorkspace, JobOutcome, StartRequest, StartResponse } from '../wire.js'
+export type { ConnectionResponse, ConnectionWorkspace, DetailsResponse, JobOutcome, StartRequest, StartResponse, SyncRequest } from '../wire.js'
 
 export type VocalStackHandlerOptions = {
   /** A VocalStack API key (`vs_key_…`, Read + Write). Default: `process.env.VOCALSTACK_API_KEY`. */
@@ -70,6 +71,8 @@ async function fetchFile(url: string): Promise<Blob> {
   if (!res.ok) throw new Error(`Could not read the audio file (${res.status} from ${url}).`)
   return res.blob()
 }
+
+const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.trim() !== '').map((x) => x.trim()) : [])
 
 export type SanityFileAsset = { _id: string; mimeType?: string; originalFilename?: string; url?: string }
 
@@ -140,9 +143,12 @@ export function createVocalStackHandler(options: VocalStackHandlerOptions): Hand
     if (request.method === 'OPTIONS') return new Response(null, { headers, status: 204 })
 
     // The route's tail, wherever the handler is mounted: …/connection, …/transcriptions,
-    // …/transcriptions/:id/job, …/transcriptions/:id/stop.
+    // …/transcriptions/:id, …/transcriptions/:id/job, …/stop and …/metadata.
     const path = new URL(request.url).pathname.replace(/\/+$/, '')
-    const route = path.match(/\/(connection|transcriptions)$/)?.[1] ?? path.match(/\/transcriptions\/([^/]+)\/(job|stop)$/)?.slice(1).join(' ')
+    const route =
+      path.match(/\/(connection|transcriptions)$/)?.[1] ??
+      path.match(/\/transcriptions\/([^/]+)\/(job|stop|metadata)$/)?.slice(1).join(' ') ??
+      path.match(/\/transcriptions\/([^/]+)$/)?.slice(1).concat('details').join(' ')
     if (!route) return fail(404, 'Not a VocalStack route.')
 
     try {
@@ -174,20 +180,51 @@ export function createVocalStackHandler(options: VocalStackHandlerOptions): Hand
         const url = (await options.fileURL?.(asset)) ?? asset.url
         if (!url) return fail(400, 'There is no audio file here.')
 
-        const job = {
-          idempotencyKey: `sanity:${body.documentId.replace(/^drafts\./, '')}:${body.fieldPath ?? ''}:${crypto.randomUUID()}`,
-          name: (typeof body.name === 'string' && body.name.trim()) || asset.originalFilename || 'Sanity audio',
-          spokenLanguage: options.spokenLanguage,
+        const key = `sanity:${body.documentId.replace(/^drafts\./, '')}:${body.fieldPath ?? ''}:${crypto.randomUUID()}`
+        const name = (typeof body.name === 'string' && body.name.trim()) || asset.originalFilename || 'Sanity audio'
+        const metadata = body.metadata && typeof body.metadata === 'object' ? body.metadata : undefined
+        const make = async (m: typeof metadata, attempt: number) => {
+          const job = { idempotencyKey: attempt ? `${key}:${attempt}` : key, metadata: m, name, spokenLanguage: options.spokenLanguage }
+          // VocalStack refuses links to loopback and private addresses: send those files' bytes.
+          return isPublicURL(url) ? api.transcribeURL(url, job) : api.transcribeFile(await fetchFile(url), asset.originalFilename || 'audio', job)
         }
-        // VocalStack refuses links to loopback and private addresses: send those files' bytes.
-        const tx = isPublicURL(url) ? await api.transcribeURL(url, job) : await api.transcribeFile(await fetchFile(url), asset.originalFilename || 'audio', job)
+        const previous = typeof body.previousTranscriptionId === 'string' ? body.previousTranscriptionId : undefined
+        const { tx, warning } = await createWithMetadata(make, api, metadata, previous)
         if (!tx.job) return fail(502, 'VocalStack did not start a job for this file.')
-        return json({ status: 'processing', transcriptionId: tx.id } satisfies StartResponse, 202)
+        const tags = strings(body.tags)
+        let tagWarning: string | undefined
+        if (tags.length) {
+          // The job has started: a tag that cannot be set is said, not a failure.
+          try {
+            await syncTags(api, tx, tags)
+          } catch (err) {
+            tagWarning = `The tags were not set: ${(err as Error).message}`
+          }
+        }
+        const answer: StartResponse = { status: 'processing', transcriptionId: tx.id }
+        if (tags.length && !tagWarning) answer.sentTags = tags
+        if (warning || tagWarning) answer.warning = [warning, tagWarning].filter(Boolean).join(' ')
+        return json(answer, 202)
       }
 
       const [transcriptionId, action] = route.split(' ')
       if (action === 'job' && request.method === 'GET') return json(await checkJob(api, decodeURIComponent(transcriptionId)) satisfies JobOutcome)
       if (action === 'stop' && request.method === 'POST') return json(await stopJob(api, decodeURIComponent(transcriptionId)) satisfies JobOutcome)
+      if (action === 'details' && request.method === 'GET') {
+        const tx = await api.get(decodeURIComponent(transcriptionId))
+        return json({ metadata: tx.metadata ?? {}, tags: tx.tags ?? [] } satisfies DetailsResponse)
+      }
+      if (action === 'metadata' && request.method === 'POST') {
+        const body = (await request.json().catch(() => ({}))) as Partial<SyncRequest>
+        if (!body.metadata || typeof body.metadata !== 'object') return fail(400, 'Send metadata.')
+        const id = decodeURIComponent(transcriptionId)
+        const { tx, warning } = await updateMetadata(api, id, body.metadata)
+        const sentTags = strings(body.tags)
+        const tags = await syncTags(api, tx, sentTags, strings(body.previousTags))
+        const answer: DetailsResponse = { metadata: tx.metadata ?? {}, sentTags, tags }
+        if (warning) answer.warning = warning
+        return json(answer)
+      }
       return fail(405, 'Method not allowed.')
     } catch (err) {
       if (err instanceof VocalStackAPIError) {

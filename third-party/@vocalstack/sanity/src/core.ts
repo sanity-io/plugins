@@ -1,6 +1,9 @@
 import type { SanityClient, SanityDocument } from 'sanity'
 
-import type { AudioAsset, TranscriptStatus, VocalStackTranscript } from './types.js'
+import type { MetadataPatch } from './metadata.js'
+import type { AudioAsset, TranscriptFieldOptions, TranscriptStatus, VocalStackTranscript } from './types.js'
+
+import { mappedValues, metadataFor, referencesIn, syncKey, tagsFor } from './metadata.js'
 
 export const TRANSCRIPT_TYPE = 'vocalstack.transcript'
 export const POLL_MS = 3000
@@ -40,3 +43,18 @@ export const restored = (value: VocalStackTranscript | undefined): VocalStackTra
   error: null,
   status: (value?.transcript ? 'done' : 'idle') satisfies TranscriptStatus,
 })
+
+export type Desired = { key: string; metadata: MetadataPatch; tags: string[] }
+
+/** The metadata and tags a document should have in VocalStack, by the field's mapping; references read as their title or name. */
+export async function desiredFor(client: SanityClient, document: Record<string, unknown>, options: TranscriptFieldOptions | undefined): Promise<Desired> {
+  const ids = referencesIn(mappedValues(document, options?.metadata, options?.tags))
+  const refs = new Map<string, string>()
+  if (ids.length) {
+    const found = await client.fetch<{ _id: string; label?: null | string }[]>('*[_id in $ids]{ _id, "label": coalesce(title, name, label, heading) }', { ids })
+    for (const d of found) if (typeof d.label === 'string' && d.label.trim()) refs.set(d._id.replace(/^drafts\./, ''), d.label.trim())
+  }
+  const metadata = metadataFor(document, options?.metadata, refs)
+  const tags = tagsFor(document, options?.tags, refs)
+  return { key: syncKey(metadata, tags), metadata, tags }
+}

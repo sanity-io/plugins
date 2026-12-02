@@ -1,3 +1,4 @@
+import type { MetadataMapping, MetadataSource } from './metadata.js';
 export type VocalStackPluginOptions = {
     /**
      * Where the server handler (`@vocalstack/sanity/server`) is mounted, e.g.
@@ -10,6 +11,14 @@ export type VocalStackPluginOptions = {
 export type TranscriptFieldOptions = {
     /** The sibling `file` field holding the audio. Default: the first sibling file whose asset is `audio/*`. */
     audioField?: string;
+    /**
+     * Document fields that become the transcription's metadata in VocalStack, e.g.
+     * `{ recordedAt: 'date', location: 'venue.name', custom: { preacher: 'preacher' } }`.
+     * `externalId` is the document's id unless mapped, or `false`.
+     */
+    metadata?: MetadataMapping;
+    /** The field whose values become the transcription's tags: a list of strings or references, or a comma-separated string. */
+    tags?: MetadataSource;
 };
 /** What the plugin reads from a `sanity.fileAsset`. */
 export type AudioAsset = {
@@ -40,6 +49,10 @@ export type VocalStackTranscript = {
     transcript?: null | string;
     transcriptionId?: null | string;
     transcribedAt?: null | string;
+    /** What the plugin last sent as metadata and tags (a fingerprint), to send again only when they change. */
+    metadataSync?: null | string;
+    /** The tag names the plugin put on the transcription: only these come off when the document drops them. */
+    sentTags?: null | string[];
 };
 /** [start, end, text], seconds. */
 export type TranscriptWord = [number, number, string];

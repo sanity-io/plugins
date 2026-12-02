@@ -1,14 +1,15 @@
 import type { ObjectInputProps, Path, SanityDocument } from 'sanity'
 
-import { Box, Button, Card, Flex, Text, TextArea } from '@sanity/ui'
+import { Badge, Box, Button, Card, Flex, Text, TextArea } from '@sanity/ui'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { set, setIfMissing, unset, useFormValue } from 'sanity'
 
 import type { AudioAsset, TranscriptFieldOptions, TranscriptSentence, VocalStackPluginOptions, VocalStackTranscript } from '../types.js'
 
-import type { JobOutcome, StartRequest, StartResponse } from '../wire.js'
+import type { DetailsResponse, JobOutcome, StartRequest, StartResponse, SyncRequest } from '../wire.js'
 
-import { findAudio, jobName, POLL_MS, restored, siblingFileRefs, TRANSCRIPT_TYPE } from '../core.js'
+import { desiredFor, findAudio, jobName, POLL_MS, restored, siblingFileRefs, TRANSCRIPT_TYPE } from '../core.js'
+import { metadataLines } from '../metadata.js'
 import { HandlerError, useConnection, useHandler } from '../handler.js'
 import { transcriptText } from '../text.js'
 import { NOT_IN_WORKSPACE } from '../wire.js'
@@ -21,6 +22,9 @@ const clock = (s: number) => {
   const [h, m, sec] = [Math.floor(t / 3600), Math.floor((t % 3600) / 60), t % 60]
   return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(sec).padStart(2, '0')}`
 }
+
+/** How long the mapped fields must stay unchanged before they are sent to VocalStack again. */
+export const METADATA_SYNC_MS = 1500
 
 const PHASES: Record<string, string> = {
   extracting: 'Extracting audio',
@@ -46,7 +50,8 @@ export function TranscriptInput(props: ObjectInputProps<VocalStackTranscript> & 
   const document = useFormValue([]) as SanityDocument
   // The object holding this field: the document itself, or an object field inside it.
   const parent = useFormValue(path.slice(0, -1)) as Record<string, unknown> | undefined
-  const audioField = (schemaType.options as TranscriptFieldOptions | undefined)?.audioField
+  const fieldOptions = schemaType.options as TranscriptFieldOptions | undefined
+  const audioField = fieldOptions?.audioField
   const refs = siblingFileRefs(parent, audioField)
   const refsKey = refs.join(',')
 
@@ -80,6 +85,11 @@ export function TranscriptInput(props: ObjectInputProps<VocalStackTranscript> & 
   }, [notice])
   const valueRef = useRef(value)
   valueRef.current = value
+  // What VocalStack has as this transcription's metadata and tags, and a note about what was left out.
+  const [details, setDetails] = useState<DetailsResponse>()
+  const [warning, setWarning] = useState<string>()
+  const [sending, setSending] = useState(false)
+  const sendingRef = useRef(false)
 
   /** Write fields of the transcript object (null removes one). */
   const apply = useCallback(
@@ -143,8 +153,27 @@ export function TranscriptInput(props: ObjectInputProps<VocalStackTranscript> & 
     setStarting(true)
     setProgress({})
     try {
-      const body: StartRequest = { assetId: asset._id, documentId: document._id, fieldPath: pathString(path), name: jobName(document, asset) }
-      apply({ ...(await call<StartResponse>('/transcriptions', { body, method: 'POST' })), error: null, recordingId: null })
+      const desired = await desiredFor(client, document, fieldOptions)
+      const body: StartRequest = {
+        assetId: asset._id,
+        documentId: document._id,
+        fieldPath: pathString(path),
+        metadata: desired.metadata,
+        name: jobName(document, asset),
+        previousTranscriptionId: transcriptionId ?? undefined,
+        tags: desired.tags,
+      }
+      const started = await call<StartResponse>('/transcriptions', { body, method: 'POST' })
+      setWarning(started.warning)
+      setDetails(undefined)
+      apply({
+        error: null,
+        metadataSync: desired.key,
+        recordingId: null,
+        sentTags: started.sentTags ?? [],
+        status: started.status,
+        transcriptionId: started.transcriptionId,
+      })
     } catch (err) {
       setError((err as Error).message)
     } finally {
@@ -167,6 +196,65 @@ export function TranscriptInput(props: ObjectInputProps<VocalStackTranscript> & 
       setStopping(false)
     }
   }
+
+  const connected = Boolean(connection?.connected)
+  const followable = Boolean(transcriptionId) && lost !== transcriptionId
+
+  /** Send the document's metadata and tags to VocalStack again. */
+  const send = useCallback(
+    async (desired: Awaited<ReturnType<typeof desiredFor>>) => {
+      if (!transcriptionId || sendingRef.current) return
+      sendingRef.current = true
+      setSending(true)
+      try {
+        const body: SyncRequest = { metadata: desired.metadata, previousTags: valueRef.current?.sentTags ?? [], tags: desired.tags }
+        const answer = await call<DetailsResponse>(`/transcriptions/${encodeURIComponent(transcriptionId)}/metadata`, { body, method: 'POST' })
+        setDetails(answer)
+        setWarning(answer.warning)
+        apply({ metadataSync: desired.key, sentTags: answer.sentTags ?? desired.tags })
+      } catch (err) {
+        if (err instanceof HandlerError && err.code === NOT_IN_WORKSPACE) setLost(transcriptionId)
+        else setWarning(`The metadata was not sent to VocalStack: ${(err as Error).message}`)
+      } finally {
+        sendingRef.current = false
+        setSending(false)
+      }
+    },
+    [apply, call, transcriptionId],
+  )
+
+  // What VocalStack has now, to show under the transcript.
+  useEffect(() => {
+    if (!connected || !followable || !transcriptionId) return
+    let live = true
+    call<DetailsResponse>(`/transcriptions/${encodeURIComponent(transcriptionId)}`).then(
+      (d) => live && setDetails(d),
+      (err) => live && err instanceof HandlerError && err.code === NOT_IN_WORKSPACE && setLost(transcriptionId),
+    )
+    return () => {
+      live = false
+    }
+  }, [call, connected, followable, transcriptionId])
+
+  // The mapped fields changed since they were last sent: send them again once the editor pauses.
+  // A transcript made before metadata (no metadataSync) waits for "Send metadata".
+  const synced = value?.metadataSync
+  useEffect(() => {
+    if (!connected || !followable || readOnly || !synced) return
+    let live = true
+    const timer = setTimeout(() => {
+      desiredFor(client, document, fieldOptions).then(
+        (desired) => {
+          if (live && desired.key !== valueRef.current?.metadataSync) void send(desired)
+        },
+        () => undefined,
+      )
+    }, METADATA_SYNC_MS)
+    return () => {
+      live = false
+      clearTimeout(timer)
+    }
+  }, [client, connected, document, fieldOptions, followable, readOnly, send, synced])
 
   // A job saved without a transcription id cannot be followed: offer Transcribe again.
   const isLost = status === 'processing' && (!transcriptionId || lost === transcriptionId)
@@ -247,6 +335,40 @@ export function TranscriptInput(props: ObjectInputProps<VocalStackTranscript> & 
             Transcribed{value?.language ? ` (${value.language})` : ''}
             {value?.sentences?.length ? ` · ${value.sentences.length} sentences with timings` : ''}.
           </Text>
+        )}
+        {warning && (
+          <Card padding={2} radius={2} tone="caution">
+            <Text size={1}>{warning}</Text>
+          </Card>
+        )}
+        {followable && connected && (details || !synced) && (
+          <Flex data-testid="vocalstack-metadata" direction="column" gap={2}>
+            {details?.tags.length ? (
+              <Flex gap={1} wrap="wrap">
+                {details.tags.map((t) => (
+                  <Badge key={t.id}>
+                    {t.name}
+                  </Badge>
+                ))}
+              </Flex>
+            ) : null}
+            {metadataLines(details?.metadata).map((line) => (
+              <Text key={line.key} size={1}>
+                <span style={{ opacity: 0.65 }}>{line.label}:</span> {line.value}
+              </Text>
+            ))}
+            {!synced && !readOnly && (
+              <Flex>
+                <Button
+                  disabled={sending}
+                  fontSize={1}
+                  mode="ghost"
+                  onClick={() => desiredFor(client, document, fieldOptions).then(send, (err: Error) => setWarning(err.message))}
+                  text={sending ? 'Sending…' : 'Send metadata and tags to VocalStack'}
+                />
+              </Flex>
+            )}
+          </Flex>
         )}
         {shownError && (
           <Card padding={2} radius={2} tone="critical">

@@ -9,7 +9,7 @@ export const DEFAULT_API_URL = 'https://api.vocalstack.com';
 /** Sent as the User-Agent of every call to VocalStack (they run in the
  *  handler, on the server): VocalStack lists the transcriptions it makes
  *  as made in Sanity. Keep it to package.json's version. */
-export const PLUGIN_VERSION = '0.4.1';
+export const PLUGIN_VERSION = '0.5.0';
 export const USER_AGENT = `VocalStack-Sanity/${PLUGIN_VERSION}`;
 export const DEFAULT_DASHBOARD_URL = 'https://app.vocalstack.com';
 export class VocalStackAPIError extends Error {
@@ -41,7 +41,11 @@ const call = async (run) => {
         throw toAPIError(err);
     }
 };
-const createOptions = (opts) => ({ name: opts.name, settings: { summary: true, title: true, summaryTranslations: true, ...(opts.spokenLanguage ? { spokenLanguage: opts.spokenLanguage } : {}) } });
+const createOptions = (opts) => ({
+    metadata: opts.metadata,
+    name: opts.name,
+    settings: { summary: true, title: true, summaryTranslations: true, ...(opts.spokenLanguage ? { spokenLanguage: opts.spokenLanguage } : {}) },
+});
 export class VocalStackAPI {
     sdk;
     constructor(apiKey, baseURL = DEFAULT_API_URL) {
@@ -72,6 +76,22 @@ export class VocalStackAPI {
     /** Stop a job before it is done. Its job fails with `stopped`; what was transcribed so far stays in VocalStack. */
     stop(transcriptionId, reason) {
         return call(() => this.sdk.transcriptions.stop(transcriptionId, reason));
+    }
+    get(transcriptionId) {
+        return call(() => this.sdk.transcriptions.get(transcriptionId));
+    }
+    /** Change the transcription's metadata: only the keys given; `null` clears one. */
+    updateMetadata(transcriptionId, metadata) {
+        return call(() => this.sdk.transcriptions.update(transcriptionId, { metadata }));
+    }
+    tags() {
+        return call(() => this.sdk.tags.list());
+    }
+    createTag(name) {
+        return call(() => this.sdk.tags.create({ name }));
+    }
+    tagTranscriptions(tagId, change) {
+        return call(() => this.sdk.tags.tagTranscriptions(tagId, change));
     }
     transcript(transcriptionId) {
         return call(() => this.sdk.transcriptions.transcript(transcriptionId));

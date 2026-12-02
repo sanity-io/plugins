@@ -1,4 +1,4 @@
-export type { ConnectionResponse, ConnectionWorkspace, JobOutcome, StartRequest, StartResponse } from '../wire.js';
+export type { ConnectionResponse, ConnectionWorkspace, DetailsResponse, JobOutcome, StartRequest, StartResponse, SyncRequest } from '../wire.js';
 export type VocalStackHandlerOptions = {
     /** A VocalStack API key (`vs_key_…`, Read + Write). Default: `process.env.VOCALSTACK_API_KEY`. */
     apiKey?: string;

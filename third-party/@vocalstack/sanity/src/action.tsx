@@ -4,10 +4,10 @@ import { Box, Text } from '@sanity/ui'
 import { useState } from 'react'
 import { useDocumentOperation, useSchema } from 'sanity'
 
-import type { VocalStackPluginOptions, VocalStackTranscript } from './types.js'
+import type { TranscriptFieldOptions, VocalStackPluginOptions, VocalStackTranscript } from './types.js'
 import type { StartRequest, StartResponse } from './wire.js'
 
-import { findAudio, jobName, siblingFileRefs, TRANSCRIPT_TYPE } from './core.js'
+import { desiredFor, findAudio, jobName, siblingFileRefs, TRANSCRIPT_TYPE } from './core.js'
 import { useHandler } from './handler.js'
 import { Mark } from './components/Brand.js'
 
@@ -16,7 +16,7 @@ const isTranscript = (type: SchemaType | undefined): boolean => {
   return false
 }
 
-type Found = { path: string[]; siblings: Record<string, unknown> | undefined; value: VocalStackTranscript | undefined; audioField?: string }
+type Found = { path: string[]; siblings: Record<string, unknown> | undefined; value: VocalStackTranscript | undefined; audioField?: string; options?: TranscriptFieldOptions }
 
 /** Transcript fields in a document: top level and inside object fields (not arrays). */
 export function transcriptFields(type: SchemaType | undefined, doc?: Record<string, unknown>, path: string[] = [], depth = 0): Found[] {
@@ -24,8 +24,8 @@ export function transcriptFields(type: SchemaType | undefined, doc?: Record<stri
   return type.fields.flatMap((field) => {
     const value = doc?.[field.name] as Record<string, unknown> | undefined
     if (isTranscript(field.type)) {
-      const audioField = (field.type.options as { audioField?: string } | undefined)?.audioField
-      return [{ audioField, path: [...path, field.name], siblings: doc, value: value as VocalStackTranscript | undefined }]
+      const options = field.type.options as TranscriptFieldOptions | undefined
+      return [{ audioField: options?.audioField, options, path: [...path, field.name], siblings: doc, value: value as VocalStackTranscript | undefined }]
     }
     return field.type.jsonType === 'object' ? transcriptFields(field.type, value, [...path, field.name], depth + 1) : []
   })
@@ -68,21 +68,41 @@ export const transcribeAction = (options: VocalStackPluginOptions): DocumentActi
         if (!doc) return
         setRunning(true)
         let started = 0
+        const warnings: string[] = []
         try {
           for (const t of idle) {
             const asset = await findAudio(client, siblingFileRefs(t.siblings, t.audioField))
             if (!asset) continue
             const at = t.path.join('.')
-            const body: StartRequest = { assetId: asset._id, documentId: doc._id, fieldPath: at, name: jobName(doc, asset) }
+            const desired = await desiredFor(client, doc, t.options)
+            const body: StartRequest = {
+              assetId: asset._id,
+              documentId: doc._id,
+              fieldPath: at,
+              metadata: desired.metadata,
+              name: jobName(doc, asset),
+              previousTranscriptionId: t.value?.transcriptionId ?? undefined,
+              tags: desired.tags,
+            }
             const fields = await call<StartResponse>('/transcriptions', { body, method: 'POST' })
+            if (fields.warning) warnings.push(fields.warning)
             patch.execute([
               { setIfMissing: { [at]: { _type: TRANSCRIPT_TYPE } } },
-              { set: { [`${at}.status`]: fields.status, [`${at}.transcriptionId`]: fields.transcriptionId } },
+              {
+                set: {
+                  [`${at}.metadataSync`]: desired.key,
+                  [`${at}.sentTags`]: fields.sentTags ?? [],
+                  [`${at}.status`]: fields.status,
+                  [`${at}.transcriptionId`]: fields.transcriptionId,
+                },
+              },
               { unset: [`${at}.error`, `${at}.recordingId`] },
             ])
             started++
           }
-          setMessage(started ? 'Transcribing. The transcript appears in the field when it is ready.' : 'Only audio files can be transcribed.')
+          setMessage(
+            started ? ['Transcribing. The transcript appears in the field when it is ready.', ...warnings].join(' ') : 'Only audio files can be transcribed.',
+          )
         } catch (err) {
           setMessage((err as Error).message)
         } finally {

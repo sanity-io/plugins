@@ -10,6 +10,8 @@
  *   GET  /v1/transcriptions/{id}/job         queued → fetching → transcribing → done, one step per poll
  *   GET  /v1/transcriptions/{id}/transcript
  *   POST /v1/transcriptions/{id}/stop
+ *   GET  /v1/transcriptions/{id}             PATCH it with { metadata } (partial; null clears)
+ *   GET  /v1/tags, POST /v1/tags, POST /v1/tags/{id}/transcriptions { add, remove }
  *
  *   node e2e/fake-vocalstack.mjs             # PORT=8714, JOB_POLLS=8
  */
@@ -37,6 +39,10 @@ const log = (...args) => console.log(new Date().toISOString().slice(11, 23), ...
 const transcriptions = new Map()
 /** Idempotency-Key → id */
 const idempotent = new Map()
+/** The account's tags (`Tag`). */
+const tags = []
+const TAG_COLORS = ['coral', 'amber', 'lime', 'green', 'teal', 'blue', 'violet', 'pink']
+const SYSTEM_KEYS = ['recordedAt', 'location', 'event', 'description', 'externalId', 'externalUrl', 'episode', 'license']
 
 class ApiError extends Error {
   constructor(status, code, message) {
@@ -105,7 +111,8 @@ function transcription(t) {
     source: { kind: 'mic' },
     spokenLanguage: t.spokenLanguage ?? null,
     state: j.state === 'done' ? 'finalized' : j.state === 'failed' ? 'ended' : 'processing',
-    tags: [],
+    metadata: t.metadata ?? {},
+    tags: (t.tags ?? []).map((id) => tags.find((g) => g.id === id)).filter(Boolean).map(({ color, id, name }) => ({ color, id, name })),
     updatedAt: new Date().toISOString(),
   }
 }
@@ -126,7 +133,29 @@ function transcript(t) {
 }
 
 /** `CreateTranscription`: the JSON body, or the multipart `options` part. It takes no other properties. */
-const CREATE_PROPERTIES = ['crop', 'durationS', 'endS', 'name', 'settings', 'shareLink', 'startS', 'uploadId', 'url']
+const CREATE_PROPERTIES = ['crop', 'durationS', 'endS', 'metadata', 'name', 'settings', 'shareLink', 'startS', 'uploadId', 'url']
+
+/** `MetadataPatch` on top of `current`: only the keys given; null or empty clears. 409 for an externalId another transcription has. */
+function patchMetadata(current, patch, self) {
+  if (!patch || typeof patch !== 'object' || Array.isArray(patch)) throw new ApiError(400, 'invalid_options', 'metadata must be an object.')
+  const next = { ...current, custom: { ...current.custom } }
+  for (const [k, v] of Object.entries(patch)) {
+    if (k === 'custom') {
+      for (const [ck, cv] of Object.entries(v ?? {})) {
+        if (cv === null || cv === '' || (Array.isArray(cv) && !cv.length)) delete next.custom[ck]
+        else next.custom[ck] = cv
+      }
+    } else if (!SYSTEM_KEYS.includes(k)) throw new ApiError(400, 'invalid_options', `Unknown property ${k}.`)
+    else if (v === null || v === '') delete next[k]
+    else if (k === 'episode' && typeof v !== 'number') throw new ApiError(400, 'invalid_options', 'episode must be a number')
+    else next[k] = v
+  }
+  if (!Object.keys(next.custom).length) delete next.custom
+  if (next.externalId && [...transcriptions.values()].some((o) => o !== self && o.metadata?.externalId === next.externalId)) {
+    throw new ApiError(409, 'conflict', 'another transcription in this workspace has that externalId')
+  }
+  return next
+}
 function createOptions(raw) {
   let options
   try {
@@ -164,8 +193,11 @@ async function create(request, userAgent) {
     throw new ApiError(415, 'unsupported_media_type', 'Send multipart/form-data with a file, or JSON with a url.')
   }
 
+  const metadata = options.metadata ? patchMetadata({}, options.metadata, null) : {}
   const id = randomUUID()
   const t = {
+    metadata,
+    tags: [],
     code: id.slice(0, 8),
     createdAt: new Date().toISOString(),
     id,
@@ -193,6 +225,43 @@ async function answer(request, userAgent) {
   if (pathname === '/v1/transcriptions' && method === 'POST') {
     const { replayed, t } = await create(request, userAgent)
     return [201, transcription(t), replayed ? { 'idempotent-replayed': 'true' } : {}]
+  }
+
+  if (pathname === '/v1/tags' && method === 'GET') return [200, { tags }]
+  if (pathname === '/v1/tags' && method === 'POST') {
+    const body = JSON.parse((await request.text()) || '{}')
+    const name = typeof body.name === 'string' ? body.name.trim() : ''
+    if (!name || name.length > 40) throw new ApiError(400, 'invalid_options', 'name must be 1 to 40 characters')
+    if (tags.some((g) => g.name.toLowerCase() === name.toLowerCase())) throw new ApiError(409, 'conflict', 'a tag with that name exists')
+    const tag = { color: body.color ?? TAG_COLORS[tags.length % TAG_COLORS.length], createdAt: new Date().toISOString(), id: randomUUID(), name }
+    tags.push(tag)
+    return [201, tag]
+  }
+  const [, tagId] = pathname.match(/^\/v1\/tags\/([^/]+)\/transcriptions$/) ?? []
+  if (tagId && method === 'POST') {
+    const tag = tags.find((g) => g.id === decodeURIComponent(tagId))
+    if (!tag) throw new ApiError(404, 'not_found', 'tag not found')
+    const body = JSON.parse((await request.text()) || '{}')
+    const ids = [...(body.add ?? []), ...(body.remove ?? [])]
+    if (ids.some((x) => !transcriptions.has(x))) throw new ApiError(404, 'not_found', 'transcription not found')
+    for (const x of body.add ?? []) if (!transcriptions.get(x).tags.includes(tag.id)) transcriptions.get(x).tags.push(tag.id)
+    for (const x of body.remove ?? []) transcriptions.get(x).tags = transcriptions.get(x).tags.filter((g) => g !== tag.id)
+    return [200, tag]
+  }
+  const [, oneId] = pathname.match(/^\/v1\/transcriptions\/([^/]+)$/) ?? []
+  if (oneId) {
+    const t = transcriptions.get(decodeURIComponent(oneId))
+    if (!t) throw new ApiError(404, 'not_found', 'transcription not found')
+    if (method === 'GET') return [200, transcription(t)]
+    if (method === 'PATCH') {
+      const body = JSON.parse((await request.text()) || '{}')
+      const unknown = Object.keys(body).find((k) => k !== 'metadata' && k !== 'name')
+      if (unknown) throw new ApiError(400, 'invalid_options', `Unknown property ${unknown}.`)
+      if (body.metadata) t.metadata = patchMetadata(t.metadata, body.metadata, t)
+      if (typeof body.name === 'string') t.name = body.name
+      return [200, transcription(t)]
+    }
+    throw new ApiError(405, 'method_not_allowed', 'Method not allowed.')
   }
 
   const [, id, action] = pathname.match(/^\/v1\/transcriptions\/([^/]+)\/(job|transcript|stop)$/) ?? []

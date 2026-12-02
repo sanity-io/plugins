@@ -2,7 +2,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 import { Box, Text } from '@sanity/ui';
 import { useState } from 'react';
 import { useDocumentOperation, useSchema } from 'sanity';
-import { findAudio, jobName, siblingFileRefs, TRANSCRIPT_TYPE } from './core.js';
+import { desiredFor, findAudio, jobName, siblingFileRefs, TRANSCRIPT_TYPE } from './core.js';
 import { useHandler } from './handler.js';
 import { Mark } from './components/Brand.js';
 const isTranscript = (type) => {
@@ -18,8 +18,8 @@ export function transcriptFields(type, doc, path = [], depth = 0) {
     return type.fields.flatMap((field) => {
         const value = doc?.[field.name];
         if (isTranscript(field.type)) {
-            const audioField = field.type.options?.audioField;
-            return [{ audioField, path: [...path, field.name], siblings: doc, value: value }];
+            const options = field.type.options;
+            return [{ audioField: options?.audioField, options, path: [...path, field.name], siblings: doc, value: value }];
         }
         return field.type.jsonType === 'object' ? transcriptFields(field.type, value, [...path, field.name], depth + 1) : [];
     });
@@ -56,22 +56,41 @@ export const transcribeAction = (options) => {
                     return;
                 setRunning(true);
                 let started = 0;
+                const warnings = [];
                 try {
                     for (const t of idle) {
                         const asset = await findAudio(client, siblingFileRefs(t.siblings, t.audioField));
                         if (!asset)
                             continue;
                         const at = t.path.join('.');
-                        const body = { assetId: asset._id, documentId: doc._id, fieldPath: at, name: jobName(doc, asset) };
+                        const desired = await desiredFor(client, doc, t.options);
+                        const body = {
+                            assetId: asset._id,
+                            documentId: doc._id,
+                            fieldPath: at,
+                            metadata: desired.metadata,
+                            name: jobName(doc, asset),
+                            previousTranscriptionId: t.value?.transcriptionId ?? undefined,
+                            tags: desired.tags,
+                        };
                         const fields = await call('/transcriptions', { body, method: 'POST' });
+                        if (fields.warning)
+                            warnings.push(fields.warning);
                         patch.execute([
                             { setIfMissing: { [at]: { _type: TRANSCRIPT_TYPE } } },
-                            { set: { [`${at}.status`]: fields.status, [`${at}.transcriptionId`]: fields.transcriptionId } },
+                            {
+                                set: {
+                                    [`${at}.metadataSync`]: desired.key,
+                                    [`${at}.sentTags`]: fields.sentTags ?? [],
+                                    [`${at}.status`]: fields.status,
+                                    [`${at}.transcriptionId`]: fields.transcriptionId,
+                                },
+                            },
                             { unset: [`${at}.error`, `${at}.recordingId`] },
                         ]);
                         started++;
                     }
-                    setMessage(started ? 'Transcribing. The transcript appears in the field when it is ready.' : 'Only audio files can be transcribed.');
+                    setMessage(started ? ['Transcribing. The transcript appears in the field when it is ready.', ...warnings].join(' ') : 'Only audio files can be transcribed.');
                 }
                 catch (err) {
                     setMessage(err.message);

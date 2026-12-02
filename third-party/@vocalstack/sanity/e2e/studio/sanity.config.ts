@@ -23,8 +23,14 @@ export default defineConfig({
         type: 'document',
         fields: [
           defineField({ name: 'title', type: 'string' }),
+          defineField({ name: 'location', type: 'string' }),
+          defineField({ name: 'keywords', type: 'string', description: 'Comma-separated: the transcription\'s tags.' }),
           defineField({ name: 'audio', type: 'file', options: { accept: 'audio/*' } }),
-          defineField({ name: 'transcript', type: 'vocalstack.transcript' }),
+          defineField({
+            name: 'transcript',
+            type: 'vocalstack.transcript',
+            options: { metadata: { location: 'location', custom: { series: () => 'E2E' } }, tags: 'keywords' },
+          }),
         ],
       }),
     ],

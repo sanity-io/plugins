@@ -1,8 +1,9 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { Box, Button, Card, Flex, Text, TextArea } from '@sanity/ui';
+import { Badge, Box, Button, Card, Flex, Text, TextArea } from '@sanity/ui';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { set, setIfMissing, unset, useFormValue } from 'sanity';
-import { findAudio, jobName, POLL_MS, restored, siblingFileRefs, TRANSCRIPT_TYPE } from '../core.js';
+import { desiredFor, findAudio, jobName, POLL_MS, restored, siblingFileRefs, TRANSCRIPT_TYPE } from '../core.js';
+import { metadataLines } from '../metadata.js';
 import { HandlerError, useConnection, useHandler } from '../handler.js';
 import { transcriptText } from '../text.js';
 import { NOT_IN_WORKSPACE } from '../wire.js';
@@ -14,6 +15,8 @@ const clock = (s) => {
     const [h, m, sec] = [Math.floor(t / 3600), Math.floor((t % 3600) / 60), t % 60];
     return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(sec).padStart(2, '0')}`;
 };
+/** How long the mapped fields must stay unchanged before they are sent to VocalStack again. */
+export const METADATA_SYNC_MS = 1500;
 const PHASES = {
     extracting: 'Extracting audio',
     fetching: 'Fetching the file',
@@ -32,7 +35,8 @@ export function TranscriptInput(props) {
     const document = useFormValue([]);
     // The object holding this field: the document itself, or an object field inside it.
     const parent = useFormValue(path.slice(0, -1));
-    const audioField = schemaType.options?.audioField;
+    const fieldOptions = schemaType.options;
+    const audioField = fieldOptions?.audioField;
     const refs = siblingFileRefs(parent, audioField);
     const refsKey = refs.join(',');
     const [asset, setAsset] = useState();
@@ -62,6 +66,11 @@ export function TranscriptInput(props) {
     }, [notice]);
     const valueRef = useRef(value);
     valueRef.current = value;
+    // What VocalStack has as this transcription's metadata and tags, and a note about what was left out.
+    const [details, setDetails] = useState();
+    const [warning, setWarning] = useState();
+    const [sending, setSending] = useState(false);
+    const sendingRef = useRef(false);
     /** Write fields of the transcript object (null removes one). */
     const apply = useCallback((fields) => {
         if (readOnly)
@@ -128,8 +137,27 @@ export function TranscriptInput(props) {
         setStarting(true);
         setProgress({});
         try {
-            const body = { assetId: asset._id, documentId: document._id, fieldPath: pathString(path), name: jobName(document, asset) };
-            apply({ ...(await call('/transcriptions', { body, method: 'POST' })), error: null, recordingId: null });
+            const desired = await desiredFor(client, document, fieldOptions);
+            const body = {
+                assetId: asset._id,
+                documentId: document._id,
+                fieldPath: pathString(path),
+                metadata: desired.metadata,
+                name: jobName(document, asset),
+                previousTranscriptionId: transcriptionId ?? undefined,
+                tags: desired.tags,
+            };
+            const started = await call('/transcriptions', { body, method: 'POST' });
+            setWarning(started.warning);
+            setDetails(undefined);
+            apply({
+                error: null,
+                metadataSync: desired.key,
+                recordingId: null,
+                sentTags: started.sentTags ?? [],
+                status: started.status,
+                transcriptionId: started.transcriptionId,
+            });
         }
         catch (err) {
             setError(err.message);
@@ -159,6 +187,60 @@ export function TranscriptInput(props) {
             setStopping(false);
         }
     };
+    const connected = Boolean(connection?.connected);
+    const followable = Boolean(transcriptionId) && lost !== transcriptionId;
+    /** Send the document's metadata and tags to VocalStack again. */
+    const send = useCallback(async (desired) => {
+        if (!transcriptionId || sendingRef.current)
+            return;
+        sendingRef.current = true;
+        setSending(true);
+        try {
+            const body = { metadata: desired.metadata, previousTags: valueRef.current?.sentTags ?? [], tags: desired.tags };
+            const answer = await call(`/transcriptions/${encodeURIComponent(transcriptionId)}/metadata`, { body, method: 'POST' });
+            setDetails(answer);
+            setWarning(answer.warning);
+            apply({ metadataSync: desired.key, sentTags: answer.sentTags ?? desired.tags });
+        }
+        catch (err) {
+            if (err instanceof HandlerError && err.code === NOT_IN_WORKSPACE)
+                setLost(transcriptionId);
+            else
+                setWarning(`The metadata was not sent to VocalStack: ${err.message}`);
+        }
+        finally {
+            sendingRef.current = false;
+            setSending(false);
+        }
+    }, [apply, call, transcriptionId]);
+    // What VocalStack has now, to show under the transcript.
+    useEffect(() => {
+        if (!connected || !followable || !transcriptionId)
+            return;
+        let live = true;
+        call(`/transcriptions/${encodeURIComponent(transcriptionId)}`).then((d) => live && setDetails(d), (err) => live && err instanceof HandlerError && err.code === NOT_IN_WORKSPACE && setLost(transcriptionId));
+        return () => {
+            live = false;
+        };
+    }, [call, connected, followable, transcriptionId]);
+    // The mapped fields changed since they were last sent: send them again once the editor pauses.
+    // A transcript made before metadata (no metadataSync) waits for "Send metadata".
+    const synced = value?.metadataSync;
+    useEffect(() => {
+        if (!connected || !followable || readOnly || !synced)
+            return;
+        let live = true;
+        const timer = setTimeout(() => {
+            desiredFor(client, document, fieldOptions).then((desired) => {
+                if (live && desired.key !== valueRef.current?.metadataSync)
+                    void send(desired);
+            }, () => undefined);
+        }, METADATA_SYNC_MS);
+        return () => {
+            live = false;
+            clearTimeout(timer);
+        };
+    }, [client, connected, document, fieldOptions, followable, readOnly, send, synced]);
     // A job saved without a transcription id cannot be followed: offer Transcribe again.
     const isLost = status === 'processing' && (!transcriptionId || lost === transcriptionId);
     const busy = status === 'processing' && !isLost;
@@ -179,7 +261,7 @@ export function TranscriptInput(props) {
     else {
         action = (_jsxs(Flex, { gap: 2, wrap: "wrap", children: [_jsx(Button, { disabled: busy || starting || readOnly || !asset, onClick: transcribe, text: busy || starting ? 'Transcribing…' : status === 'done' || isLost ? 'Transcribe again' : 'Transcribe', tone: "primary" }), busy && _jsx(Button, { disabled: stopping || readOnly, mode: "ghost", onClick: stop, text: stopping ? 'Stopping…' : 'Stop' })] }));
     }
-    return (_jsx(Card, { border: true, padding: 3, radius: 2, children: _jsxs(Flex, { direction: "column", gap: 3, children: [_jsxs(Flex, { align: "center", gap: 3, justify: "space-between", wrap: "wrap", children: [_jsx(Logo, { height: 14 }), workspace && (_jsxs(Flex, { align: "center", "data-testid": "vocalstack-workspace", gap: 2, style: { minWidth: 0 }, children: [_jsx(Text, { ...muted, children: "Workspace" }), _jsx(WorkspaceMark, { size: 18, workspace: workspace }), _jsx(Text, { size: 1, textOverflow: "ellipsis", weight: "medium", children: workspace.name }), _jsx(Button, { "aria-expanded": changing, fontSize: 1, mode: "bleed", onClick: () => setChanging((c) => !c), padding: 2, text: "Change" })] }))] }), workspace && changing && (_jsx(Card, { border: true, padding: 2, radius: 2, children: _jsxs(Text, { ...muted, children: ["Transcriptions made here go to the workspace this Studio\u2019s VocalStack API key was made in. To use another workspace, set ", _jsx("code", { children: "VOCALSTACK_API_KEY" }), ' ', "where the VocalStack handler runs to a key made in that workspace: in the VocalStack Dashboard, switch to the workspace, then Developers \u2192 API keys."] }) })), action, busy && (_jsxs(Flex, { direction: "column", gap: 2, children: [_jsxs(Text, { ...muted, children: [PHASES[progress.phase ?? 'queued'] ?? progress.phase, progress.progress ? ` · ${progress.progress}%` : '…', progress.audio?.totalS ? ` · ${clock(progress.audio.processedS)} of ${clock(progress.audio.totalS)}` : ''] }), _jsx(Card, { radius: 1, style: { height: 4, overflow: 'hidden' }, tone: "transparent", children: _jsx("div", { style: { background: accent, height: '100%', transition: 'width .4s', width: `${progress.progress || 2}%` } }) })] })), notice && (_jsx(Card, { padding: 2, radius: 2, tone: "positive", children: _jsx(Text, { size: 1, children: notice }) })), !busy && status === 'done' && !shownError && (_jsxs(Text, { ...muted, children: ["Transcribed", value?.language ? ` (${value.language})` : '', value?.sentences?.length ? ` · ${value.sentences.length} sentences with timings` : '', "."] })), shownError && (_jsx(Card, { padding: 2, radius: 2, tone: "critical", children: _jsx(Text, { size: 1, children: shownError }) })), (partialText || value?.transcript) && (_jsx(Box, { children: _jsx(TextArea, { onChange: (e) => {
+    return (_jsx(Card, { border: true, padding: 3, radius: 2, children: _jsxs(Flex, { direction: "column", gap: 3, children: [_jsxs(Flex, { align: "center", gap: 3, justify: "space-between", wrap: "wrap", children: [_jsx(Logo, { height: 14 }), workspace && (_jsxs(Flex, { align: "center", "data-testid": "vocalstack-workspace", gap: 2, style: { minWidth: 0 }, children: [_jsx(Text, { ...muted, children: "Workspace" }), _jsx(WorkspaceMark, { size: 18, workspace: workspace }), _jsx(Text, { size: 1, textOverflow: "ellipsis", weight: "medium", children: workspace.name }), _jsx(Button, { "aria-expanded": changing, fontSize: 1, mode: "bleed", onClick: () => setChanging((c) => !c), padding: 2, text: "Change" })] }))] }), workspace && changing && (_jsx(Card, { border: true, padding: 2, radius: 2, children: _jsxs(Text, { ...muted, children: ["Transcriptions made here go to the workspace this Studio\u2019s VocalStack API key was made in. To use another workspace, set ", _jsx("code", { children: "VOCALSTACK_API_KEY" }), ' ', "where the VocalStack handler runs to a key made in that workspace: in the VocalStack Dashboard, switch to the workspace, then Developers \u2192 API keys."] }) })), action, busy && (_jsxs(Flex, { direction: "column", gap: 2, children: [_jsxs(Text, { ...muted, children: [PHASES[progress.phase ?? 'queued'] ?? progress.phase, progress.progress ? ` · ${progress.progress}%` : '…', progress.audio?.totalS ? ` · ${clock(progress.audio.processedS)} of ${clock(progress.audio.totalS)}` : ''] }), _jsx(Card, { radius: 1, style: { height: 4, overflow: 'hidden' }, tone: "transparent", children: _jsx("div", { style: { background: accent, height: '100%', transition: 'width .4s', width: `${progress.progress || 2}%` } }) })] })), notice && (_jsx(Card, { padding: 2, radius: 2, tone: "positive", children: _jsx(Text, { size: 1, children: notice }) })), !busy && status === 'done' && !shownError && (_jsxs(Text, { ...muted, children: ["Transcribed", value?.language ? ` (${value.language})` : '', value?.sentences?.length ? ` · ${value.sentences.length} sentences with timings` : '', "."] })), warning && (_jsx(Card, { padding: 2, radius: 2, tone: "caution", children: _jsx(Text, { size: 1, children: warning }) })), followable && connected && (details || !synced) && (_jsxs(Flex, { "data-testid": "vocalstack-metadata", direction: "column", gap: 2, children: [details?.tags.length ? (_jsx(Flex, { gap: 1, wrap: "wrap", children: details.tags.map((t) => (_jsx(Badge, { children: t.name }, t.id))) })) : null, metadataLines(details?.metadata).map((line) => (_jsxs(Text, { size: 1, children: [_jsxs("span", { style: { opacity: 0.65 }, children: [line.label, ":"] }), " ", line.value] }, line.key))), !synced && !readOnly && (_jsx(Flex, { children: _jsx(Button, { disabled: sending, fontSize: 1, mode: "ghost", onClick: () => desiredFor(client, document, fieldOptions).then(send, (err) => setWarning(err.message)), text: sending ? 'Sending…' : 'Send metadata and tags to VocalStack' }) }))] })), shownError && (_jsx(Card, { padding: 2, radius: 2, tone: "critical", children: _jsx(Text, { size: 1, children: shownError }) })), (partialText || value?.transcript) && (_jsx(Box, { children: _jsx(TextArea, { onChange: (e) => {
                             const text = e.currentTarget.value;
                             onChange([setIfMissing({ _type: TRANSCRIPT_TYPE }), text ? set(text, ['transcript']) : unset(['transcript'])]);
                         }, readOnly: readOnly || Boolean(partialText), rows: 10, value: partialText ?? value?.transcript ?? '' }) }))] }) }));

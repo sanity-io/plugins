@@ -1,6 +1,7 @@
 import { definePlugin } from 'sanity';
 import { transcribeAction, transcriptFields } from './action.js';
 import { transcriptType } from './schema.js';
+export { metadataFor, metadataLines, tagsFor } from './metadata.js';
 export { timedTokens, transcriptText } from './text.js';
 export { TRANSCRIPT_TYPE } from './core.js';
 /**

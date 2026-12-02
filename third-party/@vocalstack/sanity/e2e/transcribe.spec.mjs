@@ -152,6 +152,24 @@ try {
     return `${t.language}, ${t.sentences.length} sentences, ${polls.length} polls in ${seconds.toFixed(0)} s: "${t.transcript}"`
   })
 
+  await step('Metadata and tags', page, async () => {
+    const meta = field.locator('[data-testid="vocalstack-metadata"]')
+    await meta.getByText(DOC).waitFor({ timeout: 15_000 })
+    await page.locator('[data-testid="field-location"] input').fill('Hall A')
+    await page.locator('[data-testid="field-keywords"] input').fill('Faith, Hope')
+    const t = await until('the metadata sent again', async () => {
+      const v = (await stored(DRAFT))?.transcript
+      return v?.metadataSync?.includes('Hall A') && v.sentTags?.length === 2 ? v : undefined
+    })
+    await meta.getByText('Hall A').waitFor({ timeout: 15_000 })
+    await meta.getByText('Faith', { exact: true }).waitFor({ timeout: 15_000 })
+    await meta.getByText('Hope', { exact: true }).waitFor({ timeout: 15_000 })
+    await page.locator('[data-testid="field-keywords"] input').fill('Faith')
+    await until('a dropped tag taken off', async () => ((await stored(DRAFT))?.transcript?.sentTags?.length === 1 ? true : undefined))
+    await meta.getByText('Hope', { exact: true }).waitFor({ state: 'detached', timeout: 15_000 })
+    return `externalId ${DOC}, location Hall A, tags ${JSON.stringify(t.sentTags)} then ["Faith"]`
+  })
+
   await step('Document action', page, async () => {
     const before = (await stored(DRAFT)).transcript
     await page.locator('[data-testid="action-menu-button"]').click()
@@ -167,6 +185,9 @@ try {
       return v.status === 'done' && v.transcribedAt !== before.transcribedAt ? v : undefined
     }, JOB_TIMEOUT_MS, 1000)
     assert.ok(done.transcript.trim().length > 0)
+    // Transcribe again moved the external ID to the new transcription: no clash said.
+    assert.equal(await field.getByText(/already has the external ID/).count(), 0)
+    await field.locator('[data-testid="vocalstack-metadata"]').getByText(DOC).waitFor({ timeout: 15_000 })
     return `job ${started.transcriptionId} → "${done.transcript.slice(0, 80)}…"`
   })
 

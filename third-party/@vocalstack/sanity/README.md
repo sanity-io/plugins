@@ -71,8 +71,9 @@ defineType({
     - `transcript`: text you can edit; paragraphs break on a speaker change or a pause.
     - `sentences`: `[{ start, end, speaker, text }]` in seconds.
     - `status` (`idle`, `processing`, `done` or `failed`), `language`, `error`, `transcriptionId` and `transcribedAt`. Documents saved by 0.2.x also carry a hidden `recordingId`, which is no longer read: a job left running under it is followed by its `transcriptionId`, and one with no `transcriptionId` offers Transcribe again.
+- **Metadata and tags** in VocalStack, from the document's own fields (see [Metadata and tags](#metadata-and-tags)): sent with Transcribe, sent again a moment after a mapped field changes, and shown in the field under the transcript.
 - **A "Transcribe audio" document action** on every document type with a transcript field. It starts a job for each transcript field next to an audio file; the field follows the job from there.
-- **The handler** (`@vocalstack/sanity/server`): `GET …/connection` (`{ connected, account, workspace: { id, name, personal, iconUrl } }`), `POST …/transcriptions`, `GET …/transcriptions/:id/job` and `POST …/transcriptions/:id/stop`.
+- **The handler** (`@vocalstack/sanity/server`): `GET …/connection` (`{ connected, account, workspace: { id, name, personal, iconUrl } }`), `POST …/transcriptions`, `GET …/transcriptions/:id` (its metadata and tags), `GET …/transcriptions/:id/job`, `POST …/transcriptions/:id/stop` and `POST …/transcriptions/:id/metadata`.
 
 Like any edit in the Studio, the transcript lands in the draft; publish to make it public. Transcripts are plain fields, so GROQ reads them like any other:
 
@@ -93,6 +94,8 @@ A transcript field, `options: { … }`:
 | Option | Default | |
 |---|---|---|
 | `audioField` | the first sibling `file` field holding `audio/*` | The name of the sibling file field to transcribe. |
+| `metadata` | `{}` (only `externalId`) | Which document fields become the transcription's metadata in VocalStack. See [Metadata and tags](#metadata-and-tags). |
+| `tags` | none | The field whose values become the transcription's tags. |
 
 The handler, `createVocalStackHandler({ … })`:
 
@@ -118,6 +121,39 @@ Only someone who can write to the dataset can create a session. The id has a dot
 
 The VocalStack key never reaches a browser: it lives in the handler's environment only. Anyone who can edit the dataset can start, follow and stop transcriptions in that key's workspace.
 
+## Metadata and tags
+
+A VocalStack transcription carries metadata (eight fields every workspace has, and the workspace's own) and tags. Map the document's fields to them on the transcript field:
+
+```ts
+defineField({
+  name: 'transcript',
+  type: 'vocalstack.transcript',
+  options: {
+    metadata: {
+      recordedAt: 'date',            // a date or datetime field
+      location: 'venue.name',        // a dotted path
+      event: 'event',                // a reference reads as the document's title or name
+      description: 'summary',        // Portable Text reads as plain text
+      episode: 'number',             // a number
+      externalUrl: (doc) => `https://www.example.com/episodes/${doc.slug?.current}`,
+      license: 'license',
+      // externalId: the document's id by default; a path, a function, or false
+      custom: { preacher: 'preacher', series: 'series' }, // the workspace's own fields, by key
+    },
+    tags: 'topics', // a list of strings or references, or a comma-separated string
+  },
+})
+```
+
+- A value is a field path in the document or a function of the document. References (and lists of them) read as the referenced document's `title`, `name`, `label` or `heading`.
+- `externalId` is the document's id (without `drafts.`) unless mapped; VocalStack keeps it unique in the workspace, so the transcription can be found again (`metadata[externalId]=<id>` on VocalStack's list). **Transcribe again** moves it from the field's previous transcription to the new one. When another transcription already has it (the same document id in two datasets on one key, say), the transcription is made without it and the field says so; map `externalId` to something else, or `false`.
+- `custom` keys are the workspace's own fields (VocalStack → Settings → Metadata). A key the workspace has no field for makes one, typed by its first value: text, number, yes/no or, for a list, multiple choice.
+- **Sent with Transcribe** (the button and the document action), **and sent again** about 1.5 s after a mapped field changes while the document is open in the Studio: every mapped key, an empty field as cleared. Edits made outside the Studio (a script, the API) are sent the next time the document is opened and changed.
+- **Tags** are matched by name in any case, and made in VocalStack when the account has none of that name. A tag the document drops comes off the transcription only if the plugin put it on; tags added in VocalStack stay.
+- The field shows the transcription's metadata and tags, as VocalStack has them, under the transcript. A transcript made before 0.5.0 shows **Send metadata and tags to VocalStack**; after that it is kept in step like the others.
+- The transcript value keeps `metadataSync` (a fingerprint of what was sent) and `sentTags` (the tags the plugin put on), both hidden.
+
 ## Workspace
 
 A VocalStack API key belongs to one workspace: every transcription the plugin makes lands in that workspace and is billed there. The transcript field shows which one, as the VocalStack Dashboard does: **Workspace**, its icon (its own picture, a person for the personal workspace, or its initials on its colour) and its name. The handler reads it from `GET /v1/me` and keeps it for five minutes, so a new name or icon shows up in the Studio without a redeploy.
@@ -128,7 +164,7 @@ After the key moves to another workspace, transcripts already saved on documents
 
 ## Testing
 
-`pnpm test` builds `dist/` and runs the unit tests in `test/` (the workspace mark, the handler's `…/connection` answer). `e2e/run.sh` runs a real Studio on a fake Content Lake against the handler and a real VocalStack, in Chromium; see [e2e/README.md](e2e/README.md).
+`pnpm test` builds `dist/` and runs the unit tests in `test/` (the workspace mark, the handler's `…/connection` answer, the metadata mapping, and metadata and tags on Transcribe and when sent again). `e2e/run.sh` runs a real Studio on a fake Content Lake against the handler and a real VocalStack, in Chromium; see [e2e/README.md](e2e/README.md).
 
 ## One-click connect
 

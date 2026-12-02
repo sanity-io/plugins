@@ -44,6 +44,8 @@ export const transcriptType = (options) => defineType({
         defineField({ name: 'recordingId', title: 'Recording ID', type: 'string', readOnly: true, hidden: true }),
         defineField({ name: 'transcriptionId', title: 'Transcription ID', type: 'string', readOnly: true }),
         defineField({ name: 'transcribedAt', type: 'datetime', readOnly: true }),
+        defineField({ name: 'metadataSync', type: 'string', readOnly: true, hidden: true }),
+        defineField({ name: 'sentTags', type: 'array', of: [{ type: 'string' }], readOnly: true, hidden: true }),
     ],
     components: {
         input: (props) => _jsx(TranscriptInput, { ...props, pluginOptions: options }),

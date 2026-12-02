@@ -1,10 +1,11 @@
 import type { DocumentActionComponent, SchemaType } from 'sanity';
-import type { VocalStackPluginOptions, VocalStackTranscript } from './types.js';
+import type { TranscriptFieldOptions, VocalStackPluginOptions, VocalStackTranscript } from './types.js';
 type Found = {
     path: string[];
     siblings: Record<string, unknown> | undefined;
     value: VocalStackTranscript | undefined;
     audioField?: string;
+    options?: TranscriptFieldOptions;
 };
 /** Transcript fields in a document: top level and inside object fields (not arrays). */
 export declare function transcriptFields(type: SchemaType | undefined, doc?: Record<string, unknown>, path?: string[], depth?: number): Found[];

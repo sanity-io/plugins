@@ -2,6 +2,7 @@
  * What the Studio and the server handler say to each other. No imports: both
  * the Studio bundle and the server use it.
  */
+import type { MetadataPatch, TagRef, TranscriptionMetadata } from './metadata.js'
 import type { TranscriptSentence, VocalStackTranscript } from './types.js'
 
 /** Where a job stands. `save` carries the fields to write on the document once it is over. */
@@ -20,9 +21,38 @@ export type StartRequest = {
   fieldPath: string
   /** The transcription's name in VocalStack. Default: the file's name. */
   name?: string
+  /** The document's mapped metadata (`metadataFor`). */
+  metadata?: MetadataPatch
+  /** Tag names to put on the transcription. */
+  tags?: string[]
+  /** The transcription this field had before (Transcribe again): its external ID moves to the new one. */
+  previousTranscriptionId?: string
 }
 
-export type StartResponse = Required<Pick<VocalStackTranscript, 'status' | 'transcriptionId'>>
+export type StartResponse = Required<Pick<VocalStackTranscript, 'status' | 'transcriptionId'>> & {
+  /** The tag names put on, to keep as `sentTags`. */
+  sentTags?: string[]
+  /** Something left out (an external ID another transcription has, tags that could not be set). */
+  warning?: string
+}
+
+/** `POST {handlerURL}/transcriptions/:id/metadata`: send the document's metadata and tags again. */
+export type SyncRequest = {
+  metadata: MetadataPatch
+  /** The tags the document has now. */
+  tags: string[]
+  /** The tags the plugin put on last time: those gone from the document come off. */
+  previousTags?: string[]
+}
+
+/** The answer to a send, and to `GET {handlerURL}/transcriptions/:id`: what VocalStack has now. */
+export type DetailsResponse = {
+  metadata: TranscriptionMetadata
+  /** After a send: the tag names the plugin put on. */
+  sentTags?: string[]
+  tags: TagRef[]
+  warning?: string
+}
 
 /** `GET {handlerURL}/connection` */
 export type ConnectionResponse = {

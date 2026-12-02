@@ -52,7 +52,7 @@ The asset URLs point at `127.0.0.1`, which VocalStack refuses to fetch, so the h
 
 ### The fake VocalStack
 
-It answers the five calls the handler makes through the VocalStack SDK, in the shapes of [VocalStack's contract](https://api.vocalstack.com/v1/openapi.json): `GET /v1/me`, `POST /v1/transcriptions` (the multipart upload, or JSON with a `url`), and a transcription's `job`, `transcript` and `stop`. A job moves one step each time it is asked about (queued, fetching, transcribing with a percentage and the sentences so far) and is done on its eighth poll (`JOB_POLLS`), about 20 s at the Studio's 3 s. It hears nothing: the transcript is always the fixture's four sentences, in English, with their times. A stopped job fails with `errorCode: stopped`, and stopping a finished one is a 409.
+It answers the calls the handler makes through the VocalStack SDK, in the shapes of [VocalStack's contract](https://api.vocalstack.com/v1/openapi.json): `GET /v1/me`, `POST /v1/transcriptions` (the multipart upload, or JSON with a `url`, either with `metadata`), a transcription's `GET`, `PATCH` (its `metadata`, partial; 409 for an `externalId` another one has), `job`, `transcript` and `stop`, and `GET`/`POST /v1/tags` and `POST /v1/tags/{id}/transcriptions`. A job moves one step each time it is asked about (queued, fetching, transcribing with a percentage and the sentences so far) and is done on its eighth poll (`JOB_POLLS`), about 20 s at the Studio's 3 s. It hears nothing: the transcript is always the fixture's four sentences, in English, with their times. A stopped job fails with `errorCode: stopped`, and stopping a finished one is a 409.
 
 ## The steps
 

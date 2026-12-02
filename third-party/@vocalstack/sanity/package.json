@@ -1,6 +1,6 @@
 {
   "name": "@vocalstack/sanity",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "VocalStack for Sanity Studio: a Transcribe button next to every audio file.",
   "license": "MIT",
   "type": "module",
@@ -56,6 +56,6 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@vocalstack/js-sdk": "2.3.1"
+    "@vocalstack/js-sdk": "2.6.0"
   }
 }
