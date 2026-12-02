@@ -83,7 +83,7 @@
   },
   "peerDependencies": {
     "react": "catalog:peer",
-    "sanity": "^6.26.0 || ^7.0.0-0"
+    "sanity": "catalog:peer"
   },
   "engines": {
     "node": ">=20.19 <22 || >=22.12"

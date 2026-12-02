@@ -324,7 +324,7 @@ When moving a plugin to this monorepo the conventions enforced on the repo typic
 
 - enabling React Compiler
 - Dropping CJS
-- Requiring Sanity Studio v5 as the baseline
+- Requiring Sanity Studio 6.27 as the baseline
 
 ```bash
 pnpm changeset add
