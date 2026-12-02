@@ -1564,8 +1564,8 @@ snapshots:
 			},
 			"devDependencies": {
 				"@sanity/ailf": {
-					"specifier": "^7.41.0",
-					"version": "7.41.0",
+					"specifier": "^7.42.2",
+					"version": "7.42.2",
 				},
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
@@ -15375,8 +15375,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/ailf@7.41.0": {
-			"integrity": "sha512-FjoZKGvunjLm/tJ85q/FrGm6lKuevnNw24UNbDGvBpmNrCw+YTz/o0+46KYrnQOdlr8fzEPy206LaPJ1Auv1aw==",
+		"@sanity/ailf@7.42.2": {
+			"integrity": "sha512-J5dxR6OqBDuU3Rqzl4yY7YlUWMXNyeH5I2mat+7KCo75mX+XsVuVw6kevwUZGLi+pxoX+YS44ylbaNsdGcd7LQ==",
 			"hasBin": true,
 			"peerDependencies": {
 				"@aws-sdk/credential-provider-node": {
