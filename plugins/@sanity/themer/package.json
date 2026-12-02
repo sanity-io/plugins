@@ -100,7 +100,7 @@
   "peerDependencies": {
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "sanity": "^6.17.0 || ^7.0.0-0"
+    "sanity": "catalog:peer"
   },
   "peerDependenciesMeta": {
     "sanity": {

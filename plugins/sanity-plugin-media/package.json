@@ -1,7 +1,7 @@
 {
   "name": "sanity-plugin-media",
   "version": "6.6.7",
-  "description": "This version of `sanity-plugin-media` is for Sanity Studio V3.",
+  "description": "A convenient way to browse, manage and refine your Sanity assets",
   "keywords": [
     "asset",
     "browser",
@@ -87,7 +87,7 @@
   "peerDependencies": {
     "react": "catalog:peer",
     "react-dom": "catalog:peer",
-    "sanity": "catalog:peer-internals",
+    "sanity": "catalog:peer",
     "styled-components": "catalog:peer"
   },
   "engines": {
