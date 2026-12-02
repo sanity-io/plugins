@@ -1,7 +1,6 @@
 import '@sanity/ui/styles.css'
 import {debugSecrets} from '@sanity/debug-preview-url-secret-plugin'
 import {HomeIcon} from '@sanity/icons/Home'
-import {themerTool} from '@sanity/themer/tool'
 import {vercelProtectionBypassTool} from '@sanity/vercel-protection-bypass'
 import {visionTool} from '@sanity/vision'
 import {defineConfig, type WorkspaceOptions} from 'sanity'
@@ -53,8 +52,6 @@ import {shopifyAssetsExample} from '#shopify-assets'
 import {smartlingExample} from '#smartling'
 import {studioSecretsExample} from '#studio-secrets'
 import {tableExample} from '#table'
-// Requires react 19.3
-// import {themerExample} from '#themer'
 import {transifexExample} from '#transifex'
 import {translationsTabExample} from '#translations-tab'
 import {unsplashExample} from '#unsplash'
@@ -137,7 +134,6 @@ export default defineConfig([
       debugSecrets(),
       vercelProtectionBypassTool(),
       visionTool(),
-      themerExample(),
     ],
   }),
   // Re-registers `internationalizedArray` with async languages loaded from
@@ -145,34 +141,34 @@ export default defineConfig([
   createWorkspace({
     name: 'internationalized-array-async-languages',
     title: 'internationalized-array: Async Languages',
-    plugins: [internationalizedArrayAsyncLanguages(), themerTool()],
+    plugins: [internationalizedArrayAsyncLanguages()],
   }),
   // Demos the translations tab at the internationalized-array level, with its own
   // `internationalizedArray` language set (en/de/no_nb/is) — conflicts with Home.
   createWorkspace({
     name: 'i18n-array-translation',
     title: 'sanity-translations-tab: i18n Array',
-    plugins: [i18nArrayTranslationExample(), themerTool()],
+    plugins: [i18nArrayTranslationExample()],
   }),
   // A second `documentInternationalization` registration (for docI18nLocalizedPage)
   // that cannot coexist with Home's `lesson` configuration.
   createWorkspace({
     name: 'doc-i18n-translation',
     title: 'document-internationalization: Translations',
-    plugins: [documentInternationalizationTranslationExample(), themerTool()],
+    plugins: [documentInternationalizationTranslationExample()],
   }),
   // Registers its own `internationalizedArray` (en_US/fr) and `product`/`category`
   // types (`product` collides with the workflow workspace).
   createWorkspace({
     name: 'sfcc',
     title: 'sfcc: Salesforce Commerce Cloud',
-    plugins: [sfccExample(), themerTool()],
+    plugins: [sfccExample()],
   }),
   // Defines `product`/`article`; `product` collides with the sfcc workspace.
   createWorkspace({
     name: 'workflow',
     title: 'workflow: Document Workflow',
-    plugins: [structureTool(), workflowExample(), themerTool()],
+    plugins: [structureTool(), workflowExample()],
   }),
   // Destination workspace for @sanity/cross-dataset-duplicator: uses a
   // different dataset so it can be picked as a duplication target.
@@ -182,6 +178,6 @@ export default defineConfig([
     name: 'cross-dataset-duplicator-target',
     title: 'cross-dataset-duplicator: Target',
     basePath: '/cross-dataset-duplicator-target',
-    plugins: [structureTool(), crossDatasetDuplicatorExample(), themerTool({title: 'Not Themer'})],
+    plugins: [structureTool(), crossDatasetDuplicatorExample()],
   },
 ])

@@ -727,7 +727,6 @@ snapshots:
 				"@sanity/sfcc": "workspace:*",
 				"@sanity/studio-secrets": "workspace:*",
 				"@sanity/table": "workspace:*",
-				"@sanity/themer": "workspace:*",
 				"@sanity/ui": "catalog:",
 				"@sanity/vanilla-extract-vite-plugin": "catalog:",
 				"@sanity/vercel-protection-bypass": "workspace:*",
@@ -762,7 +761,6 @@ snapshots:
 				"sanity-plugin-workspace-home": "workspace:*",
 				"sanity-translations-tab": "workspace:*",
 				"styled-components": "catalog:legacy",
-				"ui5": "npm:@sanity/ui@5.0.0-alpha.28",
 			},
 			"devDependencies": {
 				"@tsconfig/vite-react": {
@@ -17889,8 +17887,14 @@ snapshots:
 			"engines": {"node": ">=20.19 <22 || >=22.12"},
 			"hasBin": true,
 			"peerDependencies": {
-				"react": "^19.2",
-				"react-dom": "^19.2",
+				"react": {
+					"specifier": "^19.2",
+					"version": "19.3.1",
+				},
+				"react-dom": {
+					"specifier": "^19.2",
+					"version": "19.3.1",
+				},
 			},
 			"dependencies": {
 				"@sanity-labs/design-tokens": "0.0.2-alpha.12",
@@ -17901,28 +17905,6 @@ snapshots:
 				"interestfor": "1.0.8",
 				"react-refractor": "4.0.0",
 			},
-			"snapshots": [
-				{
-					"peerDependencies": {
-						"react": {
-							"version": "19.2.2",
-						},
-						"react-dom": {
-							"version": "19.2.2",
-						},
-					},
-				},
-				{
-					"peerDependencies": {
-						"react": {
-							"version": "19.3.1",
-						},
-						"react-dom": {
-							"version": "19.3.1",
-						},
-					},
-				},
-			],
 		},
 
 		"@sanity/util@5.27.0": {
