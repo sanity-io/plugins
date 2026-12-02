@@ -624,6 +624,7 @@ snapshots:
 				"@sanity/presets": "workspace:*",
 				"@sanity/rich-date-input": "workspace:*",
 				"@sanity/sanity-plugin-async-list": "workspace:*",
+				"@sanity/scheduled-publishing": "workspace:*",
 				"@sanity/sfcc": "workspace:*",
 				"@sanity/studio-secrets": "workspace:*",
 				"@sanity/table": "workspace:*",
@@ -1640,6 +1641,61 @@ snapshots:
 				"react-dom": "catalog:",
 				"sanity": "6.26.0",
 				"styled-components": "catalog:",
+				"tsdown": {
+					"specifier": "catalog:",
+					"with": {
+						"@tsdown/css": "0.23.5",
+						"@vitejs/devtools": "0.4.12",
+					},
+				},
+			},
+		},
+
+		"plugins/@sanity/scheduled-publishing": {
+			"name": "@sanity/scheduled-publishing",
+			"dependencies": {
+				"@date-fns/tz": "catalog:",
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
+				"@sanity/color": "catalog:",
+				"@sanity/icons": "catalog:",
+				"@sanity/ui": "catalog:",
+				"@sanity/util": "6.26.0",
+				"@tanstack/react-virtual": {
+					"specifier": "^3.14.28",
+					"version": "3.14.28",
+				},
+				"date-fns": "catalog:",
+				"react-focus-lock": {
+					"specifier": "^2.13.7",
+					"version": "2.13.7",
+				},
+				"react-rx": "catalog:",
+				"rxjs": "catalog:",
+				"swr": {
+					"specifier": "^2.5.1",
+					"version": "2.5.1",
+				},
+			},
+			"devDependencies": {
+				"@sanity/tsconfig": "catalog:",
+				"@sanity/tsdown-config": "catalog:",
+				"@sanity/types": "6.26.0",
+				"@sanity/vanilla-extract-vite-plugin": "catalog:",
+				"@testing-library/react": "catalog:",
+				"@types/node": {
+					"specifier": "^24.19.2",
+					"version": "24.19.2",
+				},
+				"@types/react": "catalog:",
+				"@vanilla-extract/css": "catalog:",
+				"jsdom": "catalog:",
+				"oxc-transform-react": "catalog:",
+				"react": "catalog:",
+				"react-dom": "catalog:",
+				"sanity": "6.26.0",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
