@@ -42,6 +42,7 @@
     "@sanity/client": "catalog:",
     "@sanity/color": "catalog:",
     "@sanity/icons": "catalog:",
+    "@sanity/id-utils": "^2.0.0",
     "@sanity/mutator": "catalog:",
     "@sanity/types": "catalog:",
     "@sanity/ui": "catalog:",
@@ -75,6 +76,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

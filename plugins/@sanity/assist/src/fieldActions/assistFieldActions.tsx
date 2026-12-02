@@ -22,6 +22,7 @@ import {getTypePath, useSelectedField, useTypePath} from '../assistInspector/hel
 import {pluginTitleShort} from '../constants'
 import {isSchemaAssistEnabled} from '../helpers/assistSupported'
 import {getConditionalMembers} from '../helpers/conditionalMembers'
+import {getAssistWriteDocumentId} from '../helpers/ids'
 import {getInstructionTitle, usePathKey} from '../helpers/misc'
 import {useAssistSupported} from '../helpers/useAssistSupported'
 import {translateActions, type TranslateProps} from '../translate/translateActions'
@@ -38,7 +39,7 @@ function node(node: DocumentFieldActionItem | DocumentFieldActionGroup) {
 export const assistFieldActions: DocumentFieldAction = {
   name: 'sanity-assist-actions',
   useAction(props) {
-    const {schemaType} = props
+    const {schemaType, documentId} = props
 
     const {
       assistDocument,
@@ -61,7 +62,8 @@ export const assistFieldActions: DocumentFieldAction = {
     formStateRef.current = formState
 
     const currentUser = useCurrentUser()
-    const isHidden = !assistDocument
+    const writeTargetResolving = !assistableDocumentId
+    const isHidden = !assistDocument || writeTargetResolving
     const pathKey = usePathKey(props.path)
     const typePath = useTypePath(docValue, pathKey)
     const assistDocumentId = assistDocument?._id
@@ -70,6 +72,7 @@ export const assistFieldActions: DocumentFieldAction = {
       documentOnChange,
       isDocAssistable: documentIsAssistable ?? false,
       isSyncing: documentIsSyncing,
+      writeTargetId: assistableDocumentId,
     })
 
     const isSelectable = !!useSelectedField(documentSchemaType, typePath)
@@ -228,7 +231,10 @@ export const assistFieldActions: DocumentFieldAction = {
 
     const customActions = useCustomFieldActions({
       actionType: props.path.length ? 'field' : 'document',
-      documentIdForAction: assistableDocumentId,
+      // Placeholder while the variant id resolves; the actions are hidden until then
+      documentIdForAction:
+        assistableDocumentId ??
+        getAssistWriteDocumentId(documentId, {liveEdit: documentSchemaType.liveEdit}),
       schemaType,
       documentSchemaType,
       path: props.path,
@@ -265,7 +271,9 @@ export const assistFieldActions: DocumentFieldAction = {
             .filter((c) => (c.type === 'group' ? c.children.length : true)),
           expanded: false,
           renderAsButton: true,
-          hidden: !assistSupported && !imageCaptionAction && !translateAction && !imageGenAction,
+          hidden:
+            writeTargetResolving ||
+            (!assistSupported && !imageCaptionAction && !translateAction && !imageGenAction),
         }),
       [
         //documentIsNew,
@@ -276,6 +284,7 @@ export const assistFieldActions: DocumentFieldAction = {
         translateAction,
         imageGenAction,
         customActions,
+        writeTargetResolving,
       ],
     )
 
@@ -283,14 +292,14 @@ export const assistFieldActions: DocumentFieldAction = {
       () =>
         node({
           type: 'action',
-          hidden: !assistSupported,
+          hidden: !assistSupported || writeTargetResolving,
           icon: SparklesIcon,
           onAction: manageInstructions,
           renderAsButton: true,
           title: pluginTitleShort,
           selected: isSelected,
         }),
-      [assistSupported, manageInstructions, isSelected],
+      [assistSupported, manageInstructions, isSelected, writeTargetResolving],
     )
 
     // If there are no instructions, we don't want to render the group
