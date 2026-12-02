@@ -3,7 +3,7 @@ import { afterEach, beforeEach, mock, test } from 'node:test'
 
 import { readFileSync } from 'node:fs'
 
-import { accountLabel, PLUGIN_VERSION, workspaceOf } from '../dist/api.js'
+import { accountLabel, PLUGIN_VERSION, VocalStackAPI, workspaceOf } from '../dist/api.js'
 import { CONNECTION_CACHE_MS, createVocalStackHandler } from '../dist/server/index.js'
 
 const API = 'https://api.vocalstack.test'
@@ -179,6 +179,21 @@ test('a refused key reads as not connected', async () => {
 
 test('the plugin says its own version to VocalStack', () => {
   assert.equal(PLUGIN_VERSION, VERSION)
+})
+
+test('a transcription asks for the AI title, summary and translated summaries, by link and by upload', async () => {
+  const sent = []
+  globalThis.fetch = async (input, init) => {
+    const req = new Request(input, init)
+    const type = req.headers.get('content-type') ?? ''
+    sent.push(type.startsWith('multipart/') ? JSON.parse(String((await req.formData()).get('options'))) : await req.json())
+    return Response.json({ id: 'tx-new' }, { status: 201 })
+  }
+  const api = new VocalStackAPI('vs_key_test', API)
+  await api.transcribeURL('https://cdn.example.com/ep.mp3', { idempotencyKey: 'k1', name: 'Episode 1', spokenLanguage: 'en' })
+  await api.transcribeFile(new Blob(['ID3']), 'ep.mp3', { idempotencyKey: 'k2', name: 'Episode 2' })
+  assert.deepEqual(sent[0].settings, { spokenLanguage: 'en', summary: true, summaryTranslations: true, title: true })
+  assert.deepEqual(sent[1].settings, { summary: true, summaryTranslations: true, title: true })
 })
 
 test('the old recording routes are gone', async () => {

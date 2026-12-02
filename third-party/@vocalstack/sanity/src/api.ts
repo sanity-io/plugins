@@ -13,7 +13,7 @@ export const DEFAULT_API_URL = 'https://api.vocalstack.com'
 /** Sent as the User-Agent of every call to VocalStack (they run in the
  *  handler, on the server): VocalStack lists the transcriptions it makes
  *  as made in Sanity. Keep it to package.json's version. */
-export const PLUGIN_VERSION = '0.4.0'
+export const PLUGIN_VERSION = '0.4.1'
 export const USER_AGENT = `VocalStack-Sanity/${PLUGIN_VERSION}`
 export const DEFAULT_DASHBOARD_URL = 'https://app.vocalstack.com'
 
@@ -77,7 +77,7 @@ const call = async <T>(run: () => Promise<unknown>): Promise<T> => {
 }
 
 type JobOptions = { idempotencyKey: string; name: string; spokenLanguage?: string }
-const createOptions = (opts: JobOptions) => ({ name: opts.name, settings: opts.spokenLanguage ? { spokenLanguage: opts.spokenLanguage } : undefined })
+const createOptions = (opts: JobOptions) => ({ name: opts.name, settings: { summary: true, title: true, summaryTranslations: true, ...(opts.spokenLanguage ? { spokenLanguage: opts.spokenLanguage } : {}) } })
 
 export class VocalStackAPI {
   readonly sdk: VocalStack
