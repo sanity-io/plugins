@@ -7,6 +7,7 @@ import {type DocumentActionComponent, useDocumentOperation} from 'sanity'
 import {articleFromHtml, type ArticleImport} from './articleFromHtml'
 
 const ImportHtmlAction: DocumentActionComponent = (props) => {
+  // oxlint-disable-next-line typescript/no-deprecated -- the legacy studio stays on the API the stable major ships; the replacement is v7's lazy entry point
   const {patch} = useDocumentOperation(props.id, props.type)
   const {push: pushToast} = useToast()
   const [open, setOpen] = useState(false)

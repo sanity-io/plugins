@@ -12,8 +12,9 @@
     // `@sanity/types` is catalogued only so the `overrides` block can pin it with
     // `catalog:`. knip reads `catalog:` references from package.json manifests
     // (including `pnpm.overrides`), not from the overrides in pnpm-workspace.yaml,
-    // so it reports the entry as unused.
-    "pnpm-workspace.yaml": ["catalog"],
+    // so it reports the entry as unused. It also reads the peers that `packageExtensions` adds as
+    // dependencies of the root workspace.
+    "pnpm-workspace.yaml": ["catalog", "unlisted"],
   },
   "ignoreDependencies": [
     "@vanilla-extract/css",
@@ -41,6 +42,15 @@
     "dev/test-studio-legacy": {
       "entry": ["migrations/**/*.ts"],
       "project": ["src/**/*.{ts,tsx}"],
+      // Installed so `resolve.dedupe` in sanity.cli.ts and the peers in `packageExtensions` find
+      // the stable versions, never imported here
+      "ignoreDependencies": [
+        "@sanity/mutator",
+        "@sanity/schema",
+        "@sanity/types",
+        "@sanity/util",
+        "groq",
+      ],
     },
     "e2e": {
       "entry": [
