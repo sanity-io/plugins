@@ -44,7 +44,8 @@ const MAPPINGS: {value: Ui5Mapping; title: string}[] = [
 const APPLIED_THEME = 'applied'
 
 /** The `@sanity/ui` v5 version `sanity` aliases as `ui5`, from its `npm:@sanity/ui@<version>` range */
-const SANITY_UI5_VERSION = /@([^@]+)$/.exec(sanityPackage.dependencies.ui5)?.[1]
+const sanityDependencies: Partial<Record<string, string>> = sanityPackage.dependencies
+const SANITY_UI5_VERSION = /@([^@]+)$/.exec(sanityDependencies.ui5 ?? '')?.[1]
 
 function isMapping(value: string): value is Ui5Mapping {
   return MAPPINGS.some((mapping) => mapping.value === value)

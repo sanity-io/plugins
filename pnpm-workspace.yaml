@@ -113,12 +113,13 @@ catalogs:
   # The latest stable Studio v6, run by `dev/test-studio-legacy` while `dev/test-studio` runs the
   # prerelease. Plugins stay ready for the next major while still supporting the latest stable v6.
   legacy:
-    '@sanity/mutator': ^6.25.0
-    '@sanity/schema': ^6.25.0
-    '@sanity/types': ^6.25.0
-    '@sanity/util': ^6.25.0
-    '@sanity/vision': ^6.25.0
-    sanity: ^6.25.0
+    '@sanity/mutator': 6.27.0
+    '@sanity/schema': 6.27.0
+    '@sanity/types': 6.27.0
+    '@sanity/util': 6.27.0
+    '@sanity/vision': 6.27.0
+    groq: 6.27.0
+    sanity: 6.27.0
 
 # Collapse compatible versions of the same dependency on every install, so the
 # lockfile stays deduped without waiting for the `Dedupe lockfile` workflow to
@@ -234,9 +235,15 @@ overrides:
   sanity: next
   # `dev/test-studio-legacy` runs the latest stable Studio v6: keep it and the packages Studio pins
   # in lockstep off the `next` overrides above. Scoped to parents so other packages' peer ranges
-  # stay as is.
+  # stay as is. The studio also depends on the lockstep packages directly, so that peers (see
+  # `packageExtensions`) and its `resolve.dedupe` find the stable versions.
   test-studio-legacy>sanity: 'catalog:legacy'
+  test-studio-legacy>@sanity/mutator: 'catalog:legacy'
+  test-studio-legacy>@sanity/schema: 'catalog:legacy'
+  test-studio-legacy>@sanity/types: 'catalog:legacy'
+  test-studio-legacy>@sanity/util: 'catalog:legacy'
   test-studio-legacy>@sanity/vision: 'catalog:legacy'
+  test-studio-legacy>groq: 'catalog:legacy'
   sanity@6>@sanity/mutator: 'catalog:legacy'
   sanity@6>@sanity/schema: 'catalog:legacy'
   sanity@6>@sanity/types: 'catalog:legacy'
@@ -248,6 +255,61 @@ overrides:
   # Keep a single tsx (and thus a single vite types instance) so sanity.cli vite
   # config callbacks type-check cleanly after the catalog tsx bump.
   tsx: 'catalog:'
+
+# These packages depend on the Studio packages that the `next` overrides pin, and both
+# `dev/test-studio` (`sanity@next`) and `dev/test-studio-legacy` (the `legacy` catalog) reach the
+# same version of them. pnpm resolves a package's dependencies once per version, so as plain
+# dependencies they would get the `next` prereleases in both trees. As peers they resolve from the
+# `sanity` (or studio) that pulls them in, one copy per tree. `@sanity/blueprints` and
+# `@sanity/workflows-cli` only peer on packages that are already peers here; the extra peer gives
+# them a copy per tree as well, as `dedupePeers` names a copy by its peers' versions alone.
+packageExtensions:
+  '@portabletext/sanity-bridge@5':
+    peerDependencies:
+      '@sanity/types': '*'
+  '@sanity/blueprints@0':
+    peerDependencies:
+      sanity: '*'
+  '@sanity/cli@8':
+    peerDependencies:
+      '@sanity/schema': '*'
+      '@sanity/types': '*'
+      '@sanity/util': '*'
+  '@sanity/cli-build@7':
+    peerDependencies:
+      '@sanity/schema': '*'
+      '@sanity/types': '*'
+  '@sanity/codegen@8':
+    peerDependencies:
+      groq: '*'
+  '@sanity/import@7':
+    peerDependencies:
+      '@sanity/mutator': '*'
+  '@sanity/migrate@8':
+    peerDependencies:
+      '@sanity/types': '*'
+      '@sanity/util': '*'
+  '@sanity/sdk@3':
+    peerDependencies:
+      '@sanity/types': '*'
+      groq: '*'
+  '@sanity/sdk-react@3':
+    peerDependencies:
+      '@sanity/types': '*'
+  '@sanity/validation@6':
+    peerDependencies:
+      '@sanity/schema': '*'
+      '@sanity/types': '*'
+      '@sanity/util': '*'
+  '@sanity/workbench-cli@2':
+    peerDependencies:
+      '@sanity/types': '*'
+  '@sanity/workflows@0':
+    peerDependencies:
+      '@sanity/types': '*'
+  '@sanity/workflows-cli@0':
+    peerDependencies:
+      '@sanity/types': '*'
 
 publicHoistPattern:
   # Allows setting vite/client in dev/test-studio/tsconfig.json without installing vite
@@ -307,7 +369,3 @@ trustPolicyExclude:
   - semver@5.7.2 || 6.3.1
   - undici@5.29.0
   - vercel@60.1.3
-  # @sanity/vision's result diff (@pierre/diffs) depends on it. 1.0.0 was published with
-  # provenance; 1.1.0, 2.0.0 and 2.1.0 without it, by a listed maintainer who also publishes
-  # @pierre/diffs (which has never shipped provenance)
-  - '@pierre/theme@2.1.0'

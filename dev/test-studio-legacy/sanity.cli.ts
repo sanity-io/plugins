@@ -11,6 +11,13 @@ const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'plugins'
 // No fallback app ID, so `sanity deploy` here can't replace the test studio's deployment
 const appId = process.env.SANITY_STUDIO_APP_ID
+const legacyStudioPackages = [
+  '@sanity/mutator',
+  '@sanity/schema',
+  '@sanity/types',
+  '@sanity/util',
+  'groq',
+]
 const schemaExtractionExternals = ['lexorank', 'm3u8-parser', 'video.js', 'yup']
 // Enables Vite DevTools (https://devtools.vite.dev) for both `sanity dev` and `sanity build`.
 // During `sanity build` it records a Rolldown build session, which can then be inspected from
@@ -51,6 +58,10 @@ export default defineCliConfig({
         transformer: 'lightningcss',
         lightningcss: {cssModules: {pattern: '[content-hash]_[local]'}},
       },
+      // Workspace plugins resolve these from their own node_modules, where the `next` overrides
+      // apply. Resolve them from this studio instead, the way `sanity` itself is deduped, so the
+      // studio runs the stable versions a v6 project would install.
+      resolve: {dedupe: legacyStudioPackages},
       // `devtools: {}` makes `sanity build` emit a Rolldown build session that the DevTools dock can inspect
       build: isViteDevToolsEnabled ? {rolldownOptions: {devtools: {}}} : {},
       // Schema extraction loads the studio config through Vite SSR. Keep a few CJS/browser-only
