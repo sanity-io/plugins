@@ -2,6 +2,8 @@ import {vanillaExtractPlugin} from '@sanity/vanilla-extract-vite-plugin'
 import {defineCliConfig} from 'sanity/cli'
 import {mergeConfig} from 'vite'
 
+import {legacyStudioAliases} from './legacyStudioAliases'
+
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'plugins'
 // No fallback app ID, so `sanity deploy` here can't replace the test studio's deployment
@@ -32,6 +34,9 @@ export default defineCliConfig({
         transformer: 'lightningcss',
         lightningcss: {cssModules: {pattern: '[content-hash]_[local]'}},
       },
+      // An alias rather than a `resolveId` plugin: the dep optimizer applies aliases but not
+      // plugins, and serving one copy optimized and another raw breaks on CJS dependencies.
+      resolve: {alias: legacyStudioAliases},
       // Schema extraction loads the studio config through Vite SSR. Keep a few CJS/browser-only
       // packages external so Node handles their interop instead of the module runner.
       ssr: {external: schemaExtractionExternals},
