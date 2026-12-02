@@ -815,6 +815,10 @@ snapshots:
 					"specifier": "next",
 					"version": "6.26.0-next.50",
 				},
+				"@sanity/types": {
+					"specifier": "next",
+					"version": "6.26.0-next.50",
+				},
 				"@sanity/ui": "catalog:",
 				"date-fns": "catalog:",
 				"dequal": "catalog:",
@@ -1182,6 +1186,10 @@ snapshots:
 		"plugins/@sanity/document-internationalization": {
 			"name": "@sanity/document-internationalization",
 			"dependencies": {
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/mutator": {
 					"specifier": "next",
@@ -1476,6 +1484,10 @@ snapshots:
 		"plugins/@sanity/personalization-plugin": {
 			"name": "@sanity/personalization-plugin",
 			"dependencies": {
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/studio-secrets": "workspace:^",
 				"@sanity/ui": "catalog:",
@@ -1893,13 +1905,11 @@ snapshots:
 			"dependencies": {
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
-				"lodash-es": "catalog:",
 				"react-photo-album": "catalog:",
 			},
 			"devDependencies": {
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
-				"@types/lodash-es": "catalog:",
 				"@types/node": {
 					"specifier": "^24.19.2",
 					"version": "24.19.2",
@@ -1968,6 +1978,10 @@ snapshots:
 					"specifier": "^1.22.0",
 					"version": "1.22.0",
 				},
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/studio-secrets": "workspace:^",
 				"@sanity/ui": "catalog:",
@@ -1999,15 +2013,17 @@ snapshots:
 		"plugins/sanity-plugin-dashboard-widget-document-list": {
 			"name": "sanity-plugin-dashboard-widget-document-list",
 			"dependencies": {
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/ui": "catalog:",
-				"lodash-es": "catalog:",
 				"rxjs": "catalog:",
 			},
 			"devDependencies": {
 				"@sanity/dashboard": "workspace:*",
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
-				"@types/lodash-es": "catalog:",
 				"@types/react": "catalog:",
 				"@types/react-dom": "catalog:",
 				"oxc-transform-react": "catalog:",
@@ -2071,10 +2087,6 @@ snapshots:
 				"@xstate/react": "catalog:",
 				"object-hash": "3.0.0",
 				"react-hook-form": "catalog:",
-				"use-deep-compare-effect": {
-					"specifier": "^1.8.1",
-					"version": "1.8.1",
-				},
 				"xstate": "catalog:",
 				"yup": {
 					"specifier": "^0.32.11",
@@ -2112,6 +2124,10 @@ snapshots:
 		"plugins/sanity-plugin-documents-pane": {
 			"name": "sanity-plugin-documents-pane",
 			"dependencies": {
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
 				"@sanity/util": {
@@ -2528,6 +2544,10 @@ snapshots:
 					"specifier": "^3.5.0",
 					"version": "3.5.0",
 				},
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
 				"@sanity/uuid": "catalog:",
@@ -2575,10 +2595,6 @@ snapshots:
 				},
 			},
 			"devDependencies": {
-				"@sanity/client": {
-					"specifier": "^8.17.0",
-					"version": "8.17.0",
-				},
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
 				"@testing-library/react": "catalog:",
@@ -2748,6 +2764,10 @@ snapshots:
 			"name": "sanity-plugin-workflow",
 			"dependencies": {
 				"@hello-pangea/dnd": "catalog:",
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
 				"@tanstack/react-virtual": {
@@ -32999,21 +33019,6 @@ snapshots:
 					"specifier": "*",
 					"version": "19.3.1",
 				},
-			},
-		},
-
-		"use-deep-compare-effect@1.8.1": {
-			"integrity": "sha512-kbeNVZ9Zkc0RFGpfMN3MNfaKNvcLNyxOAAd9O4CBZ+kCBXXscn9s/4I+8ytUER4RDpEYs5+O6Rs4PqiZ+rHr5Q==",
-			"engines": {"node": ">=10", "npm": ">=6"},
-			"peerDependencies": {
-				"react": {
-					"specifier": ">=16.13",
-					"version": "19.3.1",
-				},
-			},
-			"dependencies": {
-				"@babel/runtime": "7.29.7",
-				"dequal": "2.0.3",
 			},
 		},
 

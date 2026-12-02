@@ -1,4 +1,5 @@
-import {getVersionFromId, getVersionId, isSanityDocument, isVersionId} from 'sanity'
+import {getVersionFromId, getVersionId, isVersionId} from '@sanity/client/csm'
+import {isSanityDocument} from 'sanity'
 import {LANGUAGE_FIELD_NAME} from 'sanity-plugin-internationalized-array'
 
 import {API_VERSION} from './constants'

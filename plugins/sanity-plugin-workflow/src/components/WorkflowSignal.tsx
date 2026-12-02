@@ -1,5 +1,6 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {useEffect} from 'react'
-import {type ObjectInputProps, getPublishedId} from 'sanity'
+import {type ObjectInputProps} from 'sanity'
 
 import {useWorkflowContext} from './WorkflowContext'
 

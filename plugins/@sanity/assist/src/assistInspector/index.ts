@@ -2,8 +2,8 @@ import {SparklesIcon} from '@sanity/icons/Sparkles'
 import {type DocumentInspector, typed} from 'sanity'
 
 import {pluginTitle} from '../constants'
+import {AssistInspectorWrapper} from '../lazyComponents'
 import {type AssistInspectorRouteParams, fieldPathParam, instructionParam} from '../types'
-import {AssistInspectorWrapper} from './AssistInspector'
 import {aiInspectorId} from './constants'
 
 export const assistInspector: DocumentInspector = {

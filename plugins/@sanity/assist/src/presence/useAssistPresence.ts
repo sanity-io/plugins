@@ -1,5 +1,6 @@
+import {isKeySegment} from '@sanity/types'
 import {useMemo} from 'react'
-import {type FormNodePresence, isKeySegment, type Path, stringToPath} from 'sanity'
+import {type FormNodePresence, type Path, stringToPath} from 'sanity'
 
 import {useAssistDocumentContext} from '../assistDocument/AssistDocumentContext'
 import {maxHistoryVisibilityMs, pluginTitle} from '../constants'

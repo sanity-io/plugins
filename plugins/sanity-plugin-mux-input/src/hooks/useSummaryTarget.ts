@@ -1,10 +1,5 @@
-import {
-  getPublishedId,
-  getVersionFromId,
-  useDocumentOperation,
-  useFormValue,
-  useSchema,
-} from 'sanity'
+import {getPublishedId, getVersionFromId} from '@sanity/client/csm'
+import {useDocumentOperation, useFormValue, useSchema} from 'sanity'
 
 import {type SummaryTargetField, summaryTargetFields} from '../robots/applySummary'
 

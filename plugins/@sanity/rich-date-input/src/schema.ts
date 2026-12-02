@@ -6,7 +6,7 @@ import {
   type ObjectSchemaType,
 } from 'sanity'
 
-import {RichDateInput} from './components/RichDateInput'
+import {RichDateInput} from './lazyComponents'
 
 const richDateTypeName = 'richDate' as const
 

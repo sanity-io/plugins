@@ -1,12 +1,15 @@
-import {Button, Card, Dialog, Inline, Stack, Text} from '@sanity/ui'
+import {Button, Card, Dialog, Flex, Inline, Spinner, Stack, Text} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
-import {useCallback, useState} from 'react'
+import {lazy, Suspense, useCallback, useState} from 'react'
 import {TextWithTone, useClient, useWorkspace} from 'sanity'
 
 import {API_VERSION} from '../../constants'
 import type {TranslationReference} from '../../types'
-import DocumentCheck from './DocumentCheck'
 import Info from './Info'
+
+// Reaches Studio document-store and preview internals, which stay out of what a studio loads up
+// front.
+const DocumentCheck = lazy(() => import('./DocumentCheck'))
 
 export type BulkPublishProps = {
   translations: TranslationReference[]
@@ -133,19 +136,27 @@ export default function BulkPublish(props: BulkPublishProps) {
               ) : null}
 
               <Stack gap={1}>
-                {translations
-                  .filter((translation) => translation?.value?._ref)
-                  .map((translation) => (
-                    <DocumentCheck
-                      key={translation._key}
-                      id={translation.value._ref}
-                      onCheckComplete={onCheckComplete}
-                      addInvalidId={addInvalidId}
-                      removeInvalidId={removeInvalidId}
-                      addDraftId={addDraftId}
-                      removeDraftId={removeDraftId}
-                    />
-                  ))}
+                <Suspense
+                  fallback={
+                    <Flex justify="center" padding={2}>
+                      <Spinner muted />
+                    </Flex>
+                  }
+                >
+                  {translations
+                    .filter((translation) => translation?.value?._ref)
+                    .map((translation) => (
+                      <DocumentCheck
+                        key={translation._key}
+                        id={translation.value._ref}
+                        onCheckComplete={onCheckComplete}
+                        addInvalidId={addInvalidId}
+                        removeInvalidId={removeInvalidId}
+                        addDraftId={addDraftId}
+                        removeDraftId={removeDraftId}
+                      />
+                    ))}
+                </Suspense>
               </Stack>
               {draftIds.length > 0 ? (
                 <Button
