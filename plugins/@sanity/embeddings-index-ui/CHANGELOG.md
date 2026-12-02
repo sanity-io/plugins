@@ -1,5 +1,11 @@
 # @sanity/embeddings-index-ui
 
+## 4.0.25
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The semantic search reference input and the Embeddings tool now load on demand with their own loading states, so the Studio internals they use are no longer loaded with the plugin config.
+
 ## 4.0.24
 
 ### Patch Changes

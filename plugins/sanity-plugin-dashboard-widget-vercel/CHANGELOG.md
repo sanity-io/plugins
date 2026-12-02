@@ -1,5 +1,11 @@
 # sanity-plugin-dashboard-widget-vercel
 
+## 4.0.36
+
+### Patch Changes
+
+- [#2339](https://github.com/sanity-io/plugins/pull/2339) [`15d7f5b`](https://github.com/sanity-io/plugins/commit/15d7f5b33a0695ec929106117395f80c394e5010) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `use-deep-compare-effect` dependency. The deployments list now compares the deployment target's fields with regular effects.
+
 ## 4.0.35
 
 ### Patch Changes
