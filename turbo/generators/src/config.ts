@@ -160,9 +160,71 @@ function filterDependencies(
   return Object.keys(filtered).length > 0 ? filtered : undefined
 }
 
+type StudioSupport = 'v6-v7' | 'v7'
+
+async function promptStudioSupport(inquirer: Inquirer): Promise<StudioSupport> {
+  const {studioSupport} = await inquirer.prompt<{studioSupport: StudioSupport}>({
+    type: 'list',
+    name: 'studioSupport',
+    message: 'Which Sanity Studio versions will this plugin support?',
+    choices: [
+      {name: 'Studio v7 and v6 (peers from catalog:peer)', value: 'v6-v7'},
+      {name: 'Studio v7 only (peers from catalog:peer-next-major)', value: 'v7'},
+    ],
+    default: 'v6-v7',
+  })
+  return studioSupport
+}
+
+/**
+ * Registers the plugin's example in a test studio: its dependency, example file, import and entry
+ * in the Home workspace. `dev/test-studio-legacy` runs the oldest Studio v6 that `catalog:peer` allows,
+ * so it only gets plugins that support v6.
+ */
+function testStudioActions(studio: 'test-studio' | 'test-studio-legacy'): PlopTypes.ActionType[] {
+  const skip = (data: {studioSupport?: StudioSupport}) =>
+    studio === 'test-studio-legacy' && data.studioSupport === 'v7'
+      ? 'Studio v7 only; skipping test-studio-legacy'
+      : undefined
+  return [
+    {
+      type: 'append',
+      path: `{{ turbo.paths.root }}/dev/${studio}/package.json`,
+      pattern: /"dependencies": {(?<insertion>)/,
+      template: '    "{{ name }}": "workspace:*",',
+      skip,
+    },
+    {
+      type: 'add',
+      path: `{{ turbo.paths.root }}/dev/${studio}/src/{{ dashCase pluginNamedExport }}/index.tsx`,
+      templateFile: 'templates/dev/test-studio-example.tsx.hbs',
+      skip,
+    },
+    {
+      type: 'append',
+      path: `{{ turbo.paths.root }}/dev/${studio}/sanity.config.ts`,
+      pattern: /from 'sanity'(?<insertion>)/,
+      template:
+        "\nimport { {{ pluginNamedExport }}Example } from '#{{ dashCase pluginNamedExport }}'",
+      skip,
+    },
+    {
+      type: 'append',
+      path: `{{ turbo.paths.root }}/dev/${studio}/sanity.config.ts`,
+      pattern: /(?<insertion>)\/\/ add new plugins here/,
+      template: '      {{ pluginNamedExport }}Example(),',
+      skip,
+    },
+  ]
+}
+
 export default function generator(plop: PlopTypes.NodePlopAPI): void {
   // Register a helper to output JSON (useful for arrays like keywords)
   plop.setHelper('json', (value) => JSON.stringify(value))
+  // A v7-only plugin can't use `catalog:peer`, which also accepts v6
+  plop.setHelper('peerCatalog', (studioSupport: StudioSupport) =>
+    studioSupport === 'v7' ? 'catalog:peer-next-major' : 'catalog:peer',
+  )
 
   // Register custom action for git subtree add
   plop.setActionType('gitSubtreeAdd', (answers, _config, plop) => {
@@ -357,6 +419,8 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
         default: true,
       })
 
+      const studioSupport = await promptStudioSupport(inquirer)
+
       // Version starts at 0.0.1 for new plugins (replaces the OIDC setup package).
       // `hasStyledComponents` is always false for new plugins (greenfield uses vanilla-extract).
       return {
@@ -365,6 +429,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
         pluginNamedExport,
         hasVanillaExtract,
         hasStyledComponents: false,
+        studioSupport,
         version: '0.0.1',
       }
     },
@@ -422,34 +487,8 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
         path: '{{ turbo.paths.root }}/plugins/{{ name }}/tsconfig.json',
         templateFile: 'templates/tsconfig.json.hbs',
       },
-      // Add to test-studio dependencies
-      {
-        type: 'append',
-        path: '{{ turbo.paths.root }}/dev/test-studio/package.json',
-        pattern: /"dependencies": {(?<insertion>)/,
-        template: '    "{{ name }}": "workspace:*",\n',
-      },
-      // Create test-studio example file
-      {
-        type: 'add',
-        path: '{{ turbo.paths.root }}/dev/test-studio/src/{{ dashCase pluginNamedExport }}/index.tsx',
-        templateFile: 'templates/dev/test-studio-example.tsx.hbs',
-      },
-      // Add import to sanity.config.ts (insert before first import)
-      {
-        type: 'append',
-        path: '{{ turbo.paths.root }}/dev/test-studio/sanity.config.ts',
-        pattern: /from 'sanity'(?<insertion>)/,
-        template:
-          "\nimport { {{ pluginNamedExport }}Example } from '#{{ dashCase pluginNamedExport }}'",
-      },
-      // Add plugin to plugins array
-      {
-        type: 'append',
-        path: '{{ turbo.paths.root }}/dev/test-studio/sanity.config.ts',
-        pattern: /(?<insertion>)\/\/ add new plugins here/,
-        template: '{{ pluginNamedExport }}Example(),',
-      },
+      ...testStudioActions('test-studio'),
+      ...testStudioActions('test-studio-legacy'),
       // Add workspace to knip.jsonc
       // The \n in the pattern ensures the template content is appended on a new line
       // (the postgenerate formatter will clean up any whitespace)
@@ -552,11 +591,14 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
         default: defaultExport,
       })
 
+      const studioSupport = await promptStudioSupport(inquirer)
+
       return {
         name,
         description,
         pluginNamedExport,
         hasStyledComponents,
+        studioSupport,
         // Transfers keep their existing styled-components; styling is never migrated to
         // vanilla-extract during the initial port (see the plugin-transfer skill).
         hasVanillaExtract: false,
@@ -602,34 +644,8 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
         path: '{{ turbo.paths.root }}/plugins/{{ name }}/tsconfig.json',
         templateFile: 'templates/tsconfig.json.hbs',
       },
-      // Add to test-studio dependencies
-      {
-        type: 'append',
-        path: '{{ turbo.paths.root }}/dev/test-studio/package.json',
-        pattern: /"dependencies": {(?<insertion>)/,
-        template: '    "{{ name }}": "workspace:*",',
-      },
-      // Create test-studio example file
-      {
-        type: 'add',
-        path: '{{ turbo.paths.root }}/dev/test-studio/src/{{ dashCase pluginNamedExport }}/index.tsx',
-        templateFile: 'templates/dev/test-studio-example.tsx.hbs',
-      },
-      // Add import to sanity.config.ts (insert before first import)
-      {
-        type: 'append',
-        path: '{{ turbo.paths.root }}/dev/test-studio/sanity.config.ts',
-        pattern: /from 'sanity'(?<insertion>)/,
-        template:
-          "\nimport { {{ pluginNamedExport }}Example } from '#{{ dashCase pluginNamedExport }}'",
-      },
-      // Add plugin to plugins array
-      {
-        type: 'append',
-        path: '{{ turbo.paths.root }}/dev/test-studio/sanity.config.ts',
-        pattern: /(?<insertion>)\/\/ add new plugins here/,
-        template: '      {{ pluginNamedExport }}Example(),',
-      },
+      ...testStudioActions('test-studio'),
+      ...testStudioActions('test-studio-legacy'),
       // Add workspace to knip.jsonc
       // The \n in the pattern ensures the template content is appended on a new line
       // (the postgenerate formatter will clean up any whitespace)

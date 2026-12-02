@@ -141,6 +141,7 @@ export default defineConfig([
       debugSecrets(),
       vercelProtectionBypassTool(),
       visionTool(),
+      // add new plugins here
     ],
   }),
   // Re-registers `internationalizedArray` with async languages loaded from

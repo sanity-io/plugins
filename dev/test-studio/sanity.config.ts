@@ -140,6 +140,7 @@ export default defineConfig([
       vercelProtectionBypassTool(),
       visionTool(),
       themerExample(),
+      // add new plugins here
     ],
   }),
   // Re-registers `internationalizedArray` with async languages loaded from

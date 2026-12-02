@@ -44,8 +44,8 @@ Keep the substance that is still accurate: intro/description, screenshots, ackno
 
 1. Keep the original plugin `README.md` in the new plugin workspace, but clean it up (see [Clean Up the Transferred README](#clean-up-the-transferred-readme)).
 2. Restore `LICENSE` from the original repository when it credits authors beyond Sanity.io alone (the copy-plugin generator deletes it during cleanup). If kept, update the copyright year(s) to the current year.
-3. Add and verify the generated test-studio example under `dev/test-studio/src/<plugin-example>/index.tsx`.
-4. Confirm the plugin is wired in `dev/test-studio/sanity.config.ts`.
+3. Answer the generator's Studio-support prompt from the original plugin's `sanity` peer range: **Studio v7 and v6** if it supports v6, otherwise **Studio v7 only**.
+4. Add and verify the generated test-studio example under `dev/test-studio/src/<plugin-example>/index.tsx`, and confirm the plugin is wired in `dev/test-studio/sanity.config.ts`. For a plugin that supports Studio v6, check the same in `dev/test-studio-legacy`.
 5. Do **not** update `.github/CODEOWNERS` during transfer unless explicitly requested.
 6. Add a changeset with a **major** bump for the transferred plugin (see [Changesets](#changesets)).
 7. Update the root `README.md` plugins table with the transferred plugin.
