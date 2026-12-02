@@ -10,8 +10,6 @@ Type `/` at the start of a line (or press `Cmd`/`Ctrl` + `/` anywhere) to open a
 npm install @sanity/block-insert-picker
 ```
 
-Requires `sanity` v5.6 or later.
-
 ## Usage
 
 Attach the picker to a Portable Text array type via `components.portableText.plugins`. Zero config is the intended call — the picker detects the array it is mounted on and derives its items from that array's members, so it only ever offers blocks the field accepts:
