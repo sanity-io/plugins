@@ -1,5 +1,11 @@
 # sanity-plugin-utils
 
+## 2.0.26
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - `useOpenInNewPane` reads `RouterContext` from `sanity/_singletons`, the entry that owns it, instead of `sanity/router`.
+
 ## 2.0.25
 
 ### Patch Changes

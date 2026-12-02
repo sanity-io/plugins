@@ -1,5 +1,13 @@
 # @sanity/orderable-document-list
 
+## 2.0.32
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The orderable list now loads on demand with its own loading state, so the Studio internals it uses are no longer loaded with the structure config. Document ID helpers now come from `@sanity/client/csm`.
+- Updated dependencies [[`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d)]:
+  - sanity-plugin-utils@2.0.26
+
 ## 2.0.31
 
 ### Patch Changes

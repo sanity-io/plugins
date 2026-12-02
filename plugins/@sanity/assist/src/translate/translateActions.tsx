@@ -26,12 +26,14 @@ function node(node: DocumentFieldActionItem | DocumentFieldActionGroup) {
   return node
 }
 
-export type TranslateProps = DocumentFieldActionProps & {
+export type TranslateProps = Omit<DocumentFieldActionProps, 'documentId'> & {
+  /** The Assist write id, `undefined` while it is being created. */
+  documentId: string | undefined
   documentIsAssistable?: boolean
   documentIsSyncing?: boolean
   documentSchemaType?: ObjectSchemaType
 }
-export const translateActions: DocumentFieldAction = {
+export const translateActions = {
   name: 'sanity-assist-translate',
   useAction(props: TranslateProps) {
     const {config, status} = useAiAssistanceConfig()
@@ -76,6 +78,7 @@ export const translateActions: DocumentFieldAction = {
       documentOnChange,
       isDocAssistable: documentIsAssistable ?? false,
       isSyncing: documentIsSyncing,
+      writeTargetId: documentId,
       task: translationApi.translate,
     })
 
@@ -119,7 +122,7 @@ export const translateActions: DocumentFieldAction = {
           })
         },
         renderAsButton: true,
-        disabled: translationApi.loading || readOnly,
+        disabled: translationApi.loading || readOnly || !documentId,
       })
     }, [
       isActive,
@@ -139,6 +142,7 @@ export const translateActions: DocumentFieldAction = {
       documentOnChange,
       isDocAssistable: documentIsAssistable ?? false,
       isSyncing: documentIsSyncing,
+      writeTargetId: documentId,
       task: fieldTranslate.openFieldTranslation,
     })
 
@@ -179,7 +183,7 @@ export const translateActions: DocumentFieldAction = {
                 })
               },
               renderAsButton: true,
-              disabled: fieldTranslate.translationLoading || readOnly,
+              disabled: fieldTranslate.translationLoading || readOnly || !documentId,
             })
           : undefined,
       [
@@ -211,4 +215,4 @@ export const translateActions: DocumentFieldAction = {
       })
     }, [isActive, translateDocumentAction, translateFieldsAction, status])
   },
-}
+} satisfies DocumentFieldAction

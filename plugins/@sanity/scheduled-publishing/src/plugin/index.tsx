@@ -16,9 +16,11 @@ import {scheduledPublishingUsEnglishLocaleBundle} from '../i18n'
 import {SchedulePublishingUpsellProvider} from '../tool/contexts/SchedulePublishingUpsellProvider'
 import resolveDocumentActions from './documentActions/schedule'
 import resolveDocumentBadges from './documentBadges/scheduled'
-import DocumentBannerInput from './inputResolver'
 
 const Tool = lazy(() => import('../tool/Tool'))
+
+const lazyDocumentBannerInput = () => import('./inputResolver')
+const DocumentBannerInput = lazy(lazyDocumentBannerInput)
 
 /**
  * Options for the `scheduledPublishing()` plugin.
@@ -107,6 +109,10 @@ function ScheduledPublishingProvider(
   useEffect(() => {
     void preloadObservablePromise(mode$)
   }, [mode$])
+  useEffect(() => {
+    // Preload lazy components (fire-and-forget: the lazy() render reports a failed import)
+    void lazyDocumentBannerInput()
+  }, [])
   const optionsValue = useMemo(
     () => ({inputDateTimeFormat: options.inputDateTimeFormat}),
     [options.inputDateTimeFormat],

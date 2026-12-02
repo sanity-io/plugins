@@ -13,9 +13,8 @@ import {
   getDefaultVariant,
   InsufficientPermissionsMessage,
   LoadingBlock,
+  useDocumentPairPermissions,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-// Loaded eagerly until SAPP-5165 moves this behind lazy().
-import {useDocumentPairPermissions} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import DialogFooter from '../../../components/dialogs/DialogFooter'
 import ErrorCallout from '../../../components/errorCallout/ErrorCallout'
@@ -26,6 +25,7 @@ import usePollSchedules from '../../../hooks/usePollSchedules'
 import useScheduleForm from '../../../hooks/useScheduleForm'
 import useScheduleOperation from '../../../hooks/useScheduleOperation'
 import {useSchedulePublishingUpsell} from '../../../tool/contexts/SchedulePublishingUpsellProvider'
+import {NewScheduleInfo} from './NewScheduleInfo'
 
 // The dialog content (schedule list, schedule form with its date inputs) pulls in the form field
 // chrome and its animations; the action itself is registered for every document, so the
@@ -34,7 +34,6 @@ const Schedules = lazy(() => import('./Schedules'))
 const EditScheduleForm = lazy(
   () => import('../../../components/editScheduleForm/EditScheduleForm.lazy'),
 )
-const NewScheduleInfo = lazy(() => import('./NewScheduleInfo.lazy'))
 // The header's time zone button and its dialog only load once the dialog opens, too
 const DialogHeader = lazy(() => import('../../../components/dialogs/DialogHeader'))
 

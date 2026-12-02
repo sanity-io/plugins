@@ -1,5 +1,11 @@
 # sanity-plugin-asset-source-unsplash
 
+## 7.0.33
+
+### Patch Changes
+
+- [#2340](https://github.com/sanity-io/plugins/pull/2340) [`96afa6e`](https://github.com/sanity-io/plugins/commit/96afa6ef780c40e3baffef47d354867c752a4726) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `lodash-es` dependency. Search results are still cached per query and page, now with a small local cache instead of `memoize`.
+
 ## 7.0.32
 
 ### Patch Changes

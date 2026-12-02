@@ -3,7 +3,7 @@ import {
   useTimeZone,
   type TimeZoneScope,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {TimeZoneButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {TimeZoneButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
 import {useTranslation} from 'sanity/i18n'
 
 import {scheduledPublishingLocaleNamespace} from '../../i18n'

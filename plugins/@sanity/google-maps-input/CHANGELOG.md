@@ -1,5 +1,11 @@
 # @sanity/google-maps-input
 
+## 6.1.20
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - `GeopointInput`, `GeopointRadiusInput` and `GeopointDiff` now load their implementation on demand with their own loading state, so the Studio form and diff internals they use are no longer loaded with the plugin config.
+
 ## 6.1.19
 
 ### Patch Changes

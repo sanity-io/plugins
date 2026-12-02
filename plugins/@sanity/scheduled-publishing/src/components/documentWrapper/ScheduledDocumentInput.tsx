@@ -1,8 +1,8 @@
 import {type ValidationMarker} from '@sanity/types'
-import {lazy, type PropsWithChildren, Suspense, useMemo} from 'react'
+import {type PropsWithChildren, Suspense, useMemo} from 'react'
 import {type InputProps} from 'sanity'
 
-const ScheduleBanner = lazy(() => import('./ScheduleBanner.lazy'))
+import {ScheduleBanner} from './ScheduleBanner'
 
 export function ScheduledDocumentInput(props: PropsWithChildren<InputProps>) {
   const {value, validation, children} = props
@@ -22,7 +22,7 @@ export function ScheduledDocumentInput(props: PropsWithChildren<InputProps>) {
   return (
     <>
       {doc?._id ? (
-        // The banner loads on demand and waits for the feature check, neither of which may hold up the form
+        // The banner waits for the feature check, which must not hold up the form
         <Suspense fallback={null}>
           <ScheduleBanner id={doc._id} markers={markers} />
         </Suspense>

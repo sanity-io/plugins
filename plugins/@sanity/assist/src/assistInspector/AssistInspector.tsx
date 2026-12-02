@@ -224,6 +224,7 @@ function AssistInspector(props: DocumentInspectorProps) {
     documentOnChange,
     isDocAssistable: documentIsAssistable,
     isSyncing: documentIsSyncing,
+    writeTargetId: assistableDocumentId,
   })
 
   const typePath = useTypePath(docValue, pathKey ?? '')
@@ -274,6 +275,7 @@ function AssistInspector(props: DocumentInspectorProps) {
       instruction &&
       pathKey &&
       typePath &&
+      assistableDocumentId &&
       requestRunInstruction({
         documentId: assistableDocumentId,
         path: pathKey,
@@ -374,7 +376,7 @@ function AssistInspector(props: DocumentInspectorProps) {
             <Stack flex={1}>
               <Button
                 mode="ghost"
-                disabled={isEmptyPrompt || instructionLoading}
+                disabled={isEmptyPrompt || instructionLoading || !assistableDocumentId}
                 fontSize={1}
                 icon={instructionLoading ? <Spinner style={{marginTop: 3}} /> : PlayIcon}
                 onClick={runCurrentInstruction}

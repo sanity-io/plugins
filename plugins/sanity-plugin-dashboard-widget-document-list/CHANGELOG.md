@@ -1,5 +1,13 @@
 # sanity-plugin-dashboard-widget-document-list
 
+## 3.0.26
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The document list widget now loads on demand with its own loading state, so the Studio preview internals it uses are no longer loaded with the dashboard config. Document ID helpers now come from `@sanity/client/csm`, which is now a dependency.
+
+- [#2340](https://github.com/sanity-io/plugins/pull/2340) [`96afa6e`](https://github.com/sanity-io/plugins/commit/96afa6ef780c40e3baffef47d354867c752a4726) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `lodash-es` dependency. The `intersection` and `uniqBy` calls are replaced with native array methods.
+
 ## 3.0.25
 
 ### Patch Changes

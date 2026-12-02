@@ -28,6 +28,30 @@ jobs:
       - name: Check that package entries only reach lazy-only Studio internals lazily
         run: pnpm check:lazy-internals
 
+  studio-build:
+    name: Build ${{ matrix.studio }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - studio: test-studio
+          # Studio v5 bundles itself with Rollup when auto-updates are off, which peaks
+          # around 3.5 GB and overruns Node's default heap
+          - studio: test-studio-legacy
+            node-options: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # Workspace plugins export their src/, so the studios build without building the plugins first
+      - name: Build
+        run: pnpm run build --no-auto-updates
+        working-directory: dev/${{ matrix.studio }}
+        env:
+          NODE_OPTIONS: ${{ matrix.node-options }}
+
   lint:
     runs-on: ubuntu-latest
     env:

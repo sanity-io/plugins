@@ -1,6 +1,6 @@
 import {getDraftId, getPublishedId} from '@sanity/client/csm'
 import {Card, Text, Flex, Stack} from '@sanity/ui'
-import {useValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {ValidationInfo} from '../../../components/validation/ValidationInfo'
 import {DOCUMENT_HAS_ERRORS_TEXT} from '../../../constants'

@@ -3,7 +3,7 @@ import {Card, Flex, Box, type FlexDirection} from '@sanity/ui'
 import {
   UpsellDescriptionSerializer,
   type UpsellDataResult,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {Button} from '../ui-components/button/Button'
 

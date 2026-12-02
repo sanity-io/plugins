@@ -1,7 +1,10 @@
 import {createContext} from 'react'
 import type {ObservablePromise} from 'react-rx'
-import type {DocumentActionProps, UpsellDialogViewedInfo} from 'sanity'
-import type {UpsellDataResult} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import type {DocumentActionProps} from 'sanity'
+import {
+  type UpsellDialogViewedInfo,
+  type UpsellDataResult,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import type {ScheduledPublishingMode} from '../core/types'
 import type {SchedulesContextValue} from './Schedules'
