@@ -1,11 +1,29 @@
 import {Card, Flex, Spinner, Stack, Text} from '@sanity/ui'
-import {useEffect, useMemo} from 'react'
+import {type ComponentProps, lazy, Suspense, useEffect, useMemo} from 'react'
 import type {SanityDocument} from 'sanity'
 import {useListeningQuery} from 'sanity-plugin-utils'
 
 import type {MetadataDocument} from '../../types'
-import DocumentPreview from './DocumentPreview'
 import {separateReferences} from './separateReferences'
+
+// Reaches Studio preview internals, which stay out of what a studio loads up front.
+const DocumentPreviewImplementation = lazy(() => import('./DocumentPreview'))
+
+function DocumentPreview(props: ComponentProps<typeof DocumentPreviewImplementation>) {
+  return (
+    <Suspense
+      fallback={
+        <Card border padding={2}>
+          <Flex justify="center">
+            <Spinner muted />
+          </Flex>
+        </Card>
+      }
+    >
+      <DocumentPreviewImplementation {...props} />
+    </Suspense>
+  )
+}
 
 type DeleteTranslationDialogProps = {
   doc: SanityDocument

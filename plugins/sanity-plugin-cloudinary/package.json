@@ -1,6 +1,6 @@
 {
   "name": "sanity-plugin-cloudinary",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Cloudinary integration for Sanity Studio.",
   "keywords": [
     "sanity",
@@ -38,6 +38,7 @@
   },
   "dependencies": {
     "@cloudinary/url-gen": "^1.22.0",
+    "@sanity/client": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/studio-secrets": "workspace:^",
     "@sanity/ui": "catalog:",

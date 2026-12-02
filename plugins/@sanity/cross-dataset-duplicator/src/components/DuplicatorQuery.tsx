@@ -3,7 +3,7 @@ import {type SubmitEvent, useState} from 'react'
 import {useSchema, useClient, type SanityDocument} from 'sanity'
 
 import type {PluginConfig} from '../types'
-import Duplicator from './Duplicator'
+import {Duplicator} from './lazyComponents'
 
 type DuplicatorQueryProps = {
   token: string

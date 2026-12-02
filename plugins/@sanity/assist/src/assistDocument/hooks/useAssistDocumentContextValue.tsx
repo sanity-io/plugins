@@ -1,11 +1,6 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {useCallback, useEffect, useMemo, useState} from 'react'
-import {
-  getPublishedId,
-  type ObjectSchemaType,
-  usePerspective,
-  useSchema,
-  useSyncState,
-} from 'sanity'
+import {type ObjectSchemaType, usePerspective, useSchema, useSyncState} from 'sanity'
 import {useDocumentPane} from 'sanity/structure'
 
 import {useAiPaneRouter} from '../../assistInspector/helpers'

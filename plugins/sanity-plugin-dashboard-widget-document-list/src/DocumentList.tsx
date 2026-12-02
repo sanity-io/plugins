@@ -1,15 +1,8 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {DashboardWidgetContainer} from '@sanity/dashboard'
 import {Card, Flex, Spinner, Stack} from '@sanity/ui'
-import intersection from 'lodash-es/intersection.js'
 import {type ReactNode, useEffect, useMemo, useState} from 'react'
-import {
-  getPublishedId,
-  IntentButton,
-  Preview,
-  type SanityDocument,
-  useClient,
-  useSchema,
-} from 'sanity'
+import {IntentButton, Preview, type SanityDocument, useClient, useSchema} from 'sanity'
 
 import {getSubscription} from './sanityConnector'
 
@@ -69,7 +62,11 @@ function DocumentList(props: DocumentListConfig): ReactNode {
 
     return {
       assembledQuery: `*[_type in $types] | order(${order}) [0...${limit * 2}]`,
-      params: {types: types ? intersection(types, documentTypes) : documentTypes},
+      params: {
+        types: types
+          ? [...new Set(types)].filter((type) => documentTypes.includes(type))
+          : documentTypes,
+      },
     }
   }, [schema, query, queryParams, order, limit, types])
 
