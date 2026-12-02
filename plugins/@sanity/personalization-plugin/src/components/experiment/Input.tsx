@@ -1,8 +1,8 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {Card, Text} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useMemo} from 'react'
 import {
   type FormPatch,
-  getPublishedId,
   type PatchEvent,
   set,
   type StringInputProps,

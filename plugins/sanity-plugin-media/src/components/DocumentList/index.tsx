@@ -1,6 +1,7 @@
 import type {SanityDocument} from '@sanity/client'
+import {getPublishedId} from '@sanity/client/csm'
 import {Box, Button, Card, Stack, Text} from '@sanity/ui'
-import {getPublishedId, Preview, type SchemaType, useSchema} from 'sanity'
+import {Preview, type SchemaType, useSchema} from 'sanity'
 import {useIntentLink} from 'sanity/router'
 
 type Props = {

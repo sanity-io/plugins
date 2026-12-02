@@ -38,6 +38,7 @@
   },
   "dependencies": {
     "@cloudinary/url-gen": "^1.22.0",
+    "@sanity/client": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/studio-secrets": "workspace:^",
     "@sanity/ui": "catalog:",

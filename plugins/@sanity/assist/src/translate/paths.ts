@@ -1,8 +1,8 @@
 // oxlint-disable no-accumulating-spread
 import {extractWithPath} from '@sanity/mutator'
+import {isKeySegment} from '@sanity/types'
 import {
   isDocumentSchemaType,
-  isKeySegment,
   isObjectSchemaType,
   type ObjectField,
   type ObjectSchemaType,

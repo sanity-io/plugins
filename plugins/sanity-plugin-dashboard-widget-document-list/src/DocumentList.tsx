@@ -1,15 +1,9 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {DashboardWidgetContainer} from '@sanity/dashboard'
 import {Card, Flex, Spinner, Stack} from '@sanity/ui'
 import intersection from 'lodash-es/intersection.js'
 import {type ReactNode, useEffect, useMemo, useState} from 'react'
-import {
-  getPublishedId,
-  IntentButton,
-  Preview,
-  type SanityDocument,
-  useClient,
-  useSchema,
-} from 'sanity'
+import {IntentButton, Preview, type SanityDocument, useClient, useSchema} from 'sanity'
 
 import {getSubscription} from './sanityConnector'
 

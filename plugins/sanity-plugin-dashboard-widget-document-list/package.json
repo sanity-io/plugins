@@ -41,6 +41,7 @@
     "prepack": "turbo run build"
   },
   "dependencies": {
+    "@sanity/client": "catalog:",
     "@sanity/ui": "catalog:",
     "lodash-es": "catalog:",
     "rxjs": "catalog:"

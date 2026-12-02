@@ -1,9 +1,10 @@
 import {ThemeProvider} from '@sanity/ui'
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import type {LayoutProps} from 'sanity'
 
 import {type Connector, ConnectorsProvider} from '../_lib/connector'
 import {AssistConnectorsOverlay} from '../assistConnectors'
+import {loadAssistFormBlock} from '../lazyComponents'
 import type {AssistPluginConfig} from '../plugin'
 import {FieldTranslationProvider} from '../translate/FieldTranslationProvider'
 import type {StudioInstruction} from '../types'
@@ -21,6 +22,10 @@ export type RunInstructionArgs = Omit<RunInstructionRequest, 'instructionKey' | 
 
 export function AssistLayout(props: AIStudioLayoutProps) {
   const [connectors, setConnectors] = useState<Connector[]>([])
+
+  useEffect(() => {
+    void loadAssistFormBlock()
+  }, [])
 
   return (
     <AiAssistanceConfigProvider config={props.config}>

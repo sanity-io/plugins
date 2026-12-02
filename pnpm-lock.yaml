@@ -815,6 +815,10 @@ snapshots:
 					"specifier": "next",
 					"version": "6.26.0-next.50",
 				},
+				"@sanity/types": {
+					"specifier": "next",
+					"version": "6.26.0-next.50",
+				},
 				"@sanity/ui": "catalog:",
 				"date-fns": "catalog:",
 				"dequal": "catalog:",
@@ -1182,6 +1186,10 @@ snapshots:
 		"plugins/@sanity/document-internationalization": {
 			"name": "@sanity/document-internationalization",
 			"dependencies": {
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/mutator": {
 					"specifier": "next",
@@ -1476,6 +1484,10 @@ snapshots:
 		"plugins/@sanity/personalization-plugin": {
 			"name": "@sanity/personalization-plugin",
 			"dependencies": {
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/studio-secrets": "workspace:^",
 				"@sanity/ui": "catalog:",
@@ -1968,6 +1980,10 @@ snapshots:
 					"specifier": "^1.22.0",
 					"version": "1.22.0",
 				},
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/studio-secrets": "workspace:^",
 				"@sanity/ui": "catalog:",
@@ -1999,6 +2015,10 @@ snapshots:
 		"plugins/sanity-plugin-dashboard-widget-document-list": {
 			"name": "sanity-plugin-dashboard-widget-document-list",
 			"dependencies": {
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/ui": "catalog:",
 				"lodash-es": "catalog:",
 				"rxjs": "catalog:",
@@ -2108,6 +2128,10 @@ snapshots:
 		"plugins/sanity-plugin-documents-pane": {
 			"name": "sanity-plugin-documents-pane",
 			"dependencies": {
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
 				"@sanity/util": {
@@ -2524,6 +2548,10 @@ snapshots:
 					"specifier": "^3.5.0",
 					"version": "3.5.0",
 				},
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
 				"@sanity/uuid": "catalog:",
@@ -2571,10 +2599,6 @@ snapshots:
 				},
 			},
 			"devDependencies": {
-				"@sanity/client": {
-					"specifier": "^8.17.0",
-					"version": "8.17.0",
-				},
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
 				"@testing-library/react": "catalog:",
@@ -2744,6 +2768,10 @@ snapshots:
 			"name": "sanity-plugin-workflow",
 			"dependencies": {
 				"@hello-pangea/dnd": "catalog:",
+				"@sanity/client": {
+					"specifier": "^8.17.0",
+					"version": "8.17.0",
+				},
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
 				"@tanstack/react-virtual": {
