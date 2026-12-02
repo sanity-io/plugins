@@ -255,7 +255,7 @@ overrides:
   '@sanity/migrate@6>@sanity/types': 'catalog:legacy'
   '@sanity/migrate@6>@sanity/util': 'catalog:legacy'
   # @portabletext/sanity-bridge 3.1.2 and later depend on @sanity/schema and @sanity/types v6
-  sanity@5>@portabletext/sanity-bridge: 3.1.1
+  sanity@5>@portabletext/sanity-bridge: 3.2.5
   '@portabletext/sanity-bridge@3.1.1>@sanity/schema': 'catalog:legacy'
   '@portabletext/sanity-bridge@3.1.1>@sanity/types': 'catalog:legacy'
   # @sanity/sdk 2.14.0 and later depend on @sanity/types v6
