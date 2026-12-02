@@ -119,8 +119,8 @@ catalogs:
     '@sanity/util': 5.27.0
     '@sanity/vision': 5.27.0
     groq: 5.27.0
-    react: 19.2.0
-    react-dom: 19.2.0
+    react: 19.2.2
+    react-dom: 19.2.2
     sanity: 5.27.0
     styled-components: 6.1.0
 
