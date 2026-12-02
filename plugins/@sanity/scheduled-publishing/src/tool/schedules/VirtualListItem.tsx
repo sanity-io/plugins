@@ -1,7 +1,7 @@
 import {Card, Label, Flex, Box} from '@sanity/ui'
 import {type VirtualItem, type Virtualizer} from '@tanstack/react-virtual'
 import {type CSSProperties, useEffect, useMemo, useState} from 'react'
-import {SanityDefaultPreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {SanityDefaultPreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {ScheduleItem} from '../../components/scheduleItem'
 import {type Schedule} from '../../types'

@@ -10,7 +10,7 @@ import {
   type RefAttributes,
 } from 'react'
 import FocusLock from 'react-focus-lock'
-import {type TimeZoneScope} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import type {TimeZoneScope} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {Popover} from '../../../ui-components/popover/Popover'
 import {LazyTextInput} from '../../lazyTextInput/LazyTextInput'

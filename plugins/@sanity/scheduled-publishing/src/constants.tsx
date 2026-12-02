@@ -1,5 +1,5 @@
 import {type BadgeTone} from '@sanity/ui'
-import {type TimeZoneScope} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import type {TimeZoneScope} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {type ScheduleAction, type ScheduleState} from './types'
 

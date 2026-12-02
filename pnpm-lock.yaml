@@ -713,6 +713,7 @@ snapshots:
 				"@sanity/presets": "workspace:*",
 				"@sanity/rich-date-input": "workspace:*",
 				"@sanity/sanity-plugin-async-list": "workspace:*",
+				"@sanity/scheduled-publishing": "workspace:*",
 				"@sanity/sfcc": "workspace:*",
 				"@sanity/studio-secrets": "workspace:*",
 				"@sanity/table": "workspace:*",
@@ -920,6 +921,10 @@ snapshots:
 				},
 				"@sanity/color": "catalog:",
 				"@sanity/icons": "catalog:",
+				"@sanity/id-utils": {
+					"specifier": "^2.0.0",
+					"version": "2.0.0",
+				},
 				"@sanity/mutator": "7.0.0-next-major.20261202170257",
 				"@sanity/types": "7.0.0-next-major.20261202170257",
 				"@sanity/ui": "catalog:",
