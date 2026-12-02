@@ -110,16 +110,19 @@ catalogs:
   # the `yup@^1` peer of newer resolvers.
   media:
     '@hookform/resolvers': ^6.0.2
-  # The latest stable Studio v5, run by `dev/test-studio-legacy` while `dev/test-studio` runs the
-  # prerelease. Plugins stay ready for the next major while still supporting the latest stable v5.
+  # The oldest stable Studio that plugins allow in their peer dependency range, run by `dev/test-studio-legacy`
+  # As well as the oldest supported peer deps
   legacy:
-    '@sanity/mutator': 5.31.2
-    '@sanity/schema': 5.31.2
-    '@sanity/types': 5.31.2
-    '@sanity/util': 5.31.2
-    '@sanity/vision': 5.31.2
-    groq: 5.31.2
-    sanity: 5.31.2
+    '@sanity/mutator': 5.0.0
+    '@sanity/schema': 5.0.0
+    '@sanity/types': 5.0.0
+    '@sanity/util': 5.0.0
+    '@sanity/vision': 5.0.0
+    groq: 5.0.0
+    react: 19.2.0
+    react-dom: 19.2.0
+    sanity: 5.0.0
+    styled-components: 6.1.0
 
 # Collapse compatible versions of the same dependency on every install, so the
 # lockfile stays deduped without waiting for the `Dedupe lockfile` workflow to
@@ -226,13 +229,22 @@ overrides:
   # Keep mutator/schema/types/util/groq in lockstep with sanity so dts emit and
   # transitive deps (cli/migrate/portabletext) cannot leave a second major.minor
   # of those packages in the lockfile.
-  '@sanity/mutator': next
-  '@sanity/schema': next
-  '@sanity/types': next
-  '@sanity/util': next
-  '@sanity/vision': next
-  groq: next
-  sanity: next
+  # '@sanity/mutator': next
+  # '@sanity/schema': next
+  # '@sanity/types': next
+  # '@sanity/util': next
+  # '@sanity/vision': next
+  # groq: next
+  # sanity: next
+  # Pin the Studio to the last version before we started adding v7 deprecation tags
+  # 6.26.0
+  '@sanity/mutator': 6.26.0
+  '@sanity/schema': 6.26.0
+  '@sanity/types': 6.26.0
+  '@sanity/util': 6.26.0
+  '@sanity/vision': 6.26.0
+  groq: 6.26.0
+  sanity: 6.26.0
   # `dev/test-studio-legacy` runs the latest stable Studio v5: keep it and the packages Studio pins
   # in lockstep off the `next` overrides above. Scoped to parents so other packages' peer ranges
   # stay as is.
