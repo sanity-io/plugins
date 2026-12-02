@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "catalog:media",
-    "@reduxjs/toolkit": "^2.12.0",
+    "@reduxjs/toolkit": "^2.16.0",
     "@sanity/client": "catalog:",
     "@sanity/color": "catalog:",
     "@sanity/icons": "catalog:",

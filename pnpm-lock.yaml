@@ -2445,8 +2445,8 @@ snapshots:
 			"dependencies": {
 				"@hookform/resolvers": "catalog:media",
 				"@reduxjs/toolkit": {
-					"specifier": "^2.12.0",
-					"version": "2.12.0",
+					"specifier": "^2.16.0",
+					"version": "2.16.0",
 				},
 				"@sanity/client": {
 					"specifier": "^8.17.0",
@@ -7305,7 +7305,7 @@ snapshots:
 					"below": true,
 				},
 				"immer": {
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"below": true,
 				},
 				"react": {
@@ -14494,9 +14494,14 @@ snapshots:
 			"optional": true,
 		},
 
-		"@reduxjs/toolkit@2.12.0": {
-			"integrity": "sha512-KiT+RzZbp6mQET+Mg+h2c97+9j1sNflUxQkIHI7Yuzf6Peu+OYpmkn6nbHWmLLWj+1ZODUJFwGZ7gx3L9R9EOw==",
+		"@reduxjs/toolkit@2.16.0": {
+			"integrity": "sha512-MZAZNNvsNJrMttw/+rfBhay3+/zxPZNmuK/lFmahE+SAJTemxW643i+USptYg69guUohrtUu/4/XXbocOxVFIA==",
 			"peerDependencies": {
+				"@types/react": {
+					"specifier": "*",
+					"version": "19.3.0",
+					"optional": true,
+				},
 				"react": {
 					"specifier": "^16.9.0 || ^17.0.0 || ^18 || ^19",
 					"version": "19.3.1",
@@ -14511,7 +14516,7 @@ snapshots:
 			"dependencies": {
 				"@standard-schema/spec": "1.1.0",
 				"@standard-schema/utils": "0.3.0",
-				"immer": "11.1.18",
+				"immer": "11.2.14",
 				"redux": "5.0.1",
 				"redux-thunk": "3.1.0",
 				"reselect": "5.3.0",
@@ -15649,7 +15654,7 @@ snapshots:
 					"below": true,
 				},
 				"immer": {
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"below": true,
 				},
 				"jiti": {
@@ -16057,7 +16062,7 @@ snapshots:
 					"below": true,
 				},
 				"immer": {
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"below": true,
 				},
 				"jiti": {
@@ -17201,7 +17206,7 @@ snapshots:
 					"below": true,
 				},
 				"immer": {
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"below": true,
 				},
 				"oxc-transform-react": {
@@ -17371,7 +17376,7 @@ snapshots:
 					"below": true,
 				},
 				"immer": {
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"below": true,
 				},
 				"react": {
@@ -17415,7 +17420,7 @@ snapshots:
 					"below": true,
 				},
 				"immer": {
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"below": true,
 				},
 				"react": {
@@ -17468,7 +17473,7 @@ snapshots:
 					"below": true,
 				},
 				"immer": {
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"below": true,
 				},
 				"react": {
@@ -18262,7 +18267,7 @@ snapshots:
 					"below": true,
 				},
 				"immer": {
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"below": true,
 				},
 				"jiti": {
@@ -27251,8 +27256,8 @@ snapshots:
 			"engines": {"node": ">= 4"},
 		},
 
-		"immer@11.1.18": {
-			"integrity": "sha512-EQyQtLiYW029lyoczMl/Hh4Xu7cDecSc58JRYpHyL4tIAu3eqd1yJzQX04d2BZHDkzFFvm6qJEJWOtfDSWAXbQ==",
+		"immer@11.2.14": {
+			"integrity": "sha512-Xujh/D+NWN1mM/eJb30ASOOTrI74DA6BV+SdkvfeIvHt8Pk70h0lP5l4LRIvBcEujxbw7LbVTFvcxgGg6pgvKA==",
 		},
 
 		"import-fresh@3.3.1": {
@@ -33145,7 +33150,7 @@ snapshots:
 					"below": true,
 				},
 				"immer": {
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"below": true,
 				},
 				"jiti": {
@@ -33328,7 +33333,7 @@ snapshots:
 					"below": true,
 				},
 				"immer": {
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"below": true,
 				},
 				"jiti": {
@@ -37110,7 +37115,7 @@ snapshots:
 				},
 				"immer": {
 					"specifier": ">=9.0.6",
-					"version": "11.1.18",
+					"version": "11.2.14",
 					"optional": true,
 				},
 				"react": {
