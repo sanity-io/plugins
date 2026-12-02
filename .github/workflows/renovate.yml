@@ -40,6 +40,5 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
         env:
-          GITHUB_COM_TOKEN: ${{ github.token }}
-          NODE_OPTIONS: '--max-old-space-size=4096'
+          RENOVATE_AUTODISCOVER: true
           LOG_LEVEL: debug
