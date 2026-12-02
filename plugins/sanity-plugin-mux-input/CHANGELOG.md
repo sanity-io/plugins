@@ -1,5 +1,19 @@
 # sanity-plugin-mux-input
 
+## 5.4.2
+
+### Patch Changes
+
+- [#2329](https://github.com/sanity-io/plugins/pull/2329) [`7196cfd`](https://github.com/sanity-io/plugins/commit/7196cfd77c865559eba3f5a64882b727b51f6844) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `type-fest` dependency. It was only used for the `PartialDeep` type of `VideoAssetDocument['data']`, which is now defined locally.
+
+## 5.4.1
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
 ## 5.4.0
 
 ### Minor Changes

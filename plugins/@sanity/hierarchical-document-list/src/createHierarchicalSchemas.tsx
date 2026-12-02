@@ -1,16 +1,34 @@
-import type {FC} from 'react'
+import {Flex, Spinner} from '@sanity/ui'
+import {type FC, lazy, Suspense} from 'react'
 import type {ArraySchemaType} from 'sanity'
 
-import {DEFAULT_FIELD_KEY} from './TreeDeskStructure'
-import TreeInputComponent from './TreeInputComponent'
+import type {TreeInputComponentProps} from './TreeInputComponent'
 import type {TreeDeskStructureProps, TreeFieldSchema} from './types'
 import {
+  DEFAULT_FIELD_KEY,
   INTERNAL_NODE_ARRAY_TYPE,
   INTERNAL_NODE_TYPE,
   INTERNAL_NODE_VALUE_TYPE,
   getSchemaTypeName,
 } from './utils/injectNodeTypeInPatches'
 import throwError from './utils/throwError'
+
+// Reaches Studio form internals, which stay out of what a studio loads up front.
+const TreeInputComponentImplementation = lazy(() => import('./TreeInputComponent'))
+
+function TreeInputComponent(props: TreeInputComponentProps) {
+  return (
+    <Suspense
+      fallback={
+        <Flex justify="center" padding={4}>
+          <Spinner muted />
+        </Flex>
+      }
+    >
+      <TreeInputComponentImplementation {...props} />
+    </Suspense>
+  )
+}
 
 type SchemaOptions = Omit<TreeDeskStructureProps, 'documentId' | 'maxDepth'>
 

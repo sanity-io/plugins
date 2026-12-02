@@ -1,5 +1,5 @@
 /* oxlint-disable typescript-eslint/no-unsafe-type-assertion */
-import {cleanup, render} from '@testing-library/react'
+import {cleanup, render, waitFor} from '@testing-library/react'
 import {PatchEvent} from 'sanity'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
@@ -60,7 +60,7 @@ describe('OptimisticallyStrengthen', () => {
     expect(container.firstChild).toBeNull()
   })
 
-  test('renders ReferencePatcher only for items with _strengthenOnPublish.type', () => {
+  test('renders ReferencePatcher only for items with _strengthenOnPublish.type', async () => {
     const withStrengthen = createMockTranslation('en', 'doc-1', {
       weak: true,
       strengthenOnPublish: true,
@@ -75,7 +75,7 @@ describe('OptimisticallyStrengthen', () => {
       wrapper: ThemeWrapper,
     })
 
-    expect(mockUseUnstableObserveDocument).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(mockUseUnstableObserveDocument).toHaveBeenCalledTimes(1))
     expect(mockUseUnstableObserveDocument).toHaveBeenCalledWith('doc-1')
   })
 })
