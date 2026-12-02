@@ -7,9 +7,11 @@
  * HTML version of the reference app). The actions resolve with the same JSON
  * shapes as the reference router (docs/API.md):
  *
- *   fetchWidgetSettings  Load settings ({not_registered: true} for a new website; never registers)
+ *   fetchWidgetSettings  Load settings ({not_registered: true} for a new website; never registers),
+ *                        with plan_expired from check-website on a paid plan
  *   registerDomain       Register the free widget for a new website (once), with no_required_eu
- *   getDashboardLink     Dashboard sign-in link, manage_domain from check-website (paid plans)
+ *   getDashboardLink     Dashboard sign-in link, manage_domain from check-website (paid plans),
+ *                        asked for only when the "Dashboard" button is clicked
  *   getScanDetails       Accessibility Score tab: scan results of a domain (paid plans)
  *   saveSettings         widget-setting-update-platform (Save Changes)
  *   noRequiredEu         ipapi.co EU check, only right before registerDomain
@@ -28,7 +30,6 @@ import {
   AIOA_SCAN_LANG,
   AIOA_SCORE_LEVELS,
   AIOA_UPDATE_API,
-  AIOA_WIDGET_SETTINGS_API,
 } from './config'
 import {isValidDomain, isValidEmail, normalizeDomain} from './util'
 
@@ -52,7 +53,10 @@ export interface ErrorResult {
   pending?: true
 }
 
-/** fetchWidgetSettings / registerDomain: the widget-settings "Data" object, with the mobile fields on a paid plan */
+/**
+ * fetchWidgetSettings / registerDomain: the widget-settings "Data" object. On a paid plan
+ * it also holds plan_expired (true / false, from check-website, see withPlanStatus).
+ */
 export type WidgetSettings = JsonObject
 
 /** fetchWidgetSettings, for a website that is not registered yet (the page then calls registerDomain) */
@@ -90,19 +94,6 @@ export interface ScoreSummary {
   last_scan: string
   report_url: string
 }
-
-// Widget position for mobile (Paid Features): missing from widget-settings, see withMobileFields()
-const MOBILE_FIELDS = [
-  'is_mobile_position',
-  'is_widget_custom_position_mobile',
-  'widget_position_mobile',
-  'widget_position_top_mobile',
-  'widget_position_bottom_mobile',
-  'widget_position_left_mobile',
-  'widget_position_right_mobile',
-  'widget_position_vertical_center_offset_mobile',
-  'widget_position_horizontal_center_offset_mobile',
-] as const
 
 const INVALID_DOMAIN = 'A valid domain is required, for example example.com or localhost.'
 
@@ -178,8 +169,8 @@ export async function registerDomain(req: {
 
 /**
  * Dashboard sign-in link of a paid plan: "manage_domain" from check-website.
- * The page loads it once the plan is known as paid, so the "Dashboard" button
- * opens it at once. Only the link is passed on; api_key and the rest are dropped.
+ * Asked for only when the "Dashboard" button is clicked, so the link is never
+ * kept in the page. Only the link is passed on; api_key and the rest are dropped.
  */
 export async function getDashboardLink(domain: string): Promise<DashboardLink | ErrorResult> {
   const url = normalizeDomain(domain)
@@ -192,8 +183,8 @@ export async function getDashboardLink(domain: string): Promise<DashboardLink | 
     return {error: 'Unable to load the dashboard link right now.'}
   }
 
-  const link = toStr(res.manage_domain)
-  if (!/^https:\/\//i.test(link)) {
+  const link = toStr(res.manage_domain).trim()
+  if (!/^https:\/\/\S+$/i.test(link)) {
     return {error: `No dashboard link was found for ${url}.`}
   }
 
@@ -329,34 +320,29 @@ async function getSettingsData(url: string): Promise<WidgetSettings | false | nu
   if (isEmpty(data) || !isObject(data)) {
     return null
   }
-  return withMobileFields(url, data)
+  return withPlanStatus(url, data)
 }
 
 /**
- * Add the widget position for mobile (Paid Features) to the settings of a paid plan.
- * widget-settings leaves these fields out; the widget's own settings endpoint
- * returns them. Fields widget-settings already sent win. When the call fails the
- * settings are returned as they are and the page uses its defaults.
+ * Add plan_expired (true / false) to the settings of a paid plan. widget-settings keeps
+ * is_free_widget = 0 after a paid plan expires; check-website says plan_status "expired"
+ * (status 3). The page then shows the website like the free plan. Only plan_expired is
+ * passed on: check-website also holds the dashboard links and the api_key.
+ * When check-website can't be reached or has no plan status, the plan stays paid.
  */
-async function withMobileFields(url: string, data: WidgetSettings): Promise<WidgetSettings> {
+async function withPlanStatus(url: string, data: WidgetSettings): Promise<WidgetSettings> {
   // Same rule as the page: anything but is_free_widget = 1 is a paid plan
   if (toInt(data.is_free_widget) === 1) {
     return data
   }
 
-  const res = await post(AIOA_WIDGET_SETTINGS_API, {website_url: url})
-  const widget = res ? res.Data : null
-  if (!isObject(widget)) {
-    return data
+  const res = await post(AIOA_CHECK_WEBSITE_API, {domain: url})
+  return {
+    ...data,
+    plan_expired:
+      res !== null &&
+      (toStr(res.plan_status).trim().toLowerCase() === 'expired' || toInt(res.status) === 3),
   }
-
-  const merged: WidgetSettings = {...data}
-  for (const field of MOBILE_FIELDS) {
-    if (!Object.prototype.hasOwnProperty.call(merged, field) && field in widget) {
-      merged[field] = widget[field]
-    }
-  }
-  return merged
 }
 
 /** Poll for the settings of a domain that was just registered (the API needs a moment to sync). */

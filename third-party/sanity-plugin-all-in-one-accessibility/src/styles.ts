@@ -268,6 +268,8 @@ export const AIOA_CSS = `
   font-size: 12.5px; font-weight: 600; background: rgba(255, 255, 255, .14); color: #f0e8ff;
 }
 .aioa-upgrade-tag i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+/* "Paid plan expired": amber dot */
+.aioa-upgrade-tag.is-expired i { background: #fbbf24; }
 
 /* 190+ languages / 12 profiles */
 .aioa-upgrade-points { display: flex; flex-wrap: wrap; gap: 5px 20px; margin: 12px 0 0; padding: 0; list-style: none; font-weight: 600; }

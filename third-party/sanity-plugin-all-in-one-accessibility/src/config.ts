@@ -23,14 +23,10 @@ export const AIOA_UPDATE_API = `${AIOA_API_BASE}widget-setting-update-platform`
 export const AIOA_PLATFORM = 'sanity'
 
 /**
- * Settings endpoint the widget itself reads. Unlike widget-settings above, it returns
- * the widget position for mobile, so a paid plan's mobile fields are read from here.
- */
-export const AIOA_WIDGET_SETTINGS_API = 'https://freeada.skynettechnologies.com/api/widget-settings'
-
-/**
- * Plan details of a website (paid plans). Its "manage_domain" is the dashboard sign-in
- * link opened by the "Dashboard" button. POST "domain" (plain, not base64).
+ * Plan details of a website (paid plans). POST "domain" (plain, not base64).
+ *   plan_status / status  "expired" / 3: the paid plan expired (plan_expired, see withPlanStatus)
+ *   manage_domain         dashboard sign-in link, opened by the "Dashboard" button
+ *   alt_count             Alt Text Remediated on the Accessibility Score tab
  */
 export const AIOA_CHECK_WEBSITE_API = 'https://ada.skynettechnologies.us/check-website'
 

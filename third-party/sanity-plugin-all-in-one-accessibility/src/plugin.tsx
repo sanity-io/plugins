@@ -12,7 +12,9 @@
  *   3. The saved settings, the plan banner and the tabs for the plan are shown:
  *        free plan  Appearance Design · Paid Features · Accessibility Score (last two locked)
  *        paid plan  Accessibility Score · Paid Features · Appearance Design, plus "Dashboard"
+ *        expired paid plan (plan_expired)  like the free plan, with "Paid plan expired" texts
  *   4. Save Changes sends the form to widget-setting-update-platform.
+ *   5. "Dashboard" asks for the dashboard sign-in link only when it is clicked.
  *
  * Website:  the plugin's websiteUrl option, otherwise the Studio's own hostname
  *           (a domain or localhost, never an IP address).
@@ -42,6 +44,7 @@ import {cssVars} from './components/fields'
 import {
   Header,
   PaidBanner,
+  PlanExpiredContext,
   SiteStrip,
   TAB_ORDER,
   Tabs,
@@ -136,6 +139,7 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
   const {toasts, toast, dismiss} = useToasts()
   const [view, setView] = useState<View>({name: 'load'})
   const [isPaid, setIsPaid] = useState(false)
+  const [planExpired, setPlanExpired] = useState(false)
   const [tab, setTab] = useState<TabName>('appearance')
   const [appearance, setAppearance] = useState<AppearanceState>(emptyAppearance)
   const [paid, setPaid] = useState<PaidState>(() => paidFrom({}))
@@ -202,39 +206,13 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
 
   /* ---------- Dashboard (paid plans) ---------- */
 
-  // The one getDashboardLink request of this page, the link once loaded, or why it failed
-  const dashboard = useRef<{request: Promise<string> | null; link: string; failure: Error | null}>({
-    request: null,
-    link: '',
-    failure: null,
-  })
-
-  const loadDashboard = useCallback(() => {
-    if (dashboard.current.request) {
-      return
-    }
-    const request = getDashboardLink(activeDomain).then((result) => {
-      const value = 'link' in result ? result.link : ''
-      // Only ever open an https link
-      if (!value || !/^https:\/\//i.test(value)) {
-        throw new Error(('error' in result && result.error) || 'Unable to load the dashboard link.')
-      }
-      dashboard.current.link = value
-      return value
-    })
-    dashboard.current.request = request
-    request.catch((err: Error) => {
-      dashboard.current.failure = err
-    })
-  }, [activeDomain])
-
-  /** Point a tab at the link; when the browser blocked the tab, offer the link in a toast */
+  /** Point the tab at the link; when the browser blocked the tab, offer the link in a toast */
   const openIn = (win: Window | null, url: string) => {
     if (win && !win.closed) {
       win.opener = null
       win.location.href = url
     } else {
-      toast('success', 'Your dashboard link is ready', 'Your browser blocked the new tab.', {
+      toast('success', 'Your dashboard is ready to open', 'Your browser blocked the new tab.', {
         href: url,
         label: 'Open dashboard',
       })
@@ -246,26 +224,18 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
       err instanceof TypeError
         ? 'Please check your connection.'
         : (err instanceof Error && err.message) || ''
-    toast(
-      'error',
-      'Could not open the dashboard',
-      `${reason ? `${reason} ` : ''}Reload the page to try again.`,
-    )
+    toast('error', 'Could not open the dashboard', `${reason ? `${reason} ` : ''}Please try again.`)
   }
 
+  /**
+   * The dashboard sign-in link is asked for only now (getDashboardLink), never kept in
+   * the page. The tab is opened at once, inside the click, so popup blockers allow it,
+   * and is pointed at the link when it arrives.
+   */
   const openDashboard = () => {
-    const {link, failure, request} = dashboard.current
-    if (link) {
-      openIn(window.open('', '_blank'), link)
+    if (dashboardBusy) {
       return
     }
-    if (failure || !request) {
-      showDashboardError(failure)
-      return
-    }
-
-    // Still loading: open the tab now (inside the click, so popup blockers allow it)
-    // and point it at the link when the request that is already running finishes
     const win = window.open('', '_blank')
     if (win) {
       try {
@@ -278,9 +248,18 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
       }
     }
     setDashboardBusy(true)
-    request
-      .then((url) => openIn(win, url))
-      .catch((err) => {
+    getDashboardLink(activeDomain)
+      .then((result) => {
+        const link = 'link' in result ? result.link : ''
+        // Only ever open an https link
+        if (!link || !/^https:\/\//i.test(link)) {
+          throw new Error(
+            ('error' in result && result.error) || 'Unable to load the dashboard link.',
+          )
+        }
+        openIn(win, link)
+      })
+      .catch((err: unknown) => {
         if (win && !win.closed) {
           win.close()
         }
@@ -350,24 +329,25 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
     (result: WidgetSettings) => {
       storage.remove(STORAGE_REGISTERED + activeDomain) // registered: nothing left to wait for
 
-      // 1 = free plan, anything else = paid plan
-      const paidPlan = toInt(result.is_free_widget) !== 1
+      // 1 = free plan, anything else = paid plan. An expired paid plan (plan_expired, from
+      // check-website; widget-settings still sends is_free_widget = 0) is shown like the
+      // free plan: upgrade banner, paid tabs locked, Paid Features not saved.
+      const flag = result.plan_expired
+      const expired = flag === true || flag === 1 || flag === '1' || flag === 'true'
+      const paidPlan = toInt(result.is_free_widget) !== 1 && !expired
       const order = paidPlan ? TAB_ORDER.paid : TAB_ORDER.free
       const stored = storage.get(STORAGE_TAB) as TabName
 
       setAppearance(appearanceFrom(result))
       setPaid(paidFrom(result))
       setIsPaid(paidPlan)
+      setPlanExpired(expired)
       setTab(TABS.includes(stored) ? stored : order[0])
       setDirty(false)
       setView({name: 'settings'})
-
-      // Paid plan: load the Dashboard link now, so the button opens it without waiting
-      if (paidPlan) {
-        loadDashboard()
-      }
+      // The Dashboard sign-in link is asked for only when the button is clicked
     },
-    [activeDomain, loadDashboard],
+    [activeDomain],
   )
 
   const loadSettings = useCallback(() => {
@@ -522,97 +502,99 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
 
           {view.name === 'settings' && (
             <UpgradeUrlContext.Provider value={upgradeHref}>
-              {isPaid ? (
-                <PaidBanner busy={dashboardBusy} onDashboard={openDashboard} />
-              ) : (
-                <UpgradeBanner />
-              )}
-              <SiteStrip domain={activeDomain} />
+              <PlanExpiredContext.Provider value={planExpired}>
+                {isPaid ? (
+                  <PaidBanner busy={dashboardBusy} onDashboard={openDashboard} />
+                ) : (
+                  <UpgradeBanner />
+                )}
+                <SiteStrip domain={activeDomain} />
 
-              <Tabs
-                order={isPaid ? TAB_ORDER.paid : TAB_ORDER.free}
-                current={tab}
-                locked={!isPaid}
-                onSelect={selectTab}
-              />
+                <Tabs
+                  order={isPaid ? TAB_ORDER.paid : TAB_ORDER.free}
+                  current={tab}
+                  locked={!isPaid}
+                  onSelect={selectTab}
+                />
 
-              {/* Enter never submits the form */}
-              <form className="aioa-form" noValidate onSubmit={(e) => e.preventDefault()}>
-                <div
-                  className="aioa-tabpanel"
-                  role="tabpanel"
-                  id="aioa-panel-appearance"
-                  aria-labelledby="aioa-tab-appearance"
-                  tabIndex={0}
-                  hidden={tab !== 'appearance'}
-                >
-                  <AppearanceTab
-                    state={appearance}
-                    update={updateAppearance}
-                    setQuietly={setAppearanceQuietly}
-                    refs={appearanceRefs}
-                  />
-                </div>
-
-                <div
-                  className="aioa-tabpanel"
-                  role="tabpanel"
-                  id="aioa-panel-paid"
-                  aria-labelledby="aioa-tab-paid"
-                  tabIndex={0}
-                  hidden={tab !== 'paid'}
-                >
-                  <PaidFeaturesTab
-                    state={paid}
-                    locked={!isPaid}
-                    iconType={appearance.iconType}
-                    update={updatePaid}
-                    setQuietly={setPaidQuietly}
-                    refs={paidRefs}
-                  />
-                </div>
-
-                <div
-                  className="aioa-tabpanel"
-                  role="tabpanel"
-                  id="aioa-panel-score"
-                  aria-labelledby="aioa-tab-score"
-                  tabIndex={0}
-                  hidden={tab !== 'score'}
-                >
-                  <ScoreTab locked={!isPaid} view={score} onRetry={() => loadScore(true)} />
-                </div>
-
-                {/* Save bar; stays at the bottom of the screen while scrolling */}
-                <div className="aioa-save-area" hidden={!showSave}>
-                  <div className={`aioa-savebar${dirty ? ' is-dirty' : ''}`}>
-                    <p className="aioa-save-state">
-                      <i aria-hidden="true" />
-                      <span>{dirty ? 'You have unsaved changes' : 'All changes saved'}</span>
-                    </p>
-                    <button
-                      type="button"
-                      className="aioa-btn aioa-btn-primary"
-                      disabled={saving}
-                      aria-busy={saving || undefined}
-                      onClick={save}
-                    >
-                      {saving ? (
-                        <>
-                          <span className="aioa-spinner" aria-hidden="true" />
-                          <span>Saving…</span>
-                        </>
-                      ) : (
-                        'Save Changes'
-                      )}
-                    </button>
+                {/* Enter never submits the form */}
+                <form className="aioa-form" noValidate onSubmit={(e) => e.preventDefault()}>
+                  <div
+                    className="aioa-tabpanel"
+                    role="tabpanel"
+                    id="aioa-panel-appearance"
+                    aria-labelledby="aioa-tab-appearance"
+                    tabIndex={0}
+                    hidden={tab !== 'appearance'}
+                  >
+                    <AppearanceTab
+                      state={appearance}
+                      update={updateAppearance}
+                      setQuietly={setAppearanceQuietly}
+                      refs={appearanceRefs}
+                    />
                   </div>
-                  <p className="aioa-after-note">
-                    It may take a few seconds for changes to appear on your website. If you
-                    don&apos;t see them, clear your browser cache or check in a private window.
-                  </p>
-                </div>
-              </form>
+
+                  <div
+                    className="aioa-tabpanel"
+                    role="tabpanel"
+                    id="aioa-panel-paid"
+                    aria-labelledby="aioa-tab-paid"
+                    tabIndex={0}
+                    hidden={tab !== 'paid'}
+                  >
+                    <PaidFeaturesTab
+                      state={paid}
+                      locked={!isPaid}
+                      iconType={appearance.iconType}
+                      update={updatePaid}
+                      setQuietly={setPaidQuietly}
+                      refs={paidRefs}
+                    />
+                  </div>
+
+                  <div
+                    className="aioa-tabpanel"
+                    role="tabpanel"
+                    id="aioa-panel-score"
+                    aria-labelledby="aioa-tab-score"
+                    tabIndex={0}
+                    hidden={tab !== 'score'}
+                  >
+                    <ScoreTab locked={!isPaid} view={score} onRetry={() => loadScore(true)} />
+                  </div>
+
+                  {/* Save bar; stays at the bottom of the screen while scrolling */}
+                  <div className="aioa-save-area" hidden={!showSave}>
+                    <div className={`aioa-savebar${dirty ? ' is-dirty' : ''}`}>
+                      <p className="aioa-save-state">
+                        <i aria-hidden="true" />
+                        <span>{dirty ? 'You have unsaved changes' : 'All changes saved'}</span>
+                      </p>
+                      <button
+                        type="button"
+                        className="aioa-btn aioa-btn-primary"
+                        disabled={saving}
+                        aria-busy={saving || undefined}
+                        onClick={save}
+                      >
+                        {saving ? (
+                          <>
+                            <span className="aioa-spinner" aria-hidden="true" />
+                            <span>Saving…</span>
+                          </>
+                        ) : (
+                          'Save Changes'
+                        )}
+                      </button>
+                    </div>
+                    <p className="aioa-after-note">
+                      It may take a few seconds for changes to appear on your website. If you
+                      don&apos;t see them, clear your browser cache or check in a private window.
+                    </p>
+                  </div>
+                </form>
+              </PlanExpiredContext.Provider>
             </UpgradeUrlContext.Provider>
           )}
         </main>

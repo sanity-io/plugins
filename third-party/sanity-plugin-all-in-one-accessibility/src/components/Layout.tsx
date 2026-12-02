@@ -1,7 +1,8 @@
 /**
  * Page chrome: header, plan banners, site line, tabs and the free plan lock.
  * Same markup and classes as the reference partials (header, upgrade-banner,
- * paid-banner, site-strip, tabs, lock).
+ * paid-banner, site-strip, tabs, lock). An expired paid plan is shown like the
+ * free plan, with the "Paid plan expired" texts of the reference (assets/js/plan.js).
  */
 
 import {
@@ -22,6 +23,12 @@ import {ArrowIcon, LockIcon, LogoIcon, MoonIcon, SunIcon, WatermarkIcon} from '.
  * used by the upgrade banner and the lock overlays of the paid tabs.
  */
 export const UpgradeUrlContext = createContext(AIOA_UPGRADE_URL)
+
+/**
+ * true when the paid plan expired (plan_expired from check-website): the upgrade banner
+ * and the lock cards show the expired plan texts instead of the free plan texts.
+ */
+export const PlanExpiredContext = createContext(false)
 
 /* ---------- Header ---------- */
 
@@ -63,23 +70,36 @@ export function Header({
 
 /* ---------- Plan banners ---------- */
 
-/** Free plan: purple "Upgrade to Paid Plan" banner */
+/**
+ * Free plan (or an expired paid plan): purple "Upgrade to Paid Plan" banner.
+ * Expired: "Paid plan expired" with an amber dot, and no "10-day free trial" line.
+ */
 export function UpgradeBanner() {
   const upgradeHref = useContext(UpgradeUrlContext)
+  const expired = useContext(PlanExpiredContext)
   return (
     <section className="aioa-upgrade" aria-labelledby="aioa-upgrade-title">
       <WatermarkIcon />
       <div className="aioa-upgrade-head">
         <div className="aioa-upgrade-intro">
-          <p className="aioa-upgrade-tag">
+          <p className={`aioa-upgrade-tag${expired ? ' is-expired' : ''}`}>
             <i aria-hidden="true" />
-            Free plan active
+            {expired ? 'Paid plan expired' : 'Free plan active'}
           </p>
-          <h2 id="aioa-upgrade-title">With 24 Features</h2>
-          <p>
-            Upgrade to unlock <strong>90+ Premium Accessibility Features</strong> and make your
-            website even more inclusive.
-          </p>
+          <h2 id="aioa-upgrade-title">
+            {expired ? 'Your paid plan has expired' : 'With 24 Features'}
+          </h2>
+          {expired ? (
+            <p>
+              Upgrade again to unlock <strong>100+ Premium Accessibility Features</strong>. Paid
+              Features and Accessibility Score are locked until then.
+            </p>
+          ) : (
+            <p>
+              Upgrade to unlock <strong>90+ Premium Accessibility Features</strong> and make your
+              website even more inclusive.
+            </p>
+          )}
           <ul className="aioa-upgrade-points">
             <li>190+ Supported languages</li>
             <li>12 Accessibility Profiles</li>
@@ -96,7 +116,7 @@ export function UpgradeBanner() {
             <ArrowIcon />
             <span className="visually-hidden">(opens in a new tab)</span>
           </a>
-          <small>10-day free trial &middot; Cancel anytime</small>
+          {!expired && <small>10-day free trial &middot; Cancel anytime</small>}
         </div>
       </div>
       <p className="aioa-upgrade-note">
@@ -241,8 +261,8 @@ export function Tabs({
 /* ---------- Free plan lock ---------- */
 
 /**
- * A paid tab's content. On the free plan the content is blurred and inert
- * (cannot be focused or read out), with the upgrade card on top.
+ * A paid tab's content. On the free plan (or an expired paid plan) the content is
+ * blurred and inert (cannot be focused or read out), with the upgrade card on top.
  */
 export function Lockable({
   locked,
@@ -259,6 +279,7 @@ export function Lockable({
 }) {
   const contentRef = useRef<HTMLDivElement>(null)
   const upgradeHref = useContext(UpgradeUrlContext)
+  const expired = useContext(PlanExpiredContext)
 
   // Set as a DOM property: works with React 18 and 19
   useEffect(() => {
@@ -279,7 +300,9 @@ export function Lockable({
               <LockIcon />
             </span>
             <p className="aioa-lock-text" id={`${lockId}-text`}>
-              Try a 10-day free trial to view all 90+ features.
+              {expired
+                ? 'Your paid plan has expired. Upgrade to view all 100+ features again.'
+                : 'Try a 10-day free trial to view all 90+ features.'}
             </p>
             <a
               href={upgradeHref}
