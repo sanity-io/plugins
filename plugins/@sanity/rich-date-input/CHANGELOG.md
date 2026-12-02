@@ -1,5 +1,11 @@
 # @sanity/rich-date-input
 
+## 4.1.13
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The rich date input now loads on demand with its own loading state, so the Studio form internals it uses are no longer loaded with the schema.
+
 ## 4.1.12
 
 ### Patch Changes

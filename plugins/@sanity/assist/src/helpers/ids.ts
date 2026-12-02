@@ -1,5 +1,11 @@
+import {
+  getDraftId,
+  getPublishedId,
+  getVersionFromId,
+  getVersionId,
+  isVersionId,
+} from '@sanity/client/csm'
 import {createVariantVersionId, DocumentId} from '@sanity/id-utils'
-import {getDraftId, getPublishedId, getVersionFromId, getVersionId, isVersionId} from 'sanity'
 
 import {assistDocumentIdPrefix, assistDocumentStatusIdPrefix} from '../types'
 

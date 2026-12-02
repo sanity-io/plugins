@@ -6,9 +6,9 @@ import {
 } from 'sanity'
 
 import {FeatureEnabledProvider} from '../api/isEnabled'
+import {SemanticSearchReferenceInput} from '../lazyComponents'
 import {type EmbeddingsIndexConfig} from '../schemas/typeDefExtensions'
 import {isType} from '../utils/types'
-import {SemanticSearchReferenceInput} from './SemanticSearchReferenceInput'
 
 export const embeddingsIndexReferenceInput = definePlugin<EmbeddingsIndexConfig | void>(
   (defaultConfig) => {

@@ -1,5 +1,13 @@
 # @sanity/assist
 
+## 6.3.2
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The Assist inspector, the instruction forms, the Portable Text block wrapper and the user-input dialog now load on demand, so the Studio form internals they use are no longer loaded with the plugin config. Each has its own loading state; the block wrapper shows the default block while it loads and is preloaded when the studio opens, so blocks mount once. Document ID helpers now come from `@sanity/client/csm`, `isKeySegment` from `@sanity/types` and `PaneRouterContext` from `sanity/_singletons`; `@sanity/types` is now a dependency.
+
+- [#2405](https://github.com/sanity-io/plugins/pull/2405) [`62ec56f`](https://github.com/sanity-io/plugins/commit/62ec56faedeed162dc11fa75e9e7ed791c620ac7) Thanks [@tillschweneker](https://github.com/tillschweneker)! - Translate fields no longer freezes the Studio on large documents: document members are looked up by path in a map instead of a linear scan per member.
+
 ## 6.3.1
 
 ### Patch Changes

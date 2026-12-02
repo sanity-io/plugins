@@ -10,11 +10,11 @@ import {
   PresenceOverlay,
   VirtualizerScrollInstanceProvider,
 } from 'sanity'
+import {PaneRouterContext} from 'sanity/_singletons'
 import {
   DocumentInspectorHeader,
   type DocumentPaneNode,
   DocumentPaneProvider,
-  PaneRouterContext,
   type PaneRouterContextValue,
   useDocumentPane,
   usePaneRouter,

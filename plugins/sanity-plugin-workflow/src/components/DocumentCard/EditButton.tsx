@@ -1,6 +1,6 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {EditIcon} from '@sanity/icons/Edit'
 import {Button} from '@sanity/ui'
-import {getPublishedId} from 'sanity'
 import {useRouter} from 'sanity/router'
 
 type EditButtonProps = {

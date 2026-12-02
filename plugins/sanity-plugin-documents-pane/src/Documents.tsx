@@ -1,10 +1,10 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Box, Button, Card, Flex, Spinner, Stack, Text} from '@sanity/ui'
 import {fromString as pathFromString} from '@sanity/util/paths'
 import {useCallback} from 'react'
 import {
   DefaultPreview,
-  getPublishedId,
   Preview,
   useSchema,
   type ListenQueryOptions,

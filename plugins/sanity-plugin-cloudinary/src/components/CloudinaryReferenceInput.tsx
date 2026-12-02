@@ -1,9 +1,10 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {PlugIcon} from '@sanity/icons/Plug'
 import {useSecrets} from '@sanity/studio-secrets'
 import {Button, Flex, Grid, Stack} from '@sanity/ui'
 import {nanoid} from 'nanoid'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {type ObjectInputProps, getPublishedId, PatchEvent, set, unset, useClient} from 'sanity'
+import {type ObjectInputProps, PatchEvent, set, unset, useClient} from 'sanity'
 
 import {cloudinaryAssetSchema} from '../schema/cloudinaryAsset'
 import type {InsertHandlerParams} from '../types'

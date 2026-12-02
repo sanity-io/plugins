@@ -6,10 +6,10 @@ import {LinkIcon} from '@sanity/icons/Link'
 import {OlistIcon} from '@sanity/icons/Olist'
 import {StringIcon} from '@sanity/icons/String'
 import {extractWithPath} from '@sanity/mutator'
+import {isKeySegment} from '@sanity/types'
 import {type ComponentType, useMemo} from 'react'
 import {
   type ArraySchemaType,
-  isKeySegment,
   isObjectSchemaType,
   type ObjectSchemaType,
   type Path,

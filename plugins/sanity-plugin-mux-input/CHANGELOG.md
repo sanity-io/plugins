@@ -1,5 +1,11 @@
 # sanity-plugin-mux-input
 
+## 5.4.3
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The Mux video input and the Videos tool now load on demand with their own loading states, so the Studio internals they use are no longer loaded with the plugin config. Document ID helpers now come from `@sanity/client/csm`, which is now a dependency instead of a dev dependency.
+
 ## 5.4.2
 
 ### Patch Changes
