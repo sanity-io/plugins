@@ -164,6 +164,7 @@ test('Transcribe sends the metadata (empty keys left out) and puts the tags on, 
   assert.deepEqual(body, { sentTags: ['faith', 'Hope'], status: 'processing', transcriptionId: 'tx-new' })
   const create = calls.find((c) => c.path === '/v1/transcriptions')
   assert.deepEqual(create.body.metadata, { custom: { preacher: 'John' }, externalId: 'ep-43', location: 'Hall A' })
+  assert.deepEqual(create.body.settings, { summary: true, title: true, summaryTranslations: true })
   assert.deepEqual(
     txs['tx-new'].tags.map((t) => t.name),
     ['Faith', 'Hope'],
