@@ -1,5 +1,11 @@
 # @sanity/hierarchical-document-list
 
+## 4.0.13
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The hierarchy tree view and the tree input now load on demand with their own loading states, so the Studio internals they use are no longer loaded with the structure and schema config.
+
 ## 4.0.12
 
 ### Patch Changes

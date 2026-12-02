@@ -1,5 +1,13 @@
 # @sanity/document-internationalization
 
+## 6.3.3
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The translations menu, the bulk publish checks, the delete-translation previews and the reference strengthening now load on demand, each behind its own loading state, so the Studio internals they use are no longer loaded with the plugin config. Document ID helpers now come from `@sanity/client/csm`, which is now a dependency.
+- Updated dependencies [[`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d)]:
+  - sanity-plugin-utils@2.0.26
+
 ## 6.3.2
 
 ### Patch Changes

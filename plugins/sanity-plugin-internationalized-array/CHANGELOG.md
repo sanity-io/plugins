@@ -1,5 +1,11 @@
 # sanity-plugin-internationalized-array
 
+## 5.3.12
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The internationalized array input and the document-level add buttons now load on demand with their own loading states, so the Studio internals they use are no longer loaded with the schema.
+
 ## 5.3.11
 
 ### Patch Changes

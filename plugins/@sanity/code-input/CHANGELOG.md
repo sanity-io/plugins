@@ -1,5 +1,11 @@
 # @sanity/code-input
 
+## 7.3.18
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The code input now loads on demand with its own loading state, so the Studio form internals it uses are no longer loaded with the schema.
+
 ## 7.3.17
 
 ### Patch Changes
