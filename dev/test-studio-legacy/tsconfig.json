@@ -2,20 +2,19 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "@tsconfig/vite-react/tsconfig.json",
   "compilerOptions": {
-    // Workspace plugins resolve `sanity` and the packages it keeps in lockstep from their own
-    // node_modules, where the `next` overrides apply. Point them at this studio's copies instead,
-    // as `sanity build` and `sanity dev` do (`resolve.dedupe` in sanity.cli.ts).
+    // Workspace plugins resolve `sanity` from their own node_modules, the default catalog's version.
+    // Point them at this studio's `sanity` instead, as `sanity build` and `sanity dev` do.
     "paths": {
-      "@sanity/mutator": ["./node_modules/@sanity/mutator"],
-      "@sanity/schema": ["./node_modules/@sanity/schema"],
-      "@sanity/types": ["./node_modules/@sanity/types"],
-      "@sanity/util": ["./node_modules/@sanity/util"],
-      "@sanity/util/*": ["./node_modules/@sanity/util/lib/*"],
-      "groq": ["./node_modules/groq"],
       "sanity": ["./node_modules/sanity"],
       "sanity/package.json": ["./node_modules/sanity/package.json"],
       "sanity/*": ["./node_modules/sanity/lib/*"]
     }
   },
-  "include": ["src/**/*", "migrations/**/*.ts", "sanity.cli.ts", "sanity.config.ts"]
+  "include": [
+    "src/**/*",
+    "migrations/**/*.ts",
+    "legacyStudioAliases.ts",
+    "sanity.cli.ts",
+    "sanity.config.ts"
+  ]
 }

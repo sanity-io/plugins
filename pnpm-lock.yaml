@@ -430,23 +430,19 @@ snapshots:
 			"groq": "next",
 			"sanity": "next",
 			"test-studio-legacy>sanity": "6.27.0",
-			"test-studio-legacy>@sanity/mutator": "6.27.0",
-			"test-studio-legacy>@sanity/schema": "6.27.0",
-			"test-studio-legacy>@sanity/types": "6.27.0",
-			"test-studio-legacy>@sanity/util": "6.27.0",
 			"test-studio-legacy>@sanity/vision": "6.27.0",
-			"test-studio-legacy>groq": "6.27.0",
 			"sanity@6>@sanity/mutator": "6.27.0",
 			"sanity@6>@sanity/schema": "6.27.0",
 			"sanity@6>@sanity/types": "6.27.0",
 			"sanity@6>@sanity/util": "6.27.0",
+			"sanity@6>groq": "6.27.0",
 			"@sanity/vision@6>@sanity/schema": "6.27.0",
 			"@sanity/mutator@6>@sanity/types": "6.27.0",
 			"@sanity/schema@6>@sanity/types": "6.27.0",
 			"@sanity/util@6>@sanity/types": "6.27.0",
 			"tsx": "^4.23.15",
 		},
-		"packageExtensionsChecksum": "sha256-f+GRsxUju84TUxHWwu20mv4n67WOj0pUZ8tJtKba09g=",
+		"packageExtensionsChecksum": "sha256-00xK176dpeJte14TCga6i4K+/oZvt2dG2vEMOYI4QvU=",
 	},
 
 	"projects": {
@@ -709,25 +705,20 @@ snapshots:
 				"@sanity/hierarchical-document-list": "workspace:*",
 				"@sanity/icons": "catalog:",
 				"@sanity/language-filter": "workspace:*",
-				"@sanity/mutator": "6.27.0",
 				"@sanity/orderable-document-list": "workspace:*",
 				"@sanity/personalization-plugin": "workspace:*",
 				"@sanity/presets": "workspace:*",
 				"@sanity/rich-date-input": "workspace:*",
 				"@sanity/sanity-plugin-async-list": "workspace:*",
-				"@sanity/schema": "6.27.0",
 				"@sanity/sfcc": "workspace:*",
 				"@sanity/studio-secrets": "workspace:*",
 				"@sanity/table": "workspace:*",
 				"@sanity/themer": "workspace:*",
-				"@sanity/types": "6.27.0",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "6.27.0",
 				"@sanity/vanilla-extract-vite-plugin": "catalog:",
 				"@sanity/vercel-protection-bypass": "workspace:*",
 				"@sanity/vision": "6.27.0",
 				"@vanilla-extract/css": "catalog:",
-				"groq": "6.27.0",
 				"react": "catalog:",
 				"react-dom": "catalog:",
 				"sanity": "6.27.0",
@@ -32036,10 +32027,6 @@ snapshots:
 					"version": "0.28.2",
 					"below": true,
 				},
-				"groq": {
-					"version": "6.27.0",
-					"below": true,
-				},
 				"immer": {
 					"version": "11.1.18",
 					"below": true,
@@ -32155,6 +32142,7 @@ snapshots:
 				"date-fns": "4.4.0",
 				"dequal": "2.0.3",
 				"exif-component": "1.0.1",
+				"groq": "6.27.0",
 				"groq-js": "2.0.4",
 				"history": "5.3.0",
 				"i18next": "26.7.2",
@@ -34657,6 +34645,7 @@ snapshots:
 				},
 				"jsdom": {
 					"specifier": "*",
+					"version": "29.1.1",
 					"optional": true,
 				},
 				"vite": {
@@ -34679,22 +34668,6 @@ snapshots:
 				"tinyglobby": "0.2.17",
 				"why-is-node-running": "3.2.1",
 			},
-			"snapshots": [
-				{
-					"peerDependencies": {
-						"jsdom": {
-							"version": "29.1.1",
-						},
-					},
-				},
-				{
-					"peerDependencies": {
-						"jsdom": {
-							"version": "31.0.1",
-						},
-					},
-				},
-			],
 		},
 
 		"vue-virtual-scroller@3.0.5": {
