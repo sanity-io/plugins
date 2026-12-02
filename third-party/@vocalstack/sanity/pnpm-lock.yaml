@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@vocalstack/js-sdk':
-        specifier: 2.3.1
-        version: 2.3.1
+        specifier: 2.6.0
+        version: 2.6.0
     devDependencies:
       '@sanity/mutator':
         specifier: 6.25.0
@@ -2246,11 +2246,11 @@ packages:
       oxc-transform-react:
         optional: true
 
-  '@vocalstack/contract@1.3.1':
-    resolution: {integrity: sha512-UWaL4mLu0c4IWJcKnDA/wDqWqDsMdfK9h8GSYqjCtoiZKSmfzkZgqoLExydBRsaXVT1yquYZ5guSfVSpP4Yh9g==}
+  '@vocalstack/contract@1.6.0':
+    resolution: {integrity: sha512-1dUJ4Fhb2bwxr5DJeAQ6nLsxD1/RTGpQwLLtEoiUSeX3RvXTPjDQzLgP6EOLkK/1Hvo1EZnjio2Ykigbl1TxFg==}
 
-  '@vocalstack/js-sdk@2.3.1':
-    resolution: {integrity: sha512-ze6hwkmtB5yLbmW1mMj3gUmrvSEzV7euHsuREB5n0gfNW4CH6NfJ9mC1VpOuf6gUoaAVa8tZjC46bn6WwpkDYw==}
+  '@vocalstack/js-sdk@2.6.0':
+    resolution: {integrity: sha512-VaRchyN1LDjCcOYpKRODh1DiBp9TjHz4MtbCPOy/Ti0jgu0FpCBo8wvy6+hMDm0L+HX84BJ5kH+fm2aNB4ARyQ==}
     engines: {node: '>=20'}
 
   '@xstate/react@6.1.0':
@@ -7217,13 +7217,13 @@ snapshots:
     optionalDependencies:
       '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.7)(@babel/runtime@7.29.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.5)(esbuild@0.27.0)(jiti@2.7.0)(yaml@2.9.1))
 
-  '@vocalstack/contract@1.3.1':
+  '@vocalstack/contract@1.6.0':
     dependencies:
       zod: 4.6.7
 
-  '@vocalstack/js-sdk@2.3.1':
+  '@vocalstack/js-sdk@2.6.0':
     dependencies:
-      '@vocalstack/contract': 1.3.1
+      '@vocalstack/contract': 1.6.0
       ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
