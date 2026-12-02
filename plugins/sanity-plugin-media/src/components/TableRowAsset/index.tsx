@@ -26,7 +26,7 @@ import {
   useState,
 } from 'react'
 import {useDispatch} from 'react-redux'
-import {useColorSchemeValue, useReferringDocuments} from 'sanity'
+import {useReferringDocuments, useColorSchemeValue} from 'sanity'
 import {styled, css} from 'styled-components'
 
 import {GRID_TEMPLATE_COLUMNS} from '../../constants'

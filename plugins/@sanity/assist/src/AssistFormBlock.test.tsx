@@ -11,10 +11,9 @@ import {AssistFormBlock, loadAssistFormBlock} from './lazyComponents'
 
 const mocks = vi.hoisted(() => ({onChange: vi.fn()}))
 
-vi.mock('sanity', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('sanity')>()
-  return {...actual, useFormCallbacks: () => ({onChange: mocks.onChange})}
-})
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => ({
+  useFormCallbacks: () => ({onChange: mocks.onChange}),
+}))
 
 vi.mock('./presence/useAssistPresence', () => ({useAssistPresence: () => []}))
 

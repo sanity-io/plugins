@@ -1,5 +1,6 @@
 import {useEffect} from 'react'
-import {type ValidationMarker, useValidationStatus} from 'sanity'
+import type {ValidationMarker} from 'sanity'
+import {useValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 type ValidateProps = {
   documentId: string

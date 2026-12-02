@@ -7,9 +7,9 @@ import {
   set,
   type StringInputProps,
   unset,
-  useDocumentOperation,
   useFormValue,
 } from 'sanity'
+import {useDocumentOperation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import type {ExperimentType} from '../..'
 import {Select} from '../Select'

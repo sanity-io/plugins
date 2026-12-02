@@ -1,4 +1,5 @@
-import {useEditState} from 'sanity'
+// Loaded eagerly until SAPP-5165 moves this behind lazy().
+import {useEditState} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 // oxlint-disable-next-line no-unnecessary-type-parameters
 export function useDocumentState<T>(id: string, docType: string): T | undefined {

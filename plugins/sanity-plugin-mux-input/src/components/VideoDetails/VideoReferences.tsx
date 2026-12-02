@@ -1,6 +1,7 @@
 import type {SanityDocument} from '@sanity/client'
 import {Box, Card, Text} from '@sanity/ui'
-import {collate, useSchema} from 'sanity'
+import {useSchema} from 'sanity'
+import {collate} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {styled} from 'styled-components'
 
 import {DocumentPreview} from '../documentPreview/DocumentPreview'

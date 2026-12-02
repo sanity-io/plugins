@@ -1,8 +1,7 @@
 // Adapted from https://github.com/sanity-io/sanity/blob/next/packages/sanity/src/desk/components/MissingSchemaType.tsx
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import type {SanityDocument} from 'sanity'
-import type {GeneralPreviewLayoutKey} from 'sanity'
-import {SanityDefaultPreview} from 'sanity'
+import type {SanityDocument, GeneralPreviewLayoutKey} from 'sanity'
+import {SanityDefaultPreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 export interface MissingSchemaTypeProps {
   layout?: GeneralPreviewLayoutKey

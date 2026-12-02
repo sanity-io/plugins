@@ -5,8 +5,8 @@ import {
   defaultStopTypes,
   customSerializers,
   customBlockDeserializers,
+  type SerializedDocument,
 } from 'sanity-naive-html-serializer'
-import type {SerializedDocument} from 'sanity-naive-html-serializer'
 
 import {DummyAdapter} from '../../adapter'
 import type {ExportForTranslation, ImportTranslation} from '../../types'

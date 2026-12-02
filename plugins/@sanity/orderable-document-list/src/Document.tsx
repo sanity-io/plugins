@@ -1,17 +1,17 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
 import {DragHandleIcon} from '@sanity/icons/DragHandle'
 import {AvatarCounter, Card, Box, Button, Flex, Text} from '@sanity/ui'
 import {Tooltip} from '@sanity/ui/tooltip'
 import {useContext} from 'react'
+import {useDocumentVersions, useSchema} from 'sanity'
 import {
-  useSchema,
-  PreviewCard,
+  DocumentVersionsStatus,
+  DocumentVersionsStatusIndicator,
   Preview,
-  DocumentStatusIndicator,
-  DocumentStatus,
-  useDocumentVersionInfo,
-} from 'sanity'
+  PreviewCard,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {usePaneRouter} from 'sanity/structure'
 
 import {OrderableContext} from './OrderableContext'
@@ -44,8 +44,8 @@ export function Document({
   const {showIncrements} = useContext(OrderableContext)
   const schema = useSchema()
   const router = usePaneRouter()
-  // oxlint-disable-next-line typescript/no-deprecated -- the replacements are sanity 6.11+ only
-  const versionsInfo = useDocumentVersionInfo(doc._id)
+  const publishedId = getPublishedId(doc._id)
+  const {versions} = useDocumentVersions({documentId: publishedId})
 
   const {ChildLink, groupIndex, routerPanesState} = router
 
@@ -58,14 +58,7 @@ export function Document({
     return null
   }
 
-  const tooltip = (
-    // oxlint-disable-next-line typescript/no-deprecated -- the replacements are sanity 6.11+ only
-    <DocumentStatus
-      draft={versionsInfo.draft}
-      published={versionsInfo.published}
-      versions={versionsInfo.versions}
-    />
-  )
+  const tooltip = <DocumentVersionsStatus documentGroupId={publishedId} />
 
   return (
     <PreviewCard
@@ -113,12 +106,7 @@ export function Document({
 
             <Tooltip content={tooltip} portal placement="right" boundaryElement={null}>
               <Flex align="center" style={{flexShrink: 0}}>
-                {/* oxlint-disable-next-line typescript/no-deprecated -- the replacements are sanity 6.11+ only */}
-                <DocumentStatusIndicator
-                  draft={versionsInfo.draft}
-                  published={versionsInfo.published}
-                  versions={versionsInfo.versions}
-                />
+                <DocumentVersionsStatusIndicator documentVersions={versions} />
               </Flex>
             </Tooltip>
           </Flex>

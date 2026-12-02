@@ -1,8 +1,16 @@
 import {useLanguageFilterStudioContext} from '@sanity/language-filter'
-import type React from 'react'
-import {createContext, use, useContext, useDeferredValue, useMemo} from 'react'
+import {
+  createContext,
+  type PropsWithChildren,
+  type ReactElement,
+  use,
+  useContext,
+  useDeferredValue,
+  useMemo,
+} from 'react'
 import {useClient, useWorkspace} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+// Loaded eagerly until SAPP-5163 moves this behind lazy().
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {createCacheKey, createOrGetPromise, setFunctionCache} from '../cache'
 import {CONFIG_DEFAULT} from '../constants'
@@ -33,8 +41,8 @@ type InternationalizedArrayProviderProps = {
 }
 
 export function InternationalizedArrayProvider(
-  props: React.PropsWithChildren<InternationalizedArrayProviderProps>,
-): React.ReactElement {
+  props: PropsWithChildren<InternationalizedArrayProviderProps>,
+): ReactElement {
   const {internationalizedArray, documentType} = props
 
   const client = useClient({apiVersion: internationalizedArray.apiVersion})

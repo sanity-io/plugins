@@ -1,5 +1,6 @@
 import {getPublishedId, getVersionFromId} from '@sanity/client/csm'
-import {useDocumentOperation, useFormValue, useSchema} from 'sanity'
+import {useFormValue, useSchema} from 'sanity'
+import {useDocumentOperation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {type SummaryTargetField, summaryTargetFields} from '../robots/applySummary'
 

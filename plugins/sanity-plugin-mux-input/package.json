@@ -59,7 +59,7 @@
     "rxjs": "catalog:",
     "scroll-into-view-if-needed": "catalog:",
     "suspend-react": "catalog:",
-    "swr": "^2.5.0",
+    "swr": "catalog:",
     "use-device-pixel-ratio": "^1.1.2",
     "use-error-boundary": "^2.0.6"
   },
@@ -81,7 +81,7 @@
   },
   "peerDependencies": {
     "react": "catalog:peer",
-    "sanity": "catalog:peer",
+    "sanity": "catalog:peer-internals",
     "styled-components": "catalog:peer"
   },
   "engines": {
