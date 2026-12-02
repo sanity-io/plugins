@@ -20,6 +20,7 @@ export function getSchemaTypeName(
  * Temporary value of nodes' `_type` before they are normalized and persisted as the user-defined choice.
  */
 export const DEFAULT_DOC_TYPE = 'hierarchy.tree'
+export const DEFAULT_FIELD_KEY = 'tree'
 export const INTERNAL_NODE_TYPE = getSchemaTypeName(DEFAULT_DOC_TYPE, 'node')
 export const INTERNAL_NODE_VALUE_TYPE = getSchemaTypeName(DEFAULT_DOC_TYPE, 'nodeValue')
 export const INTERNAL_NODE_ARRAY_TYPE = getSchemaTypeName(DEFAULT_DOC_TYPE, 'array')

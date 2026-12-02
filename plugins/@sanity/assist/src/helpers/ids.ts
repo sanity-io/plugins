@@ -1,4 +1,10 @@
-import {getDraftId, getPublishedId, getVersionFromId, getVersionId, isVersionId} from 'sanity'
+import {
+  getDraftId,
+  getPublishedId,
+  getVersionFromId,
+  getVersionId,
+  isVersionId,
+} from '@sanity/client/csm'
 
 import {assistDocumentIdPrefix, assistDocumentStatusIdPrefix} from '../types'
 

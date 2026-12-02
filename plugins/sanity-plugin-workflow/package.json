@@ -52,6 +52,7 @@
   },
   "dependencies": {
     "@hello-pangea/dnd": "catalog:",
+    "@sanity/client": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
     "@tanstack/react-virtual": "^3.14.13",

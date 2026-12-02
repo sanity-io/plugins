@@ -1,3 +1,4 @@
+import {getDraftId, getVersionFromId, getVersionId, isVersionId} from '@sanity/client/csm'
 import {AddIcon} from '@sanity/icons/Add'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {SplitVerticalIcon} from '@sanity/icons/SplitVertical'
@@ -6,15 +7,7 @@ import {useToast} from '@sanity/ui/toast'
 import {Tooltip} from '@sanity/ui/tooltip'
 import {uuid} from '@sanity/uuid'
 import {useCallback, useState} from 'react'
-import {
-  getDraftId,
-  getVersionFromId,
-  getVersionId,
-  isVersionId,
-  type ObjectSchemaType,
-  type SanityDocument,
-  useClient,
-} from 'sanity'
+import {type ObjectSchemaType, type SanityDocument, useClient} from 'sanity'
 import {LANGUAGE_FIELD_NAME} from 'sanity-plugin-internationalized-array'
 
 import {METADATA_SCHEMA_NAME} from '../constants'

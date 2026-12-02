@@ -3,7 +3,7 @@ import {defineField, type FieldDefinition, type FieldProps, type Rule} from 'san
 import {getFunctionCache, peek, setFunctionCache} from '../cache'
 import {createFieldName} from '../components/createFieldName'
 import {getSelectedValue} from '../components/getSelectedValue'
-import InternationalizedArray from '../components/InternationalizedArray'
+import {InternationalizedArray} from '../components/lazyComponents'
 import {LANGUAGE_FIELD_NAME} from '../constants'
 import type {Language, LanguageCallback, InternationalizedArrayItem} from '../types'
 import {getLanguagesFieldOption} from '../utils/getLanguagesFieldOption'

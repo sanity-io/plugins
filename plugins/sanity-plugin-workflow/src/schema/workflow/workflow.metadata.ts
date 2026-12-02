@@ -1,6 +1,6 @@
 import {defineField, defineType} from 'sanity'
 
-import Field from '../../components/DocumentCard/Field'
+import {Field} from '../../components/lazyComponents'
 import UserAssignmentInput from '../../components/UserAssignmentInput'
 import {API_VERSION} from '../../constants'
 import initialRank from '../../helpers/initialRank'
