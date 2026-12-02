@@ -10,5 +10,11 @@
       "sanity/*": ["./node_modules/sanity/lib/*"]
     }
   },
-  "include": ["src/**/*", "migrations/**/*.ts", "sanity.cli.ts", "sanity.config.ts"]
+  "include": [
+    "src/**/*",
+    "migrations/**/*.ts",
+    "legacyStudioAliases.ts",
+    "sanity.cli.ts",
+    "sanity.config.ts"
+  ]
 }
