@@ -235,19 +235,16 @@ overrides:
   sanity: next
   # `dev/test-studio-legacy` runs the latest stable Studio v6: keep it and the packages Studio pins
   # in lockstep off the `next` overrides above. Scoped to parents so other packages' peer ranges
-  # stay as is. The studio also depends on the lockstep packages directly, so that peers (see
-  # `packageExtensions`) and its `resolve.dedupe` find the stable versions.
+  # stay as is.
   test-studio-legacy>sanity: 'catalog:legacy'
-  test-studio-legacy>@sanity/mutator: 'catalog:legacy'
-  test-studio-legacy>@sanity/schema: 'catalog:legacy'
-  test-studio-legacy>@sanity/types: 'catalog:legacy'
-  test-studio-legacy>@sanity/util: 'catalog:legacy'
   test-studio-legacy>@sanity/vision: 'catalog:legacy'
-  test-studio-legacy>groq: 'catalog:legacy'
   sanity@6>@sanity/mutator: 'catalog:legacy'
   sanity@6>@sanity/schema: 'catalog:legacy'
   sanity@6>@sanity/types: 'catalog:legacy'
   sanity@6>@sanity/util: 'catalog:legacy'
+  # `sanity` has no `groq` dependency of its own; `packageExtensions` adds one (see there), and
+  # this pins it, as the global `groq: next` override would otherwise rewrite it too
+  sanity@6>groq: 'catalog:legacy'
   '@sanity/vision@6>@sanity/schema': 'catalog:legacy'
   '@sanity/mutator@6>@sanity/types': 'catalog:legacy'
   '@sanity/schema@6>@sanity/types': 'catalog:legacy'
@@ -310,6 +307,16 @@ packageExtensions:
   '@sanity/workflows-cli@0':
     peerDependencies:
       '@sanity/types': '*'
+  # The published `@sanity/sdk@3` lists `groq` as a plain dependency; the extension above also
+  # makes it a peer, so pnpm resolves it from the nearest ancestor that depends on `groq` and only
+  # falls back to sdk's own range, rewritten to `next` by the global override, when none does.
+  # `sanity` depends on `@sanity/sdk` but not on `groq`, so this gives it a `groq` dependency for
+  # that peer to resolve to; `sanity@6>groq` in `overrides` pins it to the stable version. Neither
+  # works alone: without this, the peer falls back to `next`; without the override, this
+  # dependency resolves to `next` as well.
+  sanity@6:
+    dependencies:
+      groq: 'catalog:legacy'
 
 publicHoistPattern:
   # Allows setting vite/client in dev/test-studio/tsconfig.json without installing vite
