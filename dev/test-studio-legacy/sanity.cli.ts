@@ -5,7 +5,7 @@ import {mergeConfig} from 'vite'
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'plugins'
 // No fallback app ID, so `sanity deploy` here can't replace the test studio's deployment
-const appId = process.env.SANITY_STUDIO_APP_ID
+const appId = process.env.SANITY_STUDIO_APP_ID || 'qmufswzgejfozxy5unepb5na'
 const schemaExtractionExternals = ['lexorank', 'm3u8-parser', 'video.js', 'yup']
 
 // The CLI that ships with this studio's `sanity` runs Vite 7 (Rollup) and compiles React Compiler
