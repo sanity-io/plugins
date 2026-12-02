@@ -960,7 +960,7 @@ snapshots:
 			"name": "@sanity/block-insert-picker",
 			"dependencies": {
 				"@portabletext/plugin-input-rule": {
-					"specifier": "^6.0.21",
+					"specifier": "^6.0.22",
 					"version": "6.0.22",
 				},
 				"@sanity/icons": "catalog:",
