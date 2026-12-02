@@ -7,6 +7,7 @@
     "build": "turbo build",
     "changeset": "changeset",
     "check:deps": "knip --dependencies",
+    "check:lazy-internals": "node check-lazy-internals.mjs",
     "css:types": "pnpm --filter @repo/css-modules-kit run generate",
     "dev": "pnpm turbo dev --filter=test-studio",
     "dev:storybook": "pnpm --filter plugins-storybook dev",

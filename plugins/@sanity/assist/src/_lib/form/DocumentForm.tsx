@@ -1,23 +1,24 @@
 import {Box, type BoxProps, Flex, focusFirstDescendant, Spinner, Text} from '@sanity/ui'
-import type React from 'react'
-import {type HTMLProps, useEffect, useEffectEvent, useMemo, useRef} from 'react'
+import {type FormEvent, type HTMLProps, useEffect, useEffectEvent, useMemo, useRef} from 'react'
 import {tap} from 'rxjs/operators'
 import {
-  createPatchChannel,
   type DocumentMutationEvent,
   type DocumentRebaseEvent,
-  FormBuilder,
-  fromMutationPatches,
   type PatchMsg,
-  useDocumentPresence,
   useDocumentStore,
+  FormBuilder,
 } from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {
+  createPatchChannel,
+  fromMutationPatches,
+  useDocumentPresence,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {assistFormId} from './constants'
 
 // oxlint-disable-next-line no-deprecated
-const preventDefault = (ev: React.FormEvent) => ev.preventDefault()
+const preventDefault = (ev: FormEvent) => ev.preventDefault()
 
 export function DocumentForm(
   props: Omit<BoxProps<'form'>, 'as'> & Omit<HTMLProps<HTMLFormElement>, 'as' | 'onSubmit' | 'ref'>,

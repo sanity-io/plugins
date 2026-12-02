@@ -4,20 +4,25 @@ import {uuid} from '@sanity/uuid'
 import {useCallback, useMemo, useState} from 'react'
 import {filter, firstValueFrom} from 'rxjs'
 import {
-  DEFAULT_STUDIO_CLIENT_OPTIONS,
   type Id,
-  InsufficientPermissionsMessage,
   type PatchOperations,
   useClient,
   useCurrentUser,
-  useDocumentOperation,
-  useDocumentPairPermissions,
-  useDocumentStore,
-  useTranslation,
   type DocumentActionProps,
   type DocumentActionDescription,
+  useDocumentStore,
 } from 'sanity'
 import {LANGUAGE_FIELD_NAME} from 'sanity-plugin-internationalized-array'
+import {
+  DEFAULT_STUDIO_CLIENT_OPTIONS,
+  InsufficientPermissionsMessage,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+// Loaded eagerly until SAPP-5165 moves this behind lazy().
+import {
+  useDocumentPairPermissions,
+  useDocumentOperation,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 import {structureLocaleNamespace} from 'sanity/structure'
 

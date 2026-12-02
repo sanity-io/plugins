@@ -1,8 +1,12 @@
-import {createHookFromObservableFactory, type DocumentStore, type SanityDocument} from 'sanity'
+import {type DocumentStore, type SanityDocument} from 'sanity'
+import {createHookFromObservableFactory} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {SANITY_API_VERSION} from './useClient'
 
-const useDocReferences = createHookFromObservableFactory<
+const useDocReferences: (args: {
+  documentStore: DocumentStore
+  id: string
+}) => [SanityDocument[] | undefined, boolean] = createHookFromObservableFactory<
   SanityDocument[],
   {
     documentStore: DocumentStore

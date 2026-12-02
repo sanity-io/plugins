@@ -9,7 +9,8 @@ import {
   type ObjectSchemaType,
   useClient,
 } from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+// Loaded eagerly until SAPP-5165 moves this behind lazy().
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {useDraftDelayedTask} from '../assistDocument/useDraftDelayedTask'
 import {useAiAssistanceConfig} from '../assistLayout/AiAssistanceConfigContext'

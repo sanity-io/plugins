@@ -2,13 +2,21 @@ import {useEditor} from '@portabletext/editor'
 import {Box, Card, Flex, Hotkeys, Stack, Text} from '@sanity/ui'
 import {Popover} from '@sanity/ui/popover'
 import {useToast} from '@sanity/ui/toast'
-import type {CSSProperties} from 'react'
-import {useEffect, useId, useLayoutEffect, useMemo, useReducer, useRef, useState} from 'react'
-import {useResolveInitialValueForType, useSchema} from 'sanity'
-import type {SchemaType} from 'sanity'
+import {
+  type CSSProperties,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react'
+import {type SchemaType, useSchema} from 'sanity'
 
 import {derivePickerItems, unknownMetadataTypes} from './deriveItems'
 import {filterPickerItems} from './filterItems'
+import {type FormInternalsHandle, useFormInternals} from './formInternalsHandle'
 import {flattenSections, groupPickerItems} from './groupItems'
 import {createCleanupQueryBehavior, createInsertBehavior, sendCleanupQuery} from './insertBehavior'
 import {insertPickerItem} from './insertPickerItem'
@@ -19,7 +27,6 @@ import {
   resolveLabels,
 } from './labels'
 import {usePickerItemsContext} from './memberSchemaTypes'
-import {useOpenBlockOnInsert} from './openBlockOnInsert'
 import {createPickerBehavior} from './pickerBehavior'
 import {pickerReducer} from './pickerReducer'
 import {applyPresetMetadata} from './presets'
@@ -78,7 +85,22 @@ export type BlockInsertPickerProps = {
   presets?: boolean
 }
 
-export function BlockInsertPicker({
+/**
+ * Registers the "/" and shortcut triggers as soon as the editor mounts. The
+ * Studio form hooks it needs to insert and open a block load lazily, and an
+ * insert chosen before they arrive waits for them.
+ */
+export function BlockInsertPicker(props: BlockInsertPickerProps) {
+  const formInternals = useFormInternals()
+  return (
+    <>
+      {formInternals.bridge}
+      <BlockInsertPickerImplementation {...props} formInternals={formInternals.handle} />
+    </>
+  )
+}
+
+function BlockInsertPickerImplementation({
   arrayTypeName,
   filter,
   items,
@@ -88,12 +110,11 @@ export function BlockInsertPicker({
   presets = true,
   resolveItems,
   shortcut = true,
-}: BlockInsertPickerProps) {
+  formInternals,
+}: BlockInsertPickerProps & {formInternals: FormInternalsHandle}) {
   const editor = useEditor()
-  const openBlockOnInsert = useOpenBlockOnInsert()
   const itemsContext = usePickerItemsContext(arrayTypeName)
   const schema = useSchema()
-  const resolveInitialValueForType = useResolveInitialValueForType()
   const toast = useToast()
   const labels = useMemo(() => resolveLabels(labelOverrides), [labelOverrides])
   // Instance-scoped so ARIA option ids stay unique when several PTE fields
@@ -277,6 +298,8 @@ export function BlockInsertPicker({
         return
       }
       const blockType = chosen.action.blockType
+      const {openBlockOnInsert, resolveInitialValueForType} =
+        formInternals.current() ?? (await formInternals.ready())
       let initialValue: Record<string, unknown> | undefined
       const schemaType = memberTypeFor(itemsContext, schema, blockType)
       if (schemaType) {

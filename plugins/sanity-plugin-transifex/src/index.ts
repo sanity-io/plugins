@@ -3,8 +3,9 @@ import {
   legacyDocumentLevelConfig as baseLegacyDocumentLevelConfig,
   baseFieldLevelConfig,
   baseI18nArrayConfig,
+  type Adapter,
+  type TranslationFunctionContext,
 } from 'sanity-translations-tab'
-import type {Adapter, TranslationFunctionContext} from 'sanity-translations-tab'
 
 import {TransifexAdapter} from './transifexAdapter'
 

@@ -14,7 +14,7 @@ import {
 } from 'react'
 import {type SubmitHandler, useForm, useFormState} from 'react-hook-form'
 import {useDispatch} from 'react-redux'
-import {useColorSchemeValue, useReferringDocuments} from 'sanity'
+import {useReferringDocuments, useColorSchemeValue} from 'sanity'
 
 import {useToolOptions} from '../../contexts/ToolOptionsContext'
 import {getAssetFormSchema} from '../../formSchema'

@@ -1,12 +1,14 @@
-import {Stack, Spinner, Box, Text, Button} from '@sanity/ui'
+import {Stack, Box, Text, Button} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {from} from 'rxjs'
 import {map, switchMap} from 'rxjs/operators'
-import {type Role, type User, useUserStore} from 'sanity'
+import type {Role, User} from 'sanity'
+import {useUserStore} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {DashboardWidgetContainer} from '../../components/DashboardWidgetContainer'
 import {useVersionedClient} from '../../versionedClient'
 import {ProjectUser} from './ProjectUser'
+import {ProjectUsersLoading} from './ProjectUsersLoading'
 
 function getInviteUrl(projectId: string) {
   return `https://manage.sanity.io/projects/${projectId}/members`
@@ -66,8 +68,6 @@ export function ProjectUsers() {
 
   const handleRetryFetch = useCallback(() => fetchData(), [fetchData])
 
-  const isLoading = !users || !project
-
   if (error) {
     return (
       <DashboardWidgetContainer header="Project users">
@@ -88,6 +88,10 @@ export function ProjectUsers() {
     )
   }
 
+  if (!users || !project) {
+    return <ProjectUsersLoading />
+  }
+
   return (
     <DashboardWidgetContainer
       header="Project users"
@@ -100,39 +104,23 @@ export function ProjectUsers() {
           tone="primary"
           text="Manage members"
           as="a"
-          loading={isLoading}
-          href={isLoading ? undefined : getInviteUrl(project.id)}
+          href={getInviteUrl(project.id)}
         />
       }
     >
-      {isLoading && (
-        <Box paddingY={5} paddingX={2}>
-          <Stack gap={4}>
-            <Text align="center" muted size={1}>
-              <Spinner />
-            </Text>
-            <Text align="center" size={1} muted>
-              Loading items…
-            </Text>
-          </Stack>
-        </Box>
-      )}
-
-      {!isLoading && (
-        <Stack gap={3} padding={3}>
-          {users?.map((user) => {
-            const membership = project.members.find((member) => member.id === user.id)
-            return (
-              <ProjectUser
-                key={user.id}
-                user={user}
-                isRobot={membership?.isRobot ?? false}
-                roles={membership?.roles.map((role) => role.title) || []}
-              />
-            )
-          })}
-        </Stack>
-      )}
+      <Stack gap={3} padding={3}>
+        {users.map((user) => {
+          const membership = project.members.find((member) => member.id === user.id)
+          return (
+            <ProjectUser
+              key={user.id}
+              user={user}
+              isRobot={membership?.isRobot ?? false}
+              roles={membership?.roles.map((role) => role.title) || []}
+            />
+          )
+        })}
+      </Stack>
     </DashboardWidgetContainer>
   )
 }
