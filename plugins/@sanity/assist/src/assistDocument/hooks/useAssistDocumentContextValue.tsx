@@ -1,9 +1,7 @@
 import {getPublishedId} from '@sanity/client/csm'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type ObjectSchemaType, usePerspective, useSchema} from 'sanity'
-// Loaded eagerly until SAPP-5165 moves this behind lazy().
 import {useSyncState} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-// Loaded eagerly until SAPP-5165 moves this behind lazy().
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {useAiPaneRouter} from '../../assistInspector/helpers'
