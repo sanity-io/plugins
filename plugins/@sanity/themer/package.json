@@ -93,7 +93,7 @@
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sanity": "catalog:",
+    "sanity": "catalog:next",
     "styled-components": "catalog:",
     "tsdown": "catalog:"
   },

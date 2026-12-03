@@ -75,8 +75,6 @@ function applyPatch(root: Record<string, unknown>, patch: FormPatch): Record<str
       delete cursor[last]
       return next
     case 'insert':
-    case 'inc':
-    case 'dec':
     case 'diffMatchPatch':
       throw new Error(`Unsupported patch: ${patch.type}`)
     default: {

@@ -34,18 +34,22 @@
         // From @sanity/ailf (per-plugin devDep); invoked via `pnpm exec ailf` in the ailf-eval workflow
         "ailf",
       ],
-      "ignoreDependencies": ["lefthook"]
+      "ignoreDependencies": ["lefthook"],
     },
     "dev/test-studio": {
       "entry": ["migrations/**/*.ts"],
       "project": ["src/**/*.{ts,tsx}"],
-      "ignoreDependencies": ["groq", "@sanity/mutator", "@sanity/schema", "@sanity/types", "@sanity/util"],
+      "ignoreDependencies": [
+        "groq",
+        "@sanity/mutator",
+        "@sanity/schema",
+        "@sanity/types",
+        "@sanity/util",
+      ],
     },
     "dev/test-studio-legacy": {
       "entry": ["migrations/**/*.ts"],
       "project": ["src/**/*.{ts,tsx}"],
-
-
     },
     "e2e": {
       "entry": [

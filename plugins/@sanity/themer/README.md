@@ -15,7 +15,7 @@ Generate [Sanity Studio](https://www.sanity.io/studio) themes from a handful of 
 npm install @sanity/themer
 ```
 
-**Using the Studio tool?** It requires React and React DOM **19.3 or newer** within the supported React 19 range.
+Requires Studio v7 (`sanity` peer `^7.0.0-0`). The Studio tool also requires React and React DOM **19.3 or newer**.
 
 ## Usage
 

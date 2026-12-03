@@ -88,7 +88,6 @@ catalog:
   suspend-react: ^0.1.3
   swr: ^2.5.1
   tsdown: ^0.23.5
-  tsrs: 7.1.0-beta.tsrs7
   tsx: ^4.23.15
   typescript: 7.0.2
   valibot: ^1.5.0
@@ -128,15 +127,25 @@ catalogs:
     react-dom: 19.2.2
     sanity: 6.27.0
     styled-components: 6.1.15
-  # The default dev/test-studio is testing sanity@next, though until v7 is out it's sanity@next-major
+  # Runtime deps plugins publish. Wide enough that a Studio v6 or v7 install dedupes them.
+  studio:
+    '@sanity/mutator': ^6.27.0 || ^7.0.0-0
+    '@sanity/schema': ^6.27.0 || ^7.0.0-0
+    '@sanity/types': ^6.27.0 || ^7.0.0-0
+    '@sanity/util': ^6.27.0 || ^7.0.0-0
+    groq: ^6.27.0 || ^7.0.0-0
+  # dev/test-studio and dev/e2e-studio. Exact prerelease, not the dist-tag: a non-frozen
+  # install would otherwise re-resolve next-major and can land a nightly sanity build rejects
+  # ("prerelease versions not yet available on the auto-updates CDN"). Renovate bumps the pin.
+  # When v7 is stable this becomes the `next` dist-tag.
   next:
-    '@sanity/mutator': next-major
-    '@sanity/schema': next-major
-    '@sanity/types': next-major
-    '@sanity/util': next-major
-    '@sanity/vision': next-major
-    groq: next-major
-    sanity: next-major
+    '@sanity/mutator': 7.0.0-next-major.20261203003223
+    '@sanity/schema': 7.0.0-next-major.20261203003223
+    '@sanity/types': 7.0.0-next-major.20261203003223
+    '@sanity/util': 7.0.0-next-major.20261203003223
+    '@sanity/vision': 7.0.0-next-major.20261203003223
+    groq: 7.0.0-next-major.20261203003223
+    sanity: 7.0.0-next-major.20261203003223
 
 # Collapse compatible versions of the same dependency on every install, so the
 # lockfile stays deduped without waiting for the `Dedupe lockfile` workflow to
@@ -236,8 +245,6 @@ minimumReleaseAgeExclude:
   - cac@7.1.0
 
 overrides:
-  # Prevent type check errors
-  '@sanity/types': 'catalog:'
   '@types/node': 'catalog:'
   # Keep a single tsx (and thus a single vite types instance) so sanity.cli vite
   # config callbacks type-check cleanly after the catalog tsx bump.

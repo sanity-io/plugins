@@ -3,6 +3,11 @@
   "include": ["**/*.ts", "**/*.tsx"],
   "exclude": ["dist", "node_modules"],
   "compilerOptions": {
+    "paths": {
+      "sanity": ["./node_modules/sanity"],
+      "sanity/package.json": ["./node_modules/sanity/package.json"],
+      "sanity/*": ["./node_modules/sanity/lib/*"]
+    },
     "noPropertyAccessFromIndexSignature": false,
     "resolveJsonModule": true,
     "types": ["node"]
