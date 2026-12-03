@@ -40,7 +40,7 @@
     "@sanity/asset-utils": "catalog:",
     "@sanity/image-url": "catalog:",
     "@sanity/ui": "catalog:",
-    "@sanity/util": "catalog:studio",
+    "@sanity/util": "catalog:",
     "lodash-es": "catalog:",
     "motion": "catalog:"
   },
@@ -64,6 +64,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

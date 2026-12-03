@@ -54,7 +54,7 @@
     "copy-to-clipboard": "^3.3.3",
     "date-fns": "catalog:",
     "filesize": "^9.0.11",
-    "groq": "catalog:studio",
+    "groq": "catalog:",
     "is-hotkey-esm": "^1.0.0",
     "nanoid": "catalog:",
     "react-dropzone": "^11.7.1",
@@ -91,6 +91,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

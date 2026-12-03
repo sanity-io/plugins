@@ -39,9 +39,9 @@
   "dependencies": {
     "@portabletext/block-tools": "catalog:",
     "@portabletext/to-html": "catalog:",
-    "@sanity/mutator": "catalog:studio",
-    "@sanity/schema": "catalog:studio",
-    "@sanity/util": "catalog:studio"
+    "@sanity/mutator": "catalog:",
+    "@sanity/schema": "catalog:",
+    "@sanity/util": "catalog:"
   },
   "devDependencies": {
     "@portabletext/types": "catalog:",
@@ -64,6 +64,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

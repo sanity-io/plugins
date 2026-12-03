@@ -98,9 +98,9 @@
     "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "sanity": "catalog:peer"
+    "react": "catalog:peer-next-major",
+    "react-dom": "catalog:peer-next-major",
+    "sanity": "catalog:peer-next-major"
   },
   "peerDependenciesMeta": {
     "sanity": {
@@ -108,6 +108,6 @@
     }
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=24.11"
   }
 }

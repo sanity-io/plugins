@@ -103,8 +103,7 @@ catalogs:
     react-dom: ^19.2.2
     sanity: ^6.27.0 || ^7.0.0-0
     styled-components: ^6.1.15
-  # v7 only
-  peer-7:
+  peer-next-major:
     react: ^19.3.1
     react-dom: ^19.3.1
     sanity: ^7.0.0-0
