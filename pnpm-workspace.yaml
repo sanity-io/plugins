@@ -249,7 +249,9 @@ overrides:
   '@sanity/types': 'catalog:next'
   '@sanity/util': 'catalog:next'
   '@sanity/vision': 'catalog:next'
-  groq: 'catalog:next'
+  # `@7` matches a request that accepts v7. The sdk's `^6.25.0` does not, so it
+  # resolves to 6.27.0 and the legacy studio can alias it. A bare `groq` pin cannot.
+  groq@7: 'catalog:next'
   sanity: 'catalog:next'
   # `dev/test-studio-legacy` runs sanity 6.27.0. `parent>child` only covers that
   # package's direct deps, so the pin above would otherwise rewrite sanity 6.27.0's own.
