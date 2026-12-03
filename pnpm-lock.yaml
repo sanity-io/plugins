@@ -1709,10 +1709,7 @@ snapshots:
 			"dependencies": {
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
-				"sanity-plugin-internationalized-array": {
-					"specifier": "^4.0.0 || ^5.0.0",
-					"version": "link:../../sanity-plugin-internationalized-array",
-				},
+				"sanity-plugin-internationalized-array": "workspace:^",
 			},
 			"devDependencies": {
 				"@sanity/tsconfig": "catalog:",

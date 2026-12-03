@@ -59,7 +59,7 @@
     "react": "catalog:peer",
     "react-dom": "catalog:peer",
     "sanity": "catalog:peer",
-    "sanity-plugin-internationalized-array": "^4.0.0 || ^5.0.0"
+    "sanity-plugin-internationalized-array": "workspace:^"
   },
   "engines": {
     "node": ">=22.12"
