@@ -417,7 +417,7 @@ snapshots:
 					"version": "2.5.1",
 				},
 				"tsdown": {
-					"specifier": "^0.23.5",
+					"specifier": "^0.23.8",
 					"version": "0.23.8",
 				},
 				"tsrs": "7.1.0-beta.tsrs7",
