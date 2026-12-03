@@ -18,16 +18,19 @@
       "enabled": false
     },
     {
-      "description": "The pnpm `legacy` catalog pins the Studio that `dev/test-studio-legacy` runs, the latest stable major while `dev/test-studio` runs the prerelease, so it moves by hand",
+      "description": "The pnpm `legacy` catalog pins the Studio that `dev/test-studio-legacy` runs. It is locked and moves by hand",
       "matchDepTypes": ["pnpm.catalog.legacy"],
       "enabled": false
     },
     {
-      "description": "The pnpm `next` catalog pins the exact next-major prerelease dev/test-studio runs. Follow the dist-tag so Renovate bumps the pin instead of a non-frozen install re-resolving it.",
+      "description": "The pnpm `next` catalog is the dist-tag (`next-major` until Studio v7 is GA, then `next`), not a pinned version. Leave it alone so Renovate does not re-pin it to a timestamped prerelease",
       "matchDepTypes": ["pnpm.catalog.next"],
-      "followTag": "next-major",
-      "ignoreUnstable": false,
-      "rangeStrategy": "pin"
+      "enabled": false
+    },
+    {
+      "description": "The pnpm `peer-next-major` catalog is the peer range for Studio v7. It is locked and moves by hand, so Renovate does not tighten it to a timestamped prerelease",
+      "matchDepTypes": ["pnpm.catalog.peer-next-major"],
+      "enabled": false
     },
     {
       "description": "The test studio's `ui5` alias pins the exact @sanity/ui v5 alpha that `sanity` aliases as `ui5`, so that both resolve one instance and stylesheet — it moves by hand, with `sanity`",
