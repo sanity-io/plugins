@@ -13,7 +13,6 @@ import {internationalizedArrayFieldAction} from './index'
 
 const mockUseFormValue = vi.fn()
 const mockOnChange = vi.fn()
-let mockFormState: Record<string, unknown> | undefined
 
 vi.mock('sanity', async (importOriginal) => {
   const original = await importOriginal<typeof import('sanity')>()
@@ -22,13 +21,6 @@ vi.mock('sanity', async (importOriginal) => {
     useFormValue: (...args: unknown[]) => mockUseFormValue(...args),
   }
 })
-
-vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure', () => ({
-  useDocumentPane: vi.fn(() => ({
-    onChange: mockOnChange,
-    formState: mockFormState,
-  })),
-}))
 
 vi.mock('../components/InternationalizedArrayContext', () => ({
   useInternationalizedArrayContext: vi.fn(() => ({
@@ -62,10 +54,10 @@ describe('internationalizedArrayFieldAction', () => {
   beforeEach(() => {
     mockUseFormValue.mockReturnValue(undefined)
     mockOnChange.mockClear()
-    mockFormState = undefined
-    vi.mocked(useInternationalizedArrayContext).mockReturnValue(
-      MOCK_INTERNATIONALIZED_ARRAY_CONTEXT,
-    )
+    vi.mocked(useInternationalizedArrayContext).mockReturnValue({
+      ...MOCK_INTERNATIONALIZED_ARRAY_CONTEXT,
+      onDocumentChange: mockOnChange,
+    })
   })
 
   afterEach(() => {
@@ -385,7 +377,10 @@ describe('internationalizedArrayFieldAction', () => {
   })
 
   test('all translate actions disabled when document is readOnly', () => {
-    mockFormState = {readOnly: true}
+    vi.mocked(useInternationalizedArrayContext).mockReturnValue({
+      ...MOCK_INTERNATIONALIZED_ARRAY_CONTEXT,
+      documentReadOnly: true,
+    })
     mockUseFormValue.mockReturnValue(undefined)
 
     const {result} = renderHook(() => fieldAction.useAction(createMockFieldActionProps()))
@@ -401,7 +396,10 @@ describe('internationalizedArrayFieldAction', () => {
   })
 
   test('add-missing action disabled when document is readOnly', () => {
-    mockFormState = {readOnly: true}
+    vi.mocked(useInternationalizedArrayContext).mockReturnValue({
+      ...MOCK_INTERNATIONALIZED_ARRAY_CONTEXT,
+      documentReadOnly: true,
+    })
     mockUseFormValue.mockReturnValue(undefined)
 
     const {result} = renderHook(() => fieldAction.useAction(createMockFieldActionProps()))
