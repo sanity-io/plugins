@@ -422,6 +422,7 @@ snapshots:
 					"specifier": "^0.23.5",
 					"version": "0.23.5",
 				},
+				"tsrs": "7.1.0-beta.tsrs7",
 				"typescript": "7.0.2",
 				"valibot": {
 					"specifier": "^1.5.0",
@@ -496,7 +497,6 @@ snapshots:
 			"dependencies": {
 				"@sanity/plugin-kit": "workspace:*",
 				"oxfmt": "catalog:",
-				"oxlint": "catalog:",
 				"oxlint-tsgolint": "catalog:",
 				"setup-npm-trusted-publish": {
 					"specifier": "^1.3.1",
@@ -532,7 +532,9 @@ snapshots:
 					"specifier": "^2.1.14",
 					"version": "2.1.14",
 				},
+				"oxlint": "catalog:",
 				"stylelint": "catalog:",
+				"tsrs": "catalog:",
 				"vercel": {
 					"specifier": "^60.1.3",
 					"version": "60.1.3",
@@ -16495,6 +16497,10 @@ snapshots:
 					"version": "5.5.0",
 					"below": true,
 				},
+				"tsrs": {
+					"version": "7.1.0-beta.tsrs7",
+					"below": true,
+				},
 				"typescript": {
 					"specifier": "6.x || 7.x",
 					"version": "7.0.2",
@@ -16542,7 +16548,6 @@ snapshots:
 				"@volar/typescript",
 				"@vue/language-core",
 				"@yuku-toolchain/wasm",
-				"tsrs",
 				"unplugin-unused",
 				"unrun",
 				"vue-tsc",
@@ -19099,6 +19104,74 @@ snapshots:
 				"postcss-load-config": "6.0.1",
 				"rolldown": "1.3.4",
 			},
+		},
+
+		"@tsrs/darwin-arm64@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-ReFWTefHpdpfeTr788cd8eQNZiwOingJhhFWRzdy2564NUz100F0hGUUFrJZr0dpGJ6ASML+YbGE6pU0KxyDrw==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["arm64"],
+			"os": ["darwin"],
+			"optional": true,
+		},
+
+		"@tsrs/darwin-x64@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-GX/eu5Y9a2AeVrs6IiDKm1pe/LrR1qhCqWUqFcau9DxWvCHVzAnwMIEU/HvU4jVe2LvbtKrtl91CJI0ASWh/ZQ==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["x64"],
+			"os": ["darwin"],
+			"optional": true,
+		},
+
+		"@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-Ot4+5Qh2QIKjzwYpM42E2r+b2I6y7e8Ltl6+c9RNO53QArhe+vDlJCwNQLocAvbrSvOrVQ5h7gPCi5W18CAZWQ==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["arm64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
+		"@tsrs/linux-arm64-musl@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-fmTaUsOKS05EdQZcKyyBRyQ/fzbhIA1DHm0iK2po1d7wO6FhaeexlZumCS/eosIUmG8URNjdvrGCcVh4rGSI3Q==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["arm64"],
+			"os": ["linux"],
+			"libc": ["musl"],
+			"optional": true,
+		},
+
+		"@tsrs/linux-x64-gnu@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-tPjGe8rVlGlTGKx8i95/BMnKXiFJswKZ/e+1YbQuhK8HcWiyYdr8J6YnrO1jjdOATuFmI21WZ/xGI7m3tGPCwQ==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["x64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
+		"@tsrs/linux-x64-musl@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-Kl+p6jSFCjarIzTwBFhjq6mEd18crtL5vGTShDuJsftRemtLXQrMfns4E34wvA5+foAfvRJhF5ZUCeHnSkYL/g==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["x64"],
+			"os": ["linux"],
+			"libc": ["musl"],
+			"optional": true,
+		},
+
+		"@tsrs/win32-arm64@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-ywUQPt7eauuy+x6yCs2jm2L3er+p7+zO0tuLfmXjhtcnLdt3iZTGAhsceOQHd8lOnckRcdq2nhDLJ4SsM8bemg==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["arm64"],
+			"os": ["win32"],
+			"optional": true,
+		},
+
+		"@tsrs/win32-x64@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-HbZGdTvMD1M9YXNCfPgbMHqRa2FBxKuW3JM1DYEm+8FvfD8HUBH7QUBp0/2ZZngtywqFwdwmNxpc7IxPQ4bmUw==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["x64"],
+			"os": ["win32"],
+			"optional": true,
 		},
 
 		"@turbo/darwin-64@2.10.9": {
@@ -32108,6 +32181,7 @@ snapshots:
 				},
 				"tsrs": {
 					"specifier": "*",
+					"version": "7.1.0-beta.tsrs7",
 					"optional": true,
 				},
 				"typescript": {
@@ -34573,6 +34647,10 @@ snapshots:
 					"version": "0.3.25",
 					"optional": true,
 				},
+				"tsrs": {
+					"version": "7.1.0-beta.tsrs7",
+					"below": true,
+				},
 				"tsx": {
 					"specifier": "^4.23.15",
 					"version": "4.23.15",
@@ -34639,6 +34717,22 @@ snapshots:
 
 		"tslib@2.8.1": {
 			"integrity": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==",
+		},
+
+		"tsrs@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-4icnd4E6UlDHfvKo/TgbdrIHl9ey3n0HlcIGKpy0WGLiud2/erKJs+QCJjZrEwNkeEPWPeR3Pu8oBo9yP71qoQ==",
+			"engines": {"node": ">=16.20.0"},
+			"hasBin": true,
+			"optionalDependencies": {
+				"@tsrs/darwin-arm64": "7.1.0-beta.tsrs7",
+				"@tsrs/darwin-x64": "7.1.0-beta.tsrs7",
+				"@tsrs/linux-arm64-gnu": "7.1.0-beta.tsrs7",
+				"@tsrs/linux-arm64-musl": "7.1.0-beta.tsrs7",
+				"@tsrs/linux-x64-gnu": "7.1.0-beta.tsrs7",
+				"@tsrs/linux-x64-musl": "7.1.0-beta.tsrs7",
+				"@tsrs/win32-arm64": "7.1.0-beta.tsrs7",
+				"@tsrs/win32-x64": "7.1.0-beta.tsrs7",
+			},
 		},
 
 		"tsx@4.23.15": {
