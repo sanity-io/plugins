@@ -451,7 +451,7 @@ snapshots:
 			"@sanity/import@6>@sanity/mutator": "5.27.0",
 			"@sanity/migrate@6>@sanity/types": "5.27.0",
 			"@sanity/migrate@6>@sanity/util": "5.27.0",
-			"sanity@5>@portabletext/sanity-bridge": "5.0.2",
+			"sanity@5>@portabletext/sanity-bridge": "3.1.1",
 			"@portabletext/sanity-bridge@3.1.1>@sanity/schema": "5.27.0",
 			"@portabletext/sanity-bridge@3.1.1>@sanity/types": "5.27.0",
 			"sanity@5>@sanity/sdk": "2.13.0",
@@ -14250,6 +14250,26 @@ snapshots:
 			"dependencies": {
 				"@portabletext/patches": "4.0.0",
 				"@portabletext/schema": "3.1.2",
+			},
+		},
+
+		"@portabletext/sanity-bridge@3.1.1": {
+			"integrity": "sha512-7u/E82DjZ6wLTk1Sk7Isz3kZWADXGufH5WRVnfbbTLVYNoVuvyKVe4jtQ/MtGkNk0fAqlvmaddzrkMaRW7qR7A==",
+			"engines": {"node": ">=20.19 <22 || >=22.12"},
+			"peerDependencies": {
+				"@types/react": {
+					"version": "19.3.0",
+					"below": true,
+				},
+				"supports-color": {
+					"version": "10.2.2",
+					"below": true,
+				},
+			},
+			"dependencies": {
+				"@portabletext/schema": "2.2.4",
+				"@sanity/schema": "5.27.0",
+				"@sanity/types": "5.27.0",
 			},
 		},
 
@@ -33182,7 +33202,7 @@ snapshots:
 				"@portabletext/plugin-paste-link": "3.0.32",
 				"@portabletext/plugin-typography": "7.0.32",
 				"@portabletext/react": "6.2.0",
-				"@portabletext/sanity-bridge": "5.0.2",
+				"@portabletext/sanity-bridge": "3.1.1",
 				"@portabletext/to-html": "5.0.3",
 				"@portabletext/toolkit": "5.0.2",
 				"@rexxars/react-json-inspector": "9.0.1",
