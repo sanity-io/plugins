@@ -2,7 +2,8 @@
  * Page chrome: header, plan banners, site line, tabs and the free plan lock.
  * Same markup and classes as the reference partials (header, upgrade-banner,
  * paid-banner, site-strip, tabs, lock). An expired paid plan is shown like the
- * free plan, with the "Paid plan expired" texts of the reference (assets/js/plan.js).
+ * free plan, with the "Paid plan expired" texts of the reference (assets/js/plan.js),
+ * and "Renew Plan" buttons (open the dashboard) instead of the trial links.
  */
 
 import {
@@ -26,9 +27,51 @@ export const UpgradeUrlContext = createContext(AIOA_UPGRADE_URL)
 
 /**
  * true when the paid plan expired (plan_expired from check-website): the upgrade banner
- * and the lock cards show the expired plan texts instead of the free plan texts.
+ * and the lock cards show the expired plan texts, and "Renew Plan" instead of the trial links.
  */
 export const PlanExpiredContext = createContext(false)
+
+/**
+ * Opens the dashboard signed in ("Dashboard" on a paid plan, "Renew Plan" on an expired one).
+ * busy: the id of the button whose sign-in link is being asked for, or null.
+ */
+export interface DashboardOpener {
+  busy: string | null
+  open: (id: string) => void
+}
+export const DashboardContext = createContext<DashboardOpener>({busy: null, open: () => undefined})
+
+/** "Dashboard" / "Renew Plan" button: a spinner and "Opening…" while its sign-in link is asked for */
+function DashboardButton({
+  id,
+  className,
+  children,
+}: {
+  id: string
+  className: string
+  children: ReactNode
+}) {
+  const {busy, open} = useContext(DashboardContext)
+  const isBusy = busy === id
+  return (
+    <button
+      type="button"
+      className={className}
+      disabled={isBusy}
+      aria-busy={isBusy || undefined}
+      onClick={() => open(id)}
+    >
+      {isBusy ? (
+        <>
+          <span className="aioa-spinner" aria-hidden="true" />
+          <span>Opening…</span>
+        </>
+      ) : (
+        children
+      )}
+    </button>
+  )
+}
 
 /* ---------- Header ---------- */
 
@@ -72,7 +115,8 @@ export function Header({
 
 /**
  * Free plan (or an expired paid plan): purple "Upgrade to Paid Plan" banner.
- * Expired: "Paid plan expired" with an amber dot, and no "10-day free trial" line.
+ * Expired: "Paid plan expired" with an amber dot, and "Renew Plan" (opens the dashboard,
+ * where the plan is renewed) instead of the trial link.
  */
 export function UpgradeBanner() {
   const upgradeHref = useContext(UpgradeUrlContext)
@@ -91,8 +135,8 @@ export function UpgradeBanner() {
           </h2>
           {expired ? (
             <p>
-              Upgrade again to unlock <strong>100+ Premium Accessibility Features</strong>. Paid
-              Features and Accessibility Score are locked until then.
+              Renew your plan to unlock <strong>100+ Premium Accessibility Features</strong> again.
+              Paid Features and Accessibility Score are locked until then.
             </p>
           ) : (
             <p>
@@ -106,17 +150,27 @@ export function UpgradeBanner() {
           </ul>
         </div>
         <div className="aioa-upgrade-cta">
-          <a
-            href={upgradeHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="aioa-btn-white"
-          >
-            Upgrade to Paid Plan
-            <ArrowIcon />
-            <span className="visually-hidden">(opens in a new tab)</span>
-          </a>
-          {!expired && <small>10-day free trial &middot; Cancel anytime</small>}
+          {expired ? (
+            <DashboardButton id="renew-banner" className="aioa-btn-white">
+              Renew Plan
+              <ArrowIcon />
+              <span className="visually-hidden">(opens your dashboard in a new tab)</span>
+            </DashboardButton>
+          ) : (
+            <a
+              href={upgradeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="aioa-btn-white"
+            >
+              Upgrade to Paid Plan
+              <ArrowIcon />
+              <span className="visually-hidden">(opens in a new tab)</span>
+            </a>
+          )}
+          <small>
+            {expired ? 'Renew from your dashboard' : <>10-day free trial &middot; Cancel anytime</>}
+          </small>
         </div>
       </div>
       <p className="aioa-upgrade-note">
@@ -128,13 +182,7 @@ export function UpgradeBanner() {
 }
 
 /** Paid plan notice with the "Dashboard" button */
-export function PaidBanner({
-  busy,
-  onDashboard,
-}: {
-  busy: boolean
-  onDashboard: (button: HTMLButtonElement) => void
-}) {
+export function PaidBanner() {
   return (
     <section className="aioa-notice" aria-labelledby="aioa-paid-title">
       <div className="aioa-notice-body">
@@ -143,25 +191,10 @@ export function PaidBanner({
         <p>Manage features, accessibility reports and widget analytics from your dashboard.</p>
       </div>
       <div className="aioa-notice-action">
-        <button
-          type="button"
-          className="aioa-btn aioa-btn-primary"
-          disabled={busy}
-          aria-busy={busy || undefined}
-          onClick={(e) => onDashboard(e.currentTarget)}
-        >
-          {busy ? (
-            <>
-              <span className="aioa-spinner" aria-hidden="true" />
-              <span>Opening…</span>
-            </>
-          ) : (
-            <>
-              Dashboard
-              <span className="visually-hidden">(opens in a new tab)</span>
-            </>
-          )}
-        </button>
+        <DashboardButton id="dashboard" className="aioa-btn aioa-btn-primary">
+          Dashboard
+          <span className="visually-hidden">(opens in a new tab)</span>
+        </DashboardButton>
       </div>
     </section>
   )
@@ -262,7 +295,8 @@ export function Tabs({
 
 /**
  * A paid tab's content. On the free plan (or an expired paid plan) the content is
- * blurred and inert (cannot be focused or read out), with the upgrade card on top.
+ * blurred and inert (cannot be focused or read out), with the upgrade card on top
+ * ("Renew Plan" on an expired paid plan).
  */
 export function Lockable({
   locked,
@@ -301,18 +335,25 @@ export function Lockable({
             </span>
             <p className="aioa-lock-text" id={`${lockId}-text`}>
               {expired
-                ? 'Your paid plan has expired. Upgrade to view all 100+ features again.'
+                ? 'Your paid plan has expired. Renew it to view all 100+ features again.'
                 : 'Try a 10-day free trial to view all 90+ features.'}
             </p>
-            <a
-              href={upgradeHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="aioa-btn aioa-btn-primary"
-            >
-              Upgrade to Paid Plan
-              <span className="visually-hidden">(opens in a new tab)</span>
-            </a>
+            {expired ? (
+              <DashboardButton id={`renew-${lockId}`} className="aioa-btn aioa-btn-primary">
+                Renew Plan
+                <span className="visually-hidden">(opens your dashboard in a new tab)</span>
+              </DashboardButton>
+            ) : (
+              <a
+                href={upgradeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="aioa-btn aioa-btn-primary"
+              >
+                Upgrade to Paid Plan
+                <span className="visually-hidden">(opens in a new tab)</span>
+              </a>
+            )}
           </div>
         </div>
       )}

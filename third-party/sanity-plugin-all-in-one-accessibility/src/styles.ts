@@ -286,6 +286,8 @@ export const AIOA_CSS = `
   border-radius: var(--radius-sm); background: #fff; color: #420083; font-weight: 700; text-decoration: none; white-space: nowrap;
 }
 .aioa-btn-white:hover { background: #f3eefa; }
+button.aioa-btn-white { border: 0; cursor: pointer; }
+button.aioa-btn-white[disabled] { opacity: .8; cursor: progress; }
 .aioa-btn-white svg { width: 17px; height: 17px; }
 
 .aioa-upgrade-note { margin-top: 16px; padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 13.5px; color: #d3c1f3; }
@@ -433,6 +435,8 @@ export const AIOA_CSS = `
 /* Icon size: each circle at its own diameter (--d, set in the icon-size partial), bottoms aligned */
 .aioa-size-row { --scale: 1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 22px; }
 .aioa-size-row .aioa-icon { width: calc(var(--d) * var(--scale)); }
+.aioa-size-row .aioa-icon-caption { text-align: center; line-height: 1.35; }
+.aioa-icon-caption small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
 
 /* ---------- Save bar ---------- */
 

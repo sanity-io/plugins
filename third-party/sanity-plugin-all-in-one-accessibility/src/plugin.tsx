@@ -13,8 +13,9 @@
  *        free plan  Appearance Design · Paid Features · Accessibility Score (last two locked)
  *        paid plan  Accessibility Score · Paid Features · Appearance Design, plus "Dashboard"
  *        expired paid plan (plan_expired)  like the free plan, with "Paid plan expired" texts
+ *                   and "Renew Plan" buttons that open the dashboard
  *   4. Save Changes sends the form to widget-setting-update-platform.
- *   5. "Dashboard" asks for the dashboard sign-in link only when it is clicked.
+ *   5. "Dashboard" / "Renew Plan" ask for the dashboard sign-in link only when clicked.
  *
  * Website:  the plugin's websiteUrl option, otherwise the Studio's own hostname
  *           (a domain or localhost, never an IP address).
@@ -42,6 +43,7 @@ import {
 import {type AppearanceRefs, AppearanceTab} from './components/AppearanceTab'
 import {cssVars} from './components/fields'
 import {
+  DashboardContext,
   Header,
   PaidBanner,
   PlanExpiredContext,
@@ -146,7 +148,8 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
   const [dirty, setDirty] = useState(false)
   const [saving, setSaving] = useState(false)
   const [score, setScore] = useState<ScoreView>({status: 'idle'})
-  const [dashboardBusy, setDashboardBusy] = useState(false)
+  // Id of the "Dashboard" / "Renew Plan" button whose sign-in link is being asked for
+  const [dashboardBusy, setDashboardBusy] = useState<string | null>(null)
 
   // Latest form values for Save Changes
   const latest = useRef({appearance, paid, isPaid})
@@ -204,7 +207,7 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
     storage.set(STORAGE_TAB, name)
   }, [])
 
-  /* ---------- Dashboard (paid plans) ---------- */
+  /* ---------- Dashboard (paid plans) and Renew Plan (expired paid plans) ---------- */
 
   /** Point the tab at the link; when the browser blocked the tab, offer the link in a toast */
   const openIn = (win: Window | null, url: string) => {
@@ -232,7 +235,7 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
    * the page. The tab is opened at once, inside the click, so popup blockers allow it,
    * and is pointed at the link when it arrives.
    */
-  const openDashboard = () => {
+  const openDashboard = (id: string) => {
     if (dashboardBusy) {
       return
     }
@@ -247,7 +250,7 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
         // the new tab is not scriptable, the link still works
       }
     }
-    setDashboardBusy(true)
+    setDashboardBusy(id)
     getDashboardLink(activeDomain)
       .then((result) => {
         const link = 'link' in result ? result.link : ''
@@ -265,7 +268,7 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
         }
         showDashboardError(err)
       })
-      .finally(() => setDashboardBusy(false))
+      .finally(() => setDashboardBusy(null))
   }
 
   /* ---------- Load and register ---------- */
@@ -503,97 +506,95 @@ export default function SettingsPage({tool}: {tool?: Tool<AllinOneAccessibilityO
           {view.name === 'settings' && (
             <UpgradeUrlContext.Provider value={upgradeHref}>
               <PlanExpiredContext.Provider value={planExpired}>
-                {isPaid ? (
-                  <PaidBanner busy={dashboardBusy} onDashboard={openDashboard} />
-                ) : (
-                  <UpgradeBanner />
-                )}
-                <SiteStrip domain={activeDomain} />
+                <DashboardContext.Provider value={{busy: dashboardBusy, open: openDashboard}}>
+                  {isPaid ? <PaidBanner /> : <UpgradeBanner />}
+                  <SiteStrip domain={activeDomain} />
 
-                <Tabs
-                  order={isPaid ? TAB_ORDER.paid : TAB_ORDER.free}
-                  current={tab}
-                  locked={!isPaid}
-                  onSelect={selectTab}
-                />
+                  <Tabs
+                    order={isPaid ? TAB_ORDER.paid : TAB_ORDER.free}
+                    current={tab}
+                    locked={!isPaid}
+                    onSelect={selectTab}
+                  />
 
-                {/* Enter never submits the form */}
-                <form className="aioa-form" noValidate onSubmit={(e) => e.preventDefault()}>
-                  <div
-                    className="aioa-tabpanel"
-                    role="tabpanel"
-                    id="aioa-panel-appearance"
-                    aria-labelledby="aioa-tab-appearance"
-                    tabIndex={0}
-                    hidden={tab !== 'appearance'}
-                  >
-                    <AppearanceTab
-                      state={appearance}
-                      update={updateAppearance}
-                      setQuietly={setAppearanceQuietly}
-                      refs={appearanceRefs}
-                    />
-                  </div>
-
-                  <div
-                    className="aioa-tabpanel"
-                    role="tabpanel"
-                    id="aioa-panel-paid"
-                    aria-labelledby="aioa-tab-paid"
-                    tabIndex={0}
-                    hidden={tab !== 'paid'}
-                  >
-                    <PaidFeaturesTab
-                      state={paid}
-                      locked={!isPaid}
-                      iconType={appearance.iconType}
-                      update={updatePaid}
-                      setQuietly={setPaidQuietly}
-                      refs={paidRefs}
-                    />
-                  </div>
-
-                  <div
-                    className="aioa-tabpanel"
-                    role="tabpanel"
-                    id="aioa-panel-score"
-                    aria-labelledby="aioa-tab-score"
-                    tabIndex={0}
-                    hidden={tab !== 'score'}
-                  >
-                    <ScoreTab locked={!isPaid} view={score} onRetry={() => loadScore(true)} />
-                  </div>
-
-                  {/* Save bar; stays at the bottom of the screen while scrolling */}
-                  <div className="aioa-save-area" hidden={!showSave}>
-                    <div className={`aioa-savebar${dirty ? ' is-dirty' : ''}`}>
-                      <p className="aioa-save-state">
-                        <i aria-hidden="true" />
-                        <span>{dirty ? 'You have unsaved changes' : 'All changes saved'}</span>
-                      </p>
-                      <button
-                        type="button"
-                        className="aioa-btn aioa-btn-primary"
-                        disabled={saving}
-                        aria-busy={saving || undefined}
-                        onClick={save}
-                      >
-                        {saving ? (
-                          <>
-                            <span className="aioa-spinner" aria-hidden="true" />
-                            <span>Saving…</span>
-                          </>
-                        ) : (
-                          'Save Changes'
-                        )}
-                      </button>
+                  {/* Enter never submits the form */}
+                  <form className="aioa-form" noValidate onSubmit={(e) => e.preventDefault()}>
+                    <div
+                      className="aioa-tabpanel"
+                      role="tabpanel"
+                      id="aioa-panel-appearance"
+                      aria-labelledby="aioa-tab-appearance"
+                      tabIndex={0}
+                      hidden={tab !== 'appearance'}
+                    >
+                      <AppearanceTab
+                        state={appearance}
+                        update={updateAppearance}
+                        setQuietly={setAppearanceQuietly}
+                        refs={appearanceRefs}
+                      />
                     </div>
-                    <p className="aioa-after-note">
-                      It may take a few seconds for changes to appear on your website. If you
-                      don&apos;t see them, clear your browser cache or check in a private window.
-                    </p>
-                  </div>
-                </form>
+
+                    <div
+                      className="aioa-tabpanel"
+                      role="tabpanel"
+                      id="aioa-panel-paid"
+                      aria-labelledby="aioa-tab-paid"
+                      tabIndex={0}
+                      hidden={tab !== 'paid'}
+                    >
+                      <PaidFeaturesTab
+                        state={paid}
+                        locked={!isPaid}
+                        iconType={appearance.iconType}
+                        update={updatePaid}
+                        setQuietly={setPaidQuietly}
+                        refs={paidRefs}
+                      />
+                    </div>
+
+                    <div
+                      className="aioa-tabpanel"
+                      role="tabpanel"
+                      id="aioa-panel-score"
+                      aria-labelledby="aioa-tab-score"
+                      tabIndex={0}
+                      hidden={tab !== 'score'}
+                    >
+                      <ScoreTab locked={!isPaid} view={score} onRetry={() => loadScore(true)} />
+                    </div>
+
+                    {/* Save bar; stays at the bottom of the screen while scrolling */}
+                    <div className="aioa-save-area" hidden={!showSave}>
+                      <div className={`aioa-savebar${dirty ? ' is-dirty' : ''}`}>
+                        <p className="aioa-save-state">
+                          <i aria-hidden="true" />
+                          <span>{dirty ? 'You have unsaved changes' : 'All changes saved'}</span>
+                        </p>
+                        <button
+                          type="button"
+                          className="aioa-btn aioa-btn-primary"
+                          disabled={saving}
+                          aria-busy={saving || undefined}
+                          onClick={save}
+                        >
+                          {saving ? (
+                            <>
+                              <span className="aioa-spinner" aria-hidden="true" />
+                              <span>Saving…</span>
+                            </>
+                          ) : (
+                            'Save Changes'
+                          )}
+                        </button>
+                      </div>
+                      <p className="aioa-after-note">
+                        It may take a few seconds for changes to appear on your website. If you
+                        don&apos;t see them, clear your browser cache or check in a private window.
+                      </p>
+                    </div>
+                  </form>
+                </DashboardContext.Provider>
               </PlanExpiredContext.Provider>
             </UpgradeUrlContext.Provider>
           )}

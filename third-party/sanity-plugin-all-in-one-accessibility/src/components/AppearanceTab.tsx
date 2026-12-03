@@ -375,6 +375,18 @@ function IconTypeSection({state, update}: Pick<Props, 'state' | 'update'>) {
 
 /* ---------- Icon size ---------- */
 
+/**
+ * "Set an exact size in pixels" switched on: an empty exact size starts from the selected
+ * preset's size in px (Big 75, Medium 65, Default 55, Small 45, Extra small 35).
+ */
+function startSize(state: AppearanceState): string {
+  if (state.iconSizeCustom.trim() !== '') {
+    return state.iconSizeCustom
+  }
+  const preset = AIOA_ICON_SIZES.find(([value]) => value === state.iconSize)
+  return preset ? String(preset[2]) : ''
+}
+
 function IconSizeSection({state, update, refs}: Omit<Props, 'setQuietly'>) {
   return (
     <section className="aioa-card" aria-labelledby="aioa-icon-size-title">
@@ -388,13 +400,17 @@ function IconSizeSection({state, update, refs}: Omit<Props, 'setQuietly'>) {
           checked={state.customSize}
           aria-controls="aioa-custom-size aioa-icon-sizes"
           onChange={(e) =>
-            update(e.target.checked ? {customSize: true} : {customSize: false, sizeCheck: false})
+            update(
+              e.target.checked
+                ? {customSize: true, iconSizeCustom: startSize(state)}
+                : {customSize: false, sizeCheck: false},
+            )
           }
         />
         Set an exact size in pixels
       </label>
 
-      {/* Preset sizes, each drawn at its own size and in the selected icon type */}
+      {/* Preset sizes, each drawn at its own size (shown under its name) and in the selected icon type */}
       <fieldset
         className="aioa-fieldset widget-icon"
         id="aioa-icon-sizes"
@@ -402,7 +418,7 @@ function IconSizeSection({state, update, refs}: Omit<Props, 'setQuietly'>) {
       >
         <legend className="visually-hidden">Select icon size for desktop</legend>
         <div className="aioa-size-row">
-          {AIOA_ICON_SIZES.map(([value, label, diameter]) => {
+          {AIOA_ICON_SIZES.map(([value, label, px]) => {
             const id = `aioa-size-${aioaSlug(value)}`
             return (
               <div key={value} className="aioa-icon-option">
@@ -416,10 +432,12 @@ function IconSizeSection({state, update, refs}: Omit<Props, 'setQuietly'>) {
                   onChange={() => update({iconSize: value})}
                 />
                 <label htmlFor={id} className="aioa-icon-label">
-                  <span className="aioa-icon" style={cssVars({'--d': `${Math.trunc(diameter)}px`})}>
+                  <span className="aioa-icon" style={cssVars({'--d': `${Math.trunc(px)}px`})}>
                     <img src={iconUrl(state.iconType)} alt="" />
                   </span>
-                  <span className="aioa-icon-caption">{label}</span>
+                  <span className="aioa-icon-caption">
+                    {label} <small>{px}px</small>
+                  </span>
                 </label>
               </div>
             )
