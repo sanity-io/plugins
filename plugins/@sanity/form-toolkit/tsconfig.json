@@ -1,12 +1,5 @@
 {
   "extends": ["@sanity/tsconfig/strictest"],
   "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["dist", "node_modules", "examples"],
-  "compilerOptions": {
-    "paths": {
-      "sanity": ["./node_modules/sanity"],
-      "sanity/package.json": ["./node_modules/sanity/package.json"],
-      "sanity/*": ["./node_modules/sanity/lib/*"]
-    }
-  }
+  "exclude": ["dist", "node_modules", "examples"]
 }

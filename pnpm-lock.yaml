@@ -226,10 +226,6 @@ snapshots:
 					"specifier": "^4.1.5",
 					"version": "4.1.5",
 				},
-				"@sanity/schema": {
-					"specifier": "^6.27.0",
-					"version": "6.27.0",
-				},
 				"@sanity/telemetry": {
 					"specifier": "^1.1.0",
 					"version": "1.1.0",
@@ -241,10 +237,6 @@ snapshots:
 				"@sanity/tsdown-config": {
 					"specifier": "^0.31.2",
 					"version": "0.31.2",
-				},
-				"@sanity/types": {
-					"specifier": "^6.27.0",
-					"version": "6.27.0",
 				},
 				"@sanity/ui": {
 					"specifier": "^4.4.14",
@@ -386,10 +378,6 @@ snapshots:
 					"specifier": "^7.8.2",
 					"version": "7.8.2",
 				},
-				"sanity": {
-					"specifier": "^6.27.0",
-					"version": "6.27.0",
-				},
 				"scroll-into-view-if-needed": {
 					"specifier": "^3.1.0",
 					"version": "3.2.1",
@@ -414,6 +402,7 @@ snapshots:
 					"specifier": "^0.23.5",
 					"version": "0.23.5",
 				},
+				"tsrs": "7.1.0-beta.tsrs7",
 				"typescript": "7.0.2",
 				"valibot": {
 					"specifier": "^1.5.0",
@@ -437,10 +426,8 @@ snapshots:
 				},
 			},
 			"legacy": {
-				"@sanity/vision": "6.27.0",
 				"react": "19.2.2",
 				"react-dom": "19.2.2",
-				"sanity": "6.27.0",
 				"styled-components": "6.1.15",
 			},
 			"media": {
@@ -449,40 +436,28 @@ snapshots:
 					"version": "6.0.2",
 				},
 			},
-			"next": {
-				"@sanity/mutator": "7.0.0-next-major.20261203003223",
-				"@sanity/schema": "7.0.0-next-major.20261203003223",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
-				"@sanity/vision": "7.0.0-next-major.20261203003223",
-				"groq": "7.0.0-next-major.20261203003223",
-				"sanity": "7.0.0-next-major.20261203003223",
-			},
-			"studio": {
-				"@sanity/mutator": {
-					"specifier": "^6.27.0 || ^7.0.0-0",
-					"version": "7.0.0-next-major.20261203003223",
-				},
-				"@sanity/schema": {
-					"specifier": "^6.27.0 || ^7.0.0-0",
-					"version": "6.27.0",
-				},
-				"@sanity/types": {
-					"specifier": "^6.27.0 || ^7.0.0-0",
-					"version": "6.27.0",
-				},
-				"@sanity/util": {
-					"specifier": "^6.27.0 || ^7.0.0-0",
-					"version": "7.0.0-next-major.20261203003223",
-				},
-				"groq": {
-					"specifier": "^6.27.0 || ^7.0.0-0",
-					"version": "7.0.0-next-major.20261203003223",
-				},
-			},
 		},
 		"overrides": {
 			"@types/node": "^24.19.2",
+			"@sanity/mutator": "7.0.0-next-major.20261203003223",
+			"@sanity/schema": "7.0.0-next-major.20261203003223",
+			"@sanity/types": "7.0.0-next-major.20261203003223",
+			"@sanity/util": "7.0.0-next-major.20261203003223",
+			"@sanity/vision": "7.0.0-next-major.20261203003223",
+			"groq": "7.0.0-next-major.20261203003223",
+			"sanity": "7.0.0-next-major.20261203003223",
+			"test-studio-legacy>@sanity/vision": "6.27.0",
+			"test-studio-legacy>sanity": "6.27.0",
+			"sanity@6>@sanity/mutator": "6.27.0",
+			"sanity@6>@sanity/schema": "6.27.0",
+			"sanity@6>@sanity/types": "6.27.0",
+			"sanity@6>@sanity/util": "6.27.0",
+			"@sanity/mutator@6>@sanity/types": "6.27.0",
+			"@sanity/schema@6>@sanity/types": "6.27.0",
+			"@sanity/util@6>@sanity/types": "6.27.0",
+			"@sanity/validation@6>@sanity/schema": "6.27.0",
+			"@sanity/validation@6>@sanity/types": "6.27.0",
+			"@sanity/validation@6>@sanity/util": "6.27.0",
 			"tsx": "^4.23.15",
 		},
 	},
@@ -529,6 +504,7 @@ snapshots:
 				},
 				"oxlint": "catalog:",
 				"stylelint": "catalog:",
+				"tsrs": "catalog:",
 				"vercel": {
 					"specifier": "^60.1.3",
 					"version": "60.1.3",
@@ -543,7 +519,7 @@ snapshots:
 				"react": "catalog:",
 				"react-dom": "catalog:",
 				"sanity": {
-					"specifier": "catalog:next",
+					"specifier": "7.0.0-next-major.20261203003223",
 					"with": {
 						"@rolldown/plugin-babel": "0.3.2",
 						"supports-color": "8.1.1",
@@ -647,29 +623,29 @@ snapshots:
 				"@sanity/hierarchical-document-list": "workspace:*",
 				"@sanity/icons": "catalog:",
 				"@sanity/language-filter": "workspace:*",
-				"@sanity/mutator": "catalog:next",
+				"@sanity/mutator": "7.0.0-next-major.20261203003223",
 				"@sanity/orderable-document-list": "workspace:*",
 				"@sanity/personalization-plugin": "workspace:*",
 				"@sanity/presets": "workspace:*",
 				"@sanity/rich-date-input": "workspace:*",
 				"@sanity/sanity-plugin-async-list": "workspace:*",
 				"@sanity/scheduled-publishing": "workspace:*",
-				"@sanity/schema": "catalog:next",
+				"@sanity/schema": "7.0.0-next-major.20261203003223",
 				"@sanity/sfcc": "workspace:*",
 				"@sanity/studio-secrets": "workspace:*",
 				"@sanity/table": "workspace:*",
 				"@sanity/themer": "workspace:*",
-				"@sanity/types": "catalog:next",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "catalog:next",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 				"@sanity/vanilla-extract-vite-plugin": "catalog:",
 				"@sanity/vercel-protection-bypass": "workspace:*",
-				"@sanity/vision": "catalog:next",
+				"@sanity/vision": "7.0.0-next-major.20261203003223",
 				"@vanilla-extract/css": "catalog:",
-				"groq": "catalog:next",
+				"groq": "7.0.0-next-major.20261203003223",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:next",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"sanity-naive-html-serializer": "workspace:*",
 				"sanity-plugin-aprimo": "workspace:*",
 				"sanity-plugin-asset-source-unsplash": "workspace:*",
@@ -759,10 +735,10 @@ snapshots:
 				"@sanity/ui": "catalog:",
 				"@sanity/vanilla-extract-vite-plugin": "catalog:",
 				"@sanity/vercel-protection-bypass": "workspace:*",
-				"@sanity/vision": "catalog:legacy",
+				"@sanity/vision": "6.27.0",
 				"react": "catalog:legacy",
 				"react-dom": "catalog:legacy",
-				"sanity": "catalog:legacy",
+				"sanity": "6.27.0",
 				"sanity-naive-html-serializer": "workspace:*",
 				"sanity-plugin-aprimo": "workspace:*",
 				"sanity-plugin-asset-source-unsplash": "workspace:*",
@@ -903,7 +879,13 @@ snapshots:
 				"oxlint-tsgolint": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": {
+					"specifier": "7.0.0-next-major.20261203003223",
+					"with": {
+						"@rolldown/plugin-babel": "0.2.4",
+						"supports-color": "5.5.0",
+					},
+				},
 				"styled-components": "catalog:",
 				"stylelint": {
 					"specifier": "catalog:",
@@ -933,8 +915,8 @@ snapshots:
 					"specifier": "^2.0.0",
 					"version": "2.0.0",
 				},
-				"@sanity/mutator": "catalog:studio",
-				"@sanity/types": "catalog:studio",
+				"@sanity/mutator": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 				"@sanity/ui": "catalog:",
 				"date-fns": "catalog:",
 				"dequal": "catalog:",
@@ -946,7 +928,7 @@ snapshots:
 				},
 			},
 			"devDependencies": {
-				"@sanity/schema": "catalog:",
+				"@sanity/schema": "7.0.0-next-major.20261203003223",
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
 				"@testing-library/react": "catalog:",
@@ -961,7 +943,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1001,7 +983,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1093,7 +1075,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1134,18 +1116,7 @@ snapshots:
 				"@vanilla-extract/css": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": {
-					"specifier": "catalog:",
-					"with": {
-						"@rolldown/plugin-babel": "0.2.4",
-						"@types/react": "19.3.0",
-						"@types/react-dom": "19.3.0",
-						"react": "19.3.1",
-						"react-dom": "19.3.1",
-						"styled-components": "6.7.0",
-						"supports-color": "10.2.2",
-					},
-				},
+				"sanity": "7.0.0-next-major.20261203003223",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -1161,7 +1132,7 @@ snapshots:
 			"dependencies": {
 				"@sanity/asset-utils": "catalog:",
 				"@sanity/icons": "catalog:",
-				"@sanity/mutator": "catalog:studio",
+				"@sanity/mutator": "7.0.0-next-major.20261203003223",
 				"@sanity/studio-secrets": "workspace:^",
 				"@sanity/ui": "catalog:",
 				"dset": {
@@ -1178,7 +1149,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1206,7 +1177,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1236,7 +1207,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1262,7 +1233,7 @@ snapshots:
 					"version": "24.19.2",
 				},
 				"react": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1279,9 +1250,9 @@ snapshots:
 			"dependencies": {
 				"@sanity/client": "catalog:",
 				"@sanity/icons": "catalog:",
-				"@sanity/mutator": "catalog:studio",
+				"@sanity/mutator": "7.0.0-next-major.20261203003223",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "catalog:studio",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 				"@sanity/uuid": "catalog:",
 				"rxjs": "catalog:",
 				"sanity-plugin-utils": "workspace:^",
@@ -1302,7 +1273,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"sanity-plugin-internationalized-array": "workspace:*",
 				"styled-components": "catalog:",
 				"tsdown": {
@@ -1334,7 +1305,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1383,7 +1354,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -1415,7 +1386,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1444,9 +1415,9 @@ snapshots:
 				},
 				"@sanity/color": "catalog:",
 				"@sanity/icons": "catalog:",
-				"@sanity/mutator": "catalog:studio",
+				"@sanity/mutator": "7.0.0-next-major.20261203003223",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "catalog:studio",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 			},
 			"devDependencies": {
 				"@sanity/tsconfig": "catalog:",
@@ -1456,7 +1427,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1491,7 +1462,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1521,7 +1492,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1552,7 +1523,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -1589,7 +1560,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1621,7 +1592,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1650,7 +1621,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1670,7 +1641,7 @@ snapshots:
 				"@sanity/color": "catalog:",
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "catalog:studio",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 				"@tanstack/react-virtual": "catalog:",
 				"date-fns": "catalog:",
 				"react-focus-lock": {
@@ -1703,7 +1674,7 @@ snapshots:
 						},
 					},
 				},
-				"@sanity/types": "catalog:",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 				"@sanity/vanilla-extract-vite-plugin": "catalog:",
 				"@testing-library/react": "catalog:",
 				"@types/node": {
@@ -1717,14 +1688,9 @@ snapshots:
 				"react": "catalog:",
 				"react-dom": "catalog:",
 				"sanity": {
-					"specifier": "catalog:",
+					"specifier": "7.0.0-next-major.20261203003223",
 					"with": {
 						"@rolldown/plugin-babel": "0.3.2",
-						"@types/react": "19.3.0",
-						"@types/react-dom": "19.3.0",
-						"react": "19.3.1",
-						"react-dom": "19.3.1",
-						"styled-components": "6.7.0",
 						"supports-color": "10.2.2",
 					},
 				},
@@ -1760,7 +1726,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1794,7 +1760,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1825,7 +1791,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1879,7 +1845,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:next",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": "catalog:",
 			},
@@ -1903,18 +1869,7 @@ snapshots:
 				"@types/react": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": {
-					"specifier": "catalog:",
-					"with": {
-						"@rolldown/plugin-babel": "0.2.4",
-						"@types/react": "19.3.0",
-						"@types/react-dom": "19.3.0",
-						"react": "19.3.1",
-						"react-dom": "19.3.1",
-						"styled-components": "6.7.0",
-						"supports-color": "10.2.2",
-					},
-				},
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1931,9 +1886,9 @@ snapshots:
 			"dependencies": {
 				"@portabletext/block-tools": "catalog:",
 				"@portabletext/to-html": "catalog:",
-				"@sanity/mutator": "catalog:studio",
-				"@sanity/schema": "catalog:studio",
-				"@sanity/util": "catalog:studio",
+				"@sanity/mutator": "7.0.0-next-major.20261203003223",
+				"@sanity/schema": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 			},
 			"devDependencies": {
 				"@portabletext/types": "catalog:",
@@ -1953,7 +1908,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -1979,18 +1934,7 @@ snapshots:
 				"@types/react": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": {
-					"specifier": "catalog:",
-					"with": {
-						"@rolldown/plugin-babel": "0.2.4",
-						"@types/react": "19.3.0",
-						"@types/react-dom": "19.3.0",
-						"react": "19.3.1",
-						"react-dom": "19.3.1",
-						"styled-components": "6.7.0",
-						"supports-color": "10.2.2",
-					},
-				},
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2019,18 +1963,7 @@ snapshots:
 				"@types/react": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": {
-					"specifier": "catalog:",
-					"with": {
-						"@rolldown/plugin-babel": "0.2.4",
-						"@types/react": "19.3.0",
-						"@types/react-dom": "19.3.0",
-						"react": "19.3.1",
-						"react-dom": "19.3.1",
-						"styled-components": "6.7.0",
-						"supports-color": "10.2.2",
-					},
-				},
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2066,18 +1999,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": {
-					"specifier": "catalog:",
-					"with": {
-						"@rolldown/plugin-babel": "0.2.4",
-						"@types/react": "19.3.0",
-						"@types/react-dom": "19.3.0",
-						"react": "19.3.1",
-						"react-dom": "19.3.1",
-						"styled-components": "6.7.0",
-						"supports-color": "10.2.2",
-					},
-				},
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2110,7 +2032,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2138,7 +2060,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -2163,7 +2085,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2209,7 +2131,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2227,7 +2149,7 @@ snapshots:
 				"@sanity/client": "catalog:",
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "catalog:studio",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 				"@sanity/uuid": "catalog:",
 				"dlv": {
 					"specifier": "^1.1.3",
@@ -2248,7 +2170,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2273,7 +2195,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2310,18 +2232,7 @@ snapshots:
 				"@types/react": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": {
-					"specifier": "catalog:",
-					"with": {
-						"@rolldown/plugin-babel": "0.2.4",
-						"@types/react": "19.3.0",
-						"@types/react-dom": "19.3.0",
-						"react": "19.3.1",
-						"react-dom": "19.3.1",
-						"styled-components": "6.7.0",
-						"supports-color": "10.2.2",
-					},
-				},
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2339,7 +2250,7 @@ snapshots:
 				"@sanity/asset-utils": "catalog:",
 				"@sanity/image-url": "catalog:",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "catalog:studio",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 				"lodash-es": "catalog:",
 				"motion": "catalog:",
 			},
@@ -2356,7 +2267,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2393,7 +2304,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2411,7 +2322,7 @@ snapshots:
 				"@sanity/assist": "workspace:^",
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "catalog:studio",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 				"lodash-es": "catalog:",
 			},
 			"devDependencies": {
@@ -2431,7 +2342,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2459,7 +2370,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -2494,18 +2405,7 @@ snapshots:
 				},
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": {
-					"specifier": "catalog:",
-					"with": {
-						"@rolldown/plugin-babel": "0.2.4",
-						"@types/react": "19.3.0",
-						"@types/react-dom": "19.3.0",
-						"react": "19.3.1",
-						"react-dom": "19.3.1",
-						"styled-components": "6.7.0",
-						"supports-color": "10.2.2",
-					},
-				},
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2543,7 +2443,7 @@ snapshots:
 					"specifier": "^9.0.11",
 					"version": "9.0.11",
 				},
-				"groq": "catalog:studio",
+				"groq": "7.0.0-next-major.20261203003223",
 				"is-hotkey-esm": {
 					"specifier": "^1.0.0",
 					"version": "1.0.0",
@@ -2596,7 +2496,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2674,7 +2574,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2719,7 +2619,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2744,7 +2644,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2769,7 +2669,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2798,7 +2698,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2834,18 +2734,7 @@ snapshots:
 				"@vanilla-extract/css": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": {
-					"specifier": "catalog:",
-					"with": {
-						"@rolldown/plugin-babel": "0.2.4",
-						"@types/react": "19.3.0",
-						"@types/react-dom": "19.3.0",
-						"react": "19.3.1",
-						"react-dom": "19.3.1",
-						"styled-components": "6.7.0",
-						"supports-color": "10.2.2",
-					},
-				},
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2875,18 +2764,7 @@ snapshots:
 				"@types/react-is": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": {
-					"specifier": "catalog:",
-					"with": {
-						"@rolldown/plugin-babel": "0.2.4",
-						"@types/react": "19.3.0",
-						"@types/react-dom": "19.3.0",
-						"react": "19.3.1",
-						"react-dom": "19.3.1",
-						"styled-components": "6.7.0",
-						"supports-color": "10.2.2",
-					},
-				},
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2905,7 +2783,7 @@ snapshots:
 				"@portabletext/to-html": "catalog:",
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "catalog:studio",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 				"sanity-naive-html-serializer": "workspace:^",
 			},
 			"devDependencies": {
@@ -2916,7 +2794,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "catalog:",
+				"sanity": "7.0.0-next-major.20261203003223",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -13779,7 +13657,7 @@ snapshots:
 				"@portabletext/html": "1.2.0",
 				"@portabletext/sanity-bridge": "3.2.5",
 				"@portabletext/schema": "2.2.4",
-				"@sanity/types": "6.27.0",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 			},
 		},
 
@@ -14359,8 +14237,8 @@ snapshots:
 			},
 			"dependencies": {
 				"@portabletext/schema": "2.2.4",
-				"@sanity/schema": "6.27.0",
-				"@sanity/types": "6.27.0",
+				"@sanity/schema": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 			},
 		},
 
@@ -14379,7 +14257,7 @@ snapshots:
 			},
 			"dependencies": {
 				"@portabletext/schema": "3.1.2",
-				"@sanity/types": "6.27.0",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 			},
 		},
 
@@ -15230,7 +15108,18 @@ snapshots:
 			"integrity": "sha512-WZuMdjJlIRBfAWlk6cEWGUeZV5xUNSnfmtyHC60sd46U/liTAkeES45JwTSje5OL8ANmfTT1DFCeY6fGbnY0Aw==",
 			"engines": {"node": ">=22.12"},
 			"peerDependencies": {
-				"react": "^19.2.2",
+				"react": {
+					"specifier": "^19.2.2",
+					"version": "19.2.2",
+				},
+				"react-dom": {
+					"version": "19.2.2",
+					"below": true,
+				},
+				"styled-components": {
+					"version": "6.1.15",
+					"below": true,
+				},
 				"vitest": {
 					"version": "5.0.5",
 					"below": true,
@@ -15244,38 +15133,6 @@ snapshots:
 				"rxjs": "7.8.2",
 				"ui5": "@sanity/ui@5.0.0-alpha.28",
 			},
-			"snapshots": [
-				{
-					"peerDependencies": {
-						"react": {
-							"version": "19.2.2",
-						},
-						"react-dom": {
-							"version": "19.2.2",
-							"below": true,
-						},
-						"styled-components": {
-							"version": "6.1.15",
-							"below": true,
-						},
-					},
-				},
-				{
-					"peerDependencies": {
-						"react": {
-							"version": "19.3.1",
-						},
-						"react-dom": {
-							"version": "19.3.1",
-							"below": true,
-						},
-						"styled-components": {
-							"version": "6.7.0",
-							"below": true,
-						},
-					},
-				},
-			],
 		},
 
 		"@sanity/access-ui@7.0.0-next-major.20261203003223": {
@@ -15486,6 +15343,10 @@ snapshots:
 					"version": "24.19.2",
 					"below": true,
 				},
+				"@types/react": {
+					"version": "19.3.0",
+					"below": true,
+				},
 				"babel-plugin-react-compiler": {
 					"specifier": "*",
 					"optional": true,
@@ -15512,7 +15373,7 @@ snapshots:
 					"below": true,
 				},
 				"sanity": {
-					"specifier": "^6.25.0",
+					"specifier": "7.0.0-next-major.20261203003223",
 					"optional": true,
 				},
 				"tsx": {
@@ -15545,9 +15406,9 @@ snapshots:
 				"@rolldown/plugin-babel": "0.3.2",
 				"@sanity/cli-core": "3.18.0",
 				"@sanity/generate-help-url": "4.0.0",
-				"@sanity/schema": "6.27.0",
+				"@sanity/schema": "7.0.0-next-major.20261203003223",
 				"@sanity/telemetry": "1.1.0",
-				"@sanity/types": "6.27.0",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 				"@sanity/workbench-cli": "2.22.0",
 				"@vitejs/plugin-react": "6.3.0",
 				"chokidar": "5.0.0",
@@ -15569,10 +15430,6 @@ snapshots:
 			"snapshots": [
 				{
 					"peerDependencies": {
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
 						"@vitejs/devtools": {
 							"version": "0.4.12",
 							"below": true,
@@ -15589,21 +15446,8 @@ snapshots:
 				},
 				{
 					"peerDependencies": {
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
 						"sanity": {
 							"version": "6.27.0",
-							"with": {
-								"@rolldown/plugin-babel": "0.3.2",
-								"@types/react": "19.3.0",
-								"@types/react-dom": "19.3.0",
-								"react": "19.2.2",
-								"react-dom": "19.2.2",
-								"styled-components": "6.1.15",
-								"supports-color": "10.2.2",
-							},
 						},
 					},
 					"unboundPeerDependencies": [
@@ -15623,10 +15467,6 @@ snapshots:
 				},
 				{
 					"peerDependencies": {
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
 						"sanity": {
 							"version": "7.0.0-next-major.20261203003223",
 							"with": {
@@ -15637,35 +15477,6 @@ snapshots:
 					},
 					"unboundPeerDependencies": [
 						"@babel/plugin-transform-runtime",
-						"@vitejs/devtools",
-						"bufferutil",
-						"canvas",
-						"less",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
-				},
-				{
-					"peerDependencies": {
-						"sanity": {
-							"version": "6.27.0",
-							"with": {
-								"@rolldown/plugin-babel": "0.2.4",
-								"react": "19.3.1",
-								"react-dom": "19.3.1",
-								"styled-components": "6.7.0",
-								"supports-color": "10.2.2",
-							},
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@types/react",
 						"@vitejs/devtools",
 						"bufferutil",
 						"canvas",
@@ -15790,6 +15601,10 @@ snapshots:
 					"version": "24.19.2",
 					"below": true,
 				},
+				"@types/react": {
+					"version": "19.3.0",
+					"below": true,
+				},
 				"babel-plugin-react-compiler": {
 					"specifier": "*",
 					"optional": true,
@@ -15857,12 +15672,12 @@ snapshots:
 				"@sanity/import": "7.1.1",
 				"@sanity/migrate": "8.0.5",
 				"@sanity/runtime-cli": "17.23.0",
-				"@sanity/schema": "6.27.0",
+				"@sanity/schema": "7.0.0-next-major.20261203003223",
 				"@sanity/schema-descriptor-utils": "1.4.0",
 				"@sanity/telemetry": "1.1.0",
 				"@sanity/template-validator": "3.1.1",
-				"@sanity/types": "6.27.0",
-				"@sanity/util": "6.27.0",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 				"@sanity/validation": "6.27.0",
 				"@sanity/workbench-cli": "2.22.0",
 				"@sanity/worker-channels": "2.0.0",
@@ -15914,16 +15729,12 @@ snapshots:
 							"version": "0.2.4",
 							"below": true,
 						},
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
 						"react": {
 							"version": "19.3.1",
 							"below": true,
 						},
 						"sanity": {
-							"version": "6.27.0",
+							"version": "7.0.0-next-major.20261203003223",
 							"below": true,
 						},
 						"supports-color": {
@@ -15955,16 +15766,12 @@ snapshots:
 							"version": "0.2.4",
 							"below": true,
 						},
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
 						"react": {
 							"version": "19.3.1",
 							"below": true,
 						},
 						"sanity": {
-							"version": "6.27.0",
+							"version": "7.0.0-next-major.20261203003223",
 							"below": true,
 						},
 						"supports-color": {
@@ -15993,90 +15800,7 @@ snapshots:
 				{
 					"peerDependencies": {
 						"@rolldown/plugin-babel": {
-							"version": "0.2.4",
-							"below": true,
-						},
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
-						"react": {
-							"version": "19.3.1",
-							"below": true,
-						},
-						"sanity": {
-							"version": "7.0.0-next-major.20261203003223",
-							"below": true,
-						},
-						"supports-color": {
-							"version": "10.2.2",
-							"below": true,
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@vitejs/devtools",
-						"bare-abort-controller",
-						"bare-buffer",
-						"bufferutil",
-						"canvas",
-						"less",
-						"react-native-b4a",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
-				},
-				{
-					"peerDependencies": {
-						"@rolldown/plugin-babel": {
-							"version": "0.2.4",
-							"below": true,
-						},
-						"react": {
-							"version": "19.3.1",
-							"below": true,
-						},
-						"sanity": {
-							"version": "6.27.0",
-							"below": true,
-						},
-						"supports-color": {
-							"version": "10.2.2",
-							"below": true,
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@types/react",
-						"@vitejs/devtools",
-						"bare-abort-controller",
-						"bare-buffer",
-						"bufferutil",
-						"canvas",
-						"less",
-						"react-native-b4a",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
-				},
-				{
-					"peerDependencies": {
-						"@rolldown/plugin-babel": {
 							"version": "0.3.2",
-							"below": true,
-						},
-						"@types/react": {
-							"version": "19.3.0",
 							"below": true,
 						},
 						"@vitejs/devtools": {
@@ -16101,10 +15825,6 @@ snapshots:
 					"peerDependencies": {
 						"@rolldown/plugin-babel": {
 							"version": "0.3.2",
-							"below": true,
-						},
-						"@types/react": {
-							"version": "19.3.0",
 							"below": true,
 						},
 						"react": {
@@ -16144,16 +15864,12 @@ snapshots:
 							"version": "0.3.2",
 							"below": true,
 						},
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
 						"react": {
 							"version": "19.3.1",
 							"below": true,
 						},
 						"sanity": {
-							"version": "6.27.0",
+							"version": "7.0.0-next-major.20261203003223",
 							"below": true,
 						},
 						"supports-color": {
@@ -16183,10 +15899,6 @@ snapshots:
 					"peerDependencies": {
 						"@rolldown/plugin-babel": {
 							"version": "0.3.2",
-							"below": true,
-						},
-						"@types/react": {
-							"version": "19.3.0",
 							"below": true,
 						},
 						"react": {
@@ -16278,7 +15990,7 @@ snapshots:
 				"@sanity/worker-channels": "2.0.0",
 				"chokidar": "3.6.0",
 				"globby": "11.1.0",
-				"groq": "6.27.0",
+				"groq": "7.0.0-next-major.20261203003223",
 				"groq-js": "2.0.3",
 				"json5": "2.2.3",
 				"lodash-es": "4.18.1",
@@ -16495,7 +16207,7 @@ snapshots:
 			"dependencies": {
 				"@sanity/asset-utils": "2.3.0",
 				"@sanity/generate-help-url": "4.0.0",
-				"@sanity/mutator": "6.27.0",
+				"@sanity/mutator": "7.0.0-next-major.20261203003223",
 				"get-it": "9.7.0",
 				"modern-tar": "0.8.7",
 				"obug": "3.0.0",
@@ -16549,7 +16261,7 @@ snapshots:
 			"integrity": "sha512-oO9rpW8vl1+Yc5o0OzuJqUuxoD34cVYdOeUVRuGdhxD3RXs5zcrj8WanzvWFwN9B1UpFQBBKDpF6E6jCFfPZrQ==",
 			"peerDependencies": {
 				"@sanity/types": {
-					"specifier": "^4.0.0 || ^5.0.0 || ^6.0.0",
+					"specifier": "7.0.0-next-major.20261203003223",
 					"version": "6.27.0",
 				},
 			},
@@ -16583,8 +16295,8 @@ snapshots:
 			"dependencies": {
 				"@sanity/client": "8.17.0",
 				"@sanity/mutate": "0.18.4",
-				"@sanity/types": "6.27.0",
-				"@sanity/util": "6.27.0",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203003223",
 				"arrify": "3.0.0",
 				"get-it": "9.7.0",
 				"groq-js": "2.0.3",
@@ -16714,6 +16426,10 @@ snapshots:
 					"version": "5.5.0",
 					"below": true,
 				},
+				"tsrs": {
+					"version": "7.1.0-beta.tsrs7",
+					"below": true,
+				},
 				"typescript": {
 					"specifier": "6.x || 7.x",
 					"version": "7.0.2",
@@ -16761,7 +16477,6 @@ snapshots:
 				"@volar/typescript",
 				"@vue/language-core",
 				"@yuku-toolchain/wasm",
-				"tsrs",
 				"unplugin-unused",
 				"unrun",
 				"vue-tsc",
@@ -16842,6 +16557,10 @@ snapshots:
 					"version": "24.19.2",
 					"below": true,
 				},
+				"@types/react": {
+					"version": "19.3.0",
+					"below": true,
+				},
 				"esbuild": {
 					"version": "0.28.2",
 					"below": true,
@@ -16917,10 +16636,6 @@ snapshots:
 			"snapshots": [
 				{
 					"peerDependencies": {
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
 						"@vitejs/devtools": {
 							"version": "0.4.12",
 							"below": true,
@@ -16933,10 +16648,6 @@ snapshots:
 				},
 				{
 					"peerDependencies": {
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
 						"sanity": {
 							"version": "6.27.0",
 							"below": true,
@@ -16963,10 +16674,6 @@ snapshots:
 				},
 				{
 					"peerDependencies": {
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
 						"sanity": {
 							"version": "7.0.0-next-major.20261203003223",
 							"below": true,
@@ -16974,33 +16681,6 @@ snapshots:
 					},
 					"unboundPeerDependencies": [
 						"@babel/plugin-transform-runtime",
-						"@vitejs/devtools",
-						"babel-plugin-react-compiler",
-						"bare-abort-controller",
-						"bare-buffer",
-						"bufferutil",
-						"canvas",
-						"less",
-						"react-native-b4a",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
-				},
-				{
-					"peerDependencies": {
-						"sanity": {
-							"version": "6.27.0",
-							"below": true,
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@types/react",
 						"@vitejs/devtools",
 						"babel-plugin-react-compiler",
 						"bare-abort-controller",
@@ -17114,7 +16794,7 @@ snapshots:
 				"@sanity/client": "8.17.0",
 				"@sanity/message-protocol": "0.24.0",
 				"@sanity/sdk": "3.17.0",
-				"@sanity/types": "6.27.0",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 				"react-compiler-runtime": "1.0.0",
 				"react-error-boundary": "6.1.6",
 				"rxjs": "7.8.2",
@@ -17179,9 +16859,9 @@ snapshots:
 				"@sanity/message-protocol": "0.24.0",
 				"@sanity/mutate": "0.18.4",
 				"@sanity/telemetry": "1.1.0",
-				"@sanity/types": "6.27.0",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 				"@sentry/browser": "11.20.0",
-				"groq": "6.27.0",
+				"groq": "7.0.0-next-major.20261203003223",
 				"groq-js": "2.0.3",
 				"reselect": "5.3.0",
 				"rxjs": "7.8.2",
@@ -17268,7 +16948,7 @@ snapshots:
 					"below": true,
 				},
 				"sanity": {
-					"specifier": "^3 || ^4 || ^5 || ^6",
+					"specifier": "7.0.0-next-major.20261203003223",
 					"version": "7.0.0-next-major.20261203003223",
 					"optional": true,
 				},
@@ -17846,7 +17526,7 @@ snapshots:
 					"below": true,
 				},
 				"sanity": {
-					"specifier": "^6.27.0",
+					"specifier": "7.0.0-next-major.20261203003223",
 					"version": "6.27.0",
 				},
 				"styled-components": {
@@ -17923,7 +17603,7 @@ snapshots:
 					"version": "19.3.1",
 				},
 				"sanity": {
-					"specifier": "^7.0.0-next-major.20261203003223+ce21097e25",
+					"specifier": "7.0.0-next-major.20261203003223",
 					"version": "7.0.0-next-major.20261203003223",
 				},
 				"styled-components": {
@@ -17984,7 +17664,7 @@ snapshots:
 					"version": "7.27.0",
 				},
 				"@sanity/types": {
-					"specifier": "*",
+					"specifier": "7.0.0-next-major.20261203003223",
 					"optional": true,
 				},
 			},
@@ -18068,7 +17748,7 @@ snapshots:
 				"@module-federation/vite": "1.25.1",
 				"@sanity/cli-core": "3.18.0",
 				"@sanity/sdk": "3.17.0",
-				"@sanity/types": "6.27.0",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 				"@vitejs/plugin-react": "6.3.0",
 				"form-data": "4.0.6",
 				"open": "11.0.4",
@@ -18239,7 +17919,7 @@ snapshots:
 				"@sanity/client": "8.17.0",
 				"@sanity/id-utils": "1.1.0",
 				"@sanity/telemetry": "1.1.0",
-				"@sanity/types": "6.27.0",
+				"@sanity/types": "7.0.0-next-major.20261203003223",
 				"groq-js": "1.30.3",
 				"valibot": "1.5.0",
 			},
@@ -19422,6 +19102,74 @@ snapshots:
 				"postcss-load-config": "6.0.1",
 				"rolldown": "1.3.4",
 			},
+		},
+
+		"@tsrs/darwin-arm64@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-ReFWTefHpdpfeTr788cd8eQNZiwOingJhhFWRzdy2564NUz100F0hGUUFrJZr0dpGJ6ASML+YbGE6pU0KxyDrw==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["arm64"],
+			"os": ["darwin"],
+			"optional": true,
+		},
+
+		"@tsrs/darwin-x64@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-GX/eu5Y9a2AeVrs6IiDKm1pe/LrR1qhCqWUqFcau9DxWvCHVzAnwMIEU/HvU4jVe2LvbtKrtl91CJI0ASWh/ZQ==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["x64"],
+			"os": ["darwin"],
+			"optional": true,
+		},
+
+		"@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-Ot4+5Qh2QIKjzwYpM42E2r+b2I6y7e8Ltl6+c9RNO53QArhe+vDlJCwNQLocAvbrSvOrVQ5h7gPCi5W18CAZWQ==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["arm64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
+		"@tsrs/linux-arm64-musl@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-fmTaUsOKS05EdQZcKyyBRyQ/fzbhIA1DHm0iK2po1d7wO6FhaeexlZumCS/eosIUmG8URNjdvrGCcVh4rGSI3Q==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["arm64"],
+			"os": ["linux"],
+			"libc": ["musl"],
+			"optional": true,
+		},
+
+		"@tsrs/linux-x64-gnu@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-tPjGe8rVlGlTGKx8i95/BMnKXiFJswKZ/e+1YbQuhK8HcWiyYdr8J6YnrO1jjdOATuFmI21WZ/xGI7m3tGPCwQ==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["x64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
+		"@tsrs/linux-x64-musl@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-Kl+p6jSFCjarIzTwBFhjq6mEd18crtL5vGTShDuJsftRemtLXQrMfns4E34wvA5+foAfvRJhF5ZUCeHnSkYL/g==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["x64"],
+			"os": ["linux"],
+			"libc": ["musl"],
+			"optional": true,
+		},
+
+		"@tsrs/win32-arm64@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-ywUQPt7eauuy+x6yCs2jm2L3er+p7+zO0tuLfmXjhtcnLdt3iZTGAhsceOQHd8lOnckRcdq2nhDLJ4SsM8bemg==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["arm64"],
+			"os": ["win32"],
+			"optional": true,
+		},
+
+		"@tsrs/win32-x64@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-HbZGdTvMD1M9YXNCfPgbMHqRa2FBxKuW3JM1DYEm+8FvfD8HUBH7QUBp0/2ZZngtywqFwdwmNxpc7IxPQ4bmUw==",
+			"engines": {"node": ">=16.20.0"},
+			"cpu": ["x64"],
+			"os": ["win32"],
+			"optional": true,
 		},
 
 		"@turbo/darwin-64@2.10.9": {
@@ -26477,11 +26225,6 @@ snapshots:
 			},
 		},
 
-		"groq@6.27.0": {
-			"integrity": "sha512-RVXNmIBeFBAaMS3/NVs1hbS40kvIMqrWeUUXpxtY/FFC53raKQ/R9Inirb1ySgeWSDbmIg0M8dg2rHRcadnFmg==",
-			"engines": {"node": ">=22.12"},
-		},
-
 		"groq@7.0.0-next-major.20261203003223": {
 			"integrity": "sha512-HJvvHWVUsBs9UoNY7ONR677Srswr2rE+miAAy5VzLhgZaohYUz59TqrAo7/T5FECe/kixk67cyDWkKrr9tBOcw==",
 			"engines": {"node": ">=24.11"},
@@ -31693,9 +31436,13 @@ snapshots:
 					"specifier": ">= 26.2.0",
 					"version": "26.7.2",
 				},
-				"react": ">= 16.8.0",
+				"react": {
+					"specifier": ">= 16.8.0",
+					"version": "19.2.2",
+				},
 				"react-dom": {
 					"specifier": "*",
+					"version": "19.2.2",
 					"optional": true,
 				},
 				"react-native": {
@@ -31713,28 +31460,6 @@ snapshots:
 				"html-parse-stringify": "4.0.1",
 				"use-sync-external-store": "1.7.0",
 			},
-			"snapshots": [
-				{
-					"peerDependencies": {
-						"react": {
-							"version": "19.2.2",
-						},
-						"react-dom": {
-							"version": "19.2.2",
-						},
-					},
-				},
-				{
-					"peerDependencies": {
-						"react": {
-							"version": "19.3.1",
-						},
-						"react-dom": {
-							"version": "19.3.1",
-						},
-					},
-				},
-			],
 		},
 
 		"react-i18next@18.0.3": {
@@ -32431,6 +32156,7 @@ snapshots:
 				},
 				"tsrs": {
 					"specifier": "*",
+					"version": "7.1.0-beta.tsrs7",
 					"optional": true,
 				},
 				"typescript": {
@@ -32686,8 +32412,20 @@ snapshots:
 					"version": "2.4.0",
 					"below": true,
 				},
+				"@rolldown/plugin-babel": {
+					"version": "0.3.2",
+					"below": true,
+				},
 				"@types/node": {
 					"version": "24.19.2",
+					"below": true,
+				},
+				"@types/react": {
+					"version": "19.3.0",
+					"below": true,
+				},
+				"@types/react-dom": {
+					"version": "19.3.0",
 					"below": true,
 				},
 				"esbuild": {
@@ -32710,13 +32448,26 @@ snapshots:
 					"version": "0.73.0",
 					"below": true,
 				},
-				"react": "^19.2.2",
-				"react-dom": "^19.2.2",
+				"react": {
+					"specifier": "^19.2.2",
+					"version": "19.2.2",
+				},
+				"react-dom": {
+					"specifier": "^19.2.2",
+					"version": "19.2.2",
+				},
 				"rolldown": {
 					"version": "1.3.4",
 					"below": true,
 				},
-				"styled-components": "^6.1.15",
+				"styled-components": {
+					"specifier": "^6.1.15",
+					"version": "6.1.15",
+				},
+				"supports-color": {
+					"version": "10.2.2",
+					"below": true,
+				},
 				"tsx": {
 					"version": "4.23.15",
 					"below": true,
@@ -32840,258 +32591,28 @@ snapshots:
 				"web-vitals": "6.2.3",
 				"xstate": "5.33.4",
 			},
-			"snapshots": [
-				{
-					"peerDependencies": {
-						"@rolldown/plugin-babel": {
-							"version": "0.2.4",
-							"below": true,
-						},
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
-						"@types/react-dom": {
-							"version": "19.3.0",
-							"below": true,
-						},
-						"react": {
-							"version": "19.3.1",
-						},
-						"react-dom": {
-							"version": "19.3.1",
-						},
-						"styled-components": {
-							"version": "6.7.0",
-						},
-						"supports-color": {
-							"version": "10.2.2",
-							"below": true,
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@napi-rs/canvas",
-						"@vitejs/devtools",
-						"babel-plugin-react-compiler",
-						"bare-abort-controller",
-						"bare-buffer",
-						"bufferutil",
-						"canvas",
-						"less",
-						"prismjs",
-						"react-native",
-						"react-native-b4a",
-						"react-router",
-						"remix",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
-				},
-				{
-					"peerDependencies": {
-						"@rolldown/plugin-babel": {
-							"version": "0.2.4",
-							"below": true,
-						},
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
-						"react": {
-							"version": "19.3.1",
-						},
-						"react-dom": {
-							"version": "19.3.1",
-						},
-						"styled-components": {
-							"version": "6.7.0",
-						},
-						"supports-color": {
-							"version": "5.5.0",
-							"below": true,
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@napi-rs/canvas",
-						"@types/react-dom",
-						"@vitejs/devtools",
-						"babel-plugin-react-compiler",
-						"bare-abort-controller",
-						"bare-buffer",
-						"bufferutil",
-						"canvas",
-						"less",
-						"prismjs",
-						"react-native",
-						"react-native-b4a",
-						"react-router",
-						"remix",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
-				},
-				{
-					"peerDependencies": {
-						"@rolldown/plugin-babel": {
-							"version": "0.2.4",
-							"below": true,
-						},
-						"react": {
-							"version": "19.3.1",
-						},
-						"react-dom": {
-							"version": "19.3.1",
-						},
-						"styled-components": {
-							"version": "6.7.0",
-						},
-						"supports-color": {
-							"version": "10.2.2",
-							"below": true,
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@napi-rs/canvas",
-						"@types/react",
-						"@types/react-dom",
-						"@vitejs/devtools",
-						"babel-plugin-react-compiler",
-						"bare-abort-controller",
-						"bare-buffer",
-						"bufferutil",
-						"canvas",
-						"less",
-						"prismjs",
-						"react-native",
-						"react-native-b4a",
-						"react-router",
-						"remix",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
-				},
-				{
-					"peerDependencies": {
-						"@rolldown/plugin-babel": {
-							"version": "0.3.2",
-							"below": true,
-						},
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
-						"@types/react-dom": {
-							"version": "19.3.0",
-							"below": true,
-						},
-						"react": {
-							"version": "19.2.2",
-						},
-						"react-dom": {
-							"version": "19.2.2",
-						},
-						"styled-components": {
-							"version": "6.1.15",
-						},
-						"supports-color": {
-							"version": "10.2.2",
-							"below": true,
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@napi-rs/canvas",
-						"@vitejs/devtools",
-						"babel-plugin-react-compiler",
-						"bare-abort-controller",
-						"bare-buffer",
-						"bufferutil",
-						"canvas",
-						"less",
-						"prismjs",
-						"react-native",
-						"react-native-b4a",
-						"react-router",
-						"remix",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
-				},
-				{
-					"peerDependencies": {
-						"@rolldown/plugin-babel": {
-							"version": "0.3.2",
-							"below": true,
-						},
-						"@types/react": {
-							"version": "19.3.0",
-							"below": true,
-						},
-						"@types/react-dom": {
-							"version": "19.3.0",
-							"below": true,
-						},
-						"react": {
-							"version": "19.3.1",
-						},
-						"react-dom": {
-							"version": "19.3.1",
-						},
-						"styled-components": {
-							"version": "6.7.0",
-						},
-						"supports-color": {
-							"version": "10.2.2",
-							"below": true,
-						},
-					},
-					"unboundPeerDependencies": [
-						"@babel/plugin-transform-runtime",
-						"@napi-rs/canvas",
-						"@vitejs/devtools",
-						"babel-plugin-react-compiler",
-						"bare-abort-controller",
-						"bare-buffer",
-						"bufferutil",
-						"canvas",
-						"less",
-						"prismjs",
-						"react-native",
-						"react-native-b4a",
-						"react-router",
-						"remix",
-						"sass",
-						"sass-embedded",
-						"stylus",
-						"sugarss",
-						"terser",
-						"utf-8-validate",
-						"vue-tsc",
-					],
-				},
+			"unboundPeerDependencies": [
+				"@babel/plugin-transform-runtime",
+				"@napi-rs/canvas",
+				"@vitejs/devtools",
+				"babel-plugin-react-compiler",
+				"bare-abort-controller",
+				"bare-buffer",
+				"bufferutil",
+				"canvas",
+				"less",
+				"prismjs",
+				"react-native",
+				"react-native-b4a",
+				"react-router",
+				"remix",
+				"sass",
+				"sass-embedded",
+				"stylus",
+				"sugarss",
+				"terser",
+				"utf-8-validate",
+				"vue-tsc",
 			],
 		},
 
@@ -33316,6 +32837,40 @@ snapshots:
 				{
 					"peerDependencies": {
 						"@rolldown/plugin-babel": {
+							"version": "0.2.4",
+							"below": true,
+						},
+						"supports-color": {
+							"version": "5.5.0",
+							"below": true,
+						},
+					},
+					"unboundPeerDependencies": [
+						"@babel/plugin-transform-runtime",
+						"@napi-rs/canvas",
+						"@vitejs/devtools",
+						"babel-plugin-react-compiler",
+						"bare-abort-controller",
+						"bare-buffer",
+						"bufferutil",
+						"canvas",
+						"less",
+						"prismjs",
+						"react-native-b4a",
+						"react-router",
+						"remix",
+						"sass",
+						"sass-embedded",
+						"stylus",
+						"sugarss",
+						"terser",
+						"utf-8-validate",
+						"vue-tsc",
+					],
+				},
+				{
+					"peerDependencies": {
+						"@rolldown/plugin-babel": {
 							"version": "0.3.2",
 							"below": true,
 						},
@@ -33328,6 +32883,40 @@ snapshots:
 							"below": true,
 						},
 					},
+				},
+				{
+					"peerDependencies": {
+						"@rolldown/plugin-babel": {
+							"version": "0.3.2",
+							"below": true,
+						},
+						"supports-color": {
+							"version": "10.2.2",
+							"below": true,
+						},
+					},
+					"unboundPeerDependencies": [
+						"@babel/plugin-transform-runtime",
+						"@napi-rs/canvas",
+						"@vitejs/devtools",
+						"babel-plugin-react-compiler",
+						"bare-abort-controller",
+						"bare-buffer",
+						"bufferutil",
+						"canvas",
+						"less",
+						"prismjs",
+						"react-native-b4a",
+						"react-router",
+						"remix",
+						"sass",
+						"sass-embedded",
+						"stylus",
+						"sugarss",
+						"terser",
+						"utf-8-validate",
+						"vue-tsc",
+					],
 				},
 				{
 					"peerDependencies": {
@@ -35012,6 +34601,10 @@ snapshots:
 					"version": "0.3.25",
 					"optional": true,
 				},
+				"tsrs": {
+					"version": "7.1.0-beta.tsrs7",
+					"below": true,
+				},
 				"tsx": {
 					"specifier": "^4.23.15",
 					"version": "4.23.15",
@@ -35078,6 +34671,22 @@ snapshots:
 
 		"tslib@2.8.1": {
 			"integrity": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==",
+		},
+
+		"tsrs@7.1.0-beta.tsrs7": {
+			"integrity": "sha512-4icnd4E6UlDHfvKo/TgbdrIHl9ey3n0HlcIGKpy0WGLiud2/erKJs+QCJjZrEwNkeEPWPeR3Pu8oBo9yP71qoQ==",
+			"engines": {"node": ">=16.20.0"},
+			"hasBin": true,
+			"optionalDependencies": {
+				"@tsrs/darwin-arm64": "7.1.0-beta.tsrs7",
+				"@tsrs/darwin-x64": "7.1.0-beta.tsrs7",
+				"@tsrs/linux-arm64-gnu": "7.1.0-beta.tsrs7",
+				"@tsrs/linux-arm64-musl": "7.1.0-beta.tsrs7",
+				"@tsrs/linux-x64-gnu": "7.1.0-beta.tsrs7",
+				"@tsrs/linux-x64-musl": "7.1.0-beta.tsrs7",
+				"@tsrs/win32-arm64": "7.1.0-beta.tsrs7",
+				"@tsrs/win32-x64": "7.1.0-beta.tsrs7",
+			},
 		},
 
 		"tsx@4.23.15": {

@@ -76,6 +76,8 @@ function applyPatch(root: Record<string, unknown>, patch: FormPatch): Record<str
       return next
     case 'insert':
     case 'diffMatchPatch':
+    case 'inc':
+    case 'dec':
       throw new Error(`Unsupported patch: ${patch.type}`)
     default: {
       const unsupported: never = patch
