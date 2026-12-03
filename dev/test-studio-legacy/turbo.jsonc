@@ -5,16 +5,11 @@
     // Workspace plugins export ./src for monorepo consumption, so sanity build
     // does not need their dist/. Use transit (not ^build) so Turbo still
     // invalidates this cache when dependency source changes.
-    // ENABLE_VITE_DEVTOOLS opts into Vite DevTools (see sanity.cli.ts); declaring it here
-    // invalidates turbo-cached builds when it flips and passes it through in strict env mode.
     // VERCEL_ENV gates React production profiling — it must be declared so turbo invalidates
     // the cache when Vercel and non-Vercel builds differ.
     "build": {
       "dependsOn": ["transit"],
-      "env": ["ENABLE_VITE_DEVTOOLS", "VERCEL_ENV"],
-    },
-    "dev": {
-      "env": ["ENABLE_VITE_DEVTOOLS"],
+      "env": ["VERCEL_ENV"],
     },
   },
 }
