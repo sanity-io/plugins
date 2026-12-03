@@ -314,6 +314,10 @@ snapshots:
 					"specifier": "^2.0.3",
 					"version": "2.0.3",
 				},
+				"groq": {
+					"specifier": "^6.27.0",
+					"version": "6.27.0",
+				},
 				"jsdom": {
 					"specifier": "^29.1.1",
 					"version": "29.1.1",
@@ -2443,7 +2447,7 @@ snapshots:
 					"specifier": "^9.0.11",
 					"version": "9.0.11",
 				},
-				"groq": "7.0.0-next-major.20261203003223",
+				"groq": "catalog:",
 				"is-hotkey-esm": {
 					"specifier": "^1.0.0",
 					"version": "1.0.0",
