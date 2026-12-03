@@ -1,5 +1,30 @@
 # sanity-plugin-dashboard-widget-vercel
 
+## 5.0.0
+
+### Major Changes
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`).
+
+### Patch Changes
+
+- Updated dependencies [[`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6)]:
+  - @sanity/dashboard@7.0.0
+
+## 4.0.36
+
+### Patch Changes
+
+- [#2339](https://github.com/sanity-io/plugins/pull/2339) [`15d7f5b`](https://github.com/sanity-io/plugins/commit/15d7f5b33a0695ec929106117395f80c394e5010) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `use-deep-compare-effect` dependency. The deployments list now compares the deployment target's fields with regular effects.
+
+## 4.0.35
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
 ## 4.0.34
 
 ### Patch Changes

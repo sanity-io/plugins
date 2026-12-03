@@ -69,13 +69,13 @@
     "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "react": "catalog:peer",
-    "react-dom": "catalog:peer",
-    "sanity": "catalog:peer"{{#if hasStyledComponents}},
-    "styled-components": "catalog:peer"{{/if}}
+    "react": "{{ peerCatalog studioSupport }}",
+    "react-dom": "{{ peerCatalog studioSupport }}",
+    "sanity": "{{ peerCatalog studioSupport }}"{{#if hasStyledComponents}},
+    "styled-components": "{{ peerCatalog studioSupport }}"{{/if}}
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   },
   "publishConfig": {
     "exports": {

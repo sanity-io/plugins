@@ -1,8 +1,8 @@
 // oxlint-disable no-accumulating-spread
 import {extractWithPath} from '@sanity/mutator'
+import {isKeySegment} from '@sanity/types'
 import {
   isDocumentSchemaType,
-  isKeySegment,
   isObjectSchemaType,
   type ObjectField,
   type ObjectSchemaType,
@@ -10,8 +10,8 @@ import {
   pathToString,
   type SanityDocumentLike,
   type SchemaType,
-  isRecord,
 } from 'sanity'
+import {isRecord} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {randomKey} from '../_lib/randomKey'
 import {isSchemaAssistEnabled} from '../helpers/assistSupported'
@@ -77,12 +77,26 @@ function isFieldLockedForTranslation(parent: ObjectSchemaType, field: ObjectFiel
   return isStaticAssistLocked(field.type)
 }
 
+type MembersByPath = Map<string, DocumentMember>
+
+/** Members keyed by their path string. The first member wins for a duplicate path. */
+function indexMembersByPath(documentMembers: DocumentMember[]): MembersByPath {
+  const membersByPath: MembersByPath = new Map()
+  for (const member of documentMembers) {
+    const key = pathToString(member.path)
+    if (!membersByPath.has(key)) {
+      membersByPath.set(key, member)
+    }
+  }
+  return membersByPath
+}
+
 function outputTargetsLockedField(
   documentSchema: ObjectSchemaType,
   outputPath: Path,
-  documentMembers: DocumentMember[],
+  membersByPath: MembersByPath,
 ): boolean {
-  return schemaPathLocked(documentSchema, outputPath, documentMembers, [])
+  return schemaPathLocked(documentSchema, outputPath, membersByPath, [])
 }
 
 /**
@@ -96,7 +110,7 @@ function outputTargetsLockedField(
 function schemaPathLocked(
   current: SchemaType,
   path: Path,
-  documentMembers: DocumentMember[],
+  membersByPath: MembersByPath,
   walked: Path,
 ): boolean {
   const segment = path[0]
@@ -117,7 +131,7 @@ function schemaPathLocked(
     if (isFieldLockedForTranslation(current, field)) {
       return true
     }
-    return schemaPathLocked(field.type, rest, documentMembers, nextWalked)
+    return schemaPathLocked(field.type, rest, membersByPath, nextWalked)
   }
 
   if (
@@ -125,11 +139,11 @@ function schemaPathLocked(
     current.jsonType === 'array' &&
     'of' in current
   ) {
-    const itemType = arrayItemSchema(current, nextWalked, documentMembers)
+    const itemType = arrayItemSchema(current, nextWalked, membersByPath)
     if (itemType) {
       return (
         isStaticAssistLocked(itemType) ||
-        schemaPathLocked(itemType, rest, documentMembers, nextWalked)
+        schemaPathLocked(itemType, rest, membersByPath, nextWalked)
       )
     }
     const itemTypes = current.of.filter((item) => isObjectSchemaType(item) || rest.length === 0)
@@ -138,7 +152,7 @@ function schemaPathLocked(
     }
     return itemTypes.some(
       (item) =>
-        isStaticAssistLocked(item) || schemaPathLocked(item, rest, documentMembers, nextWalked),
+        isStaticAssistLocked(item) || schemaPathLocked(item, rest, membersByPath, nextWalked),
     )
   }
 
@@ -148,18 +162,14 @@ function schemaPathLocked(
 function arrayItemSchema(
   arraySchema: SchemaType & {of: SchemaType[]},
   itemPath: Path,
-  documentMembers: DocumentMember[],
+  membersByPath: MembersByPath,
 ): SchemaType | undefined {
-  const member = documentMembers.find(
-    (candidate) => pathToString(candidate.path) === pathToString(itemPath),
-  )
+  const member = membersByPath.get(pathToString(itemPath))
   if (member) {
     return member.schemaType
   }
 
-  const parent = documentMembers.find(
-    (candidate) => pathToString(candidate.path) === pathToString(itemPath.slice(0, -1)),
-  )
+  const parent = membersByPath.get(pathToString(itemPath.slice(0, -1)))
   if (!parent || !Array.isArray(parent.value)) {
     return undefined
   }
@@ -343,11 +353,10 @@ export function getFieldLanguageMap(
   langFn: TranslationOutputsFunction,
 ): FieldLanguageMap[] {
   const translationMaps: FieldLanguageMap[] = []
+  const membersByPath = indexMembersByPath(documentMembers)
   for (const member of documentMembers) {
     const parentPath = member.path.slice(0, -1)
-    const enclosingType =
-      documentMembers.find((m) => pathToString(m.path) === pathToString(parentPath))?.schemaType ??
-      documentSchema
+    const enclosingType = membersByPath.get(pathToString(parentPath))?.schemaType ?? documentSchema
 
     const isV5InternationalizedArrayItem =
       member.schemaType.jsonType === 'object' &&
@@ -363,7 +372,7 @@ export function getFieldLanguageMap(
     )?.filter(
       (translation) =>
         translation.id !== translateFromLanguageId &&
-        !outputTargetsLockedField(documentSchema, translation.outputPath, documentMembers),
+        !outputTargetsLockedField(documentSchema, translation.outputPath, membersByPath),
     )
 
     if (translations?.length) {

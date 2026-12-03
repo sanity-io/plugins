@@ -1,6 +1,6 @@
 {
   "name": "sanity-plugin-workspace-home",
-  "version": "3.0.26",
+  "version": "4.0.0",
   "description": "A home screen for your multi-workspace Sanity Studio",
   "keywords": [
     "sanity",
@@ -59,6 +59,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

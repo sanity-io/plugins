@@ -2,7 +2,7 @@ import {ImageIcon} from '@sanity/icons/Image'
 import {Box, Spinner} from '@sanity/ui'
 import {useContext, useMemo} from 'react'
 import type {DocumentFieldAction, DocumentFieldActionGroup, DocumentFieldActionItem} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {useAssistDocumentContext} from '../assistDocument/AssistDocumentContext'
 import {useDraftDelayedTask} from '../assistDocument/useDraftDelayedTask'
@@ -33,6 +33,7 @@ export const generateCaptionsActions: DocumentFieldAction = {
       documentOnChange,
       isDocAssistable: documentIsAssistable,
       isSyncing: documentIsSyncing,
+      writeTargetId: assistableDocumentId,
       task: generateCaption,
     })
 
@@ -55,7 +56,7 @@ export const generateCaptionsActions: DocumentFieldAction = {
           : ImageIcon,
         title: 'Generate image description',
         onAction: () => {
-          if (loading) {
+          if (loading || !assistableDocumentId) {
             return
           }
           if (!canUseAssist(status)) {
@@ -69,7 +70,7 @@ export const generateCaptionsActions: DocumentFieldAction = {
           generateCaptionWhenDraftReady({path: pathKey, documentId: assistableDocumentId})
         },
         renderAsButton: true,
-        disabled: loading,
+        disabled: loading || !assistableDocumentId,
         hidden: !imageContext.assetRef,
       })
     }, [

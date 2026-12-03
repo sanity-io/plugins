@@ -1,6 +1,6 @@
 {
   "name": "@sanity/color-input",
-  "version": "6.1.10",
+  "version": "7.0.0",
   "description": "Color input",
   "keywords": [
     "cms",
@@ -81,6 +81,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

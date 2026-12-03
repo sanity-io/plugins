@@ -15,7 +15,7 @@ Generate [Sanity Studio](https://www.sanity.io/studio) themes from a handful of 
 npm install @sanity/themer
 ```
 
-**Using the Studio tool?** It requires React and React DOM **19.3 or newer** within the supported React 19 range.
+Requires Studio v7 (`sanity` peer `^7.0.0-0`). The Studio tool also requires React and React DOM **19.3.1 or newer**.
 
 ## Usage
 
@@ -228,7 +228,14 @@ With `prefers-reduced-motion`, both the sidebar and split preview change layouts
    +const theme = buildThemeFromUrl('https://themer.sanity.build/api/hues?preset=verdant&primary=22fca8')
    ```
 
-**Already importing from `@sanity/themer/legacy`?** Switch to `@sanity/themer-legacy`. The old import is deprecated and will be removed in `@sanity/themer@1.0`.
+`@sanity/themer-legacy` is a separate package with its own `sanity` peer range, which doesn't include Studio v7 yet. To move to the current generator instead, use [`buildTheme`](#build-a-theme) or the [Studio tool](#studio-tool); the colors it generates won't match the hosted theme exactly.
+
+**Imported from `@sanity/themer/legacy`?** That subpath was removed in `@sanity/themer@2.0`. It re-exported `@sanity/themer-legacy` unchanged, so install that package and change the import path. The functions and generated colors are the same:
+
+```diff
+-import {buildThemeFromUrl} from '@sanity/themer/legacy'
++import {buildThemeFromUrl} from '@sanity/themer-legacy'
+```
 
 ## License
 

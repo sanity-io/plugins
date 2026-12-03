@@ -27,23 +27,29 @@
     "@sanity/hierarchical-document-list": "workspace:*",
     "@sanity/icons": "catalog:",
     "@sanity/language-filter": "workspace:*",
+    "@sanity/mutator": "catalog:next",
     "@sanity/orderable-document-list": "workspace:*",
     "@sanity/personalization-plugin": "workspace:*",
     "@sanity/presets": "workspace:*",
     "@sanity/rich-date-input": "workspace:*",
     "@sanity/sanity-plugin-async-list": "workspace:*",
+    "@sanity/scheduled-publishing": "workspace:*",
+    "@sanity/schema": "catalog:next",
     "@sanity/sfcc": "workspace:*",
     "@sanity/studio-secrets": "workspace:*",
     "@sanity/table": "workspace:*",
     "@sanity/themer": "workspace:*",
+    "@sanity/types": "catalog:next",
     "@sanity/ui": "catalog:",
+    "@sanity/util": "catalog:next",
     "@sanity/vanilla-extract-vite-plugin": "catalog:",
     "@sanity/vercel-protection-bypass": "workspace:*",
-    "@sanity/vision": "catalog:",
+    "@sanity/vision": "catalog:next",
     "@vanilla-extract/css": "catalog:",
+    "groq": "catalog:next",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sanity": "catalog:",
+    "sanity": "catalog:next",
     "sanity-naive-html-serializer": "workspace:*",
     "sanity-plugin-aprimo": "workspace:*",
     "sanity-plugin-asset-source-unsplash": "workspace:*",
@@ -70,7 +76,7 @@
     "sanity-plugin-workspace-home": "workspace:*",
     "sanity-translations-tab": "workspace:*",
     "styled-components": "catalog:",
-    "ui5": "npm:@sanity/ui@5.0.0-alpha.14"
+    "ui5": "npm:@sanity/ui@5.0.0-alpha.28"
   },
   "devDependencies": {
     "@tsconfig/vite-react": "^8.1.1",
@@ -85,6 +91,6 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": "24"
+    "node": "26"
   }
 }

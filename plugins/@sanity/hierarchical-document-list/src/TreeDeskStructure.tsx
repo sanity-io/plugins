@@ -1,18 +1,23 @@
 import {Box, Flex, Spinner} from '@sanity/ui'
 import {useCallback, useEffect} from 'react'
-import {type PatchEvent, useDocumentOperation, useEditState} from 'sanity'
+import type {PatchEvent} from 'sanity'
+import {
+  useDocumentOperation,
+  useEditState,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import DeskWarning from './components/DeskWarning'
 import TreeEditor from './components/TreeEditor'
 import type {DocumentOperations, StoredTreeItem, TreeDeskStructureProps} from './types'
 import {toGradient} from './utils/gradientPatchAdapter'
-import injectNodeTypeInPatches, {DEFAULT_DOC_TYPE} from './utils/injectNodeTypeInPatches'
+import injectNodeTypeInPatches, {
+  DEFAULT_DOC_TYPE,
+  DEFAULT_FIELD_KEY,
+} from './utils/injectNodeTypeInPatches'
 
 interface ComponentProps {
   options: TreeDeskStructureProps
 }
-
-export const DEFAULT_FIELD_KEY = 'tree'
 
 const TreeDeskStructure = (props: ComponentProps) => {
   const treeDocType = props.options.documentType || DEFAULT_DOC_TYPE

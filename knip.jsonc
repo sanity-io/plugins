@@ -12,8 +12,9 @@
     // `@sanity/types` is catalogued only so the `overrides` block can pin it with
     // `catalog:`. knip reads `catalog:` references from package.json manifests
     // (including `pnpm.overrides`), not from the overrides in pnpm-workspace.yaml,
-    // so it reports the entry as unused.
-    "pnpm-workspace.yaml": ["catalog"],
+    // so it reports the entry as unused. It also reads the peers that `packageExtensions` adds as
+    // dependencies of the root workspace.
+    "pnpm-workspace.yaml": ["catalog", "unlisted"],
   },
   "ignoreDependencies": [
     "@vanilla-extract/css",
@@ -33,8 +34,24 @@
         // From @sanity/ailf (per-plugin devDep); invoked via `pnpm exec ailf` in the ailf-eval workflow
         "ailf",
       ],
+      "ignoreDependencies": [
+        "lefthook",
+        // oxlint's type-aware type check picks `tsrs` up at the root, which knip cannot see
+        "tsrs",
+      ],
     },
     "dev/test-studio": {
+      "entry": ["migrations/**/*.ts"],
+      "project": ["src/**/*.{ts,tsx}"],
+      "ignoreDependencies": [
+        "groq",
+        "@sanity/mutator",
+        "@sanity/schema",
+        "@sanity/types",
+        "@sanity/util",
+      ],
+    },
+    "dev/test-studio-legacy": {
       "entry": ["migrations/**/*.ts"],
       "project": ["src/**/*.{ts,tsx}"],
     },
@@ -129,6 +146,9 @@
       "project": ["src/**/*.{ts,tsx}"],
     },
     "plugins/sanity-plugin-workspace-home": {
+      "project": ["src/**/*.{ts,tsx}"],
+    },
+    "plugins/@sanity/scheduled-publishing": {
       "project": ["src/**/*.{ts,tsx}"],
     },
     "plugins/@sanity/sfcc": {

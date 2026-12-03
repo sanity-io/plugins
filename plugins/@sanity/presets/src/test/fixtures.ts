@@ -2,8 +2,7 @@ import type {FieldDefinition, SchemaTypeDefinition} from 'sanity'
 import {test as baseTest} from 'vitest'
 
 import type {RegistryContext} from '../definePresetType'
-import type {PresetsRegistry, PresetsRegistryConfig} from '../registry'
-import {createPresetsRegistry} from '../registry'
+import {type PresetsRegistry, type PresetsRegistryConfig, createPresetsRegistry} from '../registry'
 import {resetRegistries} from '../telemetry'
 
 export const test = baseTest

@@ -1,3 +1,5 @@
+import {Card, Flex, Spinner} from '@sanity/ui'
+import {lazy, Suspense} from 'react'
 import {
   type ArrayOfObjectsInputProps,
   defineField,
@@ -13,12 +15,13 @@ import {
   CONFIG_DEFAULT,
   ExperimentProvider,
   Field,
-  Input,
   VariantInput,
   VariantPreview,
 } from './components/experiment'
 import type {ExperimentFieldPluginConfig} from './types'
 import {flattenSchemaType} from './utils/flattenSchemaType'
+
+const Input = lazy(() => import('./components/experiment/Input.lazy'))
 
 const createExperimentType = ({
   field,
@@ -102,11 +105,21 @@ const createExperimentType = ({
         group: 'experiments',
         components: {
           input: (props) => (
-            <Input
-              {...props}
-              experimentNameOverride={experimentNameOverride}
-              variantNameOverride={variantNameOverride}
-            />
+            <Suspense
+              fallback={
+                <Card border padding={3} radius={2}>
+                  <Flex justify="center">
+                    <Spinner muted />
+                  </Flex>
+                </Card>
+              }
+            >
+              <Input
+                {...props}
+                experimentNameOverride={experimentNameOverride}
+                variantNameOverride={variantNameOverride}
+              />
+            </Suspense>
           ),
         },
         hidden: ({parent}) => {

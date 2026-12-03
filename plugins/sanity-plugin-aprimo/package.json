@@ -1,6 +1,6 @@
 {
   "name": "sanity-plugin-aprimo",
-  "version": "2.0.25",
+  "version": "3.0.0",
   "description": "Aprimo asset selector for Sanity",
   "keywords": [
     "sanity",
@@ -55,6 +55,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

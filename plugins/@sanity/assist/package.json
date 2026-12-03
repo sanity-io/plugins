@@ -1,6 +1,6 @@
 {
   "name": "@sanity/assist",
-  "version": "6.3.0",
+  "version": "7.0.0",
   "description": "You create the instructions; Sanity AI Assist does the rest.",
   "keywords": [
     "ai",
@@ -42,7 +42,9 @@
     "@sanity/client": "catalog:",
     "@sanity/color": "catalog:",
     "@sanity/icons": "catalog:",
+    "@sanity/id-utils": "^2.0.0",
     "@sanity/mutator": "catalog:",
+    "@sanity/types": "catalog:",
     "@sanity/ui": "catalog:",
     "date-fns": "catalog:",
     "dequal": "catalog:",
@@ -74,6 +76,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

@@ -3,8 +3,7 @@ import {asyncList} from '@sanity/sanity-plugin-async-list'
 import {definePlugin} from 'sanity'
 
 import {Option} from './components/option'
-import {mailchimpHandler} from './create-handler'
-import {fetchMailchimpData} from './create-handler'
+import {mailchimpHandler, fetchMailchimpData} from './create-handler'
 interface MailchimpInputConfig {
   url: string | URL
 }

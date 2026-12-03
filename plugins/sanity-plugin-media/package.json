@@ -1,7 +1,7 @@
 {
   "name": "sanity-plugin-media",
-  "version": "6.6.5",
-  "description": "This version of `sanity-plugin-media` is for Sanity Studio V3.",
+  "version": "7.0.0",
+  "description": "A convenient way to browse, manage and refine your Sanity assets",
   "keywords": [
     "asset",
     "browser",
@@ -91,6 +91,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

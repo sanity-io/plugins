@@ -1,6 +1,6 @@
 {
   "name": "@sanity/rich-date-input",
-  "version": "4.1.11",
+  "version": "5.0.0",
   "description": "A timezone-aware datetime type and input component for Sanity Studio",
   "keywords": [
     "cms",
@@ -66,6 +66,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

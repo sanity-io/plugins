@@ -1,5 +1,36 @@
 # @sanity/themer
 
+## 2.0.0
+
+### Major Changes
+
+- [#2478](https://github.com/sanity-io/plugins/pull/2478) [`31ba90c`](https://github.com/sanity-io/plugins/commit/31ba90cfbcf096fdbb87f19cc7742a0fa4152e34) Thanks [@stipsan](https://github.com/stipsan)! - Remove the deprecated `@sanity/themer/legacy` subpath. `@sanity/themer` no longer depends on `@sanity/themer-legacy`, whose `sanity` peer range stops at v6, so it installs next to Studio v7 without peer warnings.
+  
+  The subpath re-exported `@sanity/themer-legacy` unchanged. To keep the legacy generator and its colors, install `@sanity/themer-legacy` and import from it instead:
+  
+  ```diff
+  -import {buildThemeFromUrl} from '@sanity/themer/legacy'
+  +import {buildThemeFromUrl} from '@sanity/themer-legacy'
+  ```
+  
+  To move to the current generator, use `buildTheme` from `@sanity/themer` or the `@sanity/themer/tool` Studio tool.
+
+## 1.0.0
+
+### Major Changes
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - The theming tool now requires Studio v7 (`sanity` peer `^7.0.0-0`).
+
+## 0.11.1
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
+- [#2349](https://github.com/sanity-io/plugins/pull/2349) [`eb5ef40`](https://github.com/sanity-io/plugins/commit/eb5ef40d8c872ad3c3532df448fb72aec90ac67f) Thanks [@stipsan](https://github.com/stipsan)! - Closing the themer, or leaving the theme list, stops a theme generation that is still running.
+
 ## 0.11.0
 
 ### Minor Changes

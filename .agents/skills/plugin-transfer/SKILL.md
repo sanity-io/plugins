@@ -44,8 +44,8 @@ Keep the substance that is still accurate: intro/description, screenshots, ackno
 
 1. Keep the original plugin `README.md` in the new plugin workspace, but clean it up (see [Clean Up the Transferred README](#clean-up-the-transferred-readme)).
 2. Restore `LICENSE` from the original repository when it credits authors beyond Sanity.io alone (the copy-plugin generator deletes it during cleanup). If kept, update the copyright year(s) to the current year.
-3. Add and verify the generated test-studio example under `dev/test-studio/src/<plugin-example>/index.tsx`.
-4. Confirm the plugin is wired in `dev/test-studio/sanity.config.ts`.
+3. Answer the generator's Studio-support prompt from the original plugin's `sanity` peer range: **Studio v7 and v6** if it supports v6, otherwise **Studio v7 only**.
+4. Add and verify the generated test-studio example under `dev/test-studio/src/<plugin-example>/index.tsx`, and confirm the plugin is wired in `dev/test-studio/sanity.config.ts`. For a plugin that supports Studio v6, check the same in `dev/test-studio-legacy`.
 5. Do **not** update `.github/CODEOWNERS` during transfer unless explicitly requested.
 6. Add a changeset with a **major** bump for the transferred plugin (see [Changesets](#changesets)).
 7. Update the root `README.md` plugins table with the transferred plugin.
@@ -157,7 +157,7 @@ This major release includes several breaking changes as part of the migration to
 - **React Compiler enabled**: ...
 - **ESM-only**: CommonJS support has been removed. The package now ships only ESM
 - **React 19.2+ required**: ...
-- **Sanity Studio v5+ required**: ...
+- **Sanity Studio 6.27+ required**: ...
 - **Node.js 20.19+ required**: ...
 ```
 
@@ -165,7 +165,7 @@ Include additional bullets only when they apply to the plugin—for example:
 
 - **styled-components 6.1+ required** (UI plugins that use styled-components)
 - **react-dom 19.2+ required** (when newly added as a peer dependency)
-- **Dropped Sanity v3/v4 support** (when the previous peer range allowed older Studio versions)
+- **Dropped Sanity v3/v4/v5 support** (when the previous peer range allowed older Studio versions)
 
 Example for `sanity-naive-html-serializer`:
 
@@ -185,7 +185,7 @@ This major release includes several breaking changes as part of the migration to
 - **ESM-only**: CommonJS support has been removed. The package now ships only ESM
 - **React 19.2+ required**: Minimum React version is now 19.2 (previously ^18.3 || ^19)
 - **react-dom 19.2+ required**: `react-dom` is now a required peer dependency
-- **Sanity Studio v5+ required**: Minimum Sanity version is now v5 (Sanity v3 and v4 are no longer supported)
+- **Sanity Studio 6.27+ required**: Minimum Sanity version is now 6.27 (Sanity v3, v4 and v5 are no longer supported)
 - **Node.js 20.19+ required**: Minimum Node.js version is now 20.19 (previously >=18)
 ```
 

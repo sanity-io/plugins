@@ -1,6 +1,6 @@
 {
   "name": "sanity-plugin-google-translate",
-  "version": "4.0.18",
+  "version": "5.0.0",
   "description": "Translate your content with Google Translate directly from your Sanity Studio",
   "keywords": [
     "sanity",
@@ -58,6 +58,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

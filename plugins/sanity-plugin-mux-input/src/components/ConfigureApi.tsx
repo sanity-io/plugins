@@ -12,8 +12,7 @@ import {
 import {clear, preload} from 'suspend-react'
 
 import {useClient} from '../hooks/useClient'
-import type {SetDialogState} from '../hooks/useDialogState'
-import {useDialogState} from '../hooks/useDialogState'
+import {type SetDialogState, useDialogState} from '../hooks/useDialogState'
 import {useSaveSecrets} from '../hooks/useSaveSecrets'
 import {useSecretsDocumentValues} from '../hooks/useSecretsDocumentValues'
 import {useSecretsFormState} from '../hooks/useSecretsFormState'

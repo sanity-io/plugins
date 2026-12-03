@@ -1,6 +1,22 @@
 import sanityPluginKitOxlint from '@sanity/plugin-kit/oxlint'
 import {defineConfig} from 'oxlint'
 
+interface RestrictedImportsOptions {
+  paths?: unknown[]
+  patterns?: unknown[]
+}
+
+function isRestrictedImportsOptions(value: unknown): value is RestrictedImportsOptions {
+  return typeof value === 'object' && value !== null
+}
+
+// The shared `no-restricted-imports` options, so a workspace override can extend them
+const sharedRestrictedImports = sanityPluginKitOxlint.rules?.['eslint/no-restricted-imports']
+const sharedRestrictedImportsOptions: RestrictedImportsOptions =
+  Array.isArray(sharedRestrictedImports) && isRestrictedImportsOptions(sharedRestrictedImports[1])
+    ? sharedRestrictedImports[1]
+    : {}
+
 // Shared Sanity plugin rules (plugins, options, categories, rules) live in the
 // @sanity/plugin-kit config; only workspace-specific ignores and overrides belong here.
 export default defineConfig({
@@ -23,6 +39,9 @@ export default defineConfig({
     // The CSS module typings css-modules-kit writes (`pnpm css:types`): gitignored, `@ts-nocheck`ed
     // declarations the type checker still reads through `rootDirs`
     '**/generated/**/*.module.css.d.ts',
+    // Runs sanity 6.27.0. The monorepo typechecks next-major only, with no tsconfig
+    // paths to give this studio its own `sanity`, so the v6/v7 mix is not part of `pnpm lint`.
+    'dev/test-studio-legacy/**',
   ],
   rules: {
     // This monorepo builds plugins with React Compiler, so unlike the plugin-kit preset
@@ -39,6 +58,8 @@ export default defineConfig({
     'react/todo': 'error',
     'react/unsupported-syntax': 'error',
     'react/void-use-memo': 'error',
+    // One import statement per module, with type-only names as inline `type` specifiers.
+    'import/no-duplicates': ['error', {preferInline: true}],
   },
   overrides: [
     {
@@ -55,6 +76,31 @@ export default defineConfig({
       rules: {
         'no-console': 'off',
         'no-unsafe-type-assertion': 'off',
+      },
+    },
+    {
+      // Copied from sanity core, where these rules are not enforced
+      files: ['plugins/@sanity/scheduled-publishing/src/**/*.{ts,tsx}'],
+      rules: {
+        'no-unsafe-type-assertion': 'off',
+        'restrict-template-expressions': 'off',
+        'jsx-a11y/prefer-tag-over-role': 'off',
+        'react/no-array-index-key': 'off',
+        // Uses the same deprecated Studio and @sanity/ui APIs as core
+        'typescript/no-deprecated': 'off',
+        'eslint/no-restricted-imports': [
+          'error',
+          {
+            ...sharedRestrictedImportsOptions,
+            paths: [
+              ...(sharedRestrictedImportsOptions.paths ?? []),
+              {
+                name: 'styled-components',
+                message: 'Style with vanilla-extract (`*.css.ts`) instead.',
+              },
+            ],
+          },
+        ],
       },
     },
     {

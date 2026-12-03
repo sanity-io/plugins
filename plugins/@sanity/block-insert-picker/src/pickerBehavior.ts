@@ -1,5 +1,10 @@
-import {defineBehavior, effect, forward} from '@portabletext/editor/behaviors'
-import type {BehaviorEvent, BehaviorGuard} from '@portabletext/editor/behaviors'
+import {
+  defineBehavior,
+  effect,
+  forward,
+  type BehaviorEvent,
+  type BehaviorGuard,
+} from '@portabletext/editor/behaviors'
 import {
   getBlockTextBefore,
   getFirstBlock,

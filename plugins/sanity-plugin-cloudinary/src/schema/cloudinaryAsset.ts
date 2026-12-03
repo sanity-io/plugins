@@ -1,8 +1,8 @@
 import {defineType} from 'sanity'
 
-import AssetDiff from '../components/AssetDiff'
 import AssetPreview from '../components/AssetPreview'
 import CloudinaryInput from '../components/CloudinaryInput'
+import {AssetDiff} from '../components/lazyComponents'
 
 export const cloudinaryAssetSchema = defineType({
   type: 'object',

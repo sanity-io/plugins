@@ -17,9 +17,22 @@ vi.mock('sanity', async (importOriginal) => {
     ...actual,
     useClient: () => ({request: mockRequest}),
     useWorkspace: () => mockUseWorkspace(),
-    TextWithTone: ({children}: {children: React.ReactNode}) => <div>{children}</div>,
   }
 })
+
+vi.mock(
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver',
+  async (importOriginal) => {
+    const actual =
+      await importOriginal<
+        typeof import('sanity/_dangerously_use_private_internals_that_do_not_follow_semver')
+      >()
+    return {
+      ...actual,
+      TextWithTone: ({children}: {children: React.ReactNode}) => <div>{children}</div>,
+    }
+  },
+)
 
 vi.mock('@sanity/ui/toast', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@sanity/ui/toast')>()
@@ -79,18 +92,18 @@ describe('BulkPublish', () => {
     expect(container.firstChild).toBeNull()
   })
 
-  test('renders prepare button and opens dialog', () => {
+  test('renders prepare button and opens dialog', async () => {
     const translations = [createMockTranslation('en', 'doc-1')]
 
     render(<BulkPublish translations={translations} />, {wrapper: ThemeWrapper})
 
     expect(screen.getByText('Bulk publishing')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', {name: 'Prepare bulk publishing'}))
-    expect(screen.getByText('There is 1 draft document.')).toBeInTheDocument()
+    expect(await screen.findByText('There is 1 draft document.')).toBeInTheDocument()
     expect(screen.getByTestId('document-check-doc-1')).toBeInTheDocument()
   })
 
-  test('filters out translations without a value._ref', () => {
+  test('filters out translations without a value._ref', async () => {
     const withRef = createMockTranslation('en', 'doc-1')
     const withoutRef = {
       ...createMockTranslation('fr', 'doc-2'),
@@ -100,7 +113,7 @@ describe('BulkPublish', () => {
     render(<BulkPublish translations={[withRef, withoutRef as never]} />, {wrapper: ThemeWrapper})
 
     fireEvent.click(screen.getByRole('button', {name: 'Prepare bulk publishing'}))
-    expect(screen.getByTestId('document-check-doc-1')).toBeInTheDocument()
+    expect(await screen.findByTestId('document-check-doc-1')).toBeInTheDocument()
     expect(screen.queryByTestId('document-check-doc-2')).not.toBeInTheDocument()
   })
 
@@ -113,7 +126,9 @@ describe('BulkPublish', () => {
     render(<BulkPublish translations={translations} />, {wrapper: ThemeWrapper})
     fireEvent.click(screen.getByRole('button', {name: 'Prepare bulk publishing'}))
 
-    const publishButton = screen.getByRole('button', {name: /Bulk publish 2 draft documents/})
+    const publishButton = await screen.findByRole('button', {
+      name: /Bulk publish 2 draft documents/,
+    })
     expect(publishButton).not.toBeDisabled()
     fireEvent.click(publishButton)
 
@@ -139,7 +154,7 @@ describe('BulkPublish', () => {
 
     render(<BulkPublish translations={translations} />, {wrapper: ThemeWrapper})
     fireEvent.click(screen.getByRole('button', {name: 'Prepare bulk publishing'}))
-    fireEvent.click(screen.getByRole('button', {name: /Publish draft document/}))
+    fireEvent.click(await screen.findByRole('button', {name: /Publish draft document/}))
 
     await waitFor(() => {
       expect(mockToastPush).toHaveBeenCalledWith(

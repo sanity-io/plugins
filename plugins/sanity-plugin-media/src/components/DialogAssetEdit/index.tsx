@@ -1,11 +1,20 @@
 import {zodResolver} from '@hookform/resolvers/zod'
 import type {MutationEvent} from '@sanity/client'
-import {Box, Button, Card, Flex, Stack, Tab, TabList, TabPanel, Text} from '@sanity/ui'
+import {Box, Button, Card, Flex, Spinner, Stack, Tab, TabList, TabPanel, Text} from '@sanity/ui'
 import groq from 'groq'
-import {type ReactNode, useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {type SubmitHandler, useForm, useFormState} from 'react-hook-form'
 import {useDispatch} from 'react-redux'
-import {useColorSchemeValue, useReferringDocuments} from 'sanity'
+import {useReferringDocuments, useColorSchemeValue} from 'sanity'
 
 import {useToolOptions} from '../../contexts/ToolOptionsContext'
 import {getAssetFormSchema} from '../../formSchema'
@@ -24,11 +33,13 @@ import sanitizeFormData from '../../utils/sanitizeFormData'
 import {isFileAsset, isImageAsset} from '../../utils/typeGuards'
 import AssetMetadata from '../AssetMetadata'
 import Dialog from '../Dialog'
-import DocumentList from '../DocumentList'
 import FileAssetPreview from '../FileAssetPreview'
 import FormSubmitButton from '../FormSubmitButton'
 import Image from '../Image'
 import Details, {type DetailsProps} from './Details'
+
+// Reaches Studio preview internals, which stay out of what a studio loads up front.
+const DocumentList = lazy(() => import('../DocumentList'))
 
 // An empty field list returns the full referring documents, not just `_id` and `_type`
 const REFERRING_DOCUMENT_FIELDS: [] = []
@@ -481,7 +492,15 @@ const DialogAssetEdit = (props: Props) => {
             >
               <Box marginTop={5}>
                 {assetItem?.asset && (
-                  <DocumentList documents={uniqueReferringDocuments} isLoading={isLoading} />
+                  <Suspense
+                    fallback={
+                      <Flex justify="center" padding={4}>
+                        <Spinner muted />
+                      </Flex>
+                    }
+                  >
+                    <DocumentList documents={uniqueReferringDocuments} isLoading={isLoading} />
+                  </Suspense>
                 )}
               </Box>
             </TabPanel>

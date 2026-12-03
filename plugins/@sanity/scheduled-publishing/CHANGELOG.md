@@ -1,0 +1,23 @@
+# @sanity/scheduled-publishing
+
+## 2.0.1
+
+### Patch Changes
+
+- [#2461](https://github.com/sanity-io/plugins/pull/2461) [`d7ab22a`](https://github.com/sanity-io/plugins/commit/d7ab22a9838e3a28bb194f79b96fb93e7ef3b536) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Only request the upsell content when it will be shown: on plans that have scheduled publishing, the plugin no longer calls `/journey/scheduled-publishing` when the studio loads
+
+## 2.0.0
+
+### Major Changes
+
+- [#2401](https://github.com/sanity-io/plugins/pull/2401) [`7c90916`](https://github.com/sanity-io/plugins/commit/7c9091691d5dbfc88069b1709821e0257eaac0b1) Thanks [@robinpyon](https://github.com/robinpyon), [@snorrees](https://github.com/snorrees), [@hdoro](https://github.com/hdoro), [@stipsan](https://github.com/stipsan), [@geball](https://github.com/geball), [@pedrobonamin](https://github.com/pedrobonamin), [@rexxars](https://github.com/rexxars), [@mmgj](https://github.com/mmgj), [@nkgentile](https://github.com/nkgentile), [@thebiggianthead](https://github.com/thebiggianthead), [@evenwestvang](https://github.com/evenwestvang), [@jordanl17](https://github.com/jordanl17), [@laurenashpole](https://github.com/laurenashpole), [@juice49](https://github.com/juice49), [@bjoerge](https://github.com/bjoerge), [@RitaDias](https://github.com/RitaDias)! - Move scheduled publishing out of Sanity Studio core and into this plugin
+  
+  Studio core no longer includes legacy scheduled publishing in Studio v7, so it ships here again as an opt-in plugin, built from the code that was in core.
+  
+  - **Studio v6 (6.26+) or v7 required**: the plugin imports Studio internals from the paths Studio v7 uses, which Studio v6 also provides from that release on
+  - **New configuration**: add `scheduledPublishing()` to `plugins`, and pass `inputDateTimeFormat` to it instead of setting the `scheduledPublishing` workspace option. Installing the plugin is the opt-in: the Schedules tool is listed whenever the plugin is installed, and shows the upsell on plans without scheduled publishing
+  - **React 19.2+ required**
+  - **ESM-only**, built with React Compiler
+  - **No styled-components**: styles ship as `@sanity/scheduled-publishing/bundle.css`, imported automatically
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`).

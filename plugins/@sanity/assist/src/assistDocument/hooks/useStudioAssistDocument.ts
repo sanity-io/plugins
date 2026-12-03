@@ -1,5 +1,5 @@
 import {useEffect, useMemo} from 'react'
-import {type ObjectSchemaType, typed, useClient, useCurrentUser} from 'sanity'
+import {type ObjectSchemaType, useClient, useCurrentUser, typed} from 'sanity'
 
 import {maxHistoryVisibilityMs} from '../../constants'
 import {assistDocumentId, assistTasksStatusId} from '../../helpers/ids'

@@ -1,5 +1,35 @@
 # sanity-plugin-mux-input
 
+## 6.0.0
+
+### Major Changes
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`).
+
+### Patch Changes
+
+- [#2327](https://github.com/sanity-io/plugins/pull/2327) [`afbf4d7`](https://github.com/sanity-io/plugins/commit/afbf4d74654a4b424bfacbca06e9ecc5a05f8e49) Thanks [@spuppo-mux](https://github.com/spuppo-mux)! - The video and audio cards in the Videos tool now play with compact controls (play/pause, the current time, which switches to the remaining time on click, a thin timeline that shows video chapters, with a hover preview of the thumbnail, chapter title and time, and mute with a volume slider on hover) so the controls no longer cover most of the preview or crowd the timeline. Playback errors show over the card until dismissed. The asset details dialog and the input field keep the full player. The play button shown over thumbnails before playback now uses the Video.js icon and control styling. Audio cards keep the same height as video cards and show the audio file icon in the middle of the card, and clicking an audio card plays or pauses it like a video card.
+
+## 5.4.3
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The Mux video input and the Videos tool now load on demand with their own loading states, so the Studio internals they use are no longer loaded with the plugin config. Document ID helpers now come from `@sanity/client/csm`, which is now a dependency instead of a dev dependency.
+
+## 5.4.2
+
+### Patch Changes
+
+- [#2329](https://github.com/sanity-io/plugins/pull/2329) [`7196cfd`](https://github.com/sanity-io/plugins/commit/7196cfd77c865559eba3f5a64882b727b51f6844) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `type-fest` dependency. It was only used for the `PartialDeep` type of `VideoAssetDocument['data']`, which is now defined locally.
+
+## 5.4.1
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
 ## 5.4.0
 
 ### Minor Changes

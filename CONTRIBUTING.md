@@ -245,6 +245,11 @@ Run the generator and follow the prompts:
 pnpm generate "new plugin"
 ```
 
+The generator asks which Studio versions the plugin supports:
+
+- **Studio v7 and v6** (default): the shared peers (`react`, `react-dom`, `sanity`, `styled-components`) come from `catalog:peer`, and the plugin example is added to both `dev/test-studio` and `dev/test-studio-legacy`.
+- **Studio v7 only**: the shared peers come from `catalog:peer-next-major`, and the example is added to `dev/test-studio` only, since `dev/test-studio-legacy` runs Studio v6.
+
 You can now iterate on the plugin with hot reloading in the test studio:
 
 ```bash
@@ -299,7 +304,8 @@ The generator will:
   - `sanity` (should always be a peer/dev dependency)
 - Detect if the plugin uses `styled-components` based on `devDependencies` and `peerDependencies`
 - Preserve `README.md` from the original repository
-- Add a plugin example in `dev/test-studio/src/<plugin-example>/index.tsx` and wire it in `dev/test-studio/sanity.config.ts`
+- Ask which Studio versions the plugin supports. **Studio v7 and v6** takes the shared peers from `catalog:peer`; **Studio v7 only** takes them from `catalog:peer-next-major`
+- Add a plugin example in `dev/test-studio/src/<plugin-example>/index.tsx` and wire it in `dev/test-studio/sanity.config.ts`; for a plugin that also supports Studio v6, do the same in `dev/test-studio-legacy`
 
 **Note:** You'll need to manually review and copy over any relevant `peerDependencies` and `devDependencies` as needed.
 
@@ -324,7 +330,7 @@ When moving a plugin to this monorepo the conventions enforced on the repo typic
 
 - enabling React Compiler
 - Dropping CJS
-- Requiring Sanity Studio v5 as the baseline
+- Requiring Sanity Studio 6.27 as the baseline
 
 ```bash
 pnpm changeset add

@@ -2,7 +2,7 @@ import {dequal as isEqual} from 'dequal/lite'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import type {Subscription} from 'rxjs'
 import {catchError, distinctUntilChanged} from 'rxjs/operators'
-import {type ListenQueryOptions, type ListenQueryParams, useDocumentStore} from 'sanity'
+import {type ListenQueryOptions, useDocumentStore, type ListenQueryParams} from 'sanity'
 
 interface Config<V> {
   params?: ListenQueryParams

@@ -1,6 +1,6 @@
 {
   "name": "@sanity/debug-live-sync-tags",
-  "version": "1.0.22",
+  "version": "2.0.0",
   "description": "",
   "keywords": [
     "sanity",
@@ -60,6 +60,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

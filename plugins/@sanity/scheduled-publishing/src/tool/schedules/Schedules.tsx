@@ -1,0 +1,58 @@
+import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import {Card, Text, Container, Flex, Box} from '@sanity/ui'
+import {use} from 'react'
+
+import {ScheduledPublishingModePromiseContext} from '../../contexts/pluginContexts'
+import {UpsellPanel} from '../../upsell/UpsellPanel'
+import {useSchedulePublishingUpsell} from '../contexts/SchedulePublishingUpsellProvider'
+import {useSchedules} from '../contexts/schedules'
+import EmptySchedules from './EmptySchedules'
+import VirtualList from './VirtualList'
+
+import {panel} from './Schedules.css'
+
+export const Schedules = () => {
+  const {activeSchedules, selectedDate, scheduleState} = useSchedules()
+  const modePromise = use(ScheduledPublishingModePromiseContext)
+  const mode = modePromise ? use(modePromise) : null
+  const showWarning = mode === 'upsell' && scheduleState === 'scheduled'
+  return (
+    <Box style={{height: '100%'}}>
+      {mode === 'upsell' && <SchedulesUpsellPanel />}
+      {activeSchedules.length === 0 ? (
+        <Container className={panel} width={1} padding={4} paddingTop={4}>
+          <EmptySchedules scheduleState={scheduleState} selectedDate={selectedDate} />
+        </Container>
+      ) : (
+        <>
+          {showWarning && (
+            <Card margin={4} marginBottom={2} padding={3} tone="caution" radius={3} shadow={1}>
+              <Flex gap={3} align={'center'}>
+                <Text size={1}>
+                  <WarningOutlineIcon />
+                </Text>
+                <Text size={1} as="div">
+                  Your scheduled documents won't be published automatically unless you upgrade your
+                  plan. You can still publish them manually.
+                </Text>
+              </Flex>
+            </Card>
+          )}
+          <Box paddingTop={showWarning ? 0 : 4}>
+            <VirtualList />
+          </Box>
+        </>
+      )}
+    </Box>
+  )
+}
+
+function SchedulesUpsellPanel() {
+  const upsell = useSchedulePublishingUpsell()
+
+  return (
+    <Container className={panel} width={1} padding={4} paddingBottom={1}>
+      <UpsellPanel layout="horizontal" upsell={upsell} />
+    </Container>
+  )
+}

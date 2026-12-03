@@ -1,6 +1,6 @@
 {
   "name": "@sanity/block-insert-picker",
-  "version": "1.0.15",
+  "version": "2.0.0",
   "description": "Slash-command block-insert picker and markdown input rules for Portable Text fields in Sanity Studio",
   "keywords": [
     "block-insert",
@@ -61,12 +61,12 @@
     "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "@portabletext/editor": "^7.10.7",
+    "@portabletext/editor": "catalog:peer",
     "react": "catalog:peer",
-    "sanity": "^5.6 || ^6.0.0-0",
+    "sanity": "catalog:peer",
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

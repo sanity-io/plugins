@@ -1,5 +1,41 @@
 # @sanity/assist
 
+## 7.0.0
+
+### Major Changes
+
+- [#2411](https://github.com/sanity-io/plugins/pull/2411) [`90acfe3`](https://github.com/sanity-io/plugins/commit/90acfe3db749b3c9baab943c4e1369cb68709d11) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Requires Node.js 22.12 or later.
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`).
+
+### Minor Changes
+
+- [#2411](https://github.com/sanity-io/plugins/pull/2411) [`90acfe3`](https://github.com/sanity-io/plugins/commit/90acfe3db749b3c9baab943c4e1369cb68709d11) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Instructions, translations and image actions now run on the selected content variant instead of the default variant. AI Assist builds the variant document id with `createVariantVersionId` from `@sanity/id-utils`.
+
+### Patch Changes
+
+- [#2324](https://github.com/sanity-io/plugins/pull/2324) [`9cea5c6`](https://github.com/sanity-io/plugins/commit/9cea5c6f83ae42beb7502283e05ab5e7ab92fdc2) Thanks [@kevindice](https://github.com/kevindice)! - Fix `Invalid path string` error from custom field actions' `getConditionalPaths()` when the document type has a conditional `readOnly` or `hidden`
+
+## 6.3.2
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The Assist inspector, the instruction forms, the Portable Text block wrapper and the user-input dialog now load on demand, so the Studio form internals they use are no longer loaded with the plugin config. Each has its own loading state; the block wrapper shows the default block while it loads and is preloaded when the studio opens, so blocks mount once. Document ID helpers now come from `@sanity/client/csm`, `isKeySegment` from `@sanity/types` and `PaneRouterContext` from `sanity/_singletons`; `@sanity/types` is now a dependency.
+
+- [#2405](https://github.com/sanity-io/plugins/pull/2405) [`62ec56f`](https://github.com/sanity-io/plugins/commit/62ec56faedeed162dc11fa75e9e7ed791c620ac7) Thanks [@tillschweneker](https://github.com/tillschweneker)! - Translate fields no longer freezes the Studio on large documents: document members are looked up by path in a map instead of a linear scan per member.
+
+## 6.3.1
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @portabletext/types to ^4.0.3
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/client to ^8.17.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
 ## 6.3.0
 
 ### Minor Changes

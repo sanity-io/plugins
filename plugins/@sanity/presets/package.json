@@ -1,6 +1,6 @@
 {
   "name": "@sanity/presets",
-  "version": "1.0.10",
+  "version": "2.0.0",
   "description": "Production ready preset patterns for Sanity Studio",
   "keywords": [
     "sanity",
@@ -66,6 +66,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

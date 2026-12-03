@@ -140,7 +140,7 @@ jobs:
           COMMIT_REF: ${{ github.head_ref || github.ref_name }}
           COMMIT_AUTHOR_LOGIN: ${{ github.event.sender.login || github.actor }}
         run: |
-          echo "DEPLOY_URL=$(pnpm vercel deploy --prebuilt ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_REPORT_TOKEN }} \
+          echo "DEPLOY_URL=$(pnpm vercel deploy --prebuilt --archive=tgz ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_REPORT_TOKEN }} \
           -m githubDeployment="1" \
           -m githubCommitAuthorName="$COMMIT_AUTHOR_NAME" \
           -m githubCommitMessage="$COMMIT_MESSAGE" \
@@ -354,7 +354,7 @@ jobs:
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_E2E_REPORT_PROJECT_ID }}
           COMMIT_REF: ${{ github.head_ref || github.ref_name }}
         run: |
-          echo "REPORT_URL=$(pnpm vercel deploy --prebuilt \
+          echo "REPORT_URL=$(pnpm vercel deploy --prebuilt --archive=tgz \
             --token=${{ secrets.VERCEL_E2E_REPORT_TOKEN }} \
             --yes \
             -m githubDeployment="1" \

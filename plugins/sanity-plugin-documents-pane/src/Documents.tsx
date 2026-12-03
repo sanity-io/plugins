@@ -1,16 +1,11 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Box, Button, Card, Flex, Spinner, Stack, Text} from '@sanity/ui'
 import {fromString as pathFromString} from '@sanity/util/paths'
 import {useCallback} from 'react'
-import {
-  DefaultPreview,
-  getPublishedId,
-  Preview,
-  useSchema,
-  type ListenQueryOptions,
-  type SanityDocument,
-} from 'sanity'
+import {DefaultPreview, type ListenQueryOptions, type SanityDocument, useSchema} from 'sanity'
 import {Feedback, useListeningQuery} from 'sanity-plugin-utils'
+import {Preview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {usePaneRouter} from 'sanity/structure'
 
 import Debug from './Debug'

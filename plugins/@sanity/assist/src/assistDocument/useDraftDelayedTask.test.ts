@@ -8,6 +8,7 @@ import {useDraftDelayedTask} from './useDraftDelayedTask'
 interface DocumentState {
   isDocAssistable: boolean
   isSyncing?: boolean
+  writeTargetId?: string
 }
 
 const TASK_ARGS = {path: 'featuredImage.alt', documentId: 'drafts.article-1'}
@@ -141,5 +142,31 @@ describe('useDraftDelayedTask', () => {
 
     update({isDocAssistable: true, isSyncing: false})
     expect(task).toHaveBeenCalledTimes(1)
+  })
+
+  test('drops a queued task when the write target changes', () => {
+    const french = 'versions.k6ijCgF7N6CeiD62.article-1'
+    const german = 'versions.dnsd42H6gwI2ArDk.article-1'
+    const {task, documentOnChange, request, update} = setup({
+      isDocAssistable: false,
+      writeTargetId: french,
+    })
+
+    request()
+    expectEmptyOnChange(documentOnChange, 1)
+
+    update({isDocAssistable: false, isSyncing: true, writeTargetId: german})
+    update({isDocAssistable: true, isSyncing: false, writeTargetId: german})
+    expect(task).not.toHaveBeenCalled()
+    expectEmptyOnChange(documentOnChange, 1)
+  })
+
+  test('keeps a queued task while the write target stays the same', () => {
+    const writeTargetId = 'versions.k6ijCgF7N6CeiD62.article-1'
+    const {task, request, update} = setup({isDocAssistable: true, isSyncing: true, writeTargetId})
+
+    request()
+    update({isDocAssistable: true, isSyncing: false, writeTargetId})
+    expect(task).toHaveBeenCalledExactlyOnceWith(TASK_ARGS)
   })
 })

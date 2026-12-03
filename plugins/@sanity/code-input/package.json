@@ -1,6 +1,6 @@
 {
   "name": "@sanity/code-input",
-  "version": "7.3.16",
+  "version": "8.0.0",
   "description": "Sanity input component for code, powered by CodeMirror",
   "keywords": [
     "cms",
@@ -82,6 +82,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=24.11"
   }
 }
