@@ -21,8 +21,7 @@ export const assistInspector: DocumentInspector = {
         ...params,
         [fieldPathParam]: undefined,
         [instructionParam]: undefined,
-        // oxlint-disable-next-line no-unsafe-type-assertion
-      }) as typeof params,
+      }),
     }
   },
 }

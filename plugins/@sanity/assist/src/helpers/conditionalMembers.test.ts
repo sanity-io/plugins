@@ -1,8 +1,20 @@
 import {Schema} from '@sanity/schema'
-import {type ArraySchemaType, defineField, defineType, type ObjectSchemaType} from 'sanity'
+import {
+  type ArraySchemaType,
+  defineField,
+  defineType,
+  type DocumentFormNode,
+  type ObjectSchemaType,
+} from 'sanity'
 import {describe, expect, test} from 'vitest'
 
 import {getConditionalMembers} from './conditionalMembers'
+
+// The fixtures only hold the parts of the form state that getConditionalMembers reads
+function asDocumentFormNode(partialState: unknown): DocumentFormNode {
+  // oxlint-disable-next-line no-unsafe-type-assertion
+  return partialState as DocumentFormNode
+}
 
 describe('conditionalMembers', () => {
   test('should not include paths without conditional hidden/readonly', () => {
@@ -17,7 +29,7 @@ describe('conditionalMembers', () => {
       ],
     }).get('article')
 
-    const docState = {
+    const docState = asDocumentFormNode({
       path: [],
       schemaType: docSchema,
       members: [
@@ -26,8 +38,7 @@ describe('conditionalMembers', () => {
           field: {path: [docSchema.fields[0]!.name], schemaType: docSchema.fields[0]!.type},
         },
       ],
-      // oxlint-disable-next-line no-unsafe-type-assertion
-    } as any
+    })
     const conditionalMembers = getConditionalMembers(docState)
 
     expect(conditionalMembers).toEqual([])
@@ -45,7 +56,7 @@ describe('conditionalMembers', () => {
       ],
     }).get('article')
 
-    const docState = {
+    const docState = asDocumentFormNode({
       path: [],
       schemaType: docSchema,
       members: [
@@ -54,8 +65,7 @@ describe('conditionalMembers', () => {
           field: {path: [docSchema.fields[0]!.name], schemaType: docSchema.fields[0]!.type},
         },
       ],
-      // oxlint-disable-next-line no-unsafe-type-assertion
-    } as any
+    })
     const conditionalMembers = getConditionalMembers(docState)
 
     expect(conditionalMembers).toEqual([{path: 'title', hidden: false, readOnly: false}])
@@ -74,7 +84,7 @@ describe('conditionalMembers', () => {
       ],
     }).get('article')
 
-    const docState = {
+    const docState = asDocumentFormNode({
       path: [],
       schemaType: docSchema,
       members: [
@@ -83,8 +93,7 @@ describe('conditionalMembers', () => {
           field: {path: [docSchema.fields[0]!.name], schemaType: docSchema.fields[0]!.type},
         },
       ],
-      // oxlint-disable-next-line no-unsafe-type-assertion
-    } as any
+    })
     const conditionalMembers = getConditionalMembers(docState)
 
     expect(conditionalMembers).toEqual([{path: '', hidden: false, readOnly: false}])
@@ -102,7 +111,7 @@ describe('conditionalMembers', () => {
       ],
     }).get('article')
 
-    const docState = {
+    const docState = asDocumentFormNode({
       path: [],
       schemaType: docSchema,
       members: [
@@ -125,8 +134,7 @@ describe('conditionalMembers', () => {
           },
         },
       ],
-      // oxlint-disable-next-line no-unsafe-type-assertion
-    } as any
+    })
     const conditionalMembers = getConditionalMembers(docState)
 
     expect(conditionalMembers).toEqual([
@@ -156,7 +164,7 @@ describe('conditionalMembers', () => {
       ],
     }).get('article')
 
-    const docState = {
+    const docState = asDocumentFormNode({
       path: [],
       schemaType: docSchema,
       members: [
@@ -178,8 +186,7 @@ describe('conditionalMembers', () => {
           },
         },
       ],
-      // oxlint-disable-next-line no-unsafe-type-assertion
-    } as any
+    })
     const conditionalMembers = getConditionalMembers(docState)
 
     expect(conditionalMembers).toEqual([
@@ -204,7 +211,7 @@ describe('conditionalMembers', () => {
       ],
     }).get('article')
 
-    const docState = {
+    const docState = asDocumentFormNode({
       path: [],
       schemaType: docSchema,
       members: [
@@ -222,8 +229,7 @@ describe('conditionalMembers', () => {
           },
         },
       ],
-      // oxlint-disable-next-line no-unsafe-type-assertion
-    } as any
+    })
     const conditionalMembers = getConditionalMembers(docState)
 
     expect(conditionalMembers).toEqual([
@@ -248,7 +254,7 @@ describe('conditionalMembers', () => {
       ],
     }).get('article')
 
-    const docState = {
+    const docState = asDocumentFormNode({
       path: [],
       schemaType: docSchema,
       members: [
@@ -270,8 +276,7 @@ describe('conditionalMembers', () => {
           },
         },
       ],
-      // oxlint-disable-next-line no-unsafe-type-assertion
-    } as any
+    })
     const conditionalMembers = getConditionalMembers(docState)
 
     expect(conditionalMembers).toEqual([
@@ -296,7 +301,7 @@ describe('conditionalMembers', () => {
       ],
     }).get('article')
 
-    const docState = {
+    const docState = asDocumentFormNode({
       path: [],
       schemaType: docSchema,
       members: [
@@ -314,8 +319,7 @@ describe('conditionalMembers', () => {
           },
         },
       ],
-      // oxlint-disable-next-line no-unsafe-type-assertion
-    } as any
+    })
     const conditionalMembers = getConditionalMembers(docState)
 
     expect(conditionalMembers).toEqual([
@@ -346,7 +350,7 @@ describe('conditionalMembers', () => {
       ],
     }).get('article')
 
-    const docState = {
+    const docState = asDocumentFormNode({
       path: [],
       schemaType: docSchema,
       members: [
@@ -368,8 +372,7 @@ describe('conditionalMembers', () => {
           },
         },
       ],
-      // oxlint-disable-next-line no-unsafe-type-assertion
-    } as any
+    })
     const conditionalMembers = getConditionalMembers(docState, 1)
 
     expect(conditionalMembers).toEqual([{path: 'title', hidden: false, readOnly: false}])

@@ -78,6 +78,16 @@ import {useInternationalizedArrayContext} from './InternationalizedArrayContext'
 
 type EventsStub = {events: unknown[]; loading: boolean}
 
+type DocumentPaneValue = ReturnType<typeof useDocumentPane>
+
+// The stubs only hold the document pane fields InternationalizedArray reads
+function documentPaneStub(
+  partialPane: Partial<Record<keyof DocumentPaneValue, unknown>>,
+): DocumentPaneValue {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  return partialPane as DocumentPaneValue
+}
+
 const PRISTINE_EVENTS: EventsStub = {events: [], loading: false}
 
 /**
@@ -128,12 +138,13 @@ describe('InternationalizedArray', () => {
     mockToastPush.mockClear()
     mockGetFormValue.mockReset()
     vi.mocked(useFormValue).mockImplementation(() => 'article')
-    vi.mocked(useDocumentPane).mockReturnValue({
-      isDeleting: false,
-      isDeleted: false,
-      isInitialValueLoading: false,
-      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
-    } as unknown as ReturnType<typeof useDocumentPane>)
+    vi.mocked(useDocumentPane).mockReturnValue(
+      documentPaneStub({
+        isDeleting: false,
+        isDeleted: false,
+        isInitialValueLoading: false,
+      }),
+    )
   })
 
   afterEach(() => {
@@ -582,10 +593,11 @@ describe('InternationalizedArray', () => {
   })
 
   test('does not auto-add default languages when document is being deleted', () => {
-    vi.mocked(useDocumentPane).mockReturnValue({
-      isDeleting: true,
-      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
-    } as ReturnType<typeof useDocumentPane>)
+    vi.mocked(useDocumentPane).mockReturnValue(
+      documentPaneStub({
+        isDeleting: true,
+      }),
+    )
 
     vi.mocked(useInternationalizedArrayContext).mockReturnValue(
       MOCK_INTERNATIONALIZED_ARRAY_CONTEXT,
@@ -600,11 +612,12 @@ describe('InternationalizedArray', () => {
   })
 
   test('does not auto-add default languages when document has been deleted', async () => {
-    vi.mocked(useDocumentPane).mockReturnValue({
-      isDeleted: true,
-      isDeleting: false,
-      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
-    } as ReturnType<typeof useDocumentPane>)
+    vi.mocked(useDocumentPane).mockReturnValue(
+      documentPaneStub({
+        isDeleted: true,
+        isDeleting: false,
+      }),
+    )
 
     vi.mocked(useInternationalizedArrayContext).mockReturnValue({
       ...MOCK_INTERNATIONALIZED_ARRAY_CONTEXT,
@@ -734,12 +747,13 @@ describe('InternationalizedArray', () => {
   })
 
   test('does not auto-add default languages while initial value templates are loading', async () => {
-    vi.mocked(useDocumentPane).mockReturnValue({
-      isDeleting: false,
-      isDeleted: false,
-      isInitialValueLoading: true,
-      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
-    } as ReturnType<typeof useDocumentPane>)
+    vi.mocked(useDocumentPane).mockReturnValue(
+      documentPaneStub({
+        isDeleting: false,
+        isDeleted: false,
+        isInitialValueLoading: true,
+      }),
+    )
 
     vi.mocked(useInternationalizedArrayContext).mockReturnValue({
       ...MOCK_INTERNATIONALIZED_ARRAY_CONTEXT,
@@ -760,12 +774,13 @@ describe('InternationalizedArray', () => {
     // The v3.82 race: field `readOnly` is still false while the patch channel
     // rejects writes because initial values (or another document-level lock)
     // have not resolved.
-    vi.mocked(useDocumentPane).mockReturnValue({
-      isDeleting: false,
-      isDeleted: false,
-      formState: {readOnly: true},
-      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
-    } as ReturnType<typeof useDocumentPane>)
+    vi.mocked(useDocumentPane).mockReturnValue(
+      documentPaneStub({
+        isDeleting: false,
+        isDeleted: false,
+        formState: {readOnly: true},
+      }),
+    )
 
     vi.mocked(useInternationalizedArrayContext).mockReturnValue({
       ...MOCK_INTERNATIONALIZED_ARRAY_CONTEXT,
@@ -795,12 +810,11 @@ describe('InternationalizedArray', () => {
 
     let loading = true
     vi.mocked(useDocumentPane).mockImplementation(() => {
-      return {
+      return documentPaneStub({
         isDeleting: false,
         isDeleted: false,
         isInitialValueLoading: loading,
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- test pane stub
-      } as unknown as ReturnType<typeof useDocumentPane>
+      })
     })
 
     const {rerender} = renderInternationalizedArray(props)
@@ -821,12 +835,13 @@ describe('InternationalizedArray', () => {
   })
 
   test('does not auto-reorder while initial value templates are loading', () => {
-    vi.mocked(useDocumentPane).mockReturnValue({
-      isDeleting: false,
-      isDeleted: false,
-      isInitialValueLoading: true,
-      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
-    } as ReturnType<typeof useDocumentPane>)
+    vi.mocked(useDocumentPane).mockReturnValue(
+      documentPaneStub({
+        isDeleting: false,
+        isDeleted: false,
+        isInitialValueLoading: true,
+      }),
+    )
 
     vi.mocked(useInternationalizedArrayContext).mockReturnValue(
       MOCK_INTERNATIONALIZED_ARRAY_CONTEXT,
@@ -1050,10 +1065,11 @@ describe('InternationalizedArray', () => {
   })
 
   test('renders MemberItemError for members with kind !== "item"', () => {
-    vi.mocked(useDocumentPane).mockReturnValue({
-      isDeleting: false,
-      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
-    } as ReturnType<typeof useDocumentPane>)
+    vi.mocked(useDocumentPane).mockReturnValue(
+      documentPaneStub({
+        isDeleting: false,
+      }),
+    )
 
     vi.mocked(useLanguageFilterStudioContext).mockReturnValue({
       selectedLanguageIds: [],

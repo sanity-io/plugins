@@ -23,6 +23,14 @@ export interface DocumentMember {
  * Returns the document with excluded paths unset, or `null` if the input is null.
  */
 export function removeExcludedPaths(
+  doc: SanityDocument,
+  schemaType: ObjectSchemaType,
+): SanityDocument
+export function removeExcludedPaths(
+  doc: SanityDocument | null,
+  schemaType: ObjectSchemaType,
+): SanityDocument | null
+export function removeExcludedPaths(
   doc: SanityDocument | null,
   schemaType: ObjectSchemaType,
 ): SanityDocument | null {

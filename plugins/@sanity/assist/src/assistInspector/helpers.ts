@@ -234,7 +234,7 @@ export function getFieldTitle(field?: FieldRef) {
 
 export type AiPaneRouter = Omit<PaneRouterContextValue, 'setParams' | 'params'> & {
   params: AssistInspectorRouteParams
-  setParams: (p: Record<keyof AssistInspectorRouteParams, string | undefined>) => void
+  setParams: (p: AssistInspectorRouteParams) => void
 }
 
 export function useAiPaneRouter(): AiPaneRouter {

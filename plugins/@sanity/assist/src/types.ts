@@ -200,7 +200,7 @@ export interface AssistTasksStatus {
   tasks?: InstructionTask[]
 }
 
-export interface AssistInspectorRouteParams {
+export type AssistInspectorRouteParams = {
   [inspectParam]?: string
   [fieldPathParam]?: string
   [instructionParam]?: string

@@ -96,11 +96,7 @@ export default function LanguageOption(props: LanguageOptionProps) {
     }
 
     // Remove fields / paths we don't want to duplicate
-    newTranslationDocument = removeExcludedPaths(
-      newTranslationDocument,
-      schemaType,
-      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
-    ) as SanityDocument
+    newTranslationDocument = removeExcludedPaths(newTranslationDocument, schemaType)
 
     transaction.create(newTranslationDocument)
 

@@ -15,7 +15,6 @@ import AssetGridVirtualized from '../AssetGridVirtualized'
 function omitFacetId(facet: WithId<SearchFacetInputProps>): SearchFacetInputProps {
   // Strip the runtime `id` so facetsAdd can assign a fresh one on restore.
   const {id: _id, ...withoutId} = facet
-  void _id
   return withoutId
 }
 

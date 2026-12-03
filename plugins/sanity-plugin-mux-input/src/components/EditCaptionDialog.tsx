@@ -296,18 +296,14 @@ export default function EditCaptionDialog({asset, track, onUpdate, onClose}: Pro
       }
 
       if (urlChanged) {
-        if (!selectedFile && vttUrl.trim()) {
-          try {
-            void new URL(vttUrl.trim())
-          } catch {
-            toast.push({
-              title: 'Invalid URL',
-              status: 'error',
-              description: 'Please enter a valid URL (e.g., https://example.com/subtitles.vtt)',
-            })
-            setIsSubmitting(false)
-            return
-          }
+        if (!selectedFile && vttUrl.trim() && !URL.canParse(vttUrl.trim())) {
+          toast.push({
+            title: 'Invalid URL',
+            status: 'error',
+            description: 'Please enter a valid URL (e.g., https://example.com/subtitles.vtt)',
+          })
+          setIsSubmitting(false)
+          return
         }
 
         if (!selectedFile && !vttUrl.trim()) {

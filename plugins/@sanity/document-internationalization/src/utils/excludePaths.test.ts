@@ -155,8 +155,8 @@ describe('removeExcludedPaths', () => {
     const result = removeExcludedPaths(doc, excludedSchemaType)
 
     expect(result).not.toBeNull()
-    expect(result!['title']).toBe('Hello')
-    expect(result!['secret']).toBeUndefined()
+    expect(result['title']).toBe('Hello')
+    expect(result['secret']).toBeUndefined()
   })
 
   test('preserves non-excluded fields', () => {
@@ -174,12 +174,12 @@ describe('removeExcludedPaths', () => {
 
     const result = removeExcludedPaths(doc, excludedSchemaType)
 
-    expect(result!._id).toBe('doc-1')
-    expect(result!._type).toBe('article')
-    expect(result!['title']).toBe('Hello')
-    expect(result!['body']).toBe('Keep me')
-    expect(result!['excluded']).toBeUndefined()
-    expect(result!['secret']).toBeUndefined()
+    expect(result._id).toBe('doc-1')
+    expect(result._type).toBe('article')
+    expect(result['title']).toBe('Hello')
+    expect(result['body']).toBe('Keep me')
+    expect(result['excluded']).toBeUndefined()
+    expect(result['secret']).toBeUndefined()
   })
 
   test('removes nested field with exclude: true', () => {
@@ -199,7 +199,7 @@ describe('removeExcludedPaths', () => {
     const result = removeExcludedPaths(doc, excludedSchemaType)
     const metadata = result?.['metadata']
     expect(metadata).toBeTypeOf('object')
-    expect(result!['title']).toBe('Hello')
+    expect(result['title']).toBe('Hello')
     const metadataRecord = expectRecord(metadata, 'Expected metadata to be an object')
     expect(metadataRecord['author']).toBe('John')
     expect(metadataRecord['internal']).toBeUndefined()
@@ -221,7 +221,7 @@ describe('removeExcludedPaths', () => {
 
     const result = removeExcludedPaths(doc, excludedSchemaType)
 
-    expect(result!['title']).toBe('Hello')
+    expect(result['title']).toBe('Hello')
     const blocks = result?.['blocks']
     expect(Array.isArray(blocks)).toBe(true)
     if (!Array.isArray(blocks)) {
@@ -250,7 +250,7 @@ describe('removeExcludedPaths', () => {
     }
 
     const result = removeExcludedPaths(doc, excludedSchemaType)
-    expect(result!['keepMe']).toBe('Still here')
+    expect(result['keepMe']).toBe('Still here')
   })
 
   test('handles fields without value (no error)', () => {
@@ -266,7 +266,7 @@ describe('removeExcludedPaths', () => {
     }
 
     const result = removeExcludedPaths(doc, excludedSchemaType)
-    expect(result!['title']).toBe('Hello')
+    expect(result['title']).toBe('Hello')
   })
 
   test('skips array items without _key', () => {
