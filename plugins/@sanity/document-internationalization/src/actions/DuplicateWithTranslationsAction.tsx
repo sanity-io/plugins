@@ -17,7 +17,6 @@ import {
   DEFAULT_STUDIO_CLIENT_OPTIONS,
   InsufficientPermissionsMessage,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-// Loaded eagerly until SAPP-5165 moves this behind lazy().
 import {
   useDocumentPairPermissions,
   useDocumentOperation,

@@ -12,7 +12,6 @@ import {
   useCurrentUser,
   typed,
 } from 'sanity'
-// Loaded eagerly until SAPP-5165 moves this behind lazy().
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {useAssistDocumentContext} from '../assistDocument/AssistDocumentContext'
