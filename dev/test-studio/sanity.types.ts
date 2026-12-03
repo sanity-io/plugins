@@ -111,6 +111,43 @@ export type SystemRelease = {
   userId?: string
 }
 
+export type SanityVariantMetadata = {
+  _type: 'sanity.variantMetadata'
+  title: string
+  description?: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal'
+    listItem?: never
+    markDefs?: null
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
+  type?: string
+}
+
+export type SystemVariant = {
+  _id: string
+  _type: 'system.variant'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  conditions?: Array<{
+    name?: string
+    value?: string
+    _type: 'condition'
+    _key: string
+  }>
+  priority?: number
+  metadata?: SanityVariantMetadata
+}
+
 export type SanityVercelProtectionBypass = {
   _id: string
   _type: 'sanity.vercelProtectionBypass'
@@ -2086,6 +2123,8 @@ export type AllSanitySchemaTypes =
   | CtaLink
   | SanityReleaseMetadata
   | SystemRelease
+  | SanityVariantMetadata
+  | SystemVariant
   | SanityVercelProtectionBypass
   | SanityPreviewUrlSecret
   | DocumentListDemo
