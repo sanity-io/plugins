@@ -15,7 +15,7 @@
 '@sanity/language-filter': major
 '@sanity/orderable-document-list': major
 '@sanity/personalization-plugin': major
-'@sanity/plugin-kit': minor
+'@sanity/plugin-kit': major
 '@sanity/presets': major
 '@sanity/rich-date-input': major
 '@sanity/sanity-plugin-async-list': major
@@ -23,7 +23,6 @@
 '@sanity/sfcc': major
 '@sanity/studio-secrets': major
 '@sanity/table': major
-'@sanity/themer': major
 '@sanity/vercel-protection-bypass': major
 'sanity-naive-html-serializer': major
 'sanity-plugin-aprimo': major
@@ -52,4 +51,4 @@
 'sanity-translations-tab': major
 ---
 
-Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`). The plugins take a major. `@sanity/plugin-kit` takes a minor.
+Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`). The plugins take a major. `@sanity/plugin-kit` takes a major.

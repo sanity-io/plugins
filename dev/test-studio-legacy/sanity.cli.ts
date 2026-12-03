@@ -10,8 +10,7 @@ const require = createRequire(import.meta.url)
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'plugins'
-// No fallback app ID, so `sanity deploy` here can't replace the test studio's deployment
-const appId = process.env.SANITY_STUDIO_APP_ID
+const appId = process.env.SANITY_STUDIO_APP_ID || 'qmufswzgejfozxy5unepb5na'
 const schemaExtractionExternals = ['lexorank', 'm3u8-parser', 'video.js', 'yup']
 // Enable React production profiling on Vercel preview and production deployments
 // (`VERCEL_ENV=development` is left alone).
@@ -36,17 +35,6 @@ export default defineCliConfig({
   vite(viteConfig, {command}): UserConfig {
     let nextConfig = mergeConfig(viteConfig, {
       plugins: [vanillaExtractPlugin()],
-      // `@sanity/themer` resolves to its source here, so its `*.module.css` files are compiled by
-      // Vite rather than by the plugin's build (`@tsdown/css`, Lightning CSS). Compiling them with
-      // Lightning CSS here too keeps the two alike: it scopes `view-transition-class`es,
-      // `container-name`s and `@keyframes` along with the classes, where PostCSS modules would
-      // leave the first two global, and with the pattern of the plugin's `tsdown.config.ts`
-      // (`generateScopedName`, hashing each stylesheet's content) the studio renders the very names
-      // the build ships. The CLI's own `lightningcss.exclude` (`Features.LightDark`) survives the merge.
-      css: {
-        transformer: 'lightningcss',
-        lightningcss: {cssModules: {pattern: '[content-hash]_[local]'}},
-      },
       // An alias rather than a `resolveId` plugin: the dep optimizer applies aliases but not
       // plugins, and serving one copy optimized and another raw breaks on CJS dependencies.
       resolve: {alias: legacyStudioAliases},

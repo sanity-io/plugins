@@ -3,8 +3,12 @@
   "extends": "@tsconfig/vite-react/tsconfig.json",
   "include": ["src/**/*", "migrations/**/*.ts", "sanity.cli.ts", "sanity.config.ts"],
   "compilerOptions": {
+    // Workspace plugins resolve `sanity` from their own node_modules, the default catalog's version.
+    // Point them at this studio's `sanity` instead, as `sanity build` and `sanity dev` do.
     "paths": {
-      "sanity": ["./node_modules/sanity"]
+      "sanity": ["./node_modules/sanity"],
+      "sanity/package.json": ["./node_modules/sanity/package.json"],
+      "sanity/*": ["./node_modules/sanity/lib/*"]
     }
   }
 }

@@ -23,9 +23,16 @@
       "enabled": false
     },
     {
-      "description": "The pnpm `next` catalog pins the Studio that `dev/test-studio` runs to the latest nightly build of what will be sanity@latest in a week at most",
-      "matchDepTypes": ["pnpm.catalog.next"],
+      "description": "The pnpm `studio` catalog is the range published plugins use so a Studio v6 or v7 install dedupes mutator, schema, types, util and groq. It is a manual range, like `peer`.",
+      "matchDepTypes": ["pnpm.catalog.studio"],
       "enabled": false
+    },
+    {
+      "description": "The pnpm `next` catalog pins the exact next-major prerelease dev/test-studio runs. Follow the dist-tag so Renovate bumps the pin instead of a non-frozen install re-resolving it.",
+      "matchDepTypes": ["pnpm.catalog.next"],
+      "followTag": "next-major",
+      "ignoreUnstable": false,
+      "rangeStrategy": "pin"
     },
     {
       "description": "The test studio's `ui5` alias pins the exact @sanity/ui v5 alpha that `sanity` aliases as `ui5`, so that both resolve one instance and stylesheet — it moves by hand, with `sanity`",

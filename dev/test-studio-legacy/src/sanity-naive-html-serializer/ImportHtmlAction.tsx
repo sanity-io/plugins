@@ -2,12 +2,12 @@ import {ClipboardIcon} from '@sanity/icons/Clipboard'
 import {Box, Button, Card, Flex, Stack, Text, TextArea} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {type DocumentActionComponent, useDocumentOperation} from 'sanity'
+import type {DocumentActionComponent} from 'sanity'
+import {useDocumentOperation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {articleFromHtml, type ArticleImport} from './articleFromHtml'
 
 const ImportHtmlAction: DocumentActionComponent = (props) => {
-  // oxlint-disable-next-line typescript/no-deprecated -- the legacy studio stays on the API the stable major ships; the replacement is v7's lazy entry point
   const {patch} = useDocumentOperation(props.id, props.type)
   const {push: pushToast} = useToast()
   const [open, setOpen] = useState(false)

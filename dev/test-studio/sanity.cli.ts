@@ -7,7 +7,6 @@ import {mergeConfig, type UserConfig} from 'vite'
 
 import {nextStudioAliases} from './nextStudioAliases'
 
-
 const require = createRequire(import.meta.url)
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'

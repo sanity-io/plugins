@@ -55,9 +55,9 @@ function lockstepPackages(): Map<string, string> {
 const escapeRegExp = (value: string) => value.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
- * Workspace plugins import these from their own node_modules, where the `next` overrides apply.
- * Resolve them, subpaths included, as the package in `sanity`'s tree that depends on them would,
- * so the studio runs the versions its `sanity` was released with.
+ * Workspace plugins import these from their own node_modules (the default catalog, latest v6).
+ * Resolve them, subpaths included, as the package in this studio's `sanity` tree that depends on
+ * them would, so the studio runs the versions its `sanity` was released with.
  */
 export const legacyStudioAliases: Alias[] = [...lockstepPackages()].map(([name, importerDir]) => {
   const importer = path.join(importerDir, 'package.json')
