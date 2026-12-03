@@ -41,7 +41,7 @@
   "dependencies": {
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
-    "@sanity/util": "^6.27.0 || ^7.0.0-0",
+    "@sanity/util": "^6.27.0 || ^7.0.0",
     "lodash-es": "catalog:"
   },
   "devDependencies": {

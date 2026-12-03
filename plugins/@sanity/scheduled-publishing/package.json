@@ -57,7 +57,7 @@
     "@sanity/color": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
-    "@sanity/util": "^6.27.0 || ^7.0.0-0",
+    "@sanity/util": "^6.27.0 || ^7.0.0",
     "@tanstack/react-virtual": "catalog:",
     "date-fns": "catalog:",
     "react-focus-lock": "^2.13.7",
