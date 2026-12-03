@@ -39,9 +39,9 @@
   "dependencies": {
     "@sanity/client": "catalog:",
     "@sanity/icons": "catalog:",
-    "@sanity/mutator": "catalog:studio",
+    "@sanity/mutator": "catalog:",
     "@sanity/ui": "catalog:",
-    "@sanity/util": "catalog:studio",
+    "@sanity/util": "catalog:",
     "@sanity/uuid": "catalog:",
     "rxjs": "catalog:",
     "sanity-plugin-utils": "workspace:^"
@@ -71,6 +71,6 @@
     "sanity-plugin-internationalized-array": "workspace:^"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

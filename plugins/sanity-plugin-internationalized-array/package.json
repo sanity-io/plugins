@@ -41,7 +41,7 @@
   "dependencies": {
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
-    "@sanity/util": "catalog:studio",
+    "@sanity/util": "catalog:",
     "lodash-es": "catalog:"
   },
   "devDependencies": {
@@ -75,6 +75,6 @@
     }
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

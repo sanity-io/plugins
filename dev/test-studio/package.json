@@ -40,11 +40,10 @@
     "@sanity/ui": "catalog:",
     "@sanity/vanilla-extract-vite-plugin": "catalog:",
     "@sanity/vercel-protection-bypass": "workspace:*",
-    "@sanity/vision": "catalog:",
     "@vanilla-extract/css": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sanity": "catalog:",
+    "sanity": "catalog:next",
     "sanity-naive-html-serializer": "workspace:*",
     "sanity-plugin-aprimo": "workspace:*",
     "sanity-plugin-asset-source-unsplash": "workspace:*",
@@ -71,6 +70,12 @@
     "sanity-plugin-workspace-home": "workspace:*",
     "sanity-translations-tab": "workspace:*",
     "styled-components": "catalog:",
+    "@sanity/mutator": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/vision": "catalog:next",
+    "groq": "catalog:next",
     "ui5": "npm:@sanity/ui@5.0.0-alpha.28"
   },
   "devDependencies": {
@@ -86,6 +91,6 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": "24"
+    "node": "26"
   }
 }

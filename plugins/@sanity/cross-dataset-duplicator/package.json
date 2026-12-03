@@ -39,7 +39,7 @@
   "dependencies": {
     "@sanity/asset-utils": "catalog:",
     "@sanity/icons": "catalog:",
-    "@sanity/mutator": "catalog:studio",
+    "@sanity/mutator": "catalog:",
     "@sanity/studio-secrets": "workspace:^",
     "@sanity/ui": "catalog:",
     "dset": "^3.1.4"
@@ -64,6 +64,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

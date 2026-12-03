@@ -57,7 +57,7 @@
     "@sanity/color": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
-    "@sanity/util": "catalog:studio",
+    "@sanity/util": "catalog:",
     "@tanstack/react-virtual": "catalog:",
     "date-fns": "catalog:",
     "react-focus-lock": "^2.13.7",
@@ -68,7 +68,7 @@
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
-    "@sanity/types": "catalog:studio",
+    "@sanity/types": "catalog:",
     "@sanity/vanilla-extract-vite-plugin": "catalog:",
     "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
@@ -86,6 +86,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }
