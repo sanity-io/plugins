@@ -59,7 +59,7 @@
     "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "easymde": "^2.18",
+    "easymde": "catalog:peer",
     "react": "catalog:peer",
     "sanity": "catalog:peer",
     "styled-components": "catalog:peer"

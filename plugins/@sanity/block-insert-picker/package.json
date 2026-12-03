@@ -61,7 +61,7 @@
     "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "@portabletext/editor": "^7.10.7",
+    "@portabletext/editor": "catalog:peer",
     "react": "catalog:peer",
     "sanity": "catalog:peer",
     "styled-components": "catalog:peer"
