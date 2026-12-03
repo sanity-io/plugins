@@ -1,5 +1,11 @@
 # @sanity/themer
 
+## 1.0.0
+
+### Major Changes
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - The theming tool now requires Studio v7 (`sanity` peer `^7.0.0-0`).
+
 ## 0.11.1
 
 ### Patch Changes

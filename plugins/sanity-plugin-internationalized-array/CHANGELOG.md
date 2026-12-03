@@ -1,5 +1,17 @@
 # sanity-plugin-internationalized-array
 
+## 6.0.0
+
+### Major Changes
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`).
+
+### Patch Changes
+
+- Updated dependencies [[`9cea5c6`](https://github.com/sanity-io/plugins/commit/9cea5c6f83ae42beb7502283e05ab5e7ab92fdc2), [`90acfe3`](https://github.com/sanity-io/plugins/commit/90acfe3db749b3c9baab943c4e1369cb68709d11), [`90acfe3`](https://github.com/sanity-io/plugins/commit/90acfe3db749b3c9baab943c4e1369cb68709d11), [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6)]:
+  - @sanity/assist@7.0.0
+  - @sanity/language-filter@6.0.0
+
 ## 5.3.12
 
 ### Patch Changes

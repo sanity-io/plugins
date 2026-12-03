@@ -1,5 +1,21 @@
 # @sanity/assist
 
+## 7.0.0
+
+### Major Changes
+
+- [#2411](https://github.com/sanity-io/plugins/pull/2411) [`90acfe3`](https://github.com/sanity-io/plugins/commit/90acfe3db749b3c9baab943c4e1369cb68709d11) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Requires Node.js 22.12 or later.
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`).
+
+### Minor Changes
+
+- [#2411](https://github.com/sanity-io/plugins/pull/2411) [`90acfe3`](https://github.com/sanity-io/plugins/commit/90acfe3db749b3c9baab943c4e1369cb68709d11) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Instructions, translations and image actions now run on the selected content variant instead of the default variant. AI Assist builds the variant document id with `createVariantVersionId` from `@sanity/id-utils`.
+
+### Patch Changes
+
+- [#2324](https://github.com/sanity-io/plugins/pull/2324) [`9cea5c6`](https://github.com/sanity-io/plugins/commit/9cea5c6f83ae42beb7502283e05ab5e7ab92fdc2) Thanks [@kevindice](https://github.com/kevindice)! - Fix `Invalid path string` error from custom field actions' `getConditionalPaths()` when the document type has a conditional `readOnly` or `hidden`
+
 ## 6.3.2
 
 ### Patch Changes
