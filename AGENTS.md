@@ -414,6 +414,8 @@ Or to migrate an existing plugin:
 pnpm generate "copy plugin"
 ```
 
+Both generators ask which Studio versions the plugin supports. **Studio v7 and v6** (the default) takes the shared peers from `catalog:peer` and adds the example to both `dev/test-studio` and `dev/test-studio-legacy`. **Studio v7 only** takes them from `catalog:peer-next-major` and adds the example to `dev/test-studio` alone, because `dev/test-studio-legacy` runs Studio v6.
+
 For agent-specific transfer guidance, use the `plugin-transfer` skill in `.agents/skills/plugin-transfer/SKILL.md`.
 
 For expanding Vitest + Playwright coverage for a plugin, use the `plugin-test-coverage` skill in `.agents/skills/plugin-test-coverage/SKILL.md`.
