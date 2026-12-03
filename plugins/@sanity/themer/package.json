@@ -37,7 +37,6 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./legacy": "./src/legacy/index.ts",
     "./tool": "./src/tool/index.ts",
     "./bundle.css": {
       "types": "./dist/bundle-css.d.ts",
@@ -51,7 +50,6 @@
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
-      "./legacy": "./dist/legacy.js",
       "./tool": "./dist/tool.js",
       "./bundle.css": {
         "types": "./dist/bundle-css.d.ts",
@@ -71,7 +69,6 @@
   "dependencies": {
     "@sanity/color": "catalog:",
     "@sanity/icons": "catalog:",
-    "@sanity/themer-legacy": "^0.2.2",
     "@sanity/ui": "catalog:",
     "@xstate/react": "catalog:",
     "dequal": "catalog:",

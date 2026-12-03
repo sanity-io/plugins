@@ -5,7 +5,6 @@ import type {UserConfig} from 'tsdown'
 export default defineConfig({
   entry: {
     index: './src/index.ts',
-    legacy: './src/legacy/index.ts',
     tool: './src/tool/index.ts',
   },
   // `target: '19'` emits `react/compiler-runtime` imports, which the React 19.3 peer range ships
