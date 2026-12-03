@@ -37,7 +37,7 @@ Remove the following so the package stays ESM-only:
 
 Supporting CJS is not worth it:
 - It can have unintended side-effects.
-- The Node.js versions plugin-kit supports (>=20.19 <22 || >=22.12) fully support require(esm), so a
+- The Node.js versions plugin-kit supports (>=22.12) fully support require(esm), so a
   consumer that still uses require() loads the ESM build directly — which is far more predictable.
 - Publishing a single format guarantees two copies of the plugin's code (ESM + CJS) can't both end up
   in the module tree, bloating bundles and slowing down builds.
@@ -113,13 +113,13 @@ To skip this validation add the following to your package.json:
 }
 ----------------------------------------------------------
 [error] 
-Expected package.json to contain engines.node: ">=20.19 <22 || >=22.12" to match @sanity/pkg-utils,
+Expected package.json to contain engines.node: ">=22.12",
 but it was: undefined
 
 Please add the following to package.json:
 
 "engines": {
-  "node": ">=20.19 <22 || >=22.12"
+  "node": ">=22.12"
 }
 
 To skip this validation add the following to your package.json:
