@@ -271,7 +271,7 @@ overrides:
   '@portabletext/sanity-bridge@3.1.1>@sanity/schema': 'catalog:legacy'
   '@portabletext/sanity-bridge@3.1.1>@sanity/types': 'catalog:legacy'
   # @sanity/sdk 2.14.0 and later depend on @sanity/types v6
-  sanity@5>@sanity/sdk: 2.13.0
+  sanity@5>@sanity/sdk: 2.21.0
   '@sanity/sdk@2>@sanity/types': 'catalog:legacy'
   # Exact `3.88.1-typegen-experimental.0` in every @sanity/sdk 2.x
   '@sanity/sdk@2>groq': 'catalog:legacy'
