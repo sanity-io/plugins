@@ -1,7 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Card, Text, Container, Flex, Box} from '@sanity/ui'
-import {Suspense, use} from 'react'
-import {NO_UPSELL_DATA} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {use} from 'react'
 
 import {ScheduledPublishingModePromiseContext} from '../../contexts/pluginContexts'
 import {UpsellPanel} from '../../upsell/UpsellPanel'
@@ -19,11 +18,7 @@ export const Schedules = () => {
   const showWarning = mode === 'upsell' && scheduleState === 'scheduled'
   return (
     <Box style={{height: '100%'}}>
-      {mode === 'upsell' && (
-        <Suspense>
-          <SchedulesUpsellPanel />
-        </Suspense>
-      )}
+      {mode === 'upsell' && <SchedulesUpsellPanel />}
       {activeSchedules.length === 0 ? (
         <Container className={panel} width={1} padding={4} paddingTop={4}>
           <EmptySchedules scheduleState={scheduleState} selectedDate={selectedDate} />
@@ -52,20 +47,12 @@ export const Schedules = () => {
   )
 }
 
-/** Waits for the upsell content at the leaf, so the schedules list renders without it */
 function SchedulesUpsellPanel() {
-  const {upsellDataPromise, telemetryLogs} = useSchedulePublishingUpsell()
-  const {upsellData} = upsellDataPromise ? use(upsellDataPromise) : NO_UPSELL_DATA
+  const upsell = useSchedulePublishingUpsell()
 
-  if (!upsellData) return null
   return (
     <Container className={panel} width={1} padding={4} paddingBottom={1}>
-      <UpsellPanel
-        layout="horizontal"
-        data={upsellData}
-        onPrimaryClick={telemetryLogs.panelPrimaryClicked}
-        onSecondaryClick={telemetryLogs.panelSecondaryClicked}
-      />
+      <UpsellPanel layout="horizontal" upsell={upsell} />
     </Container>
   )
 }

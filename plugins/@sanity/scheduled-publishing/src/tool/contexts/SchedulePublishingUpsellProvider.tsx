@@ -1,10 +1,11 @@
-import {Suspense, use} from 'react'
+import {Suspense, use, useEffect, useState} from 'react'
 
 import {
   ScheduledPublishingModePromiseContext,
   SchedulePublishUpsellContext,
   type SchedulePublishUpsellContextValue,
 } from '../../contexts/pluginContexts'
+import type {ScheduledPublishingMode} from '../../core/types'
 import {UpsellContextDialog} from '../../upsell/UpsellContextDialog'
 import {type UpsellContextValue, useUpsellContext} from '../../upsell/useUpsellContext'
 
@@ -16,9 +17,11 @@ import {type UpsellContextValue, useUpsellContext} from '../../upsell/useUpsellC
  * @beta
  */
 export function SchedulePublishingUpsellProvider(props: {children: React.ReactNode}) {
+  const mode = useSettledMode(use(ScheduledPublishingModePromiseContext))
   const contextValue = useUpsellContext({
     dataUri: '/journey/scheduled-publishing',
     feature: 'scheduled_publishing',
+    preLoadData: mode === 'upsell',
   })
 
   return (
@@ -29,6 +32,25 @@ export function SchedulePublishingUpsellProvider(props: {children: React.ReactNo
       </Suspense>
     </SchedulePublishUpsellContext.Provider>
   )
+}
+
+/** The mode once the feature check has settled, without suspending: `undefined` until then */
+function useSettledMode(
+  modePromise: Promise<ScheduledPublishingMode> | null,
+): ScheduledPublishingMode | undefined {
+  const [mode, setMode] = useState<ScheduledPublishingMode | undefined>(undefined)
+  useEffect(() => {
+    if (!modePromise) return undefined
+    let active = true
+    void modePromise.then((settled) => {
+      if (active) setMode(settled)
+      return settled
+    })
+    return () => {
+      active = false
+    }
+  }, [modePromise])
+  return mode
 }
 
 function SchedulePublishingUpsellDialog({contextValue}: {contextValue: UpsellContextValue}) {
