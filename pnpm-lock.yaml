@@ -1837,10 +1837,6 @@ snapshots:
 			"dependencies": {
 				"@sanity/color": "catalog:",
 				"@sanity/icons": "catalog:",
-				"@sanity/themer-legacy": {
-					"specifier": "^0.2.2",
-					"version": "0.2.2",
-				},
 				"@sanity/ui": "catalog:",
 				"@xstate/react": "catalog:",
 				"dequal": "catalog:",
@@ -16896,37 +16892,6 @@ snapshots:
 			"hasBin": true,
 			"dependencies": {
 				"yaml": "2.9.1",
-			},
-		},
-
-		"@sanity/themer-legacy@0.2.2": {
-			"integrity": "sha512-lQLwDXHGG+prAjxrLX4F18PKbBuMkewyj3r60OMSc5f/Fk+KThdhNIMkC+v/ymhZMldClBzvYDk+FP0+ZU2Y6w==",
-			"engines": {"node": ">=20.19 <22 || >=22.12"},
-			"peerDependencies": {
-				"react": {
-					"specifier": "^18 || ^19",
-					"version": "19.3.1",
-				},
-				"react-dom": {
-					"version": "19.3.1",
-					"below": true,
-				},
-				"sanity": {
-					"specifier": "^3 || ^4 || ^5 || ^6",
-					"version": "7.0.0-next-major.20261203161659",
-					"optional": true,
-				},
-				"styled-components": {
-					"specifier": "^5.2 || ^6",
-					"version": "6.7.0",
-					"optional": true,
-				},
-			},
-			"dependencies": {
-				"@sanity/color": "3.0.9",
-				"@sanity/icons": "5.4.0",
-				"@sanity/ui": "4.4.14",
-				"react-compiler-runtime": "1.0.0",
 			},
 		},
 
