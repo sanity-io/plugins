@@ -39,9 +39,9 @@
   "dependencies": {
     "@sanity/client": "catalog:",
     "@sanity/icons": "catalog:",
-    "@sanity/mutator": "^6.27.0 || ^7.0.0",
+    "@sanity/mutator": "catalog:",
     "@sanity/ui": "catalog:",
-    "@sanity/util": "^6.27.0 || ^7.0.0",
+    "@sanity/util": "catalog:",
     "@sanity/uuid": "catalog:",
     "rxjs": "catalog:",
     "sanity-plugin-utils": "workspace:^"
