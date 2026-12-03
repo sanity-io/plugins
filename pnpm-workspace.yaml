@@ -97,12 +97,6 @@ catalog:
   xstate: ^5.33.3
 
 catalogs:
-  # Ranges used in `peerDependencies` (referenced as `catalog:peer`).
-  # Only the shared studio peers live here; niche one-off peers (e.g. `easymde`)
-  # keep explicit ranges, and peers on other workspace packages keep `workspace:^`
-  # (or an explicit range) so changesets can track dependents.
-  # 6.27.0 is the first v6 release with `sanity/i18n` and all five
-  # `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` entries that v7 ships.
   peer:
     react: ^19.2
     react-dom: ^19.2
