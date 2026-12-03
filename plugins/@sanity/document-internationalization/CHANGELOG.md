@@ -1,5 +1,9 @@
 # @sanity/document-internationalization
 
+## 7.0.1
+
+No changes in this release.
+
 ## 7.0.0
 
 ### Major Changes

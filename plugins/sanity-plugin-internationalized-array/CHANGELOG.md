@@ -1,5 +1,11 @@
 # sanity-plugin-internationalized-array
 
+## 6.0.1
+
+### Patch Changes
+
+- [#2475](https://github.com/sanity-io/plugins/pull/2475) [`5aef7ec`](https://github.com/sanity-io/plugins/commit/5aef7eceacfe00903a7694395c6f80ee697d1eb1) Thanks [@stipsan](https://github.com/stipsan)! - Load the Studio document pane internals only when a document pane renders, so a Studio config that uses the plugin no longer loads them before sign-in
+
 ## 6.0.0
 
 ### Major Changes
