@@ -235,6 +235,8 @@ minimumReleaseAgeExclude:
   - cac@7.1.0
 
 overrides:
+  # Prevent type check errors
+  '@sanity/types': 'catalog:'
   '@types/node': 'catalog:'
   # Keep a single tsx (and thus a single vite types instance) so sanity.cli vite
   # config callbacks type-check cleanly after the catalog tsx bump.
