@@ -455,18 +455,18 @@ snapshots:
 				},
 			},
 			"next": {
-				"groq": "7.0.0-next-major.20261203003223",
+				"groq": "7.0.0-next-major.20261203154442",
 			},
 		},
 		"overrides": {
 			"@types/node": "^24.19.2",
-			"@sanity/mutator": "7.0.0-next-major.20261203003223",
-			"@sanity/schema": "7.0.0-next-major.20261203003223",
-			"@sanity/types": "7.0.0-next-major.20261203003223",
-			"@sanity/util": "7.0.0-next-major.20261203003223",
-			"@sanity/vision": "7.0.0-next-major.20261203003223",
-			"groq@7": "7.0.0-next-major.20261203003223",
-			"sanity": "7.0.0-next-major.20261203003223",
+			"@sanity/mutator": "7.0.0-next-major.20261203154442",
+			"@sanity/schema": "7.0.0-next-major.20261203154442",
+			"@sanity/types": "7.0.0-next-major.20261203154442",
+			"@sanity/util": "7.0.0-next-major.20261203154442",
+			"@sanity/vision": "7.0.0-next-major.20261203154442",
+			"groq@7": "7.0.0-next-major.20261203154442",
+			"sanity": "7.0.0-next-major.20261203154442",
 			"test-studio-legacy>@sanity/vision": "6.27.0",
 			"test-studio-legacy>sanity": "6.27.0",
 			"sanity@6>@sanity/mutator": "6.27.0",
@@ -540,7 +540,7 @@ snapshots:
 				"react": "catalog:",
 				"react-dom": "catalog:",
 				"sanity": {
-					"specifier": "7.0.0-next-major.20261203003223",
+					"specifier": "7.0.0-next-major.20261203154442",
 					"with": {
 						"@rolldown/plugin-babel": "0.3.2",
 						"supports-color": "8.1.1",
@@ -644,29 +644,29 @@ snapshots:
 				"@sanity/hierarchical-document-list": "workspace:*",
 				"@sanity/icons": "catalog:",
 				"@sanity/language-filter": "workspace:*",
-				"@sanity/mutator": "7.0.0-next-major.20261203003223",
+				"@sanity/mutator": "7.0.0-next-major.20261203154442",
 				"@sanity/orderable-document-list": "workspace:*",
 				"@sanity/personalization-plugin": "workspace:*",
 				"@sanity/presets": "workspace:*",
 				"@sanity/rich-date-input": "workspace:*",
 				"@sanity/sanity-plugin-async-list": "workspace:*",
 				"@sanity/scheduled-publishing": "workspace:*",
-				"@sanity/schema": "7.0.0-next-major.20261203003223",
+				"@sanity/schema": "7.0.0-next-major.20261203154442",
 				"@sanity/sfcc": "workspace:*",
 				"@sanity/studio-secrets": "workspace:*",
 				"@sanity/table": "workspace:*",
 				"@sanity/themer": "workspace:*",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"@sanity/vanilla-extract-vite-plugin": "catalog:",
 				"@sanity/vercel-protection-bypass": "workspace:*",
-				"@sanity/vision": "7.0.0-next-major.20261203003223",
+				"@sanity/vision": "7.0.0-next-major.20261203154442",
 				"@vanilla-extract/css": "catalog:",
 				"groq": "catalog:next",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"sanity-naive-html-serializer": "workspace:*",
 				"sanity-plugin-aprimo": "workspace:*",
 				"sanity-plugin-asset-source-unsplash": "workspace:*",
@@ -901,7 +901,7 @@ snapshots:
 				"react": "catalog:",
 				"react-dom": "catalog:",
 				"sanity": {
-					"specifier": "7.0.0-next-major.20261203003223",
+					"specifier": "7.0.0-next-major.20261203154442",
 					"with": {
 						"@rolldown/plugin-babel": "0.2.4",
 						"supports-color": "5.5.0",
@@ -935,8 +935,8 @@ snapshots:
 					"specifier": "^2.0.0",
 					"version": "2.0.0",
 				},
-				"@sanity/mutator": "7.0.0-next-major.20261203003223",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/mutator": "7.0.0-next-major.20261203154442",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"@sanity/ui": "catalog:",
 				"date-fns": "catalog:",
 				"dequal": "catalog:",
@@ -948,7 +948,7 @@ snapshots:
 				},
 			},
 			"devDependencies": {
-				"@sanity/schema": "7.0.0-next-major.20261203003223",
+				"@sanity/schema": "7.0.0-next-major.20261203154442",
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
 				"@testing-library/react": "catalog:",
@@ -963,7 +963,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1002,7 +1002,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1093,7 +1093,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1133,7 +1133,7 @@ snapshots:
 				"@vanilla-extract/css": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -1148,7 +1148,7 @@ snapshots:
 			"dependencies": {
 				"@sanity/asset-utils": "catalog:",
 				"@sanity/icons": "catalog:",
-				"@sanity/mutator": "7.0.0-next-major.20261203003223",
+				"@sanity/mutator": "7.0.0-next-major.20261203154442",
 				"@sanity/studio-secrets": "workspace:^",
 				"@sanity/ui": "catalog:",
 				"dset": {
@@ -1165,7 +1165,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1192,7 +1192,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1221,7 +1221,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1246,7 +1246,7 @@ snapshots:
 					"version": "24.19.2",
 				},
 				"react": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1262,9 +1262,9 @@ snapshots:
 			"dependencies": {
 				"@sanity/client": "catalog:",
 				"@sanity/icons": "catalog:",
-				"@sanity/mutator": "7.0.0-next-major.20261203003223",
+				"@sanity/mutator": "7.0.0-next-major.20261203154442",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"@sanity/uuid": "catalog:",
 				"rxjs": "catalog:",
 				"sanity-plugin-utils": "workspace:^",
@@ -1285,7 +1285,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"sanity-plugin-internationalized-array": "workspace:*",
 				"styled-components": "catalog:",
 				"tsdown": {
@@ -1316,7 +1316,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1364,7 +1364,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -1395,7 +1395,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1423,9 +1423,9 @@ snapshots:
 				},
 				"@sanity/color": "catalog:",
 				"@sanity/icons": "catalog:",
-				"@sanity/mutator": "7.0.0-next-major.20261203003223",
+				"@sanity/mutator": "7.0.0-next-major.20261203154442",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 			},
 			"devDependencies": {
 				"@sanity/tsconfig": "catalog:",
@@ -1435,7 +1435,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1469,7 +1469,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1498,7 +1498,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1528,7 +1528,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -1564,7 +1564,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1595,7 +1595,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1623,7 +1623,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1642,7 +1642,7 @@ snapshots:
 				"@sanity/color": "catalog:",
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"@tanstack/react-virtual": "catalog:",
 				"date-fns": "catalog:",
 				"react-focus-lock": {
@@ -1673,7 +1673,7 @@ snapshots:
 						},
 					},
 				},
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"@sanity/vanilla-extract-vite-plugin": "catalog:",
 				"@testing-library/react": "catalog:",
 				"@types/node": {
@@ -1687,7 +1687,7 @@ snapshots:
 				"react": "catalog:",
 				"react-dom": "catalog:",
 				"sanity": {
-					"specifier": "7.0.0-next-major.20261203003223",
+					"specifier": "7.0.0-next-major.20261203154442",
 					"with": {
 						"@rolldown/plugin-babel": "0.3.2",
 						"supports-color": "10.2.2",
@@ -1721,7 +1721,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1754,7 +1754,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1784,7 +1784,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1837,7 +1837,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": "catalog:",
 			},
@@ -1861,7 +1861,7 @@ snapshots:
 				"@types/react": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1877,9 +1877,9 @@ snapshots:
 			"dependencies": {
 				"@portabletext/block-tools": "catalog:",
 				"@portabletext/to-html": "catalog:",
-				"@sanity/mutator": "7.0.0-next-major.20261203003223",
-				"@sanity/schema": "7.0.0-next-major.20261203003223",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/mutator": "7.0.0-next-major.20261203154442",
+				"@sanity/schema": "7.0.0-next-major.20261203154442",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 			},
 			"devDependencies": {
 				"@portabletext/types": "catalog:",
@@ -1899,7 +1899,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -1924,7 +1924,7 @@ snapshots:
 				"@types/react": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1952,7 +1952,7 @@ snapshots:
 				"@types/react": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -1987,7 +1987,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2019,7 +2019,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2046,7 +2046,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -2070,7 +2070,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2115,7 +2115,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2132,7 +2132,7 @@ snapshots:
 				"@sanity/client": "catalog:",
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"@sanity/uuid": "catalog:",
 				"dlv": {
 					"specifier": "^1.1.3",
@@ -2153,7 +2153,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2177,7 +2177,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2213,7 +2213,7 @@ snapshots:
 				"@types/react": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2230,7 +2230,7 @@ snapshots:
 				"@sanity/asset-utils": "catalog:",
 				"@sanity/image-url": "catalog:",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"lodash-es": "catalog:",
 				"motion": "catalog:",
 			},
@@ -2247,7 +2247,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2283,7 +2283,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2300,7 +2300,7 @@ snapshots:
 				"@sanity/assist": "workspace:^",
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"lodash-es": "catalog:",
 			},
 			"devDependencies": {
@@ -2320,7 +2320,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2347,7 +2347,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"tsdown": {
 					"specifier": "catalog:",
 					"with": {
@@ -2381,7 +2381,7 @@ snapshots:
 				},
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2471,7 +2471,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2548,7 +2548,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2592,7 +2592,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2616,7 +2616,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2640,7 +2640,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2668,7 +2668,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2703,7 +2703,7 @@ snapshots:
 				"@vanilla-extract/css": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2732,7 +2732,7 @@ snapshots:
 				"@types/react-is": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -2750,7 +2750,7 @@ snapshots:
 				"@portabletext/to-html": "catalog:",
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"sanity-naive-html-serializer": "workspace:^",
 			},
 			"devDependencies": {
@@ -2761,7 +2761,7 @@ snapshots:
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
 				"react-dom": "catalog:",
-				"sanity": "7.0.0-next-major.20261203003223",
+				"sanity": "7.0.0-next-major.20261203154442",
 				"styled-components": "catalog:",
 				"tsdown": {
 					"specifier": "catalog:",
@@ -13622,7 +13622,7 @@ snapshots:
 				"@portabletext/html": "1.2.0",
 				"@portabletext/sanity-bridge": "3.2.5",
 				"@portabletext/schema": "2.2.4",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 			},
 		},
 
@@ -14202,8 +14202,8 @@ snapshots:
 			},
 			"dependencies": {
 				"@portabletext/schema": "2.2.4",
-				"@sanity/schema": "7.0.0-next-major.20261203003223",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/schema": "7.0.0-next-major.20261203154442",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 			},
 		},
 
@@ -14222,7 +14222,7 @@ snapshots:
 			},
 			"dependencies": {
 				"@portabletext/schema": "3.1.2",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 			},
 		},
 
@@ -15100,8 +15100,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/access-ui@7.0.0-next-major.20261203003223": {
-			"integrity": "sha512-+mGs2jrBnsOlaBmPcHFRq3xDO4iBmZkv22cpXyhqn1o7efumsx/Gus4uy3KvxgN+77xGXPWABQDKRlFT2r3d9w==",
+		"@sanity/access-ui@7.0.0-next-major.20261203154442": {
+			"integrity": "sha512-H+Tpda1SMz4Gqax+pYPrApZjWJVf079LZjyY34ocKFVwaGqsfFN4+wfm3QhGOYjbo/zCjzBux1Qq5uxUl5wZvw==",
 			"engines": {"node": ">=24.11"},
 			"peerDependencies": {
 				"react": {
@@ -15338,7 +15338,7 @@ snapshots:
 					"below": true,
 				},
 				"sanity": {
-					"specifier": "7.0.0-next-major.20261203003223",
+					"specifier": "7.0.0-next-major.20261203154442",
 					"optional": true,
 				},
 				"tsx": {
@@ -15371,9 +15371,9 @@ snapshots:
 				"@rolldown/plugin-babel": "0.3.2",
 				"@sanity/cli-core": "3.18.0",
 				"@sanity/generate-help-url": "4.0.0",
-				"@sanity/schema": "7.0.0-next-major.20261203003223",
+				"@sanity/schema": "7.0.0-next-major.20261203154442",
 				"@sanity/telemetry": "1.1.0",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"@sanity/workbench-cli": "2.22.0",
 				"@vitejs/plugin-react": "6.3.0",
 				"chokidar": "5.0.0",
@@ -15400,7 +15400,7 @@ snapshots:
 							"below": true,
 						},
 						"sanity": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 							"with": {
 								"@rolldown/plugin-babel": "0.3.2",
 								"@vitejs/devtools": "0.4.12",
@@ -15433,7 +15433,7 @@ snapshots:
 				{
 					"peerDependencies": {
 						"sanity": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 							"with": {
 								"@rolldown/plugin-babel": "0.3.2",
 								"supports-color": "8.1.1",
@@ -15637,12 +15637,12 @@ snapshots:
 				"@sanity/import": "7.1.1",
 				"@sanity/migrate": "8.0.5",
 				"@sanity/runtime-cli": "17.23.0",
-				"@sanity/schema": "7.0.0-next-major.20261203003223",
+				"@sanity/schema": "7.0.0-next-major.20261203154442",
 				"@sanity/schema-descriptor-utils": "1.4.0",
 				"@sanity/telemetry": "1.1.0",
 				"@sanity/template-validator": "3.1.1",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"@sanity/validation": "6.27.0",
 				"@sanity/workbench-cli": "2.22.0",
 				"@sanity/worker-channels": "2.0.0",
@@ -15699,7 +15699,7 @@ snapshots:
 							"below": true,
 						},
 						"sanity": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 							"below": true,
 						},
 						"supports-color": {
@@ -15736,7 +15736,7 @@ snapshots:
 							"below": true,
 						},
 						"sanity": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 							"below": true,
 						},
 						"supports-color": {
@@ -15777,7 +15777,7 @@ snapshots:
 							"below": true,
 						},
 						"sanity": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 							"below": true,
 						},
 						"supports-color": {
@@ -15834,7 +15834,7 @@ snapshots:
 							"below": true,
 						},
 						"sanity": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 							"below": true,
 						},
 						"supports-color": {
@@ -15871,7 +15871,7 @@ snapshots:
 							"below": true,
 						},
 						"sanity": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 							"below": true,
 						},
 						"supports-color": {
@@ -16061,8 +16061,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/diff@7.0.0-next-major.20261203003223": {
-			"integrity": "sha512-zmt/zkZO+occLdtwn1q84rM90TFJEx9KkHkAxS8//RlazwyHx5IzSzqmAjcsrdBS6cDgBURtzZEU69T8wDBapw==",
+		"@sanity/diff@7.0.0-next-major.20261203154442": {
+			"integrity": "sha512-Xp5hIXZ3TgELYU1tO8rLYiYxT+WFlF8gB0OdWOMJkd4xoaB0N2RC/CqmpaByQZZxOQ9Cankiv/u0WUqQmseMYA==",
 			"engines": {"node": ">=24.11"},
 			"dependencies": {
 				"@sanity/diff-match-patch": "3.2.1",
@@ -16172,7 +16172,7 @@ snapshots:
 			"dependencies": {
 				"@sanity/asset-utils": "2.3.0",
 				"@sanity/generate-help-url": "4.0.0",
-				"@sanity/mutator": "7.0.0-next-major.20261203003223",
+				"@sanity/mutator": "7.0.0-next-major.20261203154442",
 				"get-it": "9.7.0",
 				"modern-tar": "0.8.7",
 				"obug": "3.0.0",
@@ -16226,7 +16226,7 @@ snapshots:
 			"integrity": "sha512-oO9rpW8vl1+Yc5o0OzuJqUuxoD34cVYdOeUVRuGdhxD3RXs5zcrj8WanzvWFwN9B1UpFQBBKDpF6E6jCFfPZrQ==",
 			"peerDependencies": {
 				"@sanity/types": {
-					"specifier": "7.0.0-next-major.20261203003223",
+					"specifier": "7.0.0-next-major.20261203154442",
 					"version": "6.27.0",
 				},
 			},
@@ -16260,8 +16260,8 @@ snapshots:
 			"dependencies": {
 				"@sanity/client": "8.17.0",
 				"@sanity/mutate": "0.18.4",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"arrify": "3.0.0",
 				"get-it": "9.7.0",
 				"groq-js": "2.0.3",
@@ -16318,8 +16318,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/mutator@7.0.0-next-major.20261203003223": {
-			"integrity": "sha512-dXHL8TjrCIxdUMtROVjq7PXVrhgINQa+ghKmZ+9iH4jfk+N4eAYOgzb0sUWpRh54S13J2VQvIKLjtAwke+Vxug==",
+		"@sanity/mutator@7.0.0-next-major.20261203154442": {
+			"integrity": "sha512-XqhAaDm94zqPS3Ob1v856yqcxp08feVWQW9K0Qq1fEQ1iZfEzmYj+EVdSZk99F9MnpTlrLZxORrAReAjLuAq9g==",
 			"engines": {"node": ">=24.11"},
 			"peerDependencies": {
 				"@types/react": {
@@ -16333,7 +16333,7 @@ snapshots:
 			},
 			"dependencies": {
 				"@sanity/diff-match-patch": "3.2.1",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"@sanity/uuid": "3.0.3",
 				"dequal": "2.0.3",
 				"obug": "3.0.0",
@@ -16473,7 +16473,7 @@ snapshots:
 				{
 					"peerDependencies": {
 						"@sanity/types": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 							"below": true,
 						},
 					},
@@ -16610,7 +16610,7 @@ snapshots:
 							"below": true,
 						},
 						"sanity": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 							"below": true,
 						},
 					},
@@ -16644,7 +16644,7 @@ snapshots:
 				{
 					"peerDependencies": {
 						"sanity": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 							"below": true,
 						},
 					},
@@ -16705,8 +16705,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/schema@7.0.0-next-major.20261203003223": {
-			"integrity": "sha512-Zr5mW2Wymzi4luOVqWRqM3LzoRSB7d1ItDXoz2GBYQV2o2xqrM+lPNBbg19XW/dc3lYkawoXyGIsJ3NxsDWQ6A==",
+		"@sanity/schema@7.0.0-next-major.20261203154442": {
+			"integrity": "sha512-bo9WyAeLm1Ag4EdG2MfC6S02F6SEKbxQ2dVjpJeV/1WUzlpX9QLxAgIaRJH+PEs6r+0mfKg8b5/96HSf1pyo0w==",
 			"engines": {"node": ">=24.11"},
 			"peerDependencies": {
 				"@types/react": {
@@ -16721,7 +16721,7 @@ snapshots:
 			"dependencies": {
 				"@sanity/descriptors": "1.3.0",
 				"@sanity/generate-help-url": "4.0.0",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"arrify": "3.0.0",
 				"dequal": "2.0.3",
 				"get-it": "9.7.0",
@@ -16763,7 +16763,7 @@ snapshots:
 				"@sanity/client": "8.17.0",
 				"@sanity/message-protocol": "0.24.0",
 				"@sanity/sdk": "3.17.0",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"react-compiler-runtime": "1.0.0",
 				"react-error-boundary": "6.1.6",
 				"rxjs": "7.8.2",
@@ -16828,7 +16828,7 @@ snapshots:
 				"@sanity/message-protocol": "0.24.0",
 				"@sanity/mutate": "0.18.4",
 				"@sanity/telemetry": "1.1.0",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"@sentry/browser": "11.20.0",
 				"groq": "6.27.0",
 				"groq-js": "2.0.3",
@@ -16917,8 +16917,8 @@ snapshots:
 					"below": true,
 				},
 				"sanity": {
-					"specifier": "7.0.0-next-major.20261203003223",
-					"version": "7.0.0-next-major.20261203003223",
+					"specifier": "7.0.0-next-major.20261203154442",
+					"version": "7.0.0-next-major.20261203154442",
 					"optional": true,
 				},
 				"styled-components": {
@@ -17154,8 +17154,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/types@7.0.0-next-major.20261203003223": {
-			"integrity": "sha512-BHjKV0J+TEC5KpTsHuipnBqyBN1Zo/16cEhHP9tqx/D9uPhc4iVi6vZ6mNZVevSdRDGamE4o69nS2OhG3hEdnw==",
+		"@sanity/types@7.0.0-next-major.20261203154442": {
+			"integrity": "sha512-7wdIbgUp+sM7F6zfhZ9Yb3WOmzBuLgkDlvHX6oMgKplwvJH8QLVFNVnLLrM+2vVzZtGZrtOUVSLX6+zlDdU/pQ==",
 			"engines": {"node": ">=24.11"},
 			"peerDependencies": {
 				"@types/react": {
@@ -17286,8 +17286,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/util@7.0.0-next-major.20261203003223": {
-			"integrity": "sha512-qbA0U/Y/SmEzgkDDem7hJsQNlZzXZG7jYud/DZD7Vtmu9kiENob1Oyj/PiB6YfReZKVLm/Pda2X7LrkPMh9DvA==",
+		"@sanity/util@7.0.0-next-major.20261203154442": {
+			"integrity": "sha512-tJ0w7F7a/cPO5JJuMr1s++OWE8eem+9/uJQiv9SmAVBklShwOBEHqzTpfMpmiY9gCSrHk3GcKoYH7sbkuUalxA==",
 			"engines": {"node": ">=24.11"},
 			"peerDependencies": {
 				"@types/react": {
@@ -17303,7 +17303,7 @@ snapshots:
 				"@date-fns/tz": "1.5.0",
 				"@date-fns/utc": "2.1.1",
 				"@sanity/client": "8.17.0",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"date-fns": "4.4.0",
 				"get-it": "9.7.0",
 				"rxjs": "7.8.2",
@@ -17347,8 +17347,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/validation@7.0.0-next-major.20261203003223": {
-			"integrity": "sha512-voCAk1UFXJ8aRstmTlIR8VAf6AVvy8uflmOAk0BEioh7P7Nqlx1pNI2PVHt+n4XbsVsMPlvXF7GYZnkLoS9vrA==",
+		"@sanity/validation@7.0.0-next-major.20261203154442": {
+			"integrity": "sha512-G8jb7sjxtRM/Ne2YBlcWjYQpM8u3L/0Eh79V9oxgo8Kfh7F/2PgJ8FrG2hYKmFwCXjmLMvcX45b2bfspqr/9zg==",
 			"engines": {"node": ">=24.11"},
 			"peerDependencies": {
 				"@types/react": {
@@ -17367,9 +17367,9 @@ snapshots:
 			"dependencies": {
 				"@sanity/client": "8.17.0",
 				"@sanity/id-utils": "2.0.0",
-				"@sanity/schema": "7.0.0-next-major.20261203003223",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/schema": "7.0.0-next-major.20261203154442",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"dequal": "2.0.3",
 				"i18next": "27.2.10",
 				"lodash-es": "4.18.1",
@@ -17488,7 +17488,7 @@ snapshots:
 					"below": true,
 				},
 				"sanity": {
-					"specifier": "7.0.0-next-major.20261203003223",
+					"specifier": "7.0.0-next-major.20261203154442",
 					"version": "6.27.0",
 				},
 				"styled-components": {
@@ -17532,8 +17532,8 @@ snapshots:
 			},
 		},
 
-		"@sanity/vision@7.0.0-next-major.20261203003223": {
-			"integrity": "sha512-EA0vLmBcYvI87aroH9i7TzvmV6P4XW9QPI+k5D7BxtE1I6JKBo8rua9HbwRVXpjC2uaOrmAZpJ56zA4wVeLpdQ==",
+		"@sanity/vision@7.0.0-next-major.20261203154442": {
+			"integrity": "sha512-jI5lxi/AdQOLl50w0Ow9FN80aR8aIu1CVqtN16glXcYhM6u0oPtNX836cd81tZ/xV1YMH6WPmuoy/seACp8+vA==",
 			"engines": {"node": ">=24.11"},
 			"peerDependencies": {
 				"@babel/runtime": {
@@ -17565,8 +17565,8 @@ snapshots:
 					"version": "19.3.1",
 				},
 				"sanity": {
-					"specifier": "7.0.0-next-major.20261203003223",
-					"version": "7.0.0-next-major.20261203003223",
+					"specifier": "7.0.0-next-major.20261203154442",
+					"version": "7.0.0-next-major.20261203154442",
 				},
 				"styled-components": {
 					"version": "6.7.0",
@@ -17594,7 +17594,7 @@ snapshots:
 				"@sanity/diff-match-patch": "3.2.1",
 				"@sanity/icons": "5.4.0",
 				"@sanity/lezer-groq": "1.0.4",
-				"@sanity/schema": "7.0.0-next-major.20261203003223",
+				"@sanity/schema": "7.0.0-next-major.20261203154442",
 				"@sanity/telemetry": "1.1.0",
 				"@sanity/ui": "4.4.14",
 				"@sanity/uuid": "3.0.3",
@@ -17626,7 +17626,7 @@ snapshots:
 					"version": "7.27.0",
 				},
 				"@sanity/types": {
-					"specifier": "7.0.0-next-major.20261203003223",
+					"specifier": "7.0.0-next-major.20261203154442",
 					"optional": true,
 				},
 			},
@@ -17641,7 +17641,7 @@ snapshots:
 				{
 					"peerDependencies": {
 						"@sanity/types": {
-							"version": "7.0.0-next-major.20261203003223",
+							"version": "7.0.0-next-major.20261203154442",
 						},
 					},
 				},
@@ -17710,7 +17710,7 @@ snapshots:
 				"@module-federation/vite": "1.25.1",
 				"@sanity/cli-core": "3.18.0",
 				"@sanity/sdk": "3.17.0",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"@vitejs/plugin-react": "6.3.0",
 				"form-data": "4.0.6",
 				"open": "11.0.4",
@@ -17881,7 +17881,7 @@ snapshots:
 				"@sanity/client": "8.17.0",
 				"@sanity/id-utils": "1.1.0",
 				"@sanity/telemetry": "1.1.0",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"groq-js": "1.30.3",
 				"valibot": "1.5.0",
 			},
@@ -26142,8 +26142,8 @@ snapshots:
 			"engines": {"node": ">=22.12"},
 		},
 
-		"groq@7.0.0-next-major.20261203003223": {
-			"integrity": "sha512-HJvvHWVUsBs9UoNY7ONR677Srswr2rE+miAAy5VzLhgZaohYUz59TqrAo7/T5FECe/kixk67cyDWkKrr9tBOcw==",
+		"groq@7.0.0-next-major.20261203154442": {
+			"integrity": "sha512-zp3MZnz4EiSRVhp5WRoK6OuebpuLrlrnGXKCeF/gpTcTBmwv86WsDAX+6sP41PO9JP9pI7I8Ae8664tXcneZjg==",
 			"engines": {"node": ">=24.11"},
 		},
 
@@ -32533,8 +32533,8 @@ snapshots:
 			],
 		},
 
-		"sanity@7.0.0-next-major.20261203003223": {
-			"integrity": "sha512-smAD0DaFxUpiQyFfYEbjKgbmMLG5w7W3kwwZa7hj9CbXRghkgwEn4q8wG4p21BZK8U1jOx3ACiAHOnV5EXkhoQ==",
+		"sanity@7.0.0-next-major.20261203154442": {
+			"integrity": "sha512-HJka2gDQUuLV7sGFe+vt2lf4hkGkK++fhQel/DYWFns4EG0jNKixy+AtsxQvjYJAPB4Ib0JzN2cQ5RMpx/94Uw==",
 			"engines": {"node": ">=24.11"},
 			"hasBin": true,
 			"peerDependencies": {
@@ -32635,14 +32635,14 @@ snapshots:
 				"@portabletext/to-html": "6.0.0",
 				"@portabletext/toolkit": "6.1.1",
 				"@rexxars/react-json-inspector": "9.0.1",
-				"@sanity/access-ui": "7.0.0-next-major.20261203003223",
+				"@sanity/access-ui": "7.0.0-next-major.20261203154442",
 				"@sanity/asset-utils": "2.3.0",
 				"@sanity/bifur-client": "3.0.1",
 				"@sanity/cli": "8.37.1",
 				"@sanity/client": "8.17.0",
 				"@sanity/color": "3.0.9",
 				"@sanity/comlink": "4.0.3",
-				"@sanity/diff": "7.0.0-next-major.20261203003223",
+				"@sanity/diff": "7.0.0-next-major.20261203154442",
 				"@sanity/diff-match-patch": "3.2.1",
 				"@sanity/diff-patch": "7.0.0",
 				"@sanity/eventsource": "5.0.4",
@@ -32654,19 +32654,19 @@ snapshots:
 				"@sanity/message-protocol": "0.24.0",
 				"@sanity/migrate": "8.0.5",
 				"@sanity/mutate": "0.18.4",
-				"@sanity/mutator": "7.0.0-next-major.20261203003223",
+				"@sanity/mutator": "7.0.0-next-major.20261203154442",
 				"@sanity/presentation-comlink": "2.2.3",
 				"@sanity/preview-url-secret": "4.1.5",
 				"@sanity/prism-groq": "1.1.2",
-				"@sanity/schema": "7.0.0-next-major.20261203003223",
+				"@sanity/schema": "7.0.0-next-major.20261203154442",
 				"@sanity/sdk": "3.17.0",
 				"@sanity/sdk-react": "3.17.0",
 				"@sanity/telemetry": "1.1.0",
-				"@sanity/types": "7.0.0-next-major.20261203003223",
+				"@sanity/types": "7.0.0-next-major.20261203154442",
 				"@sanity/ui": "4.4.14",
-				"@sanity/util": "7.0.0-next-major.20261203003223",
+				"@sanity/util": "7.0.0-next-major.20261203154442",
 				"@sanity/uuid": "3.0.3",
-				"@sanity/validation": "7.0.0-next-major.20261203003223",
+				"@sanity/validation": "7.0.0-next-major.20261203154442",
 				"@sentry/react": "11.20.0",
 				"@tanstack/react-virtual": "3.14.31",
 				"@xstate/react": "6.1.0",

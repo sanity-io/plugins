@@ -109,7 +109,7 @@ catalogs:
   peer-next-major:
     react: ^19.3.1
     react-dom: ^19.3.1
-    sanity: ^7.0.0-0
+    sanity: ^7.0.0-next-major.20261203154442
     styled-components: ^6.7.0
   # `sanity-plugin-media` validates its forms with zod v4, which `zodResolver`
   # only supports from @hookform/resolvers 5.1. The default catalog stays on v4
@@ -135,13 +135,13 @@ catalogs:
   # ("prerelease versions not yet available on the auto-updates CDN"). Renovate bumps the pin.
   # When v7 is stable this becomes the `next` dist-tag.
   next:
-    '@sanity/mutator': 7.0.0-next-major.20261203003223
-    '@sanity/schema': 7.0.0-next-major.20261203003223
-    '@sanity/types': 7.0.0-next-major.20261203003223
-    '@sanity/util': 7.0.0-next-major.20261203003223
-    '@sanity/vision': 7.0.0-next-major.20261203003223
-    groq: 7.0.0-next-major.20261203003223
-    sanity: 7.0.0-next-major.20261203003223
+    '@sanity/mutator': 7.0.0-next-major.20261203154442
+    '@sanity/schema': 7.0.0-next-major.20261203154442
+    '@sanity/types': 7.0.0-next-major.20261203154442
+    '@sanity/util': 7.0.0-next-major.20261203154442
+    '@sanity/vision': 7.0.0-next-major.20261203154442
+    groq: 7.0.0-next-major.20261203154442
+    sanity: 7.0.0-next-major.20261203154442
 
 # Collapse compatible versions of the same dependency on every install, so the
 # lockfile stays deduped without waiting for the `Dedupe lockfile` workflow to
