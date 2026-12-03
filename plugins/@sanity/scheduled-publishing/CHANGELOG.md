@@ -1,5 +1,11 @@
 # @sanity/scheduled-publishing
 
+## 2.0.1
+
+### Patch Changes
+
+- [#2461](https://github.com/sanity-io/plugins/pull/2461) [`d7ab22a`](https://github.com/sanity-io/plugins/commit/d7ab22a9838e3a28bb194f79b96fb93e7ef3b536) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Only request the upsell content when it will be shown: on plans that have scheduled publishing, the plugin no longer calls `/journey/scheduled-publishing` when the studio loads
+
 ## 2.0.0
 
 ### Major Changes
