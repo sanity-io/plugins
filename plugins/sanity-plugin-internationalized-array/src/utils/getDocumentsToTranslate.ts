@@ -61,16 +61,12 @@ export const getDocumentsToTranslate = (
   }
   if (typeof value === 'object' && value) {
     const startsWithUnderscoreRegex = /^_/
-    const itemKeys = Object.keys(value).filter(
-      (key) => !key.match(startsWithUnderscoreRegex),
-      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
-    ) as (keyof typeof value)[]
-
-    return itemKeys.flatMap((item) => {
-      const selectedValue = value[item] as unknown
-      const path = [...rootPath, item]
-      return getDocumentsToTranslate(selectedValue, path)
-    })
+    return Object.entries(value)
+      .filter(([key]) => !key.match(startsWithUnderscoreRegex))
+      .flatMap(([key, selectedValue]: [string, unknown]) => {
+        const path = [...rootPath, key]
+        return getDocumentsToTranslate(selectedValue, path)
+      })
   }
   return []
 }

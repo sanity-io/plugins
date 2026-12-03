@@ -115,6 +115,8 @@ export function createActionProps(opts: {
   draft?: SanityDocument | null
   published?: SanityDocument | null
 }): DocumentActionProps {
+  // Partial props: only the fields the translation metadata actions read
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   return {
     id: opts.draft?._id?.replace('drafts.', '') ?? opts.published?._id ?? 'meta-1',
     type: 'translation.metadata',
@@ -122,6 +124,5 @@ export function createActionProps(opts: {
     published: opts.published ?? null,
     liveEdit: true,
     onComplete: vi.fn(),
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   } as unknown as DocumentActionProps
 }

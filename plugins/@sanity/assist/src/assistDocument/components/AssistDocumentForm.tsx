@@ -115,8 +115,7 @@ function AssistDocumentFormEditable(props: ObjectInputProps) {
               ...params,
               // oxlint-disable-next-line no-unsafe-type-assertion
               [instructionParam]: (path[3] as KeyedSegment)?._key,
-              // oxlint-disable-next-line no-unsafe-type-assertion
-            }) as Record<keyof AssistInspectorRouteParams, string | undefined>,
+            }),
           )
         } else {
           setTimeout(() => onPathOpen(path), 0)

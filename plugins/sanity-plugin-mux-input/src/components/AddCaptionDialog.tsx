@@ -221,18 +221,14 @@ export default function AddCaptionDialog({asset, onAdd, onClose}: Props) {
         return
       }
 
-      if (vttUrl.trim() && !selectedFile) {
-        try {
-          void new URL(vttUrl.trim())
-        } catch {
-          toast.push({
-            title: 'Invalid URL',
-            status: 'error',
-            description:
-              'Please enter a valid URL (e.g., https://example.com/subtitles.vtt or subtitles.srt)',
-          })
-          return
-        }
+      if (vttUrl.trim() && !selectedFile && !URL.canParse(vttUrl.trim())) {
+        toast.push({
+          title: 'Invalid URL',
+          status: 'error',
+          description:
+            'Please enter a valid URL (e.g., https://example.com/subtitles.vtt or subtitles.srt)',
+        })
+        return
       }
     }
 
