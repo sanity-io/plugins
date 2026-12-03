@@ -23,11 +23,6 @@
       "enabled": false
     },
     {
-      "description": "The pnpm `studio` catalog is the range published plugins use so a Studio v6 or v7 install dedupes mutator, schema, types, util and groq. It is a manual range, like `peer`.",
-      "matchDepTypes": ["pnpm.catalog.studio"],
-      "enabled": false
-    },
-    {
       "description": "The pnpm `next` catalog pins the exact next-major prerelease dev/test-studio runs. Follow the dist-tag so Renovate bumps the pin instead of a non-frozen install re-resolving it.",
       "matchDepTypes": ["pnpm.catalog.next"],
       "followTag": "next-major",

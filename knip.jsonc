@@ -34,7 +34,11 @@
         // From @sanity/ailf (per-plugin devDep); invoked via `pnpm exec ailf` in the ailf-eval workflow
         "ailf",
       ],
-      "ignoreDependencies": ["lefthook"],
+      "ignoreDependencies": [
+        "lefthook",
+        // oxlint's type-aware type check picks `tsrs` up at the root, which knip cannot see
+        "tsrs",
+      ],
     },
     "dev/test-studio": {
       "entry": ["migrations/**/*.ts"],

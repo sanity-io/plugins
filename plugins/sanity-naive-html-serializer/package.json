@@ -39,9 +39,9 @@
   "dependencies": {
     "@portabletext/block-tools": "catalog:",
     "@portabletext/to-html": "catalog:",
-    "@sanity/mutator": "catalog:studio",
-    "@sanity/schema": "catalog:studio",
-    "@sanity/util": "catalog:studio"
+    "@sanity/mutator": "^6.27.0 || ^7.0.0-0",
+    "@sanity/schema": "^6.27.0 || ^7.0.0-0",
+    "@sanity/util": "^6.27.0 || ^7.0.0-0"
   },
   "devDependencies": {
     "@portabletext/types": "catalog:",

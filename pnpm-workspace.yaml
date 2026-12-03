@@ -88,6 +88,7 @@ catalog:
   suspend-react: ^0.1.3
   swr: ^2.5.1
   tsdown: ^0.23.5
+  tsrs: 7.1.0-beta.tsrs7
   tsx: ^4.23.15
   typescript: 7.0.2
   valibot: ^1.5.0
@@ -127,13 +128,6 @@ catalogs:
     react-dom: 19.2.2
     sanity: 6.27.0
     styled-components: 6.1.15
-  # Runtime deps plugins publish. Wide enough that a Studio v6 or v7 install dedupes them.
-  studio:
-    '@sanity/mutator': ^6.27.0 || ^7.0.0-0
-    '@sanity/schema': ^6.27.0 || ^7.0.0-0
-    '@sanity/types': ^6.27.0 || ^7.0.0-0
-    '@sanity/util': ^6.27.0 || ^7.0.0-0
-    groq: ^6.27.0 || ^7.0.0-0
   # dev/test-studio and dev/e2e-studio. Exact prerelease, not the dist-tag: a non-frozen
   # install would otherwise re-resolve next-major and can land a nightly sanity build rejects
   # ("prerelease versions not yet available on the auto-updates CDN"). Renovate bumps the pin.
@@ -246,6 +240,31 @@ minimumReleaseAgeExclude:
 
 overrides:
   '@types/node': 'catalog:'
+  # The whole workspace typechecks and installs the next-major prerelease. `catalog:next`
+  # is an exact version, not a dist-tag.
+  '@sanity/mutator': 'catalog:next'
+  '@sanity/schema': 'catalog:next'
+  '@sanity/types': 'catalog:next'
+  '@sanity/util': 'catalog:next'
+  '@sanity/vision': 'catalog:next'
+  groq: 'catalog:next'
+  sanity: 'catalog:next'
+  # `dev/test-studio-legacy` runs sanity 6.27.0. `parent>child` only covers that
+  # package's direct deps, so the pin above would otherwise rewrite sanity 6.27.0's own.
+  test-studio-legacy>@sanity/vision: 'catalog:legacy'
+  test-studio-legacy>sanity: 'catalog:legacy'
+  sanity@6>@sanity/mutator: 'catalog:legacy'
+  sanity@6>@sanity/schema: 'catalog:legacy'
+  sanity@6>@sanity/types: 'catalog:legacy'
+  sanity@6>@sanity/util: 'catalog:legacy'
+  '@sanity/mutator@6>@sanity/types': 'catalog:legacy'
+  '@sanity/schema@6>@sanity/types': 'catalog:legacy'
+  '@sanity/util@6>@sanity/types': 'catalog:legacy'
+  # validation 6.27.0 is a dependency of sanity 6.27.0. Without these, the global
+  # pin rewrites its schema, types, and util to next-major.
+  '@sanity/validation@6>@sanity/schema': 'catalog:legacy'
+  '@sanity/validation@6>@sanity/types': 'catalog:legacy'
+  '@sanity/validation@6>@sanity/util': 'catalog:legacy'
   # Keep a single tsx (and thus a single vite types instance) so sanity.cli vite
   # config callbacks type-check cleanly after the catalog tsx bump.
   tsx: 'catalog:'
