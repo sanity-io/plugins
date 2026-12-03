@@ -38,7 +38,11 @@ interface UpsellPanelProps extends UpsellCardProps {
   upsell: UpsellPanelSource
   /** Rendered when the content cannot be loaded. Nothing by default */
   unavailable?: ReactNode
+  /** Wraps the card and its loading state, so a host's padding is left out with the content */
+  wrapper?: (children: ReactNode) => ReactNode
 }
+
+const NO_WRAPPER = (children: ReactNode) => children
 
 /**
  * First 2 viewport sizes are always vertical, 3rd is horizontal
@@ -51,7 +55,7 @@ const HORIZONTAL_PADDING_Y: [3, 3, 5] = [3, 3, 5]
  * `unavailable` when it cannot be loaded, so a host only renders it.
  */
 export function UpsellPanel(props: UpsellPanelProps) {
-  const {upsell, unavailable = null, ...cardProps} = props
+  const {upsell, unavailable = null, wrapper = NO_WRAPPER, ...cardProps} = props
   const {requestUpsellData, upsellDataPromise, telemetryLogs} = upsell
 
   useEffect(() => {
@@ -61,12 +65,13 @@ export function UpsellPanel(props: UpsellPanelProps) {
   if (!upsellDataPromise) return unavailable
   // The content is read in a child: this component has to commit for its effect to start the request
   return (
-    <Suspense fallback={<LoadingBlock />}>
+    <Suspense fallback={wrapper(<LoadingBlock />)}>
       <UpsellPanelContent
         {...cardProps}
         upsellDataPromise={upsellDataPromise}
         telemetryLogs={telemetryLogs}
         unavailable={unavailable}
+        wrapper={wrapper}
       />
     </Suspense>
   )
@@ -77,19 +82,20 @@ function UpsellPanelContent(
     upsellDataPromise: ObservablePromise<UpsellDataResult>
     telemetryLogs: UpsellPanelSource['telemetryLogs']
     unavailable: ReactNode
+    wrapper: (children: ReactNode) => ReactNode
   },
 ) {
-  const {upsellDataPromise, telemetryLogs, unavailable, ...cardProps} = props
+  const {upsellDataPromise, telemetryLogs, unavailable, wrapper, ...cardProps} = props
   const {upsellData} = use(upsellDataPromise)
 
   if (!upsellData) return unavailable
-  return (
+  return wrapper(
     <UpsellCard
       {...cardProps}
       data={upsellData}
       onPrimaryClick={telemetryLogs.panelPrimaryClicked}
       onSecondaryClick={telemetryLogs.panelSecondaryClicked}
-    />
+    />,
   )
 }
 

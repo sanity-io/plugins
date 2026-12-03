@@ -1,6 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Card, Text, Container, Flex, Box} from '@sanity/ui'
-import {use} from 'react'
+import {type ReactNode, use} from 'react'
 
 import {ScheduledPublishingModePromiseContext} from '../../contexts/pluginContexts'
 import {UpsellPanel} from '../../upsell/UpsellPanel'
@@ -50,9 +50,13 @@ export const Schedules = () => {
 function SchedulesUpsellPanel() {
   const upsell = useSchedulePublishingUpsell()
 
+  return <UpsellPanel layout="horizontal" upsell={upsell} wrapper={wrapInPanel} />
+}
+
+function wrapInPanel(children: ReactNode) {
   return (
     <Container className={panel} width={1} padding={4} paddingBottom={1}>
-      <UpsellPanel layout="horizontal" upsell={upsell} />
+      {children}
     </Container>
   )
 }
