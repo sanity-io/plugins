@@ -46,7 +46,7 @@ catalog:
   '@sanity/uuid': ^3.0.3
   '@sanity/vanilla-extract-vite-plugin': ^0.3.5
   '@sanity/vision': ^6.27.0
-  '@tanstack/react-virtual': ^3.14.28
+  '@tanstack/react-virtual': ^3.14.31
   '@testing-library/jest-dom': ^7.0.1
   '@testing-library/react': ^16.3.3
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
