@@ -238,7 +238,6 @@ minimumReleaseAgeExclude:
   - vite
   - vitest
   - yuku-parser
-  - cac@7.1.0
 
 overrides:
   '@types/node': 'catalog:'
