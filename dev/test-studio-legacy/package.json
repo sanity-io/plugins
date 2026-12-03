@@ -41,7 +41,6 @@
     "@sanity/vanilla-extract-vite-plugin": "catalog:",
     "@sanity/vercel-protection-bypass": "workspace:*",
     "@sanity/vision": "catalog:legacy",
-    "@vanilla-extract/css": "catalog:",
     "react": "catalog:legacy",
     "react-dom": "catalog:legacy",
     "sanity": "catalog:legacy",
@@ -70,18 +69,13 @@
     "sanity-plugin-workflow": "workspace:*",
     "sanity-plugin-workspace-home": "workspace:*",
     "sanity-translations-tab": "workspace:*",
-    "styled-components": "catalog:legacy",
-    "ui5": "npm:@sanity/ui@5.0.0-alpha.28"
+    "styled-components": "catalog:legacy"
   },
   "devDependencies": {
     "@tsconfig/vite-react": "^8.1.1",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vitejs/devtools": "^0.4.12",
-    "@vitejs/devtools-oxc": "^0.4.12",
-    "@vitejs/devtools-rolldown": "^0.4.12",
-    "@vitejs/devtools-vite": "^0.4.12",
     "oxc-transform-react": "catalog:",
     "typescript": "catalog:"
   },

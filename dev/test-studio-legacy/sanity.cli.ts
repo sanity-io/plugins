@@ -1,7 +1,6 @@
 import {createRequire} from 'node:module'
 
 import {vanillaExtractPlugin} from '@sanity/vanilla-extract-vite-plugin'
-import {DevTools} from '@vitejs/devtools'
 import {defineCliConfig} from 'sanity/cli'
 import {mergeConfig, type UserConfig} from 'vite'
 
@@ -14,11 +13,6 @@ const dataset = process.env.SANITY_STUDIO_DATASET || 'plugins'
 // No fallback app ID, so `sanity deploy` here can't replace the test studio's deployment
 const appId = process.env.SANITY_STUDIO_APP_ID
 const schemaExtractionExternals = ['lexorank', 'm3u8-parser', 'video.js', 'yup']
-// Enables Vite DevTools (https://devtools.vite.dev) for both `sanity dev` and `sanity build`.
-// During `sanity build` it records a Rolldown build session, which can then be inspected from
-// the DevTools dock in a running `sanity dev` server without restarting it.
-// Usage: `pnpm devtools:test-studio` from the repo root (see AGENTS.md).
-const isViteDevToolsEnabled = process.env.ENABLE_VITE_DEVTOOLS === 'true'
 // Enable React production profiling on Vercel preview and production deployments
 // (`VERCEL_ENV=development` is left alone).
 const reactProductionProfiling =
@@ -41,7 +35,7 @@ export default defineCliConfig({
   unstable_bundledDev: true,
   vite(viteConfig, {command}): UserConfig {
     let nextConfig = mergeConfig(viteConfig, {
-      plugins: [vanillaExtractPlugin(), ...(isViteDevToolsEnabled ? [DevTools()] : [])],
+      plugins: [vanillaExtractPlugin()],
       // `@sanity/themer` resolves to its source here, so its `*.module.css` files are compiled by
       // Vite rather than by the plugin's build (`@tsdown/css`, Lightning CSS). Compiling them with
       // Lightning CSS here too keeps the two alike: it scopes `view-transition-class`es,
@@ -56,8 +50,6 @@ export default defineCliConfig({
       // An alias rather than a `resolveId` plugin: the dep optimizer applies aliases but not
       // plugins, and serving one copy optimized and another raw breaks on CJS dependencies.
       resolve: {alias: legacyStudioAliases},
-      // `devtools: {}` makes `sanity build` emit a Rolldown build session that the DevTools dock can inspect
-      build: isViteDevToolsEnabled ? {rolldownOptions: {devtools: {}}} : {},
       // Schema extraction loads the studio config through Vite SSR. Keep a few CJS/browser-only
       // packages external so Node handles their interop instead of the module runner.
       ssr: {external: schemaExtractionExternals},
