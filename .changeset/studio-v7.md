@@ -51,4 +51,4 @@
 'sanity-translations-tab': major
 ---
 
-Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`). The plugins take a major. `@sanity/plugin-kit` takes a major.
+Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`). The plugins take a major. `@sanity/plugin-kit` takes a major and now sets Node `>=22.12`.
