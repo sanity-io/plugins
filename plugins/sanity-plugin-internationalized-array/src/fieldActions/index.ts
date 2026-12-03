@@ -9,29 +9,27 @@ import {
   setIfMissing,
   useFormValue,
 } from 'sanity'
-// Loaded eagerly until SAPP-5163 moves this behind lazy().
-import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
-import {useInternationalizedArrayContext} from '../components/InternationalizedArrayContext'
+import {
+  type InternationalizedArrayContextProps,
+  useInternationalizedArrayContext,
+} from '../components/InternationalizedArrayContext'
 import {LANGUAGE_FIELD_NAME} from '../constants'
-import type {Language, InternationalizedArrayItem} from '../types'
+import type {InternationalizedArrayItem} from '../types'
 import {checkAllLanguagesArePresent} from '../utils/checkAllLanguagesArePresent'
 import {createAddAllTitle} from '../utils/createAddAllTitle'
 import {createAddLanguagePatches} from '../utils/createAddLanguagePatches'
 
 const createTranslateFieldActions: (
   fieldActionProps: DocumentFieldActionProps,
-  context: {
-    languages: Language[]
-    filteredLanguages: Language[]
-  },
-) => DocumentFieldActionItem[] = (fieldActionProps, {languages, filteredLanguages}) =>
-  languages.map((language) => {
+  context: InternationalizedArrayContextProps,
+) => DocumentFieldActionItem[] = (fieldActionProps, context) =>
+  context.languages.map((language) => {
+    const {languages, filteredLanguages, onDocumentChange, documentReadOnly} = context
     // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
     const value = useFormValue(fieldActionProps.path) as InternationalizedArrayItem[]
-    const {onChange, formState} = useDocumentPane()
     const disabled =
-      Boolean(formState?.readOnly) ||
+      documentReadOnly ||
       (value && Array.isArray(value)
         ? Boolean(value?.find((item) => item[LANGUAGE_FIELD_NAME] === language.id))
         : false)
@@ -50,8 +48,8 @@ const createTranslateFieldActions: (
         path,
       })
 
-      onChange(PatchEvent.from([setIfMissing([], path), ...patches]))
-    }, [language.id, value, onChange])
+      onDocumentChange(PatchEvent.from([setIfMissing([], path), ...patches]))
+    }, [language.id, value, onDocumentChange, languages, filteredLanguages])
 
     return {
       type: 'action',
@@ -65,16 +63,14 @@ const createTranslateFieldActions: (
 
 const AddMissingTranslationsFieldAction: (
   fieldActionProps: DocumentFieldActionProps,
-  context: {
-    languages: Language[]
-    filteredLanguages: Language[]
-  },
-) => DocumentFieldActionItem = (fieldActionProps, {languages, filteredLanguages}) => {
+  context: InternationalizedArrayContextProps,
+) => DocumentFieldActionItem = (
+  fieldActionProps,
+  {languages, filteredLanguages, onDocumentChange, documentReadOnly},
+) => {
   // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
   const value = useFormValue(fieldActionProps.path) as InternationalizedArrayItem[]
-  const {onChange, formState} = useDocumentPane()
-  const disabled =
-    Boolean(formState?.readOnly) || (value && value.length === filteredLanguages.length)
+  const disabled = documentReadOnly || (value && value.length === filteredLanguages.length)
   const hidden = checkAllLanguagesArePresent(filteredLanguages, value)
 
   const onAction = useCallback(() => {
@@ -90,8 +86,8 @@ const AddMissingTranslationsFieldAction: (
       path,
     })
 
-    onChange(PatchEvent.from([setIfMissing([], path), ...patches]))
-  }, [fieldActionProps, filteredLanguages, languages, onChange, value])
+    onDocumentChange(PatchEvent.from([setIfMissing([], path), ...patches]))
+  }, [fieldActionProps, filteredLanguages, languages, onDocumentChange, value])
 
   return {
     type: 'action',
@@ -108,12 +104,9 @@ export const internationalizedArrayFieldAction = defineDocumentFieldAction({
   useAction(fieldActionProps) {
     const isInternationalizedArrayField =
       fieldActionProps?.schemaType?.type?.name.startsWith('internationalizedArray')
-    const {languages, filteredLanguages} = useInternationalizedArrayContext()
+    const context = useInternationalizedArrayContext()
 
-    const translateFieldActions = createTranslateFieldActions(fieldActionProps, {
-      languages,
-      filteredLanguages,
-    })
+    const translateFieldActions = createTranslateFieldActions(fieldActionProps, context)
 
     return {
       type: 'group',
@@ -121,13 +114,7 @@ export const internationalizedArrayFieldAction = defineDocumentFieldAction({
       title: 'Add Translation',
       renderAsButton: true,
       children: isInternationalizedArrayField
-        ? [
-            ...translateFieldActions,
-            AddMissingTranslationsFieldAction(fieldActionProps, {
-              languages,
-              filteredLanguages,
-            }),
-          ]
+        ? [...translateFieldActions, AddMissingTranslationsFieldAction(fieldActionProps, context)]
         : [],
       hidden: !isInternationalizedArrayField,
     }

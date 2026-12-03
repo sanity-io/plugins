@@ -1,5 +1,6 @@
 import {act, cleanup, render, screen} from '@testing-library/react'
 import {Suspense} from 'react'
+import {PatchEvent} from 'sanity'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {clear} from '../cache'
@@ -7,14 +8,16 @@ import {CONFIG_DEFAULT} from '../constants'
 import {ThemeWrapper} from '../test/component-helpers'
 import {MOCK_LANGUAGES} from '../test/helpers'
 import type {PluginConfig} from '../types'
-import {
-  InternationalizedArrayProvider,
-  useInternationalizedArrayContext,
-} from './InternationalizedArrayContext'
+import {useInternationalizedArrayContext} from './InternationalizedArrayContext'
+import InternationalizedArrayProvider from './InternationalizedArrayProvider'
 
 const mockClient = {fetch: vi.fn()}
 const mockUseWorkspace = vi.fn(() => ({name: 'default'}))
-const mockUseDocumentPane = vi.fn(() => ({formState: {value: {_type: 'i18nPost'}}}))
+const mockOnChange = vi.fn()
+const mockUseDocumentPane = vi.fn(() => ({
+  formState: {value: {_type: 'i18nPost'}, readOnly: false},
+  onChange: mockOnChange,
+}))
 const mockLanguageFilter = vi.fn(() => ({
   selectedLanguageIds: ['en', 'es', 'fr', 'de'],
   options: {documentTypes: [] as string[], filterField: () => true},
@@ -151,5 +154,33 @@ describe('InternationalizedArrayProvider', () => {
     )
 
     expect(screen.getByTestId('filtered-count')).toHaveTextContent(String(MOCK_LANGUAGES.length))
+  })
+
+  test('provides the document pane change handler and read-only state', () => {
+    function DocumentReader() {
+      const {documentReadOnly, onDocumentChange} = useInternationalizedArrayContext()
+      return (
+        <button type="button" onClick={() => onDocumentChange(PatchEvent.from([]))}>
+          {documentReadOnly ? 'read-only' : 'editable'}
+        </button>
+      )
+    }
+    mockUseDocumentPane.mockReturnValue({
+      formState: {value: {_type: 'i18nPost'}, readOnly: true},
+      onChange: mockOnChange,
+    })
+
+    render(
+      <InternationalizedArrayProvider
+        internationalizedArray={createConfig()}
+        documentType="i18nPost"
+      >
+        <DocumentReader />
+      </InternationalizedArrayProvider>,
+      {wrapper: ThemeWrapper},
+    )
+
+    act(() => screen.getByRole('button', {name: 'read-only'}).click())
+    expect(mockOnChange).toHaveBeenCalledWith(PatchEvent.from([]))
   })
 })

@@ -17,7 +17,6 @@ const ALLOWED = {
   '@sanity/assist': {[LAZY]: 'SAPP-5165', [STRUCTURE]: 'SAPP-5165'},
   '@sanity/document-internationalization': {[LAZY]: 'SAPP-5165'},
   '@sanity/scheduled-publishing': {[LAZY]: 'SAPP-5165'},
-  'sanity-plugin-internationalized-array': {[STRUCTURE]: 'SAPP-5163'},
   'sanity-plugin-workflow': {[LAZY]: 'SAPP-5165'},
 }
 const root = dirname(fileURLToPath(import.meta.url))

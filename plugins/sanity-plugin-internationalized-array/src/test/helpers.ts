@@ -57,4 +57,6 @@ export const MOCK_INTERNATIONALIZED_ARRAY_CONTEXT: InternationalizedArrayContext
   languageFilter: {
     documentTypes: [],
   },
+  onDocumentChange: () => {},
+  documentReadOnly: false,
 }
