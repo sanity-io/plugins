@@ -1,9 +1,7 @@
 import {useToast} from '@sanity/ui/toast'
 import {use, useEffect} from 'react'
-import {
-  type InterpolationProp,
-  UpsellDialog,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import type {InterpolationProp} from 'sanity'
+import {UpsellDialog} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
 
 import {type UpsellContextValue} from './useUpsellContext'

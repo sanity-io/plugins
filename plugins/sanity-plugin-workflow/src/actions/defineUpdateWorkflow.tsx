@@ -4,10 +4,10 @@ import {useToast} from '@sanity/ui/toast'
 import {
   type DocumentActionDescription,
   useCurrentUser,
-  useValidationStatus,
   type DocumentActionProps,
   useClient,
 } from 'sanity'
+import {useValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useWorkflowContext} from '../components/WorkflowContext'
 import {API_VERSION} from '../constants'

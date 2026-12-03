@@ -58,12 +58,12 @@
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
     "@sanity/util": "catalog:",
-    "@tanstack/react-virtual": "^3.14.28",
+    "@tanstack/react-virtual": "catalog:",
     "date-fns": "catalog:",
     "react-focus-lock": "^2.13.7",
     "react-rx": "catalog:",
     "rxjs": "catalog:",
-    "swr": "^2.5.1"
+    "swr": "catalog:"
   },
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
@@ -83,9 +83,9 @@
   },
   "peerDependencies": {
     "react": "catalog:peer",
-    "sanity": "^6.26.0 || ^7.0.0-0"
+    "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

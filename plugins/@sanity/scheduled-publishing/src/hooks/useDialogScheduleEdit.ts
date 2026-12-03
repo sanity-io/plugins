@@ -1,4 +1,4 @@
-import {type TimeZoneScope} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import type {TimeZoneScope} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import DialogScheduleEdit from '../components/dialogs/DialogScheduleEdit'
 import {type Schedule} from '../types'

@@ -1,6 +1,5 @@
 import {createContext, use, useContext, useMemo} from 'react'
-import type {LayoutProps} from 'sanity'
-import {useClient, useWorkspace} from 'sanity'
+import {type LayoutProps, useClient, useWorkspace} from 'sanity'
 
 import {DEFAULT_CONFIG} from '../constants'
 import type {PluginConfig, PluginConfigContext} from '../types'

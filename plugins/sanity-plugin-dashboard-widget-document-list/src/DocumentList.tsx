@@ -2,7 +2,8 @@ import {getPublishedId} from '@sanity/client/csm'
 import {DashboardWidgetContainer} from '@sanity/dashboard'
 import {Card, Flex, Spinner, Stack} from '@sanity/ui'
 import {type ReactNode, useEffect, useMemo, useState} from 'react'
-import {IntentButton, Preview, type SanityDocument, useClient, useSchema} from 'sanity'
+import {IntentButton, type SanityDocument, useClient, useSchema} from 'sanity'
+import {Preview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {getSubscription} from './sanityConnector'
 

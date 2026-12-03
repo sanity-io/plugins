@@ -4,7 +4,7 @@ import {type ComponentType} from 'react'
 import {
   Preview,
   SanityDefaultPreview,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {IntentLink} from 'sanity/router'
 
 import {SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE} from '../../constants'

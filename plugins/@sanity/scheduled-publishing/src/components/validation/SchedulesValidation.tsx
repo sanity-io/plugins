@@ -1,7 +1,7 @@
 import {getDraftId} from '@sanity/client/csm'
 import {useEffect, useState} from 'react'
 import {type DocumentPairPermissionsListener} from 'sanity'
-import {useValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useScheduleSchemaType} from '../../hooks/useSchemaType'
 import {type Schedule, type ValidationStatus} from '../../types'

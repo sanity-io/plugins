@@ -24,6 +24,8 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Build
         run: pnpm turbo run build --filter='!./dev/*'
+      - name: Check that package entries only reach lazy-only Studio internals lazily
+        run: pnpm check:lazy-internals
 
   studio-build:
     name: Build ${{ matrix.studio }}

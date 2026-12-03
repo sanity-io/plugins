@@ -2,8 +2,14 @@ import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {Box, Card, Stack, Text} from '@sanity/ui'
 import {Code} from '@sanity/ui/code'
 import {useEffect, useMemo} from 'react'
-import {definePlugin, defineField, defineType, useClient, useSchema} from 'sanity'
-import type {SanityDocument} from 'sanity'
+import {
+  definePlugin,
+  defineField,
+  defineType,
+  useClient,
+  useSchema,
+  type SanityDocument,
+} from 'sanity'
 import {internationalizedArray} from 'sanity-plugin-internationalized-array'
 // The TranslationsTab component comes from the Transifex plugin (it re-exports the
 // one from sanity-translations-tab). To send content to a real Transifex project,

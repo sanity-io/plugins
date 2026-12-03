@@ -9,7 +9,8 @@ import {
   setIfMissing,
   useFormValue,
 } from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+// Loaded eagerly until SAPP-5163 moves this behind lazy().
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {useInternationalizedArrayContext} from '../components/InternationalizedArrayContext'
 import {LANGUAGE_FIELD_NAME} from '../constants'

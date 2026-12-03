@@ -11,7 +11,6 @@ vi.mock('sanity', () => ({
   useFormValue: vi.fn(() => 'article'),
   useGetFormValue: vi.fn(() => mockGetFormValue),
   ArrayOfObjectsItem: () => <div data-testid="array-item" />,
-  MemberItemError: () => <div data-testid="member-error" />,
   set: vi.fn((value: unknown) => ({type: 'set', value})),
   setIfMissing: vi.fn((value: unknown) => ({type: 'setIfMissing', value})),
   insert: vi.fn((items: unknown[], position: string, path: unknown[]) => ({
@@ -22,7 +21,11 @@ vi.mock('sanity', () => ({
   })),
 }))
 
-vi.mock('sanity/structure', () => ({
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => ({
+  MemberItemError: () => <div data-testid="member-error" />,
+}))
+
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure', () => ({
   useDocumentPane: vi.fn(() => ({
     isDeleting: false,
     onChange: vi.fn(),
@@ -69,8 +72,8 @@ vi.mock('./Feedback', () => ({
 import {useLanguageFilterStudioContext} from '@sanity/language-filter'
 import type {ContextType} from 'react'
 import {useFormValue} from 'sanity'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {EventsContext} from 'sanity/_singletons'
-import {useDocumentPane} from 'sanity/structure'
 
 import {ThemeWrapper} from '../test/component-helpers'
 import InternationalizedArray from './InternationalizedArray'

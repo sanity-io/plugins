@@ -1,11 +1,11 @@
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type ObservablePromise, preloadObservablePromise, useObservablePromise} from 'react-rx'
+import type {UpsellDialogViewedInfo} from 'sanity'
 import {
-  type UpsellDialogViewedInfo,
-  type UpsellDataResult,
   type UpsellTelemetryLogs,
   useUpsellData,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import type {UpsellDataResult} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 type UpsellData = NonNullable<UpsellDataResult['upsellData']>
 

@@ -2,14 +2,12 @@ import {type SchemaType} from '@sanity/types'
 import {Badge, Card, Text, Box, Flex, Stack} from '@sanity/ui'
 import {type ComponentPropsWithoutRef, type ElementType, type ReactNode, use, useState} from 'react'
 import {type DocumentPairPermissionsListener, useDocumentVersions} from 'sanity'
+import {useTimeZone} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
   SanityDefaultPreview,
-  useTimeZone,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {
   DocumentVersionsStatus,
   DocumentVersionsStatusIndicator,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/2'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {
   DOCUMENT_HAS_ERRORS_TEXT,

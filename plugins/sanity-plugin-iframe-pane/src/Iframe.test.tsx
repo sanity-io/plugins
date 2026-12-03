@@ -15,10 +15,13 @@ const sanityMocks = vi.hoisted(() => ({
 }))
 
 vi.mock('sanity', () => ({
-  useActiveWorkspace: () => sanityMocks.activeWorkspace,
   useClient: () => sanityMocks.client,
   useCurrentUser: () => sanityMocks.currentUser,
   usePerspective: () => sanityMocks.perspective,
+}))
+
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', () => ({
+  useActiveWorkspace: () => sanityMocks.activeWorkspace,
 }))
 
 const theme = buildTheme()

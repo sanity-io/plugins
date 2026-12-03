@@ -13,8 +13,8 @@ import {
   getDefaultVariant,
   InsufficientPermissionsMessage,
   LoadingBlock,
-  useDocumentPairPermissions,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useDocumentPairPermissions} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import DialogFooter from '../../../components/dialogs/DialogFooter'
 import ErrorCallout from '../../../components/errorCallout/ErrorCallout'

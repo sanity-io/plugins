@@ -59,7 +59,7 @@
     "rxjs": "catalog:",
     "scroll-into-view-if-needed": "catalog:",
     "suspend-react": "catalog:",
-    "swr": "^2.5.0",
+    "swr": "catalog:",
     "use-device-pixel-ratio": "^1.1.2",
     "use-error-boundary": "^2.0.6"
   },
@@ -85,6 +85,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

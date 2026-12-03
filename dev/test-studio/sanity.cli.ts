@@ -5,6 +5,8 @@ import {DevTools} from '@vitejs/devtools'
 import {defineCliConfig} from 'sanity/cli'
 import {mergeConfig, type UserConfig} from 'vite'
 
+import {nextStudioAliases} from './nextStudioAliases'
+
 const require = createRequire(import.meta.url)
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
@@ -48,6 +50,9 @@ export default defineCliConfig({
         transformer: 'lightningcss',
         lightningcss: {cssModules: {pattern: '[content-hash]_[local]'}},
       },
+      // An alias rather than a `resolveId` plugin: the dep optimizer applies aliases but not
+      // plugins, and serving one copy optimized and another raw breaks on CJS dependencies.
+      resolve: {alias: nextStudioAliases},
       // `devtools: {}` makes `sanity build` emit a Rolldown build session that the DevTools dock can inspect
       build: isViteDevToolsEnabled ? {rolldownOptions: {devtools: {}}} : {},
       // Schema extraction loads the studio config through Vite SSR. Keep a few CJS/browser-only

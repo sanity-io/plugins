@@ -55,12 +55,15 @@ const mocks = vi.hoisted(() => {
   }
 })
 
-vi.mock('sanity', () => ({
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => ({
+  useResolveInitialValueForType: () => mocks.resolveInitialValue,
   useFormCallbacks: () => ({
     onPathOpen: () => {},
     onSetPathCollapsed: () => {},
   }),
-  useResolveInitialValueForType: () => mocks.resolveInitialValue,
+}))
+
+vi.mock('sanity', () => ({
   useSchema: () => ({get: mocks.schemaGet}),
 }))
 

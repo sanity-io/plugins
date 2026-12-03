@@ -39,6 +39,9 @@ export default defineConfig({
     // The CSS module typings css-modules-kit writes (`pnpm css:types`): gitignored, `@ts-nocheck`ed
     // declarations the type checker still reads through `rootDirs`
     '**/generated/**/*.module.css.d.ts',
+    // Runs sanity 6.27.0. The monorepo typechecks next-major only, with no tsconfig
+    // paths to give this studio its own `sanity`, so the v6/v7 mix is not part of `pnpm lint`.
+    'dev/test-studio-legacy/**',
   ],
   rules: {
     // This monorepo builds plugins with React Compiler, so unlike the plugin-kit preset
@@ -55,6 +58,8 @@ export default defineConfig({
     'react/todo': 'error',
     'react/unsupported-syntax': 'error',
     'react/void-use-memo': 'error',
+    // One import statement per module, with type-only names as inline `type` specifiers.
+    'import/no-duplicates': ['error', {preferInline: true}],
   },
   overrides: [
     {

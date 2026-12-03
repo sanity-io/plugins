@@ -3,9 +3,9 @@ import {defineInputRuleBehavior} from '@portabletext/plugin-input-rule'
 import {useEffect, useLayoutEffect, useMemo, useRef} from 'react'
 
 import {typeNameChain} from './deriveItems'
+import {useFormInternals} from './formInternalsHandle'
 import {createMarkdownInputRules, type MarkdownInputRuleConfig} from './inputRules'
 import {usePickerItemsContext} from './memberSchemaTypes'
-import {useOpenBlockOnInsert} from './openBlockOnInsert'
 import type {PickerInsertEvent} from './types'
 
 export type MarkdownInputRulesProps = {
@@ -27,6 +27,10 @@ export type MarkdownInputRulesProps = {
  * Mounts markdown input rules on the PTE and opens each inserted block for
  * editing once its member item mounts — the same open-on-insert behavior the
  * picker uses, so a fenced code block lands ready to type into.
+ *
+ * The rules register as soon as the editor mounts. Only open-on-insert needs
+ * a private Studio entry, so it loads lazily, and a block inserted before it
+ * arrives opens once it does.
  */
 export function MarkdownInputRules({
   arrayTypeName,
@@ -36,7 +40,7 @@ export function MarkdownInputRules({
 }: MarkdownInputRulesProps) {
   const editor = useEditor()
   const itemsContext = usePickerItemsContext(arrayTypeName)
-  const openBlockOnInsert = useOpenBlockOnInsert()
+  const formInternals = useFormInternals()
 
   // Rules resolve against the array's insertable members with the same
   // precedence as picker item metadata: a rule's blockType matches a member
@@ -65,7 +69,11 @@ export function MarkdownInputRules({
   const onInsertedRef = useRef<(block: {_key: string; _type: string}) => void>(() => {})
   useLayoutEffect(() => {
     onInsertedRef.current = (block) => {
-      if (openOnInsert) openBlockOnInsert(block._key)
+      if (openOnInsert) {
+        const internals = formInternals.handle.current()
+        if (internals) internals.openBlockOnInsert(block._key)
+        else void formInternals.handle.ready().then((ready) => ready.openBlockOnInsert(block._key))
+      }
       onInsert?.({
         blockKey: block._key,
         blockType: block._type,
@@ -95,5 +103,5 @@ export function MarkdownInputRules({
     })
   }, [editor, resolvedRules])
 
-  return null
+  return openOnInsert ? formInternals.bridge : null
 }

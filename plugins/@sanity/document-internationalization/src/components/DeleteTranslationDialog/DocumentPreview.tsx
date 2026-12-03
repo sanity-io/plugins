@@ -1,5 +1,6 @@
-import {Preview, useSchema} from 'sanity'
+import {useSchema} from 'sanity'
 import {Feedback} from 'sanity-plugin-utils'
+import {Preview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 type DocumentPreviewProps = {
   value: unknown

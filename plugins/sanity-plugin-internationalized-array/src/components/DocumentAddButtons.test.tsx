@@ -32,7 +32,7 @@ vi.mock('sanity', () => ({
   useSchema: vi.fn(() => ({get: vi.fn(() => undefined)})),
 }))
 
-vi.mock('sanity/structure', () => ({
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure', () => ({
   useDocumentPane: vi.fn(() => ({
     onChange: mockOnChange,
     formState: mockFormState,

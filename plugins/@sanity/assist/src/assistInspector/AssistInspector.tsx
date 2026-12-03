@@ -4,21 +4,19 @@ import {PlayIcon} from '@sanity/icons/Play'
 import {RetryIcon} from '@sanity/icons/Retry'
 import {Box, Button, Card, Flex, Spinner, Stack, Text} from '@sanity/ui'
 import {type PropsWithChildren, useCallback, useMemo, useRef, useState} from 'react'
+import type {DocumentInspectorProps} from 'sanity'
+import {PerspectiveProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
-  type DocumentInspectorProps,
-  PerspectiveProvider,
   PresenceOverlay,
   VirtualizerScrollInstanceProvider,
-} from 'sanity'
-import {PaneRouterContext} from 'sanity/_singletons'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {
-  DocumentInspectorHeader,
-  type DocumentPaneNode,
-  DocumentPaneProvider,
-  type PaneRouterContextValue,
   useDocumentPane,
-  usePaneRouter,
-} from 'sanity/structure'
+  DocumentInspectorHeader,
+  DocumentPaneProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
+import {PaneRouterContext} from 'sanity/_singletons'
+import {type DocumentPaneNode, type PaneRouterContextValue, usePaneRouter} from 'sanity/structure'
 import {styled} from 'styled-components'
 
 import {DocumentForm} from '../_lib/form'

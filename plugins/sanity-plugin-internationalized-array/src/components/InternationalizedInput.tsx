@@ -2,10 +2,16 @@ import {RemoveCircleIcon} from '@sanity/icons/RemoveCircle'
 import {Box, Button, Card, Flex, Label, Spinner, Text} from '@sanity/ui'
 import {Menu, MenuButton, MenuItem} from '@sanity/ui/menu'
 import {Tooltip} from '@sanity/ui/tooltip'
-import type React from 'react'
-import {type ReactNode, useCallback, useMemo} from 'react'
-import {type FormPatch, type ObjectItemProps, PatchEvent, type Path, useFormValue} from 'sanity'
-import {set, unset} from 'sanity'
+import {type MouseEvent, type ReactNode, useCallback, useMemo} from 'react'
+import {
+  type FormPatch,
+  type ObjectItemProps,
+  PatchEvent,
+  type Path,
+  useFormValue,
+  set,
+  unset,
+} from 'sanity'
 
 import {LANGUAGE_FIELD_NAME} from '../constants'
 import type {InternationalizedArrayItem} from '../types'
@@ -30,7 +36,7 @@ function ChangeLanguageButton(props: {
   )
 
   // Changes the key of this item, ideally to a valid language
-  const handleKeyChange = (event: React.MouseEvent<HTMLButtonElement>): void => {
+  const handleKeyChange = (event: MouseEvent<HTMLButtonElement>): void => {
     const languageId = event?.currentTarget?.value
 
     if (!value || !languages?.length || !languages.find((l) => l.id === languageId)) {

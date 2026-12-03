@@ -33,19 +33,20 @@ catalog:
   '@sanity/color': ^3.0.9
   '@sanity/icons': ^5.4.0
   '@sanity/image-url': ^2.2.0
-  '@sanity/mutator': ^6.19.0
+  '@sanity/mutator': ^6.27.0
   '@sanity/pkg-utils': ^13.0.12
   '@sanity/preview-url-secret': ^4.1.5
-  '@sanity/schema': ^6.19.0
+  '@sanity/schema': ^6.27.0
   '@sanity/telemetry': '^1.1.0'
   '@sanity/tsconfig': ^2.2.1
   '@sanity/tsdown-config': ^0.31.2
-  '@sanity/types': ^6.19.0
+  '@sanity/types': ^6.27.0
   '@sanity/ui': ^4.4.14
-  '@sanity/util': ^6.19.0
+  '@sanity/util': ^6.27.0
   '@sanity/uuid': ^3.0.3
   '@sanity/vanilla-extract-vite-plugin': ^0.3.5
-  '@sanity/vision': ^6.19.0
+  '@sanity/vision': ^6.27.0
+  '@tanstack/react-virtual': ^3.14.28
   '@testing-library/jest-dom': ^7.0.1
   '@testing-library/react': ^16.3.3
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
@@ -63,7 +64,7 @@ catalog:
   '@xstate/react': ^6.1.0
   date-fns: ^4.4.0
   dequal: ^2.0.3
-  groq: ^6.19.0
+  groq: ^6.27.0
   jsdom: ^29.1.1
   lexorank: ^1.0.5
   lodash-es: ^4.18.1
@@ -80,12 +81,14 @@ catalog:
   react-photo-album: ^3.6.0
   react-rx: ^7.1.0
   rxjs: ^7.8.2
-  sanity: ^6.19.0
+  sanity: ^6.27.0
   scroll-into-view-if-needed: ^3.1.0
-  styled-components: ^6.6.0
+  styled-components: ^6.7.0
   stylelint: ^17.16.0
   suspend-react: ^0.1.3
+  swr: ^2.5.1
   tsdown: ^0.23.5
+  tsrs: 7.1.0-beta.tsrs7
   tsx: ^4.23.15
   typescript: 7.0.2
   valibot: ^1.5.0
@@ -95,15 +98,19 @@ catalog:
   xstate: ^5.33.3
 
 catalogs:
-  # Ranges used in `peerDependencies` (referenced as `catalog:peer`).
-  # Only the shared studio peers live here; niche one-off peers (e.g. `easymde`)
-  # keep explicit ranges, and peers on other workspace packages keep `workspace:^`
-  # (or an explicit range) so changesets can track dependents.
+  # SIX SEVEN ¯\_(ツ)_/¯
   peer:
-    react: ^19.2
-    react-dom: ^19.2
-    sanity: ^5 || ^6.0.0-0
-    styled-components: ^6.1
+    '@portabletext/editor': ^7.10.7
+    easymde: ^2.18
+    react: ^19.2.2
+    react-dom: ^19.2.2
+    sanity: ^6.27.0 || ^7.0.0-0
+    styled-components: ^6.1.15
+  peer-next-major:
+    react: ^19.3.1
+    react-dom: ^19.3.1
+    sanity: ^7.0.0-0
+    styled-components: ^6.7.0
   # `sanity-plugin-media` validates its forms with zod v4, which `zodResolver`
   # only supports from @hookform/resolvers 5.1. The default catalog stays on v4
   # for `sanity-plugin-dashboard-widget-vercel`, whose yup 0.32 schemas predate
@@ -113,16 +120,28 @@ catalogs:
   # The oldest stable Studio that plugins allow in their peer dependency range, run by `dev/test-studio-legacy`
   # As well as the oldest supported peer deps
   legacy:
-    '@sanity/mutator': 5.27.0
-    '@sanity/schema': 5.27.0
-    '@sanity/types': 5.27.0
-    '@sanity/util': 5.27.0
-    '@sanity/vision': 5.27.0
-    groq: 5.27.0
+    '@sanity/mutator': 6.27.0
+    '@sanity/schema': 6.27.0
+    '@sanity/types': 6.27.0
+    '@sanity/util': 6.27.0
+    '@sanity/vision': 6.27.0
+    groq: 6.27.0
     react: 19.2.2
     react-dom: 19.2.2
-    sanity: 5.27.0
-    styled-components: 6.1.0
+    sanity: 6.27.0
+    styled-components: 6.1.15
+  # dev/test-studio and dev/e2e-studio. Exact prerelease, not the dist-tag: a non-frozen
+  # install would otherwise re-resolve next-major and can land a nightly sanity build rejects
+  # ("prerelease versions not yet available on the auto-updates CDN"). Renovate bumps the pin.
+  # When v7 is stable this becomes the `next` dist-tag.
+  next:
+    '@sanity/mutator': 7.0.0-next-major.20261203003223
+    '@sanity/schema': 7.0.0-next-major.20261203003223
+    '@sanity/types': 7.0.0-next-major.20261203003223
+    '@sanity/util': 7.0.0-next-major.20261203003223
+    '@sanity/vision': 7.0.0-next-major.20261203003223
+    groq: 7.0.0-next-major.20261203003223
+    sanity: 7.0.0-next-major.20261203003223
 
 # Collapse compatible versions of the same dependency on every install, so the
 # lockfile stays deduped without waiting for the `Dedupe lockfile` workflow to
@@ -223,64 +242,33 @@ minimumReleaseAgeExclude:
 
 overrides:
   '@types/node': 'catalog:'
-  # Type errors happen if there are duplicates of `@sanity/client` in node_modules
-  '@sanity/client@8': 'catalog:'
-  # Pin the Sanity Studio monorepo to the `next` dist-tag for compatibility testing.
-  # Keep mutator/schema/types/util/groq in lockstep with sanity so dts emit and
-  # transitive deps (cli/migrate/portabletext) cannot leave a second major.minor
-  # of those packages in the lockfile.
-  # '@sanity/mutator': next
-  # '@sanity/schema': next
-  # '@sanity/types': next
-  # '@sanity/util': next
-  # '@sanity/vision': next
-  # groq: next
-  # sanity: next
-  # Pin the Studio to the last version before we started adding v7 deprecation tags
-  # 6.26.0
-  '@sanity/mutator': 6.26.0
-  '@sanity/schema': 6.26.0
-  '@sanity/types': 6.26.0
-  '@sanity/util': 6.26.0
-  '@sanity/vision': 6.26.0
-  groq: 6.26.0
-  sanity: 6.26.0
-  # `dev/test-studio-legacy` runs the latest stable Studio v5: keep it and the packages Studio pins
-  # in lockstep off the `next` overrides above. Scoped to parents so other packages' peer ranges
-  # stay as is.
-  test-studio-legacy>sanity: 'catalog:legacy'
+  # The whole workspace typechecks and installs the next-major prerelease. `catalog:next`
+  # is an exact version, not a dist-tag.
+  '@sanity/mutator': 'catalog:next'
+  '@sanity/schema': 'catalog:next'
+  '@sanity/types': 'catalog:next'
+  '@sanity/util': 'catalog:next'
+  '@sanity/vision': 'catalog:next'
+  # `@7` matches a request that accepts v7. The sdk's `^6.25.0` does not, so it
+  # resolves to 6.27.0 and the legacy studio can alias it. A bare `groq` pin cannot.
+  groq@7: 'catalog:next'
+  sanity: 'catalog:next'
+  # `dev/test-studio-legacy` runs sanity 6.27.0. `parent>child` only covers that
+  # package's direct deps, so the pin above would otherwise rewrite sanity 6.27.0's own.
   test-studio-legacy>@sanity/vision: 'catalog:legacy'
-  sanity@5>@sanity/mutator: 'catalog:legacy'
-  sanity@5>@sanity/schema: 'catalog:legacy'
-  sanity@5>@sanity/types: 'catalog:legacy'
-  sanity@5>@sanity/util: 'catalog:legacy'
-  '@sanity/mutator@5>@sanity/types': 'catalog:legacy'
-  '@sanity/schema@5>@sanity/types': 'catalog:legacy'
-  '@sanity/util@5>@sanity/types': 'catalog:legacy'
-  # The CLI and SDK that Studio v5 depends on, and their dependencies, at the versions only it uses
-  '@sanity/cli@6>@sanity/schema': 'catalog:legacy'
-  '@sanity/cli@6>@sanity/types': 'catalog:legacy'
-  '@sanity/cli-build@0>@sanity/schema': 'catalog:legacy'
-  '@sanity/cli-build@0>@sanity/types': 'catalog:legacy'
-  '@sanity/codegen@6>groq': 'catalog:legacy'
-  '@sanity/import@6>@sanity/mutator': 'catalog:legacy'
-  '@sanity/migrate@6>@sanity/types': 'catalog:legacy'
-  '@sanity/migrate@6>@sanity/util': 'catalog:legacy'
-  # @portabletext/sanity-bridge 3.1.2 and later depend on @sanity/schema and @sanity/types v6
-  sanity@5>@portabletext/sanity-bridge: 3.1.1
-  '@portabletext/sanity-bridge@3.1.1>@sanity/schema': 'catalog:legacy'
-  '@portabletext/sanity-bridge@3.1.1>@sanity/types': 'catalog:legacy'
-  # @sanity/sdk 2.14.0 and later depend on @sanity/types v6
-  sanity@5>@sanity/sdk: 2.13.0
-  '@sanity/sdk@2>@sanity/types': 'catalog:legacy'
-  # Exact `3.88.1-typegen-experimental.0` in every @sanity/sdk 2.x
-  '@sanity/sdk@2>groq': 'catalog:legacy'
-  # Only Studio v5's Vite 7 uses Rollup: keep it on the version whose binaries and `@types/estree`
-  # the rest of the tree already resolves, so newer ones don't dedupe other packages onto them, and
-  # keep it from being bound as an optional peer of packages the other projects use
-  vite@7>rollup: 4.63.5
-  '@rollup/pluginutils>rollup': '-'
-  '@vercel/nft>rollup': '-'
+  test-studio-legacy>sanity: 'catalog:legacy'
+  sanity@6>@sanity/mutator: 'catalog:legacy'
+  sanity@6>@sanity/schema: 'catalog:legacy'
+  sanity@6>@sanity/types: 'catalog:legacy'
+  sanity@6>@sanity/util: 'catalog:legacy'
+  '@sanity/mutator@6>@sanity/types': 'catalog:legacy'
+  '@sanity/schema@6>@sanity/types': 'catalog:legacy'
+  '@sanity/util@6>@sanity/types': 'catalog:legacy'
+  # validation 6.27.0 is a dependency of sanity 6.27.0. Without these, the global
+  # pin rewrites its schema, types, and util to next-major.
+  '@sanity/validation@6>@sanity/schema': 'catalog:legacy'
+  '@sanity/validation@6>@sanity/types': 'catalog:legacy'
+  '@sanity/validation@6>@sanity/util': 'catalog:legacy'
   # Keep a single tsx (and thus a single vite types instance) so sanity.cli vite
   # config callbacks type-check cleanly after the catalog tsx bump.
   tsx: 'catalog:'
@@ -339,6 +327,10 @@ trustPolicyExclude:
   # `@css-modules-kit/codegen` needs chokidar ^4.0.3; 4.0.2 and 4.0.3 were published without the
   # provenance attestations 4.0.0 and 4.0.1 had
   - chokidar@4.0.3
+  # 2026-12-02: @sanity/vision@7.0.0-next-major.20261202170257 pulls @pierre/diffs@1.7.2,
+  # which pins @pierre/theme@2.1.0. That release has no npm provenance; pnpm reports it as
+  # a high-risk trust downgrade. Drop this once a trusted release is published.
+  - '@pierre/theme@2.1.0'
   - rxjs@7.8.2
   - semver@5.7.2 || 6.3.1
   - undici@5.29.0

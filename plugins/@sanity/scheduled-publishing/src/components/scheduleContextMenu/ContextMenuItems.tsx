@@ -5,7 +5,7 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {type SchemaType} from '@sanity/types'
 import {use} from 'react'
 import {useCurrentUser} from 'sanity'
-import {useDocumentPairPermissions} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useDocumentPairPermissions} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {ScheduledPublishingModePromiseContext} from '../../contexts/pluginContexts'
 import useScheduleOperation from '../../hooks/useScheduleOperation'

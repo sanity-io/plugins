@@ -1,10 +1,8 @@
 import {type CurrentUser} from '@sanity/types'
 import {type SelectableTone, Box} from '@sanity/ui'
 import {type ComponentType} from 'react'
-import {
-  InsufficientPermissionsMessage,
-  type InsufficientPermissionsMessageProps,
-} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import type {InsufficientPermissionsMessageProps} from 'sanity'
+import {InsufficientPermissionsMessage} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 import {MenuItem} from '../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'

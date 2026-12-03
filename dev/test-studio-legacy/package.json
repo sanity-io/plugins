@@ -9,7 +9,7 @@
   "scripts": {
     "build": "sanity build -y",
     "dev": "sanity dev --no-auto-updates",
-    "typegen": "sanity schema extract --enforce-required-fields --workspace home && sanity typegen generate"
+    "typegen": "sanity schema extract --force --enforce-required-fields --workspace home && sanity typegen generate"
   },
   "dependencies": {
     "@sanity/assist": "workspace:*",
@@ -32,6 +32,7 @@
     "@sanity/presets": "workspace:*",
     "@sanity/rich-date-input": "workspace:*",
     "@sanity/sanity-plugin-async-list": "workspace:*",
+    "@sanity/scheduled-publishing": "workspace:*",
     "@sanity/sfcc": "workspace:*",
     "@sanity/studio-secrets": "workspace:*",
     "@sanity/table": "workspace:*",
@@ -39,7 +40,6 @@
     "@sanity/vanilla-extract-vite-plugin": "catalog:",
     "@sanity/vercel-protection-bypass": "workspace:*",
     "@sanity/vision": "catalog:legacy",
-    "@vanilla-extract/css": "catalog:",
     "react": "catalog:legacy",
     "react-dom": "catalog:legacy",
     "sanity": "catalog:legacy",
@@ -75,9 +75,10 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "oxc-transform-react": "catalog:",
     "typescript": "catalog:"
   },
   "engines": {
-    "node": "24"
+    "node": "26"
   }
 }
