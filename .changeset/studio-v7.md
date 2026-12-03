@@ -1,0 +1,55 @@
+---
+'@sanity/assist': major
+'@sanity/block-insert-picker': major
+'@sanity/code-input': major
+'@sanity/color-input': major
+'@sanity/cross-dataset-duplicator': major
+'@sanity/dashboard': major
+'@sanity/debug-live-sync-tags': major
+'@sanity/debug-preview-url-secret-plugin': major
+'@sanity/document-internationalization': major
+'@sanity/embeddings-index-ui': major
+'@sanity/form-toolkit': major
+'@sanity/google-maps-input': major
+'@sanity/hierarchical-document-list': major
+'@sanity/language-filter': major
+'@sanity/orderable-document-list': major
+'@sanity/personalization-plugin': major
+'@sanity/plugin-kit': minor
+'@sanity/presets': major
+'@sanity/rich-date-input': major
+'@sanity/sanity-plugin-async-list': major
+'@sanity/scheduled-publishing': major
+'@sanity/sfcc': major
+'@sanity/studio-secrets': major
+'@sanity/table': major
+'@sanity/themer': major
+'@sanity/vercel-protection-bypass': major
+'sanity-naive-html-serializer': major
+'sanity-plugin-aprimo': major
+'sanity-plugin-asset-source-unsplash': major
+'sanity-plugin-bynder-input': major
+'sanity-plugin-cloudinary': major
+'sanity-plugin-dashboard-widget-document-list': major
+'sanity-plugin-dashboard-widget-netlify': major
+'sanity-plugin-dashboard-widget-vercel': major
+'sanity-plugin-documents-pane': major
+'sanity-plugin-google-translate': major
+'sanity-plugin-graph-view': major
+'sanity-plugin-hotspot-array': major
+'sanity-plugin-iframe-pane': major
+'sanity-plugin-internationalized-array': major
+'sanity-plugin-latex-input': major
+'sanity-plugin-markdown': major
+'sanity-plugin-media': major
+'sanity-plugin-mux-input': major
+'sanity-plugin-shopify-assets': major
+'sanity-plugin-studio-smartling': major
+'sanity-plugin-transifex': major
+'sanity-plugin-utils': major
+'sanity-plugin-workflow': major
+'sanity-plugin-workspace-home': major
+'sanity-translations-tab': major
+---
+
+Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`). The plugins take a major. `@sanity/plugin-kit` takes a minor.
