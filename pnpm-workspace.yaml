@@ -97,28 +97,26 @@ catalog:
   xstate: ^5.33.3
 
 catalogs:
+  # SIX SEVEN ¯\_(ツ)_/¯
   peer:
-    react: ^19.2
-    react-dom: ^19.2
+    react: ^19.2.2
+    react-dom: ^19.2.2
     sanity: ^6.27.0 || ^7.0.0-0
-    styled-components: ^6.1
-  # Runtime `dependencies` of published plugins on Studio monorepo packages. They accept
-  # both majors, so a Studio v6 or v7 install dedupes them against its own copy; the
-  # default catalog pins the prerelease this branch develops against.
-  studio:
-    '@sanity/mutator': ^6.19.0 || ^7.0.0-0
-    '@sanity/schema': ^6.19.0 || ^7.0.0-0
-    '@sanity/types': ^6.19.0 || ^7.0.0-0
-    '@sanity/util': ^6.19.0 || ^7.0.0-0
-    groq: ^6.19.0 || ^7.0.0-0
+    styled-components: ^6.1.15
+  # v7 only
+  peer-7:
+    react: ^19.3.1
+    react-dom: ^19.3.1
+    sanity: ^7.0.0-0
+    styled-components: ^6.7.0
   # `sanity-plugin-media` validates its forms with zod v4, which `zodResolver`
   # only supports from @hookform/resolvers 5.1. The default catalog stays on v4
   # for `sanity-plugin-dashboard-widget-vercel`, whose yup 0.32 schemas predate
   # the `yup@^1` peer of newer resolvers.
   media:
     '@hookform/resolvers': ^6.0.2
-  # The latest stable Studio v6, run by `dev/test-studio-legacy` while `dev/test-studio` runs the
-  # prerelease. Plugins stay ready for the next major while still supporting the latest stable v6.
+  # The oldest stable Studio that plugins allow in their peer dependency range, run by `dev/test-studio-legacy`
+  # As well as the oldest supported peer deps
   legacy:
     '@sanity/mutator': 6.27.0
     '@sanity/schema': 6.27.0
@@ -126,7 +124,10 @@ catalogs:
     '@sanity/util': 6.27.0
     '@sanity/vision': 6.27.0
     groq: 6.27.0
+    react: 19.2.2
+    react-dom: 19.2.2
     sanity: 6.27.0
+    styled-components: 6.1.15
 
 # Collapse compatible versions of the same dependency on every install, so the
 # lockfile stays deduped without waiting for the `Dedupe lockfile` workflow to

@@ -42,8 +42,8 @@
     "@sanity/vercel-protection-bypass": "workspace:*",
     "@sanity/vision": "catalog:legacy",
     "@vanilla-extract/css": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:",
+    "react": "catalog:legacy",
+    "react-dom": "catalog:legacy",
     "sanity": "catalog:legacy",
     "sanity-naive-html-serializer": "workspace:*",
     "sanity-plugin-aprimo": "workspace:*",
@@ -70,7 +70,7 @@
     "sanity-plugin-workflow": "workspace:*",
     "sanity-plugin-workspace-home": "workspace:*",
     "sanity-translations-tab": "workspace:*",
-    "styled-components": "catalog:",
+    "styled-components": "catalog:legacy",
     "ui5": "npm:@sanity/ui@5.0.0-alpha.28"
   },
   "devDependencies": {
