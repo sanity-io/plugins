@@ -40,7 +40,7 @@
     "@sanity/client": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
-    "@sanity/util": "^6.27.0 || ^7.0.0",
+    "@sanity/util": "catalog:",
     "@sanity/uuid": "catalog:",
     "dlv": "^1.1.3",
     "rxjs": "catalog:",
