@@ -33,19 +33,19 @@ catalog:
   '@sanity/color': ^3.0.9
   '@sanity/icons': ^5.4.0
   '@sanity/image-url': ^2.2.0
-  '@sanity/mutator': 7.0.0-next-major.20261202170257
+  '@sanity/mutator': ^6.27.0
   '@sanity/pkg-utils': ^13.0.12
   '@sanity/preview-url-secret': ^4.1.5
-  '@sanity/schema': 7.0.0-next-major.20261202170257
+  '@sanity/schema': ^6.27.0
   '@sanity/telemetry': '^1.1.0'
   '@sanity/tsconfig': ^2.2.1
   '@sanity/tsdown-config': ^0.31.2
-  '@sanity/types': 7.0.0-next-major.20261202170257
+  '@sanity/types': ^6.27.0
   '@sanity/ui': ^4.4.14
-  '@sanity/util': 7.0.0-next-major.20261202170257
+  '@sanity/util': ^6.27.0
   '@sanity/uuid': ^3.0.3
   '@sanity/vanilla-extract-vite-plugin': ^0.3.5
-  '@sanity/vision': 7.0.0-next-major.20261202170257
+  '@sanity/vision': ^6.27.0
   '@tanstack/react-virtual': ^3.14.28
   '@testing-library/jest-dom': ^7.0.1
   '@testing-library/react': ^16.3.3
@@ -64,7 +64,7 @@ catalog:
   '@xstate/react': ^6.1.0
   date-fns: ^4.4.0
   dequal: ^2.0.3
-  groq: 7.0.0-next-major.20261202170257
+  groq: ^6.27.0
   jsdom: ^29.1.1
   lexorank: ^1.0.5
   lodash-es: ^4.18.1
@@ -81,7 +81,7 @@ catalog:
   react-photo-album: ^3.6.0
   react-rx: ^7.1.0
   rxjs: ^7.8.2
-  sanity: 7.0.0-next-major.20261202170257
+  sanity: ^6.27.0
   scroll-into-view-if-needed: ^3.1.0
   styled-components: ^6.7.0
   stylelint: ^17.16.0
@@ -128,6 +128,15 @@ catalogs:
     react-dom: 19.2.2
     sanity: 6.27.0
     styled-components: 6.1.15
+  # The default dev/test-studio is testing sanity@next, though until v7 is out it's sanity@next-major
+  next:
+    '@sanity/mutator': next-major
+    '@sanity/schema': next-major
+    '@sanity/types': next-major
+    '@sanity/util': next-major
+    '@sanity/vision': next-major
+    groq: next-major
+    sanity: next-major
 
 # Collapse compatible versions of the same dependency on every install, so the
 # lockfile stays deduped without waiting for the `Dedupe lockfile` workflow to
@@ -228,104 +237,9 @@ minimumReleaseAgeExclude:
 
 overrides:
   '@types/node': 'catalog:'
-  # Type errors happen if there are duplicates of `@sanity/client` in node_modules
-  '@sanity/client@8': 'catalog:'
-  # The `next-major` branch builds against Sanity Studio v7 prereleases (the `next-major`
-  # dist-tag). Keep mutator/schema/types/util/groq in lockstep with sanity so dts emit and
-  # transitive deps (cli/migrate/portabletext) cannot leave a second major of those
-  # packages in the lockfile. They point at the catalog's exact version rather than the
-  # dist-tag, so installs reuse the locked prerelease instead of re-resolving it.
-  '@sanity/mutator': 'catalog:'
-  '@sanity/schema': 'catalog:'
-  '@sanity/types': 'catalog:'
-  '@sanity/util': 'catalog:'
-  '@sanity/vision': 'catalog:'
-  groq: 'catalog:'
-  sanity: 'catalog:'
-  # `dev/test-studio-legacy` runs the latest stable Studio v6: keep it and the packages Studio pins
-  # in lockstep off the v7 catalog overrides above. Scoped to parents so other packages' peer ranges
-  # stay as is.
-  test-studio-legacy>sanity: 'catalog:legacy'
-  test-studio-legacy>@sanity/vision: 'catalog:legacy'
-  sanity@6>@sanity/mutator: 'catalog:legacy'
-  sanity@6>@sanity/schema: 'catalog:legacy'
-  sanity@6>@sanity/types: 'catalog:legacy'
-  sanity@6>@sanity/util: 'catalog:legacy'
-  # `sanity` has no `groq` dependency of its own; `packageExtensions` adds one (see there), and
-  # this pins it, as the global `groq: next` override would otherwise rewrite it too
-  sanity@6>groq: 'catalog:legacy'
-  '@sanity/vision@6>@sanity/schema': 'catalog:legacy'
-  '@sanity/mutator@6>@sanity/types': 'catalog:legacy'
-  '@sanity/schema@6>@sanity/types': 'catalog:legacy'
-  '@sanity/util@6>@sanity/types': 'catalog:legacy'
   # Keep a single tsx (and thus a single vite types instance) so sanity.cli vite
   # config callbacks type-check cleanly after the catalog tsx bump.
   tsx: 'catalog:'
-
-# These packages depend on the Studio packages that the `next` overrides pin, and both
-# `dev/test-studio` (`sanity@next`) and `dev/test-studio-legacy` (the `legacy` catalog) reach the
-# same version of them. pnpm resolves a package's dependencies once per version, so as plain
-# dependencies they would get the `next` prereleases in both trees. As peers they resolve from the
-# `sanity` (or studio) that pulls them in, one copy per tree. `@sanity/blueprints` and
-# `@sanity/workflows-cli` only peer on packages that are already peers here; the extra peer gives
-# them a copy per tree as well, as `dedupePeers` names a copy by its peers' versions alone.
-packageExtensions:
-  '@portabletext/sanity-bridge@5':
-    peerDependencies:
-      '@sanity/types': '*'
-  '@sanity/blueprints@0':
-    peerDependencies:
-      sanity: '*'
-  '@sanity/cli@8':
-    peerDependencies:
-      '@sanity/schema': '*'
-      '@sanity/types': '*'
-      '@sanity/util': '*'
-  '@sanity/cli-build@7':
-    peerDependencies:
-      '@sanity/schema': '*'
-      '@sanity/types': '*'
-  '@sanity/codegen@8':
-    peerDependencies:
-      groq: '*'
-  '@sanity/import@7':
-    peerDependencies:
-      '@sanity/mutator': '*'
-  '@sanity/migrate@8':
-    peerDependencies:
-      '@sanity/types': '*'
-      '@sanity/util': '*'
-  '@sanity/sdk@3':
-    peerDependencies:
-      '@sanity/types': '*'
-      groq: '*'
-  '@sanity/sdk-react@3':
-    peerDependencies:
-      '@sanity/types': '*'
-  '@sanity/validation@6':
-    peerDependencies:
-      '@sanity/schema': '*'
-      '@sanity/types': '*'
-      '@sanity/util': '*'
-  '@sanity/workbench-cli@2':
-    peerDependencies:
-      '@sanity/types': '*'
-  '@sanity/workflows@0':
-    peerDependencies:
-      '@sanity/types': '*'
-  '@sanity/workflows-cli@0':
-    peerDependencies:
-      '@sanity/types': '*'
-  # The published `@sanity/sdk@3` lists `groq` as a plain dependency; the extension above also
-  # makes it a peer, so pnpm resolves it from the nearest ancestor that depends on `groq` and only
-  # falls back to sdk's own range, rewritten to `next` by the global override, when none does.
-  # `sanity` depends on `@sanity/sdk` but not on `groq`, so this gives it a `groq` dependency for
-  # that peer to resolve to; `sanity@6>groq` in `overrides` pins it to the stable version. Neither
-  # works alone: without this, the peer falls back to `next`; without the override, this
-  # dependency resolves to `next` as well.
-  sanity@6:
-    dependencies:
-      groq: 'catalog:legacy'
 
 publicHoistPattern:
   # Allows setting vite/client in dev/test-studio/tsconfig.json without installing vite
