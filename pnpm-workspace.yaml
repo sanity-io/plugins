@@ -130,18 +130,21 @@ catalogs:
     react-dom: 19.2.2
     sanity: 6.27.0
     styled-components: 6.1.15
-  # dev/test-studio and dev/e2e-studio. Exact prerelease, not the dist-tag: a non-frozen
-  # install would otherwise re-resolve next-major and can land a nightly sanity build rejects
-  # ("prerelease versions not yet available on the auto-updates CDN"). Renovate bumps the pin.
-  # When v7 is stable this becomes the `next` dist-tag.
+  # dev/test-studio and dev/e2e-studio. The dist-tag, not a pinned version.
+  # `next-major` until Studio v7 is GA, then `next`. Flip
+  # STUDIO_V7_IS_GENERALLY_AVAILABLE in scripts/pnpm-catalogs; the catalog tests
+  # require every entry below to be that tag. Auto-updates stays enabled:
+  # `sanity build` checks the installed `sanity` and `@sanity/vision` against
+  # the CDN, which is this tag's lockfile resolution, not the tag string.
+  # `peer-next-major` and `legacy` are locked by the same tests.
   next:
-    '@sanity/mutator': 7.0.0-next-major.20261203003223
-    '@sanity/schema': 7.0.0-next-major.20261203003223
-    '@sanity/types': 7.0.0-next-major.20261203003223
-    '@sanity/util': 7.0.0-next-major.20261203003223
-    '@sanity/vision': 7.0.0-next-major.20261203003223
-    groq: 7.0.0-next-major.20261203003223
-    sanity: 7.0.0-next-major.20261203003223
+    '@sanity/mutator': next-major
+    '@sanity/schema': next-major
+    '@sanity/types': next-major
+    '@sanity/util': next-major
+    '@sanity/vision': next-major
+    groq: next-major
+    sanity: next-major
 
 # Collapse compatible versions of the same dependency on every install, so the
 # lockfile stays deduped without waiting for the `Dedupe lockfile` workflow to
@@ -242,7 +245,7 @@ minimumReleaseAgeExclude:
 overrides:
   '@types/node': 'catalog:'
   # The whole workspace typechecks and installs the next-major prerelease. `catalog:next`
-  # is an exact version, not a dist-tag.
+  # is the dist-tag, not a pinned version.
   '@sanity/mutator': 'catalog:next'
   '@sanity/schema': 'catalog:next'
   '@sanity/types': 'catalog:next'
