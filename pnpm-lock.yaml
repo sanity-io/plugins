@@ -436,6 +436,9 @@ snapshots:
 					"version": "6.0.2",
 				},
 			},
+			"next": {
+				"groq": "7.0.0-next-major.20261203003223",
+			},
 		},
 		"overrides": {
 			"@types/node": "^24.19.2",
@@ -444,7 +447,7 @@ snapshots:
 			"@sanity/types": "7.0.0-next-major.20261203003223",
 			"@sanity/util": "7.0.0-next-major.20261203003223",
 			"@sanity/vision": "7.0.0-next-major.20261203003223",
-			"groq": "7.0.0-next-major.20261203003223",
+			"groq@7": "7.0.0-next-major.20261203003223",
 			"sanity": "7.0.0-next-major.20261203003223",
 			"test-studio-legacy>@sanity/vision": "6.27.0",
 			"test-studio-legacy>sanity": "6.27.0",
@@ -642,7 +645,7 @@ snapshots:
 				"@sanity/vercel-protection-bypass": "workspace:*",
 				"@sanity/vision": "7.0.0-next-major.20261203003223",
 				"@vanilla-extract/css": "catalog:",
-				"groq": "7.0.0-next-major.20261203003223",
+				"groq": "catalog:next",
 				"react": "catalog:",
 				"react-dom": "catalog:",
 				"sanity": "7.0.0-next-major.20261203003223",
@@ -15987,7 +15990,7 @@ snapshots:
 				"@sanity/worker-channels": "2.0.0",
 				"chokidar": "3.6.0",
 				"globby": "11.1.0",
-				"groq": "7.0.0-next-major.20261203003223",
+				"groq": "6.27.0",
 				"groq-js": "2.0.3",
 				"json5": "2.2.3",
 				"lodash-es": "4.18.1",
@@ -16858,7 +16861,7 @@ snapshots:
 				"@sanity/telemetry": "1.1.0",
 				"@sanity/types": "7.0.0-next-major.20261203003223",
 				"@sentry/browser": "11.20.0",
-				"groq": "7.0.0-next-major.20261203003223",
+				"groq": "6.27.0",
 				"groq-js": "2.0.3",
 				"reselect": "5.3.0",
 				"rxjs": "7.8.2",
@@ -26220,6 +26223,11 @@ snapshots:
 			"dependencies": {
 				"obug": "2.2.1",
 			},
+		},
+
+		"groq@6.27.0": {
+			"integrity": "sha512-RVXNmIBeFBAaMS3/NVs1hbS40kvIMqrWeUUXpxtY/FFC53raKQ/R9Inirb1ySgeWSDbmIg0M8dg2rHRcadnFmg==",
+			"engines": {"node": ">=22.12"},
 		},
 
 		"groq@7.0.0-next-major.20261203003223": {
