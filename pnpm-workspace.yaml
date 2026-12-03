@@ -53,7 +53,7 @@ catalog:
   '@tsdown/css': ^0.23.8
   '@types/lodash-es': ^4.17.12
   '@types/node': ^24.19.4
-  '@types/react': ^19.3.0
+  '@types/react': ^19.3.3
   '@types/react-dom': ^19.3.0
   '@types/react-is': ^19.3.0
   '@types/video.js': ^7.3.58
