@@ -16,7 +16,8 @@ import {
   Radio,
 } from '@sanity/ui'
 import {useMemo, useState, useEffect, useCallback} from 'react'
-import {useClient, useSchema, Preview} from 'sanity'
+import {useClient, useSchema} from 'sanity'
+import {Preview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useRouter} from 'sanity/router'
 import {type UserViewComponent} from 'sanity/structure'
 
