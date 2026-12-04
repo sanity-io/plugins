@@ -1,6 +1,6 @@
 import {definePlugin} from 'sanity'
 import {TrashIcon} from '@sanity/icons'
-import {TrashTool} from './TrashTool'
+import {TrashToolBoundary} from './TrashToolBoundary'
 import {trashDelete} from './TrashDeleteAction'
 
 /**
@@ -58,7 +58,7 @@ export const trashTool = definePlugin<TrashToolConfig | void>((config) => {
         name: 'trash',
         title: 'Trash',
         icon: TrashIcon,
-        component: TrashTool,
+        component: TrashToolBoundary,
         options,
       },
     ],

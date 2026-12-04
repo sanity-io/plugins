@@ -1,3 +1,4 @@
+import '@sanity/ui/styles.css'
 import {LinkIcon} from '@sanity/icons/Link'
 import type {ComponentType} from 'react'
 import {definePlugin} from 'sanity'

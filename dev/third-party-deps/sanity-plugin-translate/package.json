@@ -1,0 +1,26 @@
+{
+  "name": "third-party-deps-sanity-plugin-translate",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-translate (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@portabletext/to-html": "2.0.14",
+    "@sanity/icons": "3.7.4",
+    "@sanity/ui": "3.1.11",
+    "@sanity/uuid": "^3.0.3",
+    "deepl-node": "1.19.0",
+    "htmlparser2": "10.0.0",
+    "zod": "^4"
+  }
+}

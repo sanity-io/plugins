@@ -1,7 +1,8 @@
 import {useEffect, useMemo, useState} from 'react'
 import {Box, Button, Card, Code, Dialog, Flex, Stack, Text} from '@sanity/ui'
 import {ChevronDownIcon, ChevronRightIcon, RestoreIcon} from '@sanity/icons'
-import {useClient, useDocumentValuePermissions, useSchema, UserAvatar} from 'sanity'
+import {useClient, useSchema, UserAvatar} from 'sanity'
+import {useDocumentValuePermissions} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {DocumentPreview} from './DocumentPreview'
 import {restoreTarget, type DeletedDoc} from './lib/history'
 

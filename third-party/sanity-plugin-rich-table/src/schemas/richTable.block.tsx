@@ -1,8 +1,7 @@
 import {defineType, ObjectInputProps} from 'sanity'
 
-import RichTableBock from '../components/RichTableBock'
 import {RichTableErrorBoundary} from '../components/RichTableErrorBoundary'
-import RichTableInput from '../components/RichTableInput'
+import {RichTableBockLazy, RichTableInputLazy} from '../components/RichTableLazyWrappers'
 import type {RichTableType} from '../schemas/richTable.object'
 
 /**
@@ -28,14 +27,14 @@ export const defineRichTableBlock = ({
     title: 'Rich Table Block',
     type: 'richTable',
     components: {
-      block: RichTableBock,
+      block: RichTableBockLazy,
       input: (inputProps) => (
         // The block's input receives a generic ObjectInputProps; narrow the value
         // to the rich-table shape RichTableInput expects (this member is a
         // `richTable`), and forward the configured cell content schema. Wrapped so
         // a crash in the table UI is contained + logged, not left to blank the doc.
         <RichTableErrorBoundary what="table" title="This table couldn’t be displayed">
-          <RichTableInput
+          <RichTableInputLazy
             {...(inputProps as ObjectInputProps<RichTableType>)}
             isInPortableText
             portableTextSchemaTypeName={portableTextSchemaTypeName}

@@ -1,5 +1,6 @@
 import React, { useMemo, useCallback } from "react";
-import { ObjectInputProps, PatchEvent, set, MemberField } from "sanity";
+import { ObjectInputProps, PatchEvent, set } from "sanity";
+import { MemberField } from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
 import { Box, Flex } from "@sanity/ui";
 import AIKeywordsSection from "./AIKeywordsSection";
 import { computeSEOScore } from "../utils/seoScore";

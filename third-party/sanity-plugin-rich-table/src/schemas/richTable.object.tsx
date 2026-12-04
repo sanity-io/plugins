@@ -9,12 +9,14 @@ import {
   type ObjectItemProps,
 } from 'sanity'
 
-import RichTableBock from '../components/RichTableBock'
 import RichTableDiff from '../components/RichTableDiff'
 import {RichTableErrorBoundary} from '../components/RichTableErrorBoundary'
-import RichTableField from '../components/RichTableField'
-import RichTableInput from '../components/RichTableInput'
 import RichTableItem from '../components/RichTableItem'
+import {
+  RichTableBockLazy,
+  RichTableFieldLazy,
+  RichTableInputLazy,
+} from '../components/RichTableLazyWrappers'
 import {ColumnHeader} from './columnHeader.object'
 import {RichTableRowType} from './row.object'
 
@@ -34,8 +36,8 @@ export default defineType({
   type: 'object',
   icon: TbTable,
   components: {
-    input: RichTableInput as ComponentType<ObjectInputProps>,
-    block: RichTableBock,
+    input: RichTableInputLazy as ComponentType<ObjectInputProps>,
+    block: RichTableBockLazy,
     item: RichTableItem as ComponentType<ObjectItemProps<ObjectItem>>,
     // Renders a readable table diff in the "Review changes" pane. `richTableBlock`
     // (type: 'richTable') inherits this via schema-type resolution.
@@ -107,16 +109,16 @@ export const defineRichTableObject = ({
     components: {
       input: (inputProps) => (
         <RichTableErrorBoundary what="table" title="This table couldn’t be displayed">
-          <RichTableInput
+          <RichTableInputLazy
             {...(inputProps as ObjectInputProps<RichTableType>)}
             portableTextSchemaTypeName={portableTextSchemaTypeName}
           />
         </RichTableErrorBoundary>
       ),
-      block: RichTableBock,
+      block: RichTableBockLazy,
       // Mirrors the table's aggregated validation onto the native field header,
       // so the field-title marker matches every other field.
-      field: RichTableField,
+      field: RichTableFieldLazy,
       // Renders a readable table diff in the "Review changes" pane.
       diff: RichTableDiff,
     },

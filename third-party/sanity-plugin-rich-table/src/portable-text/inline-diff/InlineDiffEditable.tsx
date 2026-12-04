@@ -7,7 +7,7 @@ import {
 } from '@portabletext/editor'
 import {Component, type ErrorInfo, type PropsWithChildren, type ReactNode, useMemo} from 'react'
 import type {Path} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {DIFF_ADDED_BG, DIFF_REMOVED_BG} from '../../utils/diffColors'
 import {StyledPortableTextEditable} from '../components/StyledPortableTextEditable'

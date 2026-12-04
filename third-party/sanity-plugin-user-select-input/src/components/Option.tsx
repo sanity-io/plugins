@@ -13,7 +13,7 @@ export default function Option(props: OptionProps) {
       <Flex align="center">
         <Box paddingLeft={3} paddingY={1}>
           <Avatar
-            alt={displayName ?? ``}
+            title={displayName ?? ``}
             src={imageUrl ?? ``}
             size={1}
             style={{opacity: imageUrl ? 1 : 0.1}}

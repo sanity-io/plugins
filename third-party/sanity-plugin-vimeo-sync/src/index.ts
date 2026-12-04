@@ -1,4 +1,5 @@
-// @ts-expect-error -- plugin.jsx has no type declarations
+import '@sanity/ui/styles.css'
+
 import * as plugin from './plugin'
 
 /**

@@ -55,7 +55,7 @@
     "@sanity/studio-secrets": "^3.0.1",
     "@sanity/ui": "^3.0.14",
     "get-youtube-id": "^1.0.1",
-    "sanity-plugin-utils": "^1.6.7"
+    "sanity-plugin-utils": "^2.0.26 || ^3.0.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.1",
@@ -90,7 +90,7 @@
   },
   "peerDependencies": {
     "react": "^19",
-    "sanity": "^5"
+    "sanity": "^5 || ^6 || ^7.0.0-0"
   },
   "packageManager": "pnpm@10.26.1",
   "engines": {

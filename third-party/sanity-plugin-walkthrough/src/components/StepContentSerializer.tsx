@@ -4,7 +4,8 @@ import {useTelemetry} from '@sanity/telemetry/react'
 import {Box, Button, Card, Code, Heading, Stack, Text, useTheme} from '@sanity/ui'
 import React, {ReactNode, useMemo, useState} from 'react'
 import CopyToClipboard from 'react-copy-to-clipboard'
-import {LoadingBlock, PortableTextBlock, useClient, useProjectId} from 'sanity'
+import {PortableTextBlock, useClient, useProjectId} from 'sanity'
+import {LoadingBlock} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useRouter} from 'sanity/router'
 import useSWR from 'swr'
 import {QuickstartCodeCopied, QuickstartLinkClicked} from '../data/telemetry'
@@ -241,7 +242,7 @@ function CodeBlock(props: {loading?: boolean; code: string; language: string; fi
             }}
             icon={isCopied ? CheckmarkIcon : ClipboardIcon}
             tone={isCopied ? 'positive' : 'default'}
-            size={0}
+            fontSize={0}
             mode="bleed"
           />
           {filename && (

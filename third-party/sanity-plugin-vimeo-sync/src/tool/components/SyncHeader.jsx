@@ -2,7 +2,7 @@ import {SettingsView} from '@sanity/studio-secrets'
 import {Button, Flex, Heading} from '@sanity/ui'
 import {useState} from 'react'
 import {FaVimeoV} from 'react-icons/fa'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {namespace} from '../../constants'
 import {vimeoSyncLocaleNamespace} from '../../i18n'

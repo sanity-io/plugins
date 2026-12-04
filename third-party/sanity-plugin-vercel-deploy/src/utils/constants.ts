@@ -1,5 +1,6 @@
 export const IS_PRODUCTION =
-  process.env.NODE_ENV === 'production' ? true : false
+  (globalThis as {process?: {env?: {NODE_ENV?: string}}}).process?.env?.NODE_ENV ===
+  'production'
 export const API_VERSION = '2025-01-01'
 export const VERCEL_DEPLOY_TYPE = 'vercel_deploy'
 export const VERCEL_DEPLOY_QUERY = `*[_type == "${VERCEL_DEPLOY_TYPE}"] | order(_createdAt)`

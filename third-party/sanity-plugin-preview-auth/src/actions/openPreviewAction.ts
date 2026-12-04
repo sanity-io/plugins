@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
-import { useClient, useCurrentUser, DEFAULT_STUDIO_CLIENT_OPTIONS } from 'sanity'
+import { useClient, useCurrentUser } from 'sanity'
 import type { DocumentActionComponent, DocumentActionProps } from 'sanity'
-import { EyeOpenIcon } from '@sanity/icons'
+import { DEFAULT_STUDIO_CLIENT_OPTIONS } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import { EyeOpenIcon } from '@sanity/icons/EyeOpen'
 import { createPreviewSecret } from 'sanity-plugin-preview-auth-validate'
 
 /** @public */

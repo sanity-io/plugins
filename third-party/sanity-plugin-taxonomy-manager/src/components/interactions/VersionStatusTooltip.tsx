@@ -1,6 +1,6 @@
 import {Box, Flex, Stack, Text} from '@sanity/ui'
 import {useEffect, useState} from 'react'
-import {useCurrentLocale} from 'sanity'
+import {useCurrentLocale} from 'sanity/i18n'
 
 import {versionDate, type VersionLine} from '../../core/versionStatus'
 

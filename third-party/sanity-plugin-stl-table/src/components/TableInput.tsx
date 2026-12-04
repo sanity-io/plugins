@@ -60,7 +60,7 @@ const TableInput = React.forwardRef<HTMLTextAreaElement, TableInputProps>((props
     }, [onChange]);
 
     return (
-        <Stack space={4}>
+        <Stack gap={4}>
             {/* A. STL textarea */}
             <Card padding={0} border>
                 <TextArea
@@ -78,7 +78,7 @@ const TableInput = React.forwardRef<HTMLTextAreaElement, TableInputProps>((props
 
             {/* B. Live preview */}
             <Card padding={3} border tone="transparent" radius={2}>
-                <Stack space={3}>
+                <Stack gap={3}>
                     <Text size={1} weight="bold" muted>Live Preview</Text>
                     {hasContent && tableData ? (
                         <Table className="border" data={tableData} />
@@ -91,7 +91,7 @@ const TableInput = React.forwardRef<HTMLTextAreaElement, TableInputProps>((props
             </Card>
 
             {/* C. Caption — rendered directly; avoids renderField internals */}
-            <Stack space={2}>
+            <Stack gap={2}>
                 <Label size={1}>Caption</Label>
                 <TextInput
                     value={value?.caption ?? ''}

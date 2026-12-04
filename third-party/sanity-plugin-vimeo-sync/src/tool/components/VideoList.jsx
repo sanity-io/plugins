@@ -1,7 +1,9 @@
 import {SearchIcon} from '@sanity/icons/Search'
 import {Box, Card, Flex, Spinner, Stack, Text, TextInput} from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
-import {Preview, useDocumentStore, useSchema, useTranslation} from 'sanity'
+import {useDocumentStore, useSchema} from 'sanity'
+import {Preview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 import {IntentLink} from 'sanity/router'
 
 import {vimeoSyncLocaleNamespace} from '../../i18n'

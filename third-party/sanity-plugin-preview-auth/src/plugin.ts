@@ -1,5 +1,5 @@
 import { definePlugin } from 'sanity';
-import { EyeOpenIcon } from '@sanity/icons';
+import { EyeOpenIcon } from '@sanity/icons/EyeOpen';
 import { PreviewAuthPage } from './components/PreviewAuthPage';
 import { previewAuthSecret } from './schema/previewAuthSecret';
 

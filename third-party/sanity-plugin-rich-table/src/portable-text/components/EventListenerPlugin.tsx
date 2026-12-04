@@ -1,6 +1,7 @@
 import {EventListenerPlugin} from '@portabletext/editor/plugins'
 import {ComponentType} from 'react'
-import {getPublishedId, getVersionFromId, Path, pathToString, useDocumentOperation} from 'sanity'
+import {getPublishedId, getVersionFromId, Path, pathToString} from 'sanity'
+import {useDocumentOperation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 const CustomListenerPlugin: ComponentType<{
   path: Path

@@ -1,7 +1,8 @@
 import {useSecrets} from '@sanity/studio-secrets'
 import {Box, Card, Flex, Spinner, Text} from '@sanity/ui'
 import {useCallback, useEffect, useRef, useState} from 'react'
-import {useClient, useTranslation} from 'sanity'
+import {useClient} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {namespace} from '../constants'
 import {addKeys, setPluginConfig, vimeoFetch} from '../helpers'

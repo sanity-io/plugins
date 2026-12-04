@@ -55,8 +55,10 @@
     "format": "prettier --write --cache --ignore-unknown ."
   },
   "dependencies": {
+    "@sanity/icons": "^3.7.4",
     "@sanity/incompatible-plugin": "^1.0.4",
-    "sanity-plugin-utils": "^1.6.5"
+    "@sanity/ui": "^3.1.11 || ^4.0.0",
+    "sanity-plugin-utils": "^2.0.26 || ^3.0.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.3.0",
@@ -87,12 +89,11 @@
     "typescript": "^5.0.2"
   },
   "peerDependencies": {
-    "@sanity/ui": "^1.0 || ^2.0",
-    "react": "^18",
-    "react-dom": "^18",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19",
     "react-fast-compare": "^3.2.2",
     "rxjs": "^7.8.1",
-    "sanity": "^3.43.0",
+    "sanity": "^3.43.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0-0",
     "styled-components": "^6.1.11"
   },
   "engines": {
