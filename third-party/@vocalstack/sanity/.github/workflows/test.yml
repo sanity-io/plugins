@@ -1,0 +1,97 @@
+# Tests every push and pull request: the unit tests, then the plugin end to end in a
+# real Sanity Studio (e2e/run.sh, see e2e/README.md).
+#   e2e       on a fake VocalStack: no key, nothing billed. Always.
+#   e2e-real  the same script on the real VocalStack, with the repository secret
+#             VOCALSTACK_API_KEY. Only on main and manual runs, and skipped when the
+#             secret is not set. Each run starts three short transcriptions.
+
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      # The e2e Studio (e2e/studio) has no install of its own: its packages are these.
+      - run: pnpm install --frozen-lockfile
+      - name: typecheck + build + unit tests
+        run: |
+          pnpm typecheck
+          pnpm test
+      - name: dist/ is committed as built
+        run: git diff --exit-code -- dist
+      - name: Chromium
+        run: pnpm exec playwright-core install --with-deps chromium
+      - name: e2e on the fake VocalStack
+        run: e2e/run.sh
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-logs
+          path: |
+            e2e/.logs
+            e2e/shots
+          if-no-files-found: ignore
+          retention-days: 7
+
+  e2e-real:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # `secrets` cannot be read in a job's `if`: this step says whether there is a key.
+      - name: is there a key?
+        id: key
+        env:
+          VOCALSTACK_API_KEY: ${{ secrets.VOCALSTACK_API_KEY }}
+        run: |
+          if [ -n "$VOCALSTACK_API_KEY" ]; then
+            echo "set=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "set=false" >> "$GITHUB_OUTPUT"
+            echo "The secret VOCALSTACK_API_KEY is not set: the e2e on the real VocalStack is skipped." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.set == 'true'
+      - uses: pnpm/action-setup@v4
+        if: steps.key.outputs.set == 'true'
+        with:
+          version: 10.15.1
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.set == 'true'
+        with:
+          node-version: 24
+          cache: pnpm
+      - if: steps.key.outputs.set == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Chromium
+        if: steps.key.outputs.set == 'true'
+        run: pnpm exec playwright-core install --with-deps chromium
+      - name: e2e on the real VocalStack
+        if: steps.key.outputs.set == 'true'
+        env:
+          VOCALSTACK_API_KEY: ${{ secrets.VOCALSTACK_API_KEY }}
+          VOCALSTACK_API_URL: https://api.vocalstack.com
+        run: e2e/run.sh
+      # No logs are kept here: they would name the key's workspace, and this repository is public.

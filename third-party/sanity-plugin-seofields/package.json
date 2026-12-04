@@ -1,0 +1,208 @@
+{
+  "name": "sanity-plugin-seofields",
+  "version": "1.12.0",
+  "description": "The complete Sanity Studio SEO plugin with an audit dashboard, AI generation, Schema.org JSON-LD, and frontend helpers for Next.js, Astro, Nuxt, Vue, SvelteKit, and Remix.",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "sanity-v3",
+    "sanity-v4",
+    "sanity-v5",
+    "sanity-v6",
+    "seo",
+    "meta",
+    "open-graph",
+    "twitter-card",
+    "robots",
+    "json-ld",
+    "schema-org",
+    "structured-data",
+    "seo-plugin",
+    "seo-dashboard",
+    "metadata",
+    "headless-cms",
+    "nextjs",
+    "next.js",
+    "astro",
+    "nuxt",
+    "vue",
+    "sveltekit",
+    "remix",
+    "social media",
+    "content management",
+    "search engine optimization"
+  ],
+  "license": "MIT",
+  "author": "Desai Hardik <dhardik1430@gmail.com>",
+  "type": "module",
+  "bin": {
+    "seofields": "./dist/cli.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./head": {
+      "types": "./dist/head.d.ts",
+      "import": "./dist/head.js",
+      "require": "./dist/head.cjs"
+    },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "import": "./dist/next.js",
+      "require": "./dist/next.cjs"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js",
+      "require": "./dist/server.cjs"
+    },
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "import": "./dist/schema.js",
+      "require": "./dist/schema.cjs"
+    },
+    "./schema/next": {
+      "source": "./src/schema/next.ts",
+      "import": "./dist/schema/next.js",
+      "require": "./dist/schema/next.cjs",
+      "default": "./dist/schema/next.js"
+    },
+    "./package.json": "./package.json",
+    "./define-cli": {
+      "types": "./dist/define-cli.d.ts",
+      "import": "./dist/define-cli.js",
+      "require": "./dist/define-cli.cjs"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "head": [
+        "./dist/head.d.ts"
+      ],
+      "next": [
+        "./dist/next.d.ts"
+      ],
+      "server": [
+        "./dist/server.d.ts"
+      ],
+      "schema": [
+        "./dist/schema.d.ts"
+      ],
+      "schema/next": [
+        "./dist/schema/next.d.ts"
+      ],
+      "define-cli": [
+        "./dist/define-cli.d.ts"
+      ]
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "watch": "tsup --watch",
+    "link-watch": "plugin-kit link-watch",
+    "format": "prettier --write --cache --ignore-unknown .",
+    "lint": "eslint .",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "sanityPlugin": {
+    "linkWatch": {
+      "command": "pnpm run watch"
+    },
+    "verifyPackage": {
+      "pkg-utils": false,
+      "scripts": false,
+      "tsconfig": false,
+      "sanityV2Json": false,
+      "eslintImports": false
+    }
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.1.0",
+    "@sanity/client": "^7.20.0",
+    "@sanity/incompatible-plugin": "^1.0.5",
+    "@sanity/ui": "^3.1.4",
+    "commander": "^14.0.3",
+    "ora": "^9.3.0",
+    "picocolors": "^1.1.1",
+    "seofields-pro": "^1.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hardik-143/sanity-plugin-seofields.git"
+  },
+  "devDependencies": {
+    "@sanity/codegen": "^4.9.0",
+    "@sanity/icons": "^3.7.4",
+    "@sanity/plugin-kit": "^4.0.20",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.1.13",
+    "@typescript-eslint/eslint-plugin": "^8.44.0",
+    "@typescript-eslint/parser": "^8.44.0",
+    "babel-jest": "^30.3.0",
+    "baseline-browser-mapping": "^2.10.8",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-sanity": "^7.1.4",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "husky": "^9.1.7",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^30.3.0",
+    "jest-environment-jsdom": "^30.3.0",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.6.2",
+    "prettier-plugin-packagejson": "^2.5.19",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sanity": "^5.0.0",
+    "styled-components": "^6.1.19",
+    "ts-jest": "^29.4.6",
+    "ts-json-schema-generator": "^2.4.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  },
+  "peerDependencies": {
+    "@sanity/icons": ">=3",
+    "react": "^18 || ^19",
+    "sanity": "^3 || ^4 || ^5 || ^6"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://sanity-plugin-seofields.thehardik.in",
+  "bugs": {
+    "url": "https://github.com/hardik-143/sanity-plugin-seofields/issues"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/hardik-143"
+    },
+    {
+      "type": "buymeacoffee",
+      "url": "https://buymeacoffee.com/thehardik"
+    }
+  ],
+  "sanity": {
+    "plugin": true
+  }
+}

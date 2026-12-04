@@ -1,0 +1,21 @@
+{
+  "name": "test-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build"
+  },
+  "dependencies": {
+    "@sanity/locale-sv-se": "^1.2.38",
+    "@sanity/ui": "^4.1.1",
+    "@sanity/vision": "^6.12.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "sanity": "^6.16.0",
+    "sanity-plugin-editor-onboarding": "file:..",
+    "sanity-plugin-media": "^6.6.5",
+    "styled-components": "^6.5.3"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.settings",
+  "include": ["./src"],
+  "exclude": [
+    "./src/**/__fixtures__",
+    "./src/**/__mocks__",
+    "./src/**/*.test.ts",
+    "./src/**/*.test.tsx"
+  ],
+  "compilerOptions": {
+    "emitDeclarationOnly": true,
+    // tsdown uses this tsconfig for the JS transform too, so JSX must be
+    // compiled (react-jsx), not "preserve" — preserve ships raw JSX in dist
+    // and breaks consumers' bundlers (esbuild/Vite). See issue #15.
+    "jsx": "react-jsx",
+    "module": "Preserve",
+    "noEmit": true,
+    "outDir": "./dist",
+    "rootDir": "."
+  }
+}

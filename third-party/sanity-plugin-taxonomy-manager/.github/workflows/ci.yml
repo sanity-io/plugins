@@ -1,0 +1,69 @@
+name: CI
+
+# The gate from CLAUDE.md, run on every PR and on main.
+# Until this existed, `release.yml` ran `pnpm build` on main and nothing else —
+# tests, typecheck and lint were enforced only by the local husky pre-commit hook.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          # The toolchain's Node, not the package's. vitest, tsc and eslint never run on
+          # a consumer's machine, so pinning them to the engines floor proved nothing a
+          # consumer is promised — and the floor blocked eslint 10 (^22.13) and jsdom 30
+          # (^22.22.2). `Consumer install` proves the floor instead, where it means
+          # something. Keep this tracking current Node.
+          node-version: lts/*
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm lint
+      # The studio is outside the gate (eslint-ignored, not in typecheck/build/test);
+      # this is the headless integration check that the plugin still composes.
+      - run: pnpm --filter studio build
+
+  consumer-install:
+    # Its own job, not a step in `gate`: this is the only check that exercises a
+    # real consumer dependency layout, so a failure means something categorically
+    # different from a build failure and should read that way.
+    name: Consumer install (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 22.12 is the exact `engines.node` floor: this is where the package's declared
+        # minimum is proven, by the one job that installs it the way a consumer does.
+        # lts/* is where a consumer most likely actually is. Both must resolve cleanly.
+        node-version: ['22.12', 'lts/*']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Packs the plugin and npm-installs it into throwaway Studios, asserting a
+      # single shared @sanity/ui and @sanity/icons. This is the check a plugin dev
+      # Studio structurally cannot make: pnpm workspaces and Vite's dep-optimizer
+      # both collapse a duplicate major into one copy, so the bug is invisible
+      # locally while breaking real installs. See ADR 0004.
+      - run: pnpm test:studio-install

@@ -1,0 +1,5 @@
+{
+  "extends": "@sanity/semantic-release-preset",
+  "branches": ["main"],
+  "plugins": [["@semantic-release/release-notes-generator", {}]]
+}

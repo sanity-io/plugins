@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/release-it@17/schema/release-it.json",
+  "github": {
+    "release": true
+  },
+  "git": {
+    "commitMessage": "chore: release ${version}"
+  },
+  "hooks": {
+    "before:init": ["pnpm run generate-types", "pnpm run build"]
+  },
+  "plugins": {
+    "@release-it/conventional-changelog": {
+      "preset": "angular",
+      "infile": "CHANGELOG.md"
+    }
+  }
+}

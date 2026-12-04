@@ -1,0 +1,7 @@
+{
+  "semi": true,
+  "printWidth": 100,
+  "bracketSpacing": false,
+  "singleQuote": true,
+  "no-nested-ternary": "off"
+}
