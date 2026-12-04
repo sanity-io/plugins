@@ -14,8 +14,37 @@ interface StandIn {
   code: string
 }
 
-/** Exports v7 removed whose replacement takes different props, served as virtual modules that adapt them. */
+/** Exports v7 removed that have a public successor, served as virtual modules that adapt it. */
 const STAND_INS: StandIn[] = [
+  {
+    from: 'sanity',
+    name: 'useSource',
+    id: `${PREFIX}use-source`,
+    description: 'returns `useWorkspace()`: each v7 workspace is a single source',
+    replacement: "`useWorkspace` from 'sanity', since each v7 workspace is a single source",
+    lazy: false,
+    code: `export {useWorkspace as useSource} from 'sanity'
+`,
+  },
+  {
+    from: 'sanity',
+    name: 'useColorScheme',
+    id: `${PREFIX}use-color-scheme`,
+    description:
+      'returns `{scheme: useColorSchemeValue(), setScheme: false}`: v7 has no public way to change the scheme',
+    replacement:
+      "`useColorSchemeValue` from 'sanity', which returns the scheme; v7 has no public way to change it",
+    lazy: false,
+    code: `import {useMemo} from 'react'
+import {useColorSchemeValue} from 'sanity'
+
+// \`setScheme: false\` is how v6 said the scheme could not be changed
+export function useColorScheme() {
+  const scheme = useColorSchemeValue()
+  return useMemo(() => ({scheme, setScheme: false}), [scheme])
+}
+`,
+  },
   {
     from: 'sanity',
     name: 'DocumentStatusIndicator',

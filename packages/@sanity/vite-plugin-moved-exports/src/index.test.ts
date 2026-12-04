@@ -53,6 +53,27 @@ import {
 export const types = {defineType: typeof defineType, Preview: typeof Preview, useTranslation: typeof useTranslation}
 `
 
+/** An installed plugin that renders hooks v7 removed, imported the v6 way, inside the contexts their successors read. */
+const removedHooks = `import {createElement} from 'react'
+import {renderToStaticMarkup} from 'react-dom/server'
+import {useColorScheme, useSource} from 'sanity'
+import {ColorSchemeValueContext, WorkspaceContext} from 'sanity/_singletons'
+
+function Probe() {
+  const {name} = useSource()
+  const {scheme, setScheme} = useColorScheme()
+  return createElement('output', null, [name, scheme, String(setScheme)].join(' '))
+}
+
+export const markup = renderToStaticMarkup(
+  createElement(
+    WorkspaceContext.Provider,
+    {value: {name: 'fixture'}},
+    createElement(ColorSchemeValueContext.Provider, {value: 'dark'}, createElement(Probe)),
+  ),
+)
+`
+
 /** A workspace package of the studio's own, linked into `node_modules`. */
 const linkedPackage = `import {Preview} from 'sanity'
 export const types = {Preview: typeof Preview}
@@ -77,6 +98,11 @@ function createStudio(): string {
     join(root, 'node_modules/react'),
     'dir',
   )
+  symlinkSync(
+    dirname(sanityRequire.resolve('react-dom/package.json')),
+    join(root, 'node_modules/react-dom'),
+    'dir',
+  )
   for (const [name, {peer, code}] of Object.entries(packages)) {
     const dir = join(root, 'node_modules', name)
     mkdirSync(dir)
@@ -97,7 +123,10 @@ function createStudio(): string {
       name: 'studio',
       type: 'module',
       dependencies: Object.fromEntries(
-        ['react', 'sanity', 'linked', ...Object.keys(packages)].map((name) => [name, '*']),
+        ['react', 'react-dom', 'sanity', 'linked', ...Object.keys(packages)].map((name) => [
+          name,
+          '*',
+        ]),
       ),
     }),
   )
@@ -117,6 +146,8 @@ function createStudio(): string {
   writeFileSync(join(root, 'packages/linked/index.js'), linkedPackage)
   symlinkSync(join(root, 'packages/linked'), join(root, 'node_modules/linked'), 'dir')
   writeFileSync(join(root, 'linked-entry.js'), `export {types} from 'linked'\n`)
+  mkdirSync(join(root, 'node_modules/removed-hooks'))
+  writeFileSync(join(root, 'node_modules/removed-hooks/index.js'), removedHooks)
   writeFileSync(join(root, 'index.html'), '<script type="module" src="/entry.js"></script>')
   return root
 }
@@ -362,6 +393,28 @@ describe('sanityMovedExports', () => {
       expect(types).toEqual({Preview: 'function'})
     },
   )
+
+  test('stands in for removed hooks with their public successors', {timeout: 60_000}, async () => {
+    const server = await createServer({
+      root,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [sanityMovedExports()],
+      appType: 'custom',
+      optimizeDeps: {noDiscovery: true},
+      server: {middlewareMode: true, ws: false},
+    })
+    const runner = createServerModuleRunner(server.environments.ssr)
+    try {
+      const {markup} = await runner.import<{markup: string}>(
+        join(root, 'node_modules/removed-hooks/index.js'),
+      )
+      expect(markup).toBe('<output>fixture dark false</output>')
+    } finally {
+      await runner.close()
+      await server.close()
+    }
+  })
 
   test('SSR fails without it', {timeout: 60_000}, async () => {
     await expect(loadWithSsr([])).rejects.toThrow(/does not provide an export named/)

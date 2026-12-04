@@ -102,14 +102,21 @@ import is reported once per process. Nothing is logged in the browser.
   installed packages that depend on `sanity` once per studio and has Vite bundle only those that
   import a moved export.
 
-## `DocumentStatusIndicator`
+## Removed exports
 
-v7 removed `DocumentStatusIndicator`, which v6 plugins import from `sanity`. In dependencies, the
-plugin replaces it with a stand-in that renders `DocumentVersionsStatusIndicator` from internals
-`/lazy`, with its `draft`, `published` and `versions` props passed as `documentVersions` (each with
-the `_system.bundleId` v7 reads). It shows v7's icons for the selected perspective, not v6's dots.
-Only the modules that import it load the stand-in, and the summary names them. In the studio's own
-code, the error says to use `DocumentVersionsStatusIndicator` instead.
+A few exports v7 removed would still break a plugin written for v6. In dependencies, the plugin
+replaces them with stand-ins and the summary names the modules that import them. In the studio's
+own code, the error says what to use instead.
+
+- **`useSource`** returns `useWorkspace()`. Each v7 workspace is a single source with the same
+  properties. Where v6 code relied on a nested `SourceProvider` (removed in v7), it now gets the
+  workspace instead of the nested source.
+- **`useColorScheme`** returns `{scheme: useColorSchemeValue(), setScheme: false}`. v6 used
+  `setScheme: false` for a scheme that cannot be changed; v7 has no public way to change it.
+- **`DocumentStatusIndicator`** renders `DocumentVersionsStatusIndicator` from internals `/lazy`,
+  with its `draft`, `published` and `versions` props passed as `documentVersions` (each with the
+  `_system.bundleId` v7 reads). It shows v7's icons for the selected perspective, not v6's dots.
+  Only the modules that import it load the stand-in.
 
 ## Limitations
 
