@@ -91,21 +91,25 @@ prompt: |
 
   Answer allowed only when all of these hold:
 
+  Allowed new specifier values (in both package.json and pnpm-workspace.yaml):
+  - For every allowlisted dependency except ui5, the new value must remain a version specifier for that same package: a semver version or range (such as 6.27.0, ^8.17.0, ^6.27.0 || ^7.0.0-0), a plain npm dist-tag (such as next-major or next, with no slash or colon), a catalog: reference (such as catalog: or catalog:next), or a workspace: range without a package name or path (such as workspace:*, workspace:^, workspace:~, or workspace:<semver>).
+  - For ui5, the new value must remain an npm:@sanity/ui@<version> alias targeting @sanity/ui where <version> is a semver version, semver range, or plain npm dist-tag with no slash or colon (or a catalog: reference), never another package or an unaliased version specifier.
+  - Reject (answer other) any specifier that retargets a dependency or changes its source, including npm: aliases (except ui5 targeting @sanity/ui as above), workspace: aliases naming a package or path, git URLs or shorthands (git:, git+https:, git+ssh:, github:, gitlab:, bitbucket:, owner/repo), http:/https: tarball URLs, local or patch protocols (file:, link:, portal:, patch:), jsr:, or any other non-registry specifier.
+
   For every package.json in the diff:
-  - The only changes are to version specifiers (the string values) of dependencies that are on the allowlist.
+  - The only changes are to version specifiers of dependencies that are on the allowlist, and every new value satisfies the allowed specifier rules above.
   - Look at dependencies, devDependencies, peerDependencies, optionalDependencies, resolutions, overrides and pnpm.overrides.
   - No dependency is added or removed, even if it is on the allowlist.
   - No other field changes: not name, version, scripts, exports, engines, packageManager, or any other key.
 
   For pnpm-workspace.yaml in the diff:
-  - The only changes are version numbers or version ranges of dependencies that are on the allowlist, in catalog, catalogs or overrides.
-  - The catalog alias ui5 is allowlisted; treat a version change of ui5 as a change of @sanity/ui.
+  - The only changes are to version specifiers of dependencies that are on the allowlist, in catalog, catalogs or overrides, and every new value satisfies the allowed specifier rules above.
   - No entry is added or removed, even if it is on the allowlist.
   - No other key changes: not packages, allowBuilds, onlyBuiltDependencies, patchedDependencies, packageExtensions or any other setting.
 
   If package.json and pnpm-workspace.yaml are unchanged, answer allowed.
 
-  When two answers fit, or you cannot tell, or any changed dependency is not on the allowlist, answer other.
+  When two answers fit, or you cannot tell, or any changed dependency is not on the allowlist or retargets a package, answer other.
 outputs:
   scope: {type: criteria, values: [allowed, other]}
 budget: {time: 300, cost: 5}
