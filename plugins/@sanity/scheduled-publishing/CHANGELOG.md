@@ -1,5 +1,11 @@
 # @sanity/scheduled-publishing
 
+## 2.0.2
+
+### Patch Changes
+
+- [#2496](https://github.com/sanity-io/plugins/pull/2496) [`f67771a`](https://github.com/sanity-io/plugins/commit/f67771a6d09c6c4bd25fd1ec557a827718d373d6) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Log usage telemetry when a schedule is created, rescheduled, deleted or published now, and when the Schedules tool is opened. The events carry only where the action started (the document action or the tool) and, for deletes, how many schedules were deleted; no document or schedule IDs, content or user data.
+
 ## 2.0.1
 
 ### Patch Changes

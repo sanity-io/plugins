@@ -1,5 +1,12 @@
 # @sanity/form-toolkit
 
+## 4.0.1
+
+### Patch Changes
+
+- Updated dependencies [[`b7b715f`](https://github.com/sanity-io/plugins/commit/b7b715fb9fd40370f0bf468e138659267d9f28d5)]:
+  - @sanity/sanity-plugin-async-list@4.0.1
+
 ## 4.0.0
 
 ### Major Changes

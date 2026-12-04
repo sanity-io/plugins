@@ -1,5 +1,11 @@
 # sanity-plugin-media
 
+## 7.1.0
+
+### Minor Changes
+
+- [#2223](https://github.com/sanity-io/plugins/pull/2223) [`09dc2ef`](https://github.com/sanity-io/plugins/commit/09dc2efa098792238ad6f71cf5007685a2b23f90) Thanks [@trostum](https://github.com/trostum)! - Add search, tag and folder filters to the "Choose a replacement image" dialog, and ask for confirmation before replacing. The dialog runs its own search across all images, independent of the browser's current search and filters, and the confirmation step shows the current and replacement image side by side with the number of documents that will be updated.
+
 ## 7.0.0
 
 ### Major Changes

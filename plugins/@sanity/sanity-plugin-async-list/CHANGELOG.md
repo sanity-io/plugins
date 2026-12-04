@@ -1,5 +1,13 @@
 # @sanity/sanity-plugin-async-list
 
+## 4.0.1
+
+### Patch Changes
+
+- [#2499](https://github.com/sanity-io/plugins/pull/2499) [`b7b715f`](https://github.com/sanity-io/plugins/commit/b7b715fb9fd40370f0bf468e138659267d9f28d5) Thanks [@stipsan](https://github.com/stipsan)! - Derive `clientOptions` from `Workspace['getClient']` instead of the deprecated `SourceClientOptions` type, keeping compatibility with both Sanity v6 and v7
+- Updated dependencies [[`b7b715f`](https://github.com/sanity-io/plugins/commit/b7b715fb9fd40370f0bf468e138659267d9f28d5)]:
+  - @sanity/studio-secrets@5.0.1
+
 ## 4.0.0
 
 ### Major Changes
