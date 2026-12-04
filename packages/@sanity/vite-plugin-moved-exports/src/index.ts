@@ -1,4 +1,4 @@
-import {join, relative, resolve} from 'node:path'
+import {isAbsolute, join, relative, resolve, sep} from 'node:path'
 
 import type {Plugin, Rolldown} from 'vite'
 
@@ -17,6 +17,12 @@ const SCRIPT = /\.[cm]?[jt]sx?(?:$|\?)/
 
 function isSanityEntry(specifier: string): boolean {
   return specifier === 'sanity' || specifier.startsWith('sanity/')
+}
+
+function isInside(dir: string, file: string): boolean {
+  if (!isAbsolute(file)) return false
+  const rel = relative(dir, file)
+  return rel === '' || (rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel))
 }
 
 /**
@@ -38,8 +44,9 @@ export function sanityMovedExports(options: SanityMovedExportsOptions = {}): Plu
   const borrowsSanityDependencies = new Set<string>()
 
   function transform(this: {warn: (message: string) => void}, code: string, id: string) {
-    if (!sanity || sanity.movedExports.size === 0 || id.startsWith(sanity.dir)) return null
+    if (!sanity || sanity.movedExports.size === 0) return null
     const filename = id.replace(/\?.*$/, '')
+    if (isInside(sanity.dir, filename)) return null
     const result = rewriteImports(code, filename, sanity.movedExports)
     if (!result) return null
 

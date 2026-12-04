@@ -217,4 +217,87 @@ describe('sanityMovedExports', () => {
       await server.close()
     }
   })
+
+  test(
+    'rewrites hoisted `sanity-plugin-*` siblings while skipping `sanity` itself',
+    {timeout: 30_000},
+    async () => {
+      const hoistedRoot = mkdtempSync(join(tmpdir(), 'moved-exports-hoisted-'))
+      mkdirSync(join(hoistedRoot, 'node_modules/sanity/lib'), {recursive: true})
+      mkdirSync(join(hoistedRoot, 'node_modules/sanity-plugin-hooks'), {recursive: true})
+      writeFileSync(
+        join(hoistedRoot, 'node_modules/sanity/package.json'),
+        JSON.stringify({
+          name: 'sanity',
+          type: 'module',
+          exports: {
+            '.': './lib/index.js',
+            './moved': './lib/moved.js',
+            './package.json': './package.json',
+          },
+        }),
+      )
+      writeFileSync(
+        join(hoistedRoot, 'node_modules/sanity/lib/index.d.ts'),
+        '/**\n * @deprecated Moved to `sanity/moved`.\n */\nexport declare const movedFn: never\n',
+      )
+      writeFileSync(join(hoistedRoot, 'node_modules/sanity/lib/index.js'), 'export {}\n')
+      writeFileSync(
+        join(hoistedRoot, 'node_modules/sanity/lib/moved.js'),
+        'export const movedFn = () => "moved"\n',
+      )
+      writeFileSync(
+        join(hoistedRoot, 'node_modules/sanity/lib/internal.js'),
+        'export {movedFn as internalMoved} from "sanity"\n',
+      )
+      writeFileSync(
+        join(hoistedRoot, 'node_modules/sanity-plugin-hooks/package.json'),
+        JSON.stringify({
+          name: 'sanity-plugin-hooks',
+          type: 'module',
+          exports: './index.js',
+          peerDependencies: {sanity: '*'},
+        }),
+      )
+      writeFileSync(
+        join(hoistedRoot, 'node_modules/sanity-plugin-hooks/index.js'),
+        'export {movedFn} from "sanity"\n',
+      )
+      writeFileSync(
+        join(hoistedRoot, 'package.json'),
+        JSON.stringify({
+          name: 'studio',
+          type: 'module',
+          dependencies: {'sanity': '*', 'sanity-plugin-hooks': '*'},
+        }),
+      )
+      writeFileSync(
+        join(hoistedRoot, 'entry.js'),
+        'import {movedFn} from "sanity-plugin-hooks"\nimport {internalMoved} from "./node_modules/sanity/lib/internal.js"\nconsole.log(movedFn, internalMoved)\n',
+      )
+
+      const outDir = join(hoistedRoot, 'dist')
+      await build({
+        root: hoistedRoot,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [sanityMovedExports()],
+        build: {
+          outDir,
+          minify: false,
+          rolldownOptions: {
+            input: join(hoistedRoot, 'entry.js'),
+            external: (id) => id === 'sanity' || id.startsWith('sanity/'),
+          },
+        },
+      })
+      const code = readdirSync(join(outDir, 'assets'))
+        .map((file) => readFileSync(join(outDir, 'assets', file), 'utf8'))
+        .join('\n')
+      expect(code.match(/^import .*$/gm)?.toSorted()).toEqual([
+        'import { movedFn as internalMoved } from "sanity";',
+        'import { movedFn } from "sanity/moved";',
+      ])
+    },
+  )
 })
