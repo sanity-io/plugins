@@ -1,0 +1,60 @@
+{
+  "name": "@sanity/vite-plugin-moved-exports",
+  "version": "0.0.0",
+  "description": "Vite plugin that keeps imports of exports Sanity Studio v7 moved working",
+  "keywords": [
+    "sanity",
+    "sanity-io",
+    "studio",
+    "vite",
+    "vite-plugin"
+  ],
+  "homepage": "https://github.com/sanity-io/plugins/tree/main/packages/@sanity/vite-plugin-moved-exports#readme",
+  "bugs": {
+    "url": "https://github.com/sanity-io/plugins/issues"
+  },
+  "license": "MIT",
+  "author": "Sanity.io <hello@sanity.io>",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/sanity-io/plugins.git",
+    "directory": "packages/@sanity/vite-plugin-moved-exports"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "turbo run build"
+  },
+  "dependencies": {
+    "magic-string": "^0.30.21"
+  },
+  "devDependencies": {
+    "@sanity/tsconfig": "catalog:",
+    "@sanity/tsdown-config": "catalog:",
+    "@types/node": "catalog:",
+    "sanity": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "peerDependencies": {
+    "vite": "^8"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
