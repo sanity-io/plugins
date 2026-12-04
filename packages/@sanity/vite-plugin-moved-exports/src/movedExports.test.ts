@@ -119,9 +119,16 @@ describe('readMovedExports', () => {
   })
 
   test('maps removed exports with a stand-in to it', () => {
-    expect(
-      readMovedExports(sanityDir, standIns).get('sanity')?.get('DocumentStatusIndicator'),
-    ).toBe('virtual:sanity-moved-exports/document-status-indicator')
+    const moved = readMovedExports(sanityDir, standIns).get('sanity')
+    expect({
+      DocumentStatusIndicator: moved?.get('DocumentStatusIndicator'),
+      useColorScheme: moved?.get('useColorScheme'),
+      useSource: moved?.get('useSource'),
+    }).toEqual({
+      DocumentStatusIndicator: 'virtual:sanity-moved-exports/document-status-indicator',
+      useColorScheme: 'virtual:sanity-moved-exports/use-color-scheme',
+      useSource: 'virtual:sanity-moved-exports/use-source',
+    })
   })
 
   test('maps contexts moved to `sanity/_singletons` from every source entry', async () => {

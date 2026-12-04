@@ -39,6 +39,27 @@ export const names = {defineType}`,
   },
 }
 
+/** Renders hooks v7 removed, imported the v6 way, inside the contexts their successors read. */
+const removedHooks = `import {createElement} from 'react'
+import {renderToStaticMarkup} from 'react-dom/server'
+import {useColorScheme, useSource} from 'sanity'
+import {ColorSchemeValueContext, WorkspaceContext} from 'sanity/_singletons'
+
+function Probe() {
+  const {name} = useSource()
+  const {scheme, setScheme} = useColorScheme()
+  return createElement('output', null, [name, scheme, String(setScheme)].join(' '))
+}
+
+export const markup = renderToStaticMarkup(
+  createElement(
+    WorkspaceContext.Provider,
+    {value: {name: 'fixture'}},
+    createElement(ColorSchemeValueContext.Provider, {value: 'dark'}, createElement(Probe)),
+  ),
+)
+`
+
 /** A v6 studio config with options v7 moved or dropped. */
 const studioConfig = `import {defineConfig, DocumentStatusIndicator} from 'sanity'
 
@@ -72,6 +93,11 @@ function createStudio(): string {
     join(root, 'node_modules/react'),
     'dir',
   )
+  symlinkSync(
+    dirname(sanityRequire.resolve('react-dom/package.json')),
+    join(root, 'node_modules/react-dom'),
+    'dir',
+  )
   for (const [name, {peer, code}] of Object.entries(packages)) {
     const dir = join(root, 'node_modules', name)
     mkdirSync(dir)
@@ -92,12 +118,13 @@ function createStudio(): string {
       name: 'studio',
       type: 'module',
       dependencies: Object.fromEntries(
-        ['react', 'sanity', ...Object.keys(packages)].map((name) => [name, '*']),
+        ['react', 'react-dom', 'sanity', ...Object.keys(packages)].map((name) => [name, '*']),
       ),
     }),
   )
   writeFileSync(join(root, 'entry.js'), entry)
   writeFileSync(join(root, 'sanity.config.js'), studioConfig)
+  writeFileSync(join(root, 'removedHooks.js'), removedHooks)
   writeFileSync(join(root, 'index.html'), '<script type="module" src="/entry.js"></script>')
   return root
 }
@@ -297,6 +324,26 @@ describe('sanityMovedExports', () => {
       expect(output).toContain('`DocumentStatusIndicator` was removed in v7; its stand-in renders')
     },
   )
+
+  test('stands in for removed hooks with their public successors', {timeout: 60_000}, async () => {
+    const server = await createServer({
+      root,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [sanityMovedExports()],
+      appType: 'custom',
+      optimizeDeps: {noDiscovery: true},
+      server: {middlewareMode: true, ws: false},
+    })
+    const runner = createServerModuleRunner(server.environments.ssr)
+    try {
+      const {markup} = await runner.import<{markup: string}>(join(root, 'removedHooks.js'))
+      expect(markup).toBe('<output>fixture dark false</output>')
+    } finally {
+      await runner.close()
+      await server.close()
+    }
+  })
 
   test('SSR fails without it', {timeout: 60_000}, async () => {
     await expect(loadWithSsr([])).rejects.toThrow(/does not provide an export named/)

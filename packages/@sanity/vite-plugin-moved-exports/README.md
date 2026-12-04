@@ -71,9 +71,14 @@ Update the imports at the source when the summary names your own code: `/lazy` a
 
 ## Removed exports and config options
 
-A few things v7 removed would still break an unchanged v6 studio. The plugin bridges them and
-reports each one:
+A few things v7 removed would still break an unchanged v6 studio or a published plugin. The plugin
+bridges them and reports each one:
 
+- **`useSource`** returns `useWorkspace()`. Each v7 workspace is a single source with the same
+  properties. Where v6 code relied on a nested `SourceProvider` (removed in v7), it now gets the
+  workspace instead of the nested source.
+- **`useColorScheme`** returns `{scheme: useColorSchemeValue(), setScheme: false}`. v6 used
+  `setScheme: false` for a scheme that cannot be changed; v7 has no public way to change it.
 - **`DocumentStatusIndicator`** is replaced by a stand-in that renders
   `DocumentVersionsStatusIndicator` from internals `/lazy`, with its `draft`, `published` and
   `versions` props passed as `documentVersions` (each with the `_system.bundleId` v7 reads). It
