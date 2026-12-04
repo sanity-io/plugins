@@ -1,0 +1,23 @@
+{
+  "name": "third-party-deps-sanity-plugin-autocomplete-input",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-autocomplete-input (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "@sanity/mutator": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/ui": "^1.9.3",
+    "@sanity/util": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "groq": "catalog:next",
+    "just-compact": "^3.2.0",
+    "just-safe-get": "^4.2.0",
+    "just-unique": "^4.2.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sanity": "catalog:next",
+    "styled-components": "catalog:"
+  }
+}

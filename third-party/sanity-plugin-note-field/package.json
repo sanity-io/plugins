@@ -87,7 +87,7 @@
   },
   "peerDependencies": {
     "react": "^19",
-    "sanity": "^5"
+    "sanity": "^5 || ^7.0.0-0"
   },
   "browserslist": "extends @sanity/browserslist-config",
   "engines": {

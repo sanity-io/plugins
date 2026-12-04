@@ -1,7 +1,8 @@
 import {definePlugin, type Tool} from 'sanity'
 
 import PluginIcon from './icon'
-import SettingsPage, {type AllinOneAccessibilityOptions} from './plugin'
+import SettingsPage from './SettingsPage'
+import {type AllinOneAccessibilityOptions} from './types'
 
 export type {AllinOneAccessibilityOptions}
 

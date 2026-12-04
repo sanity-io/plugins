@@ -3,7 +3,10 @@ import {Box, Button, Dialog, Menu, MenuItem, Popover, Stack, TextArea, TextInput
 import {useState} from 'react'
 import {VideoSearch} from './VideoSearch'
 import {YoutubeVideoData} from '../utils'
-import {FormField} from 'sanity'
+import {type Path} from 'sanity'
+import {FormField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+
+const EMPTY_PATH: Path = []
 
 export function ActionsMenu(props: {
   apiKey: string
@@ -76,19 +79,19 @@ export function ActionsMenu(props: {
             width={1}
           >
             <Stack space={4} padding={4}>
-              <FormField title="ID">
+              <FormField path={EMPTY_PATH} title="ID">
                 <TextInput readOnly value={props.details.id} />
               </FormField>
-              <FormField title="Title">
+              <FormField path={EMPTY_PATH} title="Title">
                 <TextInput readOnly value={props.details.title} />
               </FormField>
-              <FormField title="Description">
+              <FormField path={EMPTY_PATH} title="Description">
                 <TextArea readOnly value={props.details.description} rows={10} />
               </FormField>
-              <FormField title="Published Date">
+              <FormField path={EMPTY_PATH} title="Published Date">
                 <TextInput readOnly value={formatDateTime(props.details.publishedAt)} />
               </FormField>
-              <FormField title="Thumbails">
+              <FormField path={EMPTY_PATH} title="Thumbails">
                 <TextInput readOnly value={props.details.thumbnails.join(', ')} />
               </FormField>
             </Stack>

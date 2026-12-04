@@ -1,3 +1,4 @@
+import '@sanity/ui/styles.css'
 import { definePlugin, type AssetSource, type Tool } from 'sanity'
 import { icons } from '@sanity/icons'
 import { RasterAssetSource } from './raster-asset-source'

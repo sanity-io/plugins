@@ -1,7 +1,6 @@
 import React, {forwardRef, useCallback, useEffect} from 'react'
-import Select from 'react-select'
+import Select, {type SelectInstance} from 'react-select'
 import CreatableSelect from 'react-select/creatable'
-import StateManagedSelect from 'react-select/dist/declarations/src/stateManager'
 import {set, unset, useFormValue} from 'sanity'
 
 import {
@@ -39,8 +38,8 @@ import {ReferenceCreateWarning, ReferencePredefinedWarning} from './ReferenceWar
 // eslint-disable-next-line no-warning-comments
 // TODO: Allow object deleting inline (stretch ??)
 
-export const TagsInput = forwardRef<StateManagedSelect, TagsInputProps>(
-  (props: TagsInputProps, ref: React.Ref<Select>) => {
+export const TagsInput = forwardRef<SelectInstance, TagsInputProps>(
+  (props: TagsInputProps, ref: React.Ref<SelectInstance>) => {
     const client = useClient()
     const documentType = useFormValue(['_type']) as string
     const [selected, setSelected] = React.useState<RefinedTags>(undefined)

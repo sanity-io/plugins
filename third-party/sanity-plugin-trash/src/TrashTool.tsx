@@ -15,7 +15,11 @@ import {
   useToast,
 } from '@sanity/ui'
 import {EyeOpenIcon, RestoreIcon, SearchIcon, SyncIcon, TrashIcon} from '@sanity/icons'
-import {Preview, useClient, useDocumentValuePermissions, useSchema, UserAvatar} from 'sanity'
+import {useClient, useSchema, UserAvatar} from 'sanity'
+import {
+  Preview,
+  useDocumentValuePermissions,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useRouter} from 'sanity/router'
 import {DetailDialog} from './DetailDialog'
 import type {TrashToolConfig} from './index'

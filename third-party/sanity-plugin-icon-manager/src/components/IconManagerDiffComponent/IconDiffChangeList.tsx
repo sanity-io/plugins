@@ -1,6 +1,7 @@
 import {Box, Button} from '@sanity/ui'
 import {ReactNode, useCallback, useState} from 'react'
-import {ChangeList, DiffProps, ObjectDiff} from 'sanity'
+import {DiffProps, ObjectDiff} from 'sanity'
+import {ChangeList} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import usePluginTranslation from '../../hooks/usePluginTranslation'
 import {IconManagerType} from '../../types/IconManagerType'

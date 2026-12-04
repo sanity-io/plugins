@@ -1,0 +1,22 @@
+{
+  "name": "third-party-deps-sanity-plugin-vimeo-field",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-vimeo-field (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@sanity/icons": "^5",
+    "@sanity/studio-secrets": "^4.0.2",
+    "@sanity/ui": "^3.1.11 || ^4.0.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "third-party-deps-planetary-sanity-plugin-apple-news",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/@planetary/sanity-plugin-apple-news (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@portabletext/to-html": "^2.0.13",
+    "@sanity/icons": "^3.7.4",
+    "@sanity/image-url": "^1 || ^2",
+    "@wanews/apple-news-format": "^2.0.3"
+  }
+}

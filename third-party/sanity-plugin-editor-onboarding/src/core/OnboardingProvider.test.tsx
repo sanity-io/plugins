@@ -29,6 +29,9 @@ vi.mock('sanity', () => ({
   SANITY_VERSION: '6.12.0',
   useClient: () => fakeClient,
   useCurrentUser: () => currentUser,
+}))
+
+vi.mock('sanity/i18n', () => ({
   useTranslation: () => ({
     t: (key: string, values?: Record<string, unknown>) =>
       values ? `${key}:${JSON.stringify(values)}` : key,

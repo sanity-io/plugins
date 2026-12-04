@@ -3,15 +3,14 @@ import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {Box, Button, Flex, Stack, Text} from '@sanity/ui'
 import React, {useEffect, useMemo, useState} from 'react'
 import {
-  SanityDefaultPreview,
-  SearchResultItemPreview,
   usePerspective,
   useSchema,
-  useTranslation,
   useDocumentPreviewStore,
   type PerspectiveStack,
   type SchemaType,
 } from 'sanity'
+import {SanityDefaultPreview, SearchResultItemPreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 
 import {SECTION_ANCHOR_TYPE} from '../anchors'
 import {linkPickerLocaleNamespace} from '../i18n'

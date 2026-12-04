@@ -1,5 +1,6 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {useClient, usePerspective, useSchema, useTranslation, type QueryParams} from 'sanity'
+import {useClient, usePerspective, useSchema, type QueryParams} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {API_VERSION} from '../constants'
 import {buildDocumentSearchQuery, type DocumentBrowseSort, SEARCH_PAGE_SIZE} from '../search'

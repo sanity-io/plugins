@@ -1,4 +1,6 @@
-import { AddDocumentIcon, CloseIcon, HelpCircleIcon } from '@sanity/icons'
+import { AddDocumentIcon } from '@sanity/icons/AddDocument'
+import { CloseIcon } from '@sanity/icons/Close'
+import { HelpCircleIcon } from '@sanity/icons/HelpCircle'
 import {
   Badge,
   Box,
@@ -76,7 +78,7 @@ export function SupportWidget(props: SupportDetails) {
 
   return (
     <Card border padding={4}>
-      <Stack space={3}>
+      <Stack gap={3}>
         <Box marginBottom={2}>
           <Heading as="h2" size={2}>
             Support Agreement
@@ -104,7 +106,7 @@ export function SupportWidget(props: SupportDetails) {
             padding={4}
             tone={level === 'standard' ? 'primary' : 'positive'}
           >
-            <Stack space={4}>
+            <Stack gap={4}>
               <Flex justify="space-between">
                 <Text weight="bold">
                   {level === 'standard' ? 'Standard' : 'Premium'} support
@@ -136,17 +138,28 @@ export function SupportWidget(props: SupportDetails) {
         )}
         {hasSupport && (
           <Card marginTop={2}>
-            <Button
-              as="a"
-              disabled={!hasSupport || supportExpired}
-              fontSize={16}
-              href="mailto:support@james.mt"
-              icon={AddDocumentIcon}
-              mode="ghost"
-              padding={4}
-              text="Open support ticket"
-              width="fill"
-            />
+            {supportExpired ? (
+              <Button
+                disabled
+                fontSize={16}
+                icon={AddDocumentIcon}
+                mode="ghost"
+                padding={4}
+                text="Open support ticket"
+                width="fill"
+              />
+            ) : (
+              <Button
+                as="a"
+                fontSize={16}
+                href="mailto:support@james.mt"
+                icon={AddDocumentIcon}
+                mode="ghost"
+                padding={4}
+                text="Open support ticket"
+                width="fill"
+              />
+            )}
           </Card>
         )}
       </Stack>

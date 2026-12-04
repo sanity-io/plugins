@@ -1,3 +1,4 @@
+import '@sanity/ui/styles.css'
 import {definePlugin} from 'sanity'
 import MediaEditor from './app'
 import {EditorLayout} from './types'

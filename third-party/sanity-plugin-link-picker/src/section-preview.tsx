@@ -3,12 +3,12 @@ import type React from 'react'
 import {useEffect, useMemo, useState} from 'react'
 import {
   type PreviewValue,
-  SanityDefaultPreview,
   type SchemaType,
   useDocumentPreviewStore,
   usePerspective,
   useSchema,
 } from 'sanity'
+import {SanityDefaultPreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {DEFAULT_SECTIONS_FIELD} from './anchors'
 

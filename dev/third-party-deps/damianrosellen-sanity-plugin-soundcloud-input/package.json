@@ -1,0 +1,22 @@
+{
+  "name": "third-party-deps-damianrosellen-sanity-plugin-soundcloud-input",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/@damianrosellen/sanity-plugin-soundcloud-input (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@sanity/icons": "^3.4.0",
+    "@sanity/studio-secrets": "^3.0.1",
+    "@sanity/ui": "^2.8.23"
+  }
+}

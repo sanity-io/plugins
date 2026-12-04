@@ -1,12 +1,14 @@
 import {useMediaIndex, useTheme} from '@sanity/ui'
-import {ReactNode} from 'react'
+import {lazy, ReactNode, Suspense} from 'react'
 import {ObjectInputProps} from 'sanity'
 import {ThemeProvider} from 'styled-components'
 
 import {AppStoreContextProvider} from '../../store/context'
 import IconManagerPluginOptions from '../../types/IconManagerPluginOptions'
 import {IconManagerType} from '../../types/IconManagerType'
-import IconManagerInputComponent from './App'
+
+// The input imports Studio internals that may only load lazily
+const IconManagerInputComponent = lazy(() => import('./App'))
 
 export default function IconManagerInputComponentWrapper(
   objectInputProps: ObjectInputProps<IconManagerType>,
@@ -17,10 +19,12 @@ export default function IconManagerInputComponentWrapper(
   return (
     <AppStoreContextProvider>
       <ThemeProvider theme={{...theme, mediaIndex}}>
-        <IconManagerInputComponent
-          objectInputProps={objectInputProps}
-          pluginOptions={pluginOptions}
-        />
+        <Suspense fallback={null}>
+          <IconManagerInputComponent
+            objectInputProps={objectInputProps}
+            pluginOptions={pluginOptions}
+          />
+        </Suspense>
       </ThemeProvider>
     </AppStoreContextProvider>
   )

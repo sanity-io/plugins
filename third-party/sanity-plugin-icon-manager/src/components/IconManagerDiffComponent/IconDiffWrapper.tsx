@@ -1,7 +1,8 @@
 import {DocumentIcon} from '@sanity/icons'
 import {Badge, Box, Flex, Text} from '@sanity/ui'
 import {ReactNode} from 'react'
-import {DiffCard, DiffProps, DiffTooltip, ObjectDiff} from 'sanity'
+import {DiffProps, ObjectDiff} from 'sanity'
+import {DiffCard, DiffTooltip} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import usePluginTranslation from '../../hooks/usePluginTranslation'
 import {IconManagerType} from '../../types/IconManagerType'

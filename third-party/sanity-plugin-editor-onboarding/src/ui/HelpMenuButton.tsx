@@ -4,7 +4,7 @@ import {RestoreIcon} from '@sanity/icons/Restore'
 import {Box, Button, Flex, Text} from '@sanity/ui'
 import {Menu, MenuButton, MenuDivider, MenuItem} from '@sanity/ui/menu'
 import {useCallback} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {styled} from 'styled-components'
 
 import {useOnboarding} from '../core/OnboardingProvider'

@@ -6,6 +6,7 @@ import {defineCliConfig} from 'sanity/cli'
 import {mergeConfig, type UserConfig} from 'vite'
 
 import {nextStudioAliases} from './nextStudioAliases'
+import {thirdPartyAliases, thirdPartyDedupe} from './thirdPartyAliases'
 
 const require = createRequire(import.meta.url)
 
@@ -52,7 +53,7 @@ export default defineCliConfig({
       },
       // An alias rather than a `resolveId` plugin: the dep optimizer applies aliases but not
       // plugins, and serving one copy optimized and another raw breaks on CJS dependencies.
-      resolve: {alias: nextStudioAliases},
+      resolve: {alias: [...nextStudioAliases, ...thirdPartyAliases], dedupe: thirdPartyDedupe},
       // `devtools: {}` makes `sanity build` emit a Rolldown build session that the DevTools dock can inspect
       build: isViteDevToolsEnabled ? {rolldownOptions: {devtools: {}}} : {},
       // Schema extraction loads the studio config through Vite SSR. Keep a few CJS/browser-only

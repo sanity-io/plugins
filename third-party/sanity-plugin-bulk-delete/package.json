@@ -45,12 +45,12 @@
   },
   "dependencies": {
     "@sanity/incompatible-plugin": "^1.0.5",
+    "@sanity/ui": "^4.3.3",
     "groq": "^3.90.0"
   },
   "devDependencies": {
     "@sanity/pkg-utils": "^7.2.3",
     "@sanity/plugin-kit": "^4.0.19",
-    "@sanity/ui": "^4.3.3",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.2.2",
@@ -73,10 +73,9 @@
     "vitest": "^3.2.4"
   },
   "peerDependencies": {
-    "@sanity/ui": "^2.15.18 || ^3.0.0 || ^4.0.0",
     "react": "^18 || ^19",
     "react-dom": "^18 || ^19",
-    "sanity": "^3.76.0 || ^4.0.0 || ^5.0.0 || ^6.0.0",
+    "sanity": "^3.76.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0-0",
     "styled-components": "^6.1.0"
   },
   "engines": {

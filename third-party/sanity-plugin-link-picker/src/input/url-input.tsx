@@ -5,12 +5,12 @@ import {Tooltip} from '@sanity/ui/tooltip'
 import {type FocusEvent, type ChangeEvent, type KeyboardEvent, useEffect, useState} from 'react'
 import {
   type InputProps,
-  SanityDefaultPreview,
   set,
   type StringInputProps,
   unset,
-  useTranslation,
 } from 'sanity'
+import {SanityDefaultPreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 
 import {linkPickerLocaleNamespace} from '../i18n'
 import {LinkPreset, usePickerContext} from './picker-field'

@@ -1,6 +1,17 @@
-import {type ArrayDefinition, defineType} from 'sanity'
-import {InputComponent} from './InputComponent'
+import {lazy, Suspense} from 'react'
+import {type ArrayDefinition, defineType, type PortableTextInputProps} from 'sanity'
 import {PtStringOptions} from './types'
+
+const LazyInputComponent = lazy(() => import('./InputComponent.lazy'))
+
+function PtStringInput(props: PortableTextInputProps & {schemaType: {options?: PtStringOptions}}) {
+  return (
+    <Suspense fallback={null}>
+      <LazyInputComponent {...props} />
+    </Suspense>
+  )
+}
+
 /**
  * @public
  */
@@ -28,7 +39,7 @@ declare module '@sanity/types' {
 export const ptStringType = defineType({
   type: 'array',
   name: ptStringTypeName,
-  components: {input: InputComponent as any},
+  components: {input: PtStringInput as any},
   of: [
     {
       type: 'block',

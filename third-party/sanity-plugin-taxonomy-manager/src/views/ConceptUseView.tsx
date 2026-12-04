@@ -1,6 +1,7 @@
 import {Flex, Spinner, Stack, Box, Card, Inline, Text, Button} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Preview, useSchema, usePerspective, getPublishedId, stringToPath} from 'sanity'
+import {useSchema, usePerspective, getPublishedId, stringToPath} from 'sanity'
+import {Preview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import type {UserViewComponent} from 'sanity/structure'
 import {usePaneRouter} from 'sanity/structure'
 import {Feedback, useListeningQuery} from 'sanity-plugin-utils'

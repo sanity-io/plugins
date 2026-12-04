@@ -1,0 +1,29 @@
+{
+  "name": "third-party-deps-sanity-plugin-bulk-actions-table",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-bulk-actions-table (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "@sanity/client": "^7.2.1",
+    "@sanity/icons": "^3.7.0",
+    "@sanity/mutator": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/ui": "^2.15.17",
+    "@sanity/util": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "classnames": "^2.5.1",
+    "groq": "catalog:next",
+    "lodash.debounce": "^4.0.8",
+    "lodash.get": "^4.4.2",
+    "nanoid": "^5.1.5",
+    "pluralize": "^8.0.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-error-boundary": "^6.0.0",
+    "rxjs": "^7.8.2",
+    "sanity": "catalog:next",
+    "styled-components": "catalog:"
+  }
+}

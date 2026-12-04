@@ -11,6 +11,16 @@
     // the cache when Vercel and non-Vercel builds differ.
     "build": {
       "dependsOn": ["transit"],
+      // SAPP-5002 rehearsal: imported third-party plugins are bundled from source outside any
+      // workspace package, so their files have to key this cache themselves
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/third-party/**",
+        "!$TURBO_ROOT$/third-party/**/node_modules/**",
+        "$TURBO_ROOT$/dev/third-party-harness/**",
+        "$TURBO_ROOT$/dev/third-party-deps/**",
+        "!$TURBO_ROOT$/dev/third-party-deps/**/node_modules/**",
+      ],
       "env": ["ENABLE_VITE_DEVTOOLS", "VERCEL_ENV"],
     },
     "dev": {

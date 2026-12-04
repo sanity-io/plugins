@@ -4,7 +4,7 @@ import {
   type InputProps,
   type ObjectInputProps,
 } from "sanity"
-import { ImageFieldInput } from "./ImageFieldInput"
+import { ImageFieldInput } from "./LazyImageFieldInput"
 
 type SchemaTypeChain = { name: string; type?: SchemaTypeChain | null }
 

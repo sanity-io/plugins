@@ -48,7 +48,10 @@
   },
   "dependencies": {
     "@portabletext/to-html": "^2.0.13",
-    "@sanity/incompatible-plugin": "^1.0.4"
+    "@sanity/icons": "^3.7.4",
+    "@sanity/image-url": "^1 || ^2",
+    "@sanity/incompatible-plugin": "^1.0.4",
+    "@wanews/apple-news-format": "^2.0.3"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.3.0",
@@ -59,7 +62,6 @@
     "@types/react": "^18.3.3",
     "@typescript-eslint/eslint-plugin": "^7.15.0",
     "@typescript-eslint/parser": "^7.15.0",
-    "@wanews/apple-news-format": "^2.0.3",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-config-sanity": "^7.1.2",
@@ -80,8 +82,8 @@
     "conventional-changelog-conventionalcommits": ">= 8.0.0"
   },
   "peerDependencies": {
-    "react": "^18",
-    "sanity": "^3"
+    "react": "^18 || ^19",
+    "sanity": "^3 || ^4 || ^5 || ^6 || ^7.0.0-0"
   },
   "engines": {
     "node": ">=18"

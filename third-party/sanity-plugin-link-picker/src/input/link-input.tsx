@@ -1,6 +1,7 @@
 import {Box, Grid, Stack} from '@sanity/ui'
 import {useCallback, useEffect, useMemo} from 'react'
-import {unset, useTranslation} from 'sanity'
+import {unset} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {getSystemLinkType, normalizeLinkHref} from '../href'
 import {linkPickerLocaleNamespace} from '../i18n'

@@ -20,7 +20,9 @@
   },
   "license": "MIT",
   "author": "Andy Fitzgerald",
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "browserslist": "extends @sanity/browserslist-config",
   "exports": {
     ".": {
@@ -55,8 +57,10 @@
     "@sanity/icons": "^5.2.3",
     "@sanity/id-utils": "^1.1.0",
     "@sanity/types": "^6.9.2",
+    "@sanity/ui": "^4.4.10",
     "@sanity/uuid": "^3.0.2",
-    "nanoid": "^6.0.2"
+    "nanoid": "^6.0.2",
+    "sanity-plugin-utils": "^2.0.22"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
@@ -64,7 +68,6 @@
     "@sanity/eslint-config-studio": "^7.0.0",
     "@sanity/pkg-utils": "^10.9.2",
     "@sanity/semantic-release-preset": "^6.0.0",
-    "@sanity/ui": "^4.4.10",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
@@ -82,7 +85,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sanity": "^6.20.0",
-    "sanity-plugin-utils": "^2.0.22",
     "semantic-release": "^25.0.9",
     "styled-components": "^6.6.0",
     "typescript": "^5.9.2",
@@ -92,7 +94,7 @@
     "@sanity/ui": "^4",
     "react": "^19.2",
     "react-dom": "^19.2",
-    "sanity": "^6.9.2",
+    "sanity": "^6.9.2 || ^7.0.0-0",
     "styled-components": "^6.1"
   },
   "engines": {

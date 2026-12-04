@@ -2,7 +2,7 @@ import {InputProps, isArrayOfBlocksInputProps} from 'sanity'
 import {definePlugin} from 'sanity'
 import {PreviewConfig} from 'sanity'
 
-import {OneLinePtInput} from './components/OneLinePtInput'
+import {OneLinePtInput} from './components/LazyOneLinePtInput'
 import {toPlainText} from './utils'
 import {isOneLinePortableTextInputProps} from './utils/schema'
 

@@ -1,4 +1,5 @@
-import {isIndexSegment, isKeySegment, type Path} from 'sanity'
+import {isIndexSegment, isKeySegment} from '@sanity/types'
+import {type Path} from 'sanity'
 
 /**
  * Whether the rich table object input sits at an array-member (or, when combined

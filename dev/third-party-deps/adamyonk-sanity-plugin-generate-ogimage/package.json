@@ -1,0 +1,25 @@
+{
+  "name": "third-party-deps-adamyonk-sanity-plugin-generate-ogimage",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/@adamyonk/sanity-plugin-generate-ogimage (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@sanity/icons": "^4 || ^5",
+    "@sanity/image-url": "^1 || ^2",
+    "@sanity/ui": "^4.4.14",
+    "downloadjs": "^1.4.7",
+    "html-to-image": "^1.11.11",
+    "is-hotkey": "^0.2.1"
+  }
+}

@@ -35,7 +35,7 @@ export function TablePreview(props: TablePreviewProps) {
 
     return (
         <Card>
-            <Stack space={3}>
+            <Stack gap={3}>
                 {hasContent && tableData ? (
                     <Table className="border" data={tableData} />
                 ) : (

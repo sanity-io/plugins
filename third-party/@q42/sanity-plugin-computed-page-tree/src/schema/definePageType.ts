@@ -1,4 +1,5 @@
 import { compact } from 'lodash';
+import { createElement } from 'react';
 import { defineField, defineType, DocumentDefinition, SlugOptions } from 'sanity';
 
 import ComputedSlugInput, { ComputedSlugInputProps } from '../components/ComputedSlugField';
@@ -61,7 +62,7 @@ const basePageFields = (config: PageTreeConfig, options: Options, ownType: Docum
           title: 'Link to Page',
           group: options.fieldsGroupName,
           components: {
-            input: (props: ComputedSlugInputProps) => ComputedSlugInput({ ...props, config }),
+            input: (props: ComputedSlugInputProps) => createElement(ComputedSlugInput, { ...props, config }),
           },
         },
       ]
@@ -76,7 +77,7 @@ const basePageFields = (config: PageTreeConfig, options: Options, ownType: Docum
           validation: Rule => Rule.required().custom(parentValidator(config, ownType.name)),
           group: options.fieldsGroupName,
           components: {
-            field: props => PageTreeField({ ...props, config, mode: 'select-parent' }),
+            field: props => createElement(PageTreeField, { ...props, config, mode: 'select-parent' }),
           },
         }),
       ]

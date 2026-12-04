@@ -23,7 +23,6 @@ import {
   type ImageHotspot,
   type ImageSchemaType,
   type ImageValue,
-  ObjectInputMembers,
   type ObjectInputProps,
   type ObjectMember,
   set,
@@ -32,6 +31,7 @@ import {
   useClient,
   useWorkspace,
 } from "sanity"
+import { ObjectInputMembers } from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy"
 import {
   describeDimensions,
   dimensionsAtLeast,

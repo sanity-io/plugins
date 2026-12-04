@@ -4,7 +4,7 @@ import {
   type ImageOptions,
   type ImageValue,
 } from "sanity"
-import { ImageFieldInput } from "./ImageFieldInput"
+import { ImageFieldInput } from "./LazyImageFieldInput"
 import {
   describeAspectRatio,
   describeDimensions,

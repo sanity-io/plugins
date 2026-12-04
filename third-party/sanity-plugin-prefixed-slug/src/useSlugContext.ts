@@ -8,7 +8,7 @@ import {
   useDataset,
   useProjectId,
   useSchema,
-  useSource,
+  useWorkspace,
   SlugSourceContext,
 } from 'sanity'
 
@@ -21,7 +21,7 @@ export type SlugContext = Omit<SlugSourceContext, 'parent' | 'parentPath'>
  * @internal
  */
 export function useSlugContext(): SlugContext {
-  const { getClient } = useSource()
+  const { getClient } = useWorkspace()
   const schema = useSchema()
   const currentUser = useCurrentUser()
   const projectId = useProjectId()

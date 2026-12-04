@@ -6,26 +6,18 @@ import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {of} from 'rxjs'
 import {DocumentPaneContext} from 'sanity/_singletons'
 import {
-  ChangeIndicatorsTracker,
   CopyPasteProvider,
-  createPatchChannel,
-  createWorkspaceFromConfig,
-  defaultTheme,
-  EMPTY_ARRAY,
   FormBuilder,
-  LocaleProvider,
-  PerspectiveProvider,
   type ObjectSchemaType,
   type Path,
   type PatchEvent,
-  ResourceCacheProvider,
   type SanityDocument,
   SourceProvider,
-  useFormState,
   type Workspace,
-  WorkspaceProvider,
   type SingleWorkspace,
 } from 'sanity'
+import {ChangeIndicatorsTracker, createPatchChannel, createWorkspaceFromConfig, defaultTheme, EMPTY_ARRAY, LocaleProvider, ResourceCacheProvider, useFormState, WorkspaceProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {PerspectiveProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
 /**
  * Test-only helpers that render a document form using the real Sanity Studio

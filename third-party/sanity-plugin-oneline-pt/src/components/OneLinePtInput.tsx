@@ -26,16 +26,15 @@ import {
 import {type JSX, useCallback, useEffect, useMemo, useState} from 'react'
 import {
   type ArrayOfObjectsInputProps,
-  ChangeIndicator,
   type Path,
   type PortableTextBlock,
   type PortableTextInputProps,
-  useConnectionState,
 } from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {ChangeIndicator, useConnectionState} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import styled from 'styled-components'
 
-import {toFormPatches} from '../utils'
+import {toFormPatches} from '../utils/toFormPatches'
 import {createEditorSchema} from '../utils/schema'
 import {Annotation} from './Annotation'
 import {annotationMap, decoratorMap} from './defaultPreviews'

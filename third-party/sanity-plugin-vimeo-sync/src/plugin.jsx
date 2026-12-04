@@ -7,7 +7,7 @@ import VimeoObjectPictures from './schema/VimeoObjectPictures'
 import VimeoObjectSrcset from './schema/VimeoObjectSrcset'
 import VimeoSchema from './schema/VimeoSchema'
 import VimeoVideoField from './schema/vimeoVideoField'
-import {VimeoSyncView} from './tool/VimeoSync'
+import {VimeoSyncBoundary} from './tool/VimeoSyncBoundary'
 
 /**
  * Usage in `sanity.config.ts` (or .js)
@@ -40,7 +40,7 @@ export const vimeoSync = definePlugin((config = {}) => {
           name: 'vimeo-sync',
           title: 'Vimeo Sync',
           icon: SyncIcon,
-          component: () => <VimeoSyncView {...config} />,
+          component: () => <VimeoSyncBoundary {...config} />,
         },
       ]
     },

@@ -1,4 +1,4 @@
-export { ImageFieldInput } from "./ImageFieldInput"
+export { ImageFieldInput } from "./LazyImageFieldInput"
 export { defineImageField } from "./defineImageField"
 export { imageFieldFormInput } from "./formComponents"
 

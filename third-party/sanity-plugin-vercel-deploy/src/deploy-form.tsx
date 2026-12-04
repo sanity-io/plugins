@@ -10,9 +10,12 @@ import {
   Text,
   TextInput,
 } from '@sanity/ui'
-import { FormField } from 'sanity'
+import { type Path } from 'sanity'
+import { FormField } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import type { PendingProject } from './types'
+
+const EMPTY_PATH: Path = []
 
 type Props = {
   header: string
@@ -73,6 +76,7 @@ const DeployDialogForm = ({
       <Box padding={4}>
         <Stack space={4}>
           <FormField
+            path={EMPTY_PATH}
             title="Display Name (internal use only)"
             description={
               <>
@@ -92,6 +96,7 @@ const DeployDialogForm = ({
           </FormField>
 
           <FormField
+            path={EMPTY_PATH}
             title="Project ID"
             description={`Vercel Project: Settings → General → "Project ID"`}
           >
@@ -106,6 +111,7 @@ const DeployDialogForm = ({
           </FormField>
 
           <FormField
+            path={EMPTY_PATH}
             title="Team ID"
             description={`Required for projects under a Vercel Team: Settings → General → "Team ID"`}
           >
@@ -120,6 +126,7 @@ const DeployDialogForm = ({
           </FormField>
 
           <FormField
+            path={EMPTY_PATH}
             title="Deploy Hook URL"
             description={`Vercel Project: Settings → Git → "Deploy Hooks"`}
           >
@@ -135,13 +142,14 @@ const DeployDialogForm = ({
           </FormField>
 
           {hideAccessToken ? (
-            <FormField title="Access Token">
+            <FormField path={EMPTY_PATH} title="Access Token">
               <Card padding={4} radius={3} tone="caution">
                 <Text>Access Token is hidden for security purposes.</Text>
               </Card>
             </FormField>
           ) : (
             <FormField
+              path={EMPTY_PATH}
               title="Access Token"
               description={`Vercel Personal Account: Account Settings → "Tokens"`}
             >
@@ -157,7 +165,7 @@ const DeployDialogForm = ({
           )}
 
           {!hideDisableDeleteAction && (
-            <FormField>
+            <FormField path={EMPTY_PATH}>
               <Card tone="critical" padding={3} radius={2} border>
                 <Flex align="center">
                   <Switch

@@ -2,7 +2,7 @@ import {defineField} from 'sanity'
 
 import {quickFields} from '../../helpers'
 import {AnimatedThumbnailsField} from './field'
-import {AnimatedThumbnailsInput} from './input'
+import {AnimatedThumbnailsInputBoundary} from './inputBoundary'
 
 export default defineField({
   type: 'object',
@@ -11,7 +11,7 @@ export default defineField({
   description:
     'Generate a short animated preview from this video, or reference another Vimeo document as a loop. Generation may take a few minutes — keep the window open.',
   components: {
-    input: AnimatedThumbnailsInput,
+    input: AnimatedThumbnailsInputBoundary,
     field: AnimatedThumbnailsField,
   },
   group: 'content',

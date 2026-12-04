@@ -1,10 +1,9 @@
 import {UploadIcon} from '@sanity/icons'
+import {isIndexSegment, isKeySegment} from '@sanity/types'
 import {useCallback, useMemo} from 'react'
 import {
   defineDocumentFieldAction,
   type DocumentFieldActionItem,
-  isIndexSegment,
-  isKeySegment,
   pathToString,
 } from 'sanity'
 

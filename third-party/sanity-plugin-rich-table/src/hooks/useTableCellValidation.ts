@@ -1,13 +1,11 @@
-import {useCallback} from 'react'
 import {
   isKeySegment,
   isValidationErrorMarker,
   isValidationWarningMarker,
-  type Path,
-  pathToString,
-  type ValidationMarker,
-} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+} from '@sanity/types'
+import {useCallback} from 'react'
+import {type Path, pathToString, type ValidationMarker} from 'sanity'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 /** Tone applied to a cell based on the most severe marker it holds. */
 export type CellValidationTone = 'critical' | 'caution' | undefined

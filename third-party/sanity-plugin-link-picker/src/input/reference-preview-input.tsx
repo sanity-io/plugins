@@ -6,13 +6,12 @@ import {
   type InputProps,
   type ReferenceSchemaType,
   type ReferenceValue,
-  SanityDefaultPreview,
   type SchemaType,
-  SearchResultItemPreview,
   useDocumentPreviewStore,
   usePerspective,
-  useTranslation,
 } from 'sanity'
+import {SanityDefaultPreview, SearchResultItemPreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 import {type RouterPanes, usePaneRouter} from 'sanity/structure'
 
 import {AnchorBreadcrumb, useAnchorSummary} from '../anchor-breadcrumb'

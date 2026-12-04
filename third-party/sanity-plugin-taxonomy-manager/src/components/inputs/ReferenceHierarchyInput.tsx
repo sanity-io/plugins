@@ -3,7 +3,7 @@ import type {ObjectFieldProps} from 'sanity'
 
 import type {SemanticSearchConfig} from '../../types'
 
-import {HierarchyInput} from './HierarchyInput'
+import {HierarchyInputBoundary} from './HierarchyInputBoundary'
 
 type ReferenceHierarchyInputProps = ObjectFieldProps<Reference> & {
   semanticSearch?: SemanticSearchConfig
@@ -131,5 +131,5 @@ type ReferenceHierarchyInputProps = ObjectFieldProps<Reference> & {
  * @see {@link branchFilter} for filtering by a branch within a concept scheme
  */
 export function ReferenceHierarchyInput(props: ReferenceHierarchyInputProps) {
-  return <HierarchyInput {...props} componentName="ReferenceHierarchyInput" />
+  return <HierarchyInputBoundary {...props} componentName="ReferenceHierarchyInput" />
 }

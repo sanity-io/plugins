@@ -1,5 +1,5 @@
 import {Box} from '@sanity/ui'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {vimeoSyncLocaleNamespace} from '../../i18n'
 

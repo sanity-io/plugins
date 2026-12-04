@@ -8,14 +8,16 @@ import { isNumber, isString } from 'lodash'
 import type { SanityDocument, SchemaType } from 'sanity'
 import {
   DocumentPresence,
-  DocumentPreviewPresence,
   DocumentPreviewStore,
   GeneralPreviewLayoutKey,
+} from 'sanity'
+import { isRecord } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  DocumentPreviewPresence,
   SanityDefaultPreview,
   getPreviewStateObservable,
   getPreviewValueWithFallback,
-  isRecord,
-} from 'sanity'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import { DraftStatus } from './DraftStatus'
 import { PublishedStatus } from './PublishedStatus'
 import { Observable } from 'rxjs'
@@ -49,9 +51,9 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
       ),
     [props.documentPreviewStore, schemaType, value._id],
   )!
-  const { draft, published, isLoading } = useObservable(
-    previewObservable,
-  )! as Required<PaneItemPreviewState>
+  const { draft, published, isLoading } = useObservable(previewObservable, {
+    isLoading: true,
+  }) as PaneItemPreviewState
 
   const status = isLoading ? null : (
     <Inline space={4}>

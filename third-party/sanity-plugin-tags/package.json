@@ -45,8 +45,11 @@
     "watch": "pkg-utils watch --strict"
   },
   "dependencies": {
+    "@sanity/client": "^6 || ^7 || ^8",
     "@sanity/incompatible-plugin": "^1.0.4",
-    "react-select": "^5.7.0"
+    "@sanity/ui": "^3.1.11 || ^4.0.0",
+    "react-select": "^5.7.0",
+    "rxjs": "^7.8.0"
   },
   "devDependencies": {
     "@sanity/pkg-utils": "^2.2.13",
@@ -71,9 +74,8 @@
     "typescript": "^4.9.5"
   },
   "peerDependencies": {
-    "react": "^18",
-    "rxjs": "^7.8.0",
-    "sanity": "^3",
+    "react": "^18 || ^19",
+    "sanity": "^3 || ^4 || ^5 || ^6 || ^7.0.0-0",
     "styled-components": "^5.3.6 || ^6.0.0"
   },
   "engines": {

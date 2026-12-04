@@ -1,0 +1,21 @@
+{
+  "name": "third-party-deps-sanity-plugin-image-gen",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-image-gen (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "@sanity/icons": "^3.5.7",
+    "@sanity/mutator": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/ui": "^2.11.10",
+    "@sanity/util": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "groq": "catalog:next",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sanity": "catalog:next",
+    "styled-components": "catalog:"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "third-party-deps-sanity-plugin-fieldwork",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-fieldwork (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "@sanity/mutator": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "groq": "catalog:next",
+    "lodash": "^4.17.19",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-icons": "^5.0.1",
+    "sanity": "catalog:next",
+    "styled-components": "catalog:"
+  }
+}

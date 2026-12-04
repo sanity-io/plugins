@@ -1,9 +1,8 @@
 import {HashIcon} from '@sanity/icons/Hash'
+import {lazy, Suspense} from 'react'
 import {defineField, defineType, type FieldProps, type ObjectInputProps} from 'sanity'
 
-import {AnchorInput} from './anchor-input'
 import {SECTION_ANCHOR_TYPE} from './anchors'
-import {LinkInput} from './input'
 import {
   getReferenceTypesFromRoutes,
   type LinkRouteDefinition,
@@ -22,6 +21,10 @@ import {
   validateLinkUrl,
   validateSectionReference,
 } from './validation'
+
+// The inputs import Studio internals that may only load lazily
+const AnchorInput = lazy(() => import('./anchor-input.lazy'))
+const LinkInput = lazy(() => import('./input/link-input.lazy'))
 
 function resolveRoutes(routes: LinkRouteDefinition[] | LinksPluginProps): LinkRouteDefinition[] {
   return Array.isArray(routes) ? routes : routes.routes
@@ -124,7 +127,9 @@ export function createLinkType(
     components: {
       input: (props: ObjectInputProps) =>
         isLinkInputProps(props) ? (
-          <LinkInput {...props} pluginOptions={pluginOptions} />
+          <Suspense fallback={null}>
+            <LinkInput {...props} pluginOptions={pluginOptions} />
+          </Suspense>
         ) : (
           props.renderDefault(props)
         ),
@@ -188,7 +193,9 @@ export function createAnchorType(options: AnchorPluginOptions) {
       field: (props: FieldProps) => props.children,
       input: (props: ObjectInputProps) =>
         isAnchorInputProps(props) ? (
-          <AnchorInput {...props} pluginOptions={pluginOptions} />
+          <Suspense fallback={null}>
+            <AnchorInput {...props} pluginOptions={pluginOptions} />
+          </Suspense>
         ) : (
           props.renderDefault(props)
         ),

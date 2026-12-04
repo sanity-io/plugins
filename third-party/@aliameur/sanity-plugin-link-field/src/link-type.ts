@@ -1,12 +1,13 @@
 import {LinkIcon} from 'lucide-react'
+import {createElement} from 'react'
 import {defineField, defineType, type ObjectInputProps} from 'sanity'
 
 import {CustomLinkInput} from './components/CustomLinkInput'
-import {LinkInput} from './components/LinkInput'
+import {LinkInput} from './components/LinkInputLazy'
 import {LinkPreview} from './components/LinkPreview'
 import {LinkTypeInput} from './components/LinkTypeInput'
 import {isCustomLink} from './helpers/typeGuards'
-import {LinkFieldPluginOptions, LinkValue} from './types'
+import type {LinkFieldPluginOptions, LinkSchemaType, LinkValue} from './types'
 
 export const buildLinkType = ({
   linkableSchemaTypes = ['page'],
@@ -224,7 +225,11 @@ export const buildLinkType = ({
     ],
     components: {
       input: (props: ObjectInputProps) =>
-        LinkInput({customLinkTypes, ...props, value: props.value as LinkValue}),
+        createElement(LinkInput, {
+          ...(props as ObjectInputProps<LinkValue, LinkSchemaType>),
+          customLinkTypes,
+          value: props.value as LinkValue,
+        }),
       preview: LinkPreview,
     },
     preview: {

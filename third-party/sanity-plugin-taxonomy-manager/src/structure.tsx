@@ -7,7 +7,7 @@ import {TreeView} from './components/TreeView'
 import {TaxonomyConfigContext} from './context'
 import NodeTree from './static/NodeTree'
 import type {Options, TreeViewProps} from './types'
-import {ConceptUseView} from './views/ConceptUseView'
+import {ConceptUseViewBoundary} from './views/ConceptUseViewBoundary'
 import {StatsView} from './views/StatsView'
 
 /**
@@ -59,7 +59,7 @@ export const createDefaultDocumentNode = (
       case 'skosConcept':
         return S.document().views([
           S.view.form().icon(EditIcon),
-          S.view.component(ConceptUseView).title('Tagged Resources').icon(DocumentsIcon),
+          S.view.component(ConceptUseViewBoundary).title('Tagged Resources').icon(DocumentsIcon),
         ])
       default:
         return S.document().views([S.view.form().icon(EditIcon)])
