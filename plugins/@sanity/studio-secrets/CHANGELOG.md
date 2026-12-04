@@ -1,5 +1,11 @@
 # @sanity/studio-secrets
 
+## 5.0.1
+
+### Patch Changes
+
+- [#2499](https://github.com/sanity-io/plugins/pull/2499) [`b7b715f`](https://github.com/sanity-io/plugins/commit/b7b715fb9fd40370f0bf468e138659267d9f28d5) Thanks [@stipsan](https://github.com/stipsan)! - Prefer `documentPreviewStore.observeDocument` over the deprecated `unstable_observeDocument`, falling back to `unstable_observeDocument` on Sanity v6
+
 ## 5.0.0
 
 ### Major Changes
