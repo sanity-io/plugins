@@ -21,7 +21,7 @@ export const DefaultLayoutComponent: React.FC<LayoutData> = ({title, subtitle, l
       padding={3}
     >
       <Container>
-        <Stack space={3}>
+        <Stack gap={3}>
           {title && <h1>{title}</h1>}
           {subtitle && <h2>{subtitle}</h2>}
           {logo && <img src={logo} alt="Logo" />}

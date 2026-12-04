@@ -1,3 +1,5 @@
+import '@sanity/ui/styles.css'
+
 import { definePlugin } from 'sanity'
 
 import type { VocalStackPluginOptions } from './types.js'

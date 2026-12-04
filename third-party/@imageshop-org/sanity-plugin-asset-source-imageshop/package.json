@@ -74,8 +74,8 @@
     "typescript": "^5.1.6"
   },
   "peerDependencies": {
-    "react": "^19",
-    "sanity": "^5.0.0 || ^6.0.0",
+    "react": "^18 || ^19",
+    "sanity": "^5.0.0 || ^6.0.0 || ^7.0.0-0",
     "styled-components": "^5.0 || ^6.0"
   },
   "engines": {

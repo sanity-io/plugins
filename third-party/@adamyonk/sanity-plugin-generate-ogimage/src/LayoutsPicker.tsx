@@ -24,7 +24,7 @@ const LayoutsPicker: React.FC<LayoutsPickerProps> = (props) => {
       <Box>
         <Text>Choose layout</Text>
       </Box>
-      <Inline space={3}>
+      <Inline gap={3}>
         {layouts?.map((layout, i) => (
           <Button
             key={layout.name || layout.title || `${i}-layout`}

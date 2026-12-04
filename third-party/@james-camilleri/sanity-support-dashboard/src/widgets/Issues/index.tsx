@@ -35,8 +35,8 @@ export function IssuesWidget(props: IssuesWidgetProps) {
 
   return (
     <Card border padding={4}>
-      <Stack space={5}>
-        <Stack space={3}>
+      <Stack gap={5}>
+        <Stack gap={3}>
           <Box marginBottom={3}>
             <Heading as="h2" size={2}>
               Pending Issues
@@ -45,7 +45,7 @@ export function IssuesWidget(props: IssuesWidgetProps) {
           <IssueList issues={open} />
         </Stack>
         {closed.length > 0 && (
-          <Stack space={3}>
+          <Stack gap={3}>
             <Box marginBottom={3}>
               <Heading as="h2" size={2}>
                 Recently Closed Issues

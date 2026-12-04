@@ -1,10 +1,10 @@
 import {Box, Portal, ThemeProvider, studioTheme, useGlobalKeyDown, usePrefersDark} from '@sanity/ui'
 import {SanityDocument, EditorLayout, DialogLabels} from './types'
 import Editor from './Editor'
-import React, {useCallback} from 'react'
+import React, {useCallback, useContext} from 'react'
 import isHotkey from 'is-hotkey'
 import defaultLayout from './defaultLayout'
-import { useFormValue } from 'sanity'
+import {FormValueContext} from 'sanity/_singletons'
 
 interface SelectedAsset {
   [key: string]: any
@@ -46,7 +46,7 @@ const MediaEditor: React.FC<Props> = (props) => {
   }, [])
   useGlobalKeyDown(handleGlobalKeyDown)
 
-  const _document = useFormValue([]) as SanityDocument
+  const _document = useContext(FormValueContext)?.value as SanityDocument | undefined
 
   let layouts = (typeof tool === 'object' && tool.props?.layouts) || props.layouts
   layouts = layouts?.filter((layout) => layout.prepare && layout.component)

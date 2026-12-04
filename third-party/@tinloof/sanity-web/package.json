@@ -72,7 +72,7 @@
 		"next-sanity": "^13.3.4",
 		"react": "^19.2.4",
 		"react-dom": "^19.2.4",
-		"sanity": "^6.12.0"
+		"sanity": "^6.12.0 || ^7.0.0-0"
 	},
 	"dependencies": {
 		"@portabletext/react": "^8.0.1",

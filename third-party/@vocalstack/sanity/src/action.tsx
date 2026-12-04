@@ -2,7 +2,8 @@ import type { DocumentActionComponent, SanityDocument, SchemaType } from 'sanity
 
 import { Box, Text } from '@sanity/ui'
 import { useState } from 'react'
-import { useDocumentOperation, useSchema } from 'sanity'
+import { useSchema } from 'sanity'
+import { useDocumentOperation } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import type { TranscriptFieldOptions, VocalStackPluginOptions, VocalStackTranscript } from './types.js'
 import type { StartRequest, StartResponse } from './wire.js'

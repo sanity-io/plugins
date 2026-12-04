@@ -22,7 +22,7 @@ export function IssueList({ issues }: IssueListProps) {
             }
           >
             <Flex justify="space-between">
-              <Stack space={3}>
+              <Stack gap={3}>
                 <Text
                   size={2}
                   style={{
