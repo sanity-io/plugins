@@ -11,6 +11,7 @@ import {
   validateBabelConfig,
   validateEsmOnly,
   validateNodeEngine,
+  validatePeerDependencies,
   validatePackageName,
   validatePackageType,
   validatePkgUtilsDependency,
@@ -63,6 +64,7 @@ export async function verifyPackage({basePath, flags}: {basePath: string; flags:
   await validation('bannedFiles', async () => validateBannedFiles(packageJson))
   await validation('scripts', async () => validateScripts(packageJson))
   await validation('nodeEngine', async () => validateNodeEngine(packageJson))
+  await validation('peerDependencies', async () => validatePeerDependencies(packageJson))
   await validation('oxfmt', async () => validateOxfmtConfig(basePath, packageJson))
   await validation('oxlint', async () => validateOxlintConfig(basePath, packageJson))
 

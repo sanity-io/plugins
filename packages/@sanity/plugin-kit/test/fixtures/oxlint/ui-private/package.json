@@ -1,0 +1,11 @@
+{
+  "name": "studio",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@sanity/ui": "^4.4.14"
+  }
+}

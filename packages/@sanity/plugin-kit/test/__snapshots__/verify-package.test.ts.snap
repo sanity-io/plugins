@@ -113,7 +113,7 @@ To skip this validation add the following to your package.json:
 }
 ----------------------------------------------------------
 [error] 
-Expected package.json to contain engines.node: ">=22.12",
+Expected package.json to contain engines.node: ">=22.12" for the "v6-v7" Studio target,
 but it was: undefined
 
 Please add the following to package.json:
@@ -126,6 +126,23 @@ To skip this validation add the following to your package.json:
 "sanityPlugin": {
    "verifyPackage": {
       "nodeEngine": false
+   }
+}
+----------------------------------------------------------
+[error] 
+package.json peer dependencies do not match the "v6-v7" Studio target:
+- "peerDependencies"."react" must be "^19.2.2", but it was: ^18
+- "peerDependencies"."sanity" must be "^6.27.0 || ^7.0.0-0", but it was: undefined
+
+Experimental: try these early by turning them on. Their results are not authoritative yet: they
+are built on sanity releases that are not stable (6.28.0 and v7), so a rule can be slightly wrong,
+and a finding is a prompt to look, not a verdict. Their behaviour may change once 6.28.0 is
+published and once v7 is stable.
+
+To skip this validation add the following to your package.json:
+"sanityPlugin": {
+   "verifyPackage": {
+      "peerDependencies": false
    }
 }
 ----------------------------------------------------------

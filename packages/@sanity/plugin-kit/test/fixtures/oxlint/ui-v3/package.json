@@ -1,0 +1,10 @@
+{
+  "name": "sanity-plugin-ui-v3",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sanity/ui": "^3.1.0"
+  }
+}

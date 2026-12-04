@@ -1,3 +1,4 @@
+import '@sanity/ui/styles.css'
 export {
   buildPalette,
   type GeneratedColorPalette,

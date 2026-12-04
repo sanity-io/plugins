@@ -1,0 +1,7 @@
+{
+  "name": "sanity-plugin-floor-6-28",
+  "type": "module",
+  "peerDependencies": {
+    "sanity": "^6.28.0 || ^7.0.0-0"
+  }
+}

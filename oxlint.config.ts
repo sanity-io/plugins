@@ -60,8 +60,22 @@ export default defineConfig({
     'react/void-use-memo': 'error',
     // One import statement per module, with type-only names as inline `type` specifiers.
     'import/no-duplicates': ['error', {preferInline: true}],
+    // This monorepo opts in to the experimental plugin-kit rules, which are off in the preset
+    'plugin-kit/studio-v7-exports': 'error',
+    'plugin-kit/sanity-ui-dependency': 'error',
+    'plugin-kit/sanity-ui-styles': 'error',
   },
   overrides: [
+    {
+      // Studio v7 makes `SourceClientOptions` `never`, and its replacement `WorkspaceClientOptions`
+      // does not exist on v6, so these plugins need their own follow-up
+      files: [
+        'plugins/@sanity/sanity-plugin-async-list/src/types.ts',
+        'plugins/sanity-plugin-utils/src/hooks/useImageUrlBuilder.tsx',
+        'plugins/sanity-plugin-utils/src/hooks/useImageUrlBuilderImage.tsx',
+      ],
+      rules: {'plugin-kit/studio-v7-exports': 'off'},
+    },
     {
       files: ['e2e/**/*.ts'],
       rules: {

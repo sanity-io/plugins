@@ -618,6 +618,8 @@ pnpm lint:fix    # Auto-fix what's possible
 
 The shared rules (plugins, options, categories, rules) live in the `@sanity/plugin-kit/oxlint` config (`packages/@sanity/plugin-kit/src/oxlint.ts`), which the root `oxlint.config.ts` extends; only workspace-specific ignores and overrides belong in the root config. Standalone plugins scaffolded with `plugin-kit init` re-export the same shared config. Note that `ignorePatterns` do not propagate through `extends`, so the root config spreads the shared patterns before adding its own. Like `pnpm format`, `pnpm lint` requires Node `>=22.18` to load the TypeScript config.
 
+The shared config's JS plugin (`packages/@sanity/plugin-kit/src/oxlint-plugin.ts`) runs from source here, through Node's native TypeScript support, so it and the modules it loads import relative modules with their `.ts` extension (`allowImportingTsExtensions` is on in the shared tsconfig). `plugin-kit/studio-v7-exports` reads `src/v7-export-changes.json`, generated from sanity's v6 to v7 export changes report at a pinned commit: refresh it with `pnpm --filter @sanity/plugin-kit generate:v7-export-changes` (pnpm passes `--sha <commit>` straight through, without `--`). Both that rule and `plugin-kit/sanity-ui-styles` are experimental and off in the preset; the root config opts in to them, and turns `plugin-kit/studio-v7-exports` off only for the plugin files it flagged when it landed (`SourceClientOptions`, which has no import that works on both v6 and v7).
+
 ### CSS modules
 
 `@sanity/themer` styles its tool with `*.module.css` files, built by `@tsdown/css` (Lightning CSS) through the `css` option of `@sanity/tsdown-config`. What to know when writing or reviewing one:
