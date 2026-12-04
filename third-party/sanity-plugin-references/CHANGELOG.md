@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/flayks/sanity-plugin-references/compare/v1.2.0...v1.3.0) (2026-12-04)
+
+### Features
+
+* support Sanity Studio v7 ([e23f117](https://github.com/flayks/sanity-plugin-references/commit/e23f11747a55760f733357db89bf6e853d54d4df))
+
 # [1.2.0](https://github.com/flayks/sanity-plugin-references/compare/v1.1.0...v1.2.0) (2026-09-12)
 
 
