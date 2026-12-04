@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/flayks/sanity-plugin-webhooks-trigger/compare/v1.1.0...v1.2.0) (2026-12-04)
+
+### Features
+
+* support Sanity Studio v7 ([051ee58](https://github.com/flayks/sanity-plugin-webhooks-trigger/commit/051ee58dbc89f1f64b499e01e74c274de790b8d8))
+
 # [1.1.0](https://github.com/flayks/sanity-plugin-webhooks-trigger/compare/v1.0.1...v1.1.0) (2026-10-30)
 
 
