@@ -1,0 +1,8 @@
+{
+  "extends": ["@sanity/tsconfig/strictest"],
+  "include": ["**/*.ts"],
+  "exclude": ["dist", "node_modules", "test/fixtures"],
+  "compilerOptions": {
+    "types": ["node"]
+  }
+}
