@@ -67,7 +67,7 @@ export const useScheduleAction: DocumentActionComponent = (props: DocumentAction
     permission: 'publish',
     listener: 'document',
   })
-  const {createSchedule} = useScheduleOperation()
+  const {createSchedule} = useScheduleOperation('document_action')
   const modePromise = use(ScheduledPublishingModePromiseContext)
   const mode = modePromise ? use(modePromise) : null
   // The action exists once the feature check passed

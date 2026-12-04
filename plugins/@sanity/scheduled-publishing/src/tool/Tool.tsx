@@ -1,3 +1,4 @@
+import {useTelemetry} from '@sanity/telemetry/react'
 import {Card, useTheme, Text, Container, Box, Flex} from '@sanity/ui'
 import {use, useEffect, useMemo, useRef} from 'react'
 import {
@@ -8,6 +9,7 @@ import {TimeZoneButton} from 'sanity/_dangerously_use_private_internals_that_do_
 import {useTranslation} from 'sanity/i18n'
 import {Link, type RouterContextValue, useRouter} from 'sanity/router'
 
+import {NavigatedToScheduledPublishingTool} from '../__telemetry__/scheduledPublishing.telemetry'
 import TimeZoneButtonElementQuery from '../components/dialogs/TimeZoneButtonElementQuery'
 import ErrorCallout from '../components/errorCallout/ErrorCallout'
 import {
@@ -63,6 +65,18 @@ export default function Tool() {
   // Settles under the tool's own loading block (`RenderTool` wraps each tool in a `Suspense`)
   const modePromise = use(ScheduledPublishingModePromiseContext)
   const mode = modePromise ? use(modePromise) : null
+  const enabled = mode !== null
+  const telemetry = useTelemetry()
+
+  // The studio keeps visited tools mounted in a hidden `<Activity>`, which reruns effects on every
+  // switch back to the tool, so the ref keeps this to one event per mount
+  const hasLoggedNavigation = useRef(false)
+  useEffect(() => {
+    if (enabled && !hasLoggedNavigation.current) {
+      hasLoggedNavigation.current = true
+      telemetry.log(NavigatedToScheduledPublishingTool)
+    }
+  }, [enabled, telemetry])
 
   const lastScheduleState = useRef<ScheduleState | undefined>(undefined)
 
@@ -104,7 +118,7 @@ export default function Tool() {
   }
 
   // The feature check failed. Plans without the feature still get the tool, which shows the upsell
-  if (mode === null) {
+  if (!enabled) {
     return (
       <Container width={1} paddingTop={4}>
         <Box paddingTop={4} paddingX={4}>

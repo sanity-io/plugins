@@ -1,6 +1,7 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {ContextMenuButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 
+import {type ScheduledPublishingSource} from '../../__telemetry__/scheduledPublishing.telemetry'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
 import {type Schedule} from '../../types'
 import {Menu} from '../../ui-components/menu/Menu'
@@ -10,6 +11,7 @@ import {MenuItem} from '../../ui-components/menuItem/MenuItem'
 interface Props {
   onDelete?: () => void
   schedule: Schedule
+  source: ScheduledPublishingSource
 }
 
 /**
@@ -21,8 +23,8 @@ interface Props {
  * Remediation UI for orphaned or deleted documents.
  */
 export const FallbackContextMenu = (props: Props) => {
-  const {onDelete, schedule} = props
-  const {deleteSchedule} = useScheduleOperation()
+  const {onDelete, schedule, source} = props
+  const {deleteSchedule} = useScheduleOperation(source)
 
   const handleDelete = () => {
     void deleteSchedule({schedule}).then(() => onDelete?.())

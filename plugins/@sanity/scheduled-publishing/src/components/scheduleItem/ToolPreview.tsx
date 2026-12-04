@@ -31,6 +31,7 @@ const ToolPreview = (props: Props) => {
   const {DialogScheduleEdit, dialogProps, dialogScheduleEditShow} = useDialogScheduleEdit(
     schedule,
     timeZoneScope,
+    'tool',
   )
   const publishedDocId = visibleDocument ? getPublishedId(visibleDocument._id) : undefined
 
@@ -50,6 +51,7 @@ const ToolPreview = (props: Props) => {
             onEdit={dialogScheduleEditShow}
             schedule={schedule}
             schemaType={schemaType}
+            source="tool"
           />
         }
         linkComponent={IntentLink}

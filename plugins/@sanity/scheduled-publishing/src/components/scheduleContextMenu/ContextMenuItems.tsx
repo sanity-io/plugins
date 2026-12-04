@@ -7,6 +7,7 @@ import {use} from 'react'
 import {useCurrentUser} from 'sanity'
 import {useDocumentPairPermissions} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
+import {type ScheduledPublishingSource} from '../../__telemetry__/scheduledPublishing.telemetry'
 import {ScheduledPublishingModePromiseContext} from '../../contexts/pluginContexts'
 import useScheduleOperation from '../../hooks/useScheduleOperation'
 import {type Schedule} from '../../types'
@@ -24,6 +25,7 @@ interface Props {
   onEdit?: () => void
   schedule: Schedule
   schemaType: SchemaType
+  source: ScheduledPublishingSource
 }
 
 /**
@@ -37,7 +39,7 @@ interface Props {
  * Grant checks stay on `useDocumentPairPermissions({permission: 'publish'})`.
  */
 const ContextMenuItems = (props: Props) => {
-  const {actions, onDelete, onEdit, schedule, schemaType} = props
+  const {actions, onDelete, onEdit, schedule, schemaType, source} = props
   const modePromise = use(ScheduledPublishingModePromiseContext)
   const mode = modePromise ? use(modePromise) : null
   const firstDocument = getScheduledDocument(schedule)
@@ -48,7 +50,7 @@ const ContextMenuItems = (props: Props) => {
     type: schemaType?.name,
     permission: 'publish',
   })
-  const {deleteSchedule, publishSchedule} = useScheduleOperation()
+  const {deleteSchedule, publishSchedule} = useScheduleOperation(source)
 
   const insufficientPermissions = !isPermissionsLoading && !permissions?.granted
 

@@ -21,6 +21,7 @@ const DocumentPreview = (props: Props) => {
   const {DialogScheduleEdit, dialogProps, dialogScheduleEditShow} = useDialogScheduleEdit(
     schedule,
     timeZoneScope,
+    'document_action',
   )
   const {onComplete} = useDocumentActionProps()
   const publishedId = useMemo(() => getScheduledDocumentId(schedule), [schedule])
@@ -41,6 +42,7 @@ const DocumentPreview = (props: Props) => {
             onEdit={dialogScheduleEditShow}
             schedule={schedule}
             schemaType={schemaType}
+            source="document_action"
           />
         }
         onClick={dialogScheduleEditShow}
