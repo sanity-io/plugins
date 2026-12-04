@@ -434,6 +434,10 @@ snapshots:
 					"specifier": "^7.21.7",
 					"version": "7.21.7",
 				},
+				"vite": {
+					"specifier": "^8.4.1",
+					"version": "8.4.1",
+				},
 				"vitest": {
 					"specifier": "^5.0.5",
 					"version": "5.0.5",
@@ -554,6 +558,7 @@ snapshots:
 				"styled-components": "catalog:",
 			},
 			"devDependencies": {
+				"@sanity/vite-plugin-moved-exports": "workspace:*",
 				"@tsconfig/vite-react": {
 					"specifier": "^8.1.1",
 					"version": "8.1.1",
@@ -622,10 +627,7 @@ snapshots:
 					"version": "10.6.0",
 				},
 				"styled-components": "catalog:",
-				"vite": {
-					"specifier": "^8.3.4",
-					"version": "8.4.1",
-				},
+				"vite": "catalog:",
 				"vitest": "catalog:",
 			},
 		},
@@ -937,6 +939,31 @@ snapshots:
 				},
 				"tsdown": "catalog:",
 				"typescript": "catalog:",
+			},
+		},
+
+		"packages/@sanity/vite-plugin-moved-exports": {
+			"name": "@sanity/vite-plugin-moved-exports",
+			"dependencies": {
+				"magic-string": {
+					"specifier": "^0.30.21",
+					"version": "0.30.21",
+				},
+			},
+			"devDependencies": {
+				"@sanity/tsconfig": "catalog:",
+				"@sanity/tsdown-config": "catalog:",
+				"@types/node": {
+					"specifier": "^24.19.4",
+					"version": "24.19.4",
+				},
+				"sanity": {
+					"specifier": "next-major",
+					"version": "7.0.0-next-major.20261204150307",
+				},
+				"tsdown": "catalog:",
+				"typescript": "catalog:",
+				"vite": "catalog:",
 			},
 		},
 
