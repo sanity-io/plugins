@@ -1,9 +1,4 @@
 {
   "extends": "./tsconfig.settings",
-  "include": ["./src", "./package.config.ts"],
-  "references": [
-    {
-      "path": "../core"
-    }
-  ]
+  "include": ["./src", "./package.config.ts"]
 }

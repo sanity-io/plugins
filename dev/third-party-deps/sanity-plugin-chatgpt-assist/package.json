@@ -1,0 +1,23 @@
+{
+  "name": "third-party-deps-sanity-plugin-chatgpt-assist",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-chatgpt-assist (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@sanity/icons": "^3.5.6",
+    "@sanity/ui": "^2.10.12",
+    "nanoid": "^5.0.9",
+    "rxjs": "^7.8.2"
+  }
+}

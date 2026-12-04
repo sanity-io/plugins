@@ -17,7 +17,8 @@
  */
 
 import {useCallback, useEffect, useState} from 'react'
-import {useColorSchemeSetValue, useColorSchemeValue} from 'sanity'
+import {useColorSchemeValue} from 'sanity'
+import {useColorSchemeSetValue} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {STORAGE_THEME} from './config'
 import {storage} from './util'

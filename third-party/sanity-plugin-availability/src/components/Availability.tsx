@@ -1,7 +1,8 @@
 import React, {useCallback, useEffect, useState} from 'react'
 import {Box, Card, Flex, Stack, Text, Switch, Label, Button, Code} from '@sanity/ui'
 import {AddIcon, RevertIcon} from '@sanity/icons'
-import {set, unset, setIfMissing, insert, FormFieldValidationStatus} from 'sanity'
+import {set, unset, setIfMissing, insert} from 'sanity'
+import {FormFieldValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {getValidationTone} from '../helpers/getValidationTone'
 import {

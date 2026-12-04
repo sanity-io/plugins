@@ -1,7 +1,7 @@
 import {Box, Button, Card, Flex, Portal, Stack, Text} from '@sanity/ui'
 import {Popover} from '@sanity/ui/popover'
 import {useCallback, useEffect, useId} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {styled} from 'styled-components'
 
 import {ONBOARDING_NAMESPACE} from '../i18n/index'

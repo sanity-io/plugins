@@ -45,18 +45,19 @@
     "lint": "eslint .",
     "type-check": "tsc --noEmit"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@sanity/icons": "^3.8.0",
+    "@sanity/ui": "^3.0.0"
+  },
   "devDependencies": {
-    "@sanity/ui": "^3.0.0",
     "@types/react": "^19.0.0",
     "react": "^19.0.0",
     "sanity": "^3.0.0",
     "typescript": "^5.9.0"
   },
   "peerDependencies": {
-    "@sanity/ui": "^2.0.0 || ^3.0.0",
-    "react": "^18.0.0 || ^19.2.0",
-    "sanity": "^3.0.0 || ^4.0.0 || ^5.0.0"
+    "react": "^18.0.0 || ^19.0.0",
+    "sanity": "^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0-0"
   },
   "engines": {
     "node": ">=20.0.0"

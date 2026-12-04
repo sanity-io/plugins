@@ -48,8 +48,10 @@
     "watch": "pkg-utils watch --strict"
   },
   "dependencies": {
+    "@sanity/icons": "^2.11.8",
     "@sanity/incompatible-plugin": "^1.0.4",
     "@sanity/studio-secrets": "^2.0.2",
+    "@sanity/ui": "^1.2.2",
     "@wojtekmaj/react-daterange-picker": "^5.0.2",
     "axios": "^1.4.0",
     "chart.js": "^4.3.0",
@@ -79,9 +81,8 @@
     "typescript": "^5.0.4"
   },
   "peerDependencies": {
-    "@sanity/ui": "^=1.2.2",
-    "react": "^18",
-    "sanity": "^3.16.4",
+    "react": "^18 || ^19",
+    "sanity": "^3.16.4 || ^4 || ^5 || ^6 || ^7.0.0-0",
     "styled-components": ">=5.3.6"
   },
   "engines": {

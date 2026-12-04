@@ -1,3 +1,4 @@
+import '@sanity/ui/styles.css';
 import type { PortableTextHtmlComponents } from '@portabletext/to-html';
 import { getLocaleProperties } from 'generaltranslation';
 import { createDiagnosticMessage } from 'generaltranslation/diagnostics';

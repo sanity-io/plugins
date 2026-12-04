@@ -1,5 +1,6 @@
 import { Text } from '@sanity/ui';
-import { Preview, SchemaType } from 'sanity';
+import { SchemaType } from 'sanity';
+import { Preview } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy';
 import styled from 'styled-components';
 
 import { CellPrimitive } from './primitives';

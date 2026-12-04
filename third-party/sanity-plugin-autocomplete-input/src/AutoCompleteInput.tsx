@@ -10,7 +10,7 @@ import {
   set,
   unset,
   useClient,
-  useFormBuilder,
+  useFormValue,
 } from "sanity";
 import type { InputOptions, Option } from "./types";
 
@@ -23,7 +23,7 @@ export const AutoCompleteInput = (props: InputProps) => {
   const { id, schemaType, value, validationError, readOnly, onChange } = props;
 
   const sanityClient = useClient();
-  const { value: documentValue } = useFormBuilder();
+  const documentValue = useFormValue([]) as Record<string, unknown> | undefined;
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = React.useState("");
   const [options, setOptions] = React.useState<Option[]>([]);

@@ -1,0 +1,30 @@
+{
+  "name": "third-party-deps-gt-sanity",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/gt-sanity (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@portabletext/block-tools": "^5.1.1",
+    "@portabletext/to-html": "^2.0.14",
+    "@portabletext/types": "catalog:",
+    "@sanity/document-internationalization": "^6.2.30 || ^7.0.0",
+    "@sanity/icons": "^5.2.1",
+    "@sanity/ui": "^4.0.1",
+    "generaltranslation": "9.5.13",
+    "jsonpath-plus": "^10.3.0",
+    "jsonpointer": "^5.0.1",
+    "lodash.merge": "^4.6.2",
+    "sanity-plugin-internationalized-array": "^5.1.27 || ^6.0.0"
+  }
+}

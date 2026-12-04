@@ -1,0 +1,23 @@
+{
+  "name": "third-party-deps-sanity-plugin-graphiql",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-graphiql (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@graphiql/toolkit": "^0.9.2",
+    "@sanity/icons": "^2.11.8",
+    "@sanity/ui": "^2.8.9",
+    "graphiql": "^3.7.1"
+  }
+}
