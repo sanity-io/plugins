@@ -1,0 +1,48 @@
+{
+  "name": "sanity-plugin-preview-auth-validate",
+  "version": "0.1.0",
+  "description": "Framework-agnostic utilities for long-lived Sanity preview authentication",
+  "keywords": [
+    "sanity",
+    "preview",
+    "authentication",
+    "draft-mode"
+  ],
+  "homepage": "https://github.com/ameenaburayya/sanity-plugin-preview-auth",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ameenaburayya/sanity-plugin-preview-auth.git",
+    "directory": "packages/validate"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "browserslist": "extends @sanity/browserslist-config",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "pkg-utils build --strict",
+    "dev": "pkg-utils watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "@sanity/browserslist-config": "^1.0.5",
+    "@sanity/pkg-utils": "^6.0.0",
+    "typescript": "^5.0.0"
+  }
+}

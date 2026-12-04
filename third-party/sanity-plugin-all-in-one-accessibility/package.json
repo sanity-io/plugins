@@ -1,0 +1,98 @@
+{
+  "name": "sanity-plugin-all-in-one-accessibility",
+  "version": "1.1.6",
+  "description": "Website accessibility widget for improving WCAG 2.0, 2.1, 2.2, and ADA, EAA compliance!",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "sanity.io",
+    "cms",
+    "headless",
+    "gui",
+    "admin",
+    "All in One Accessibility",
+    "ADA",
+    "All in One Accessibility Sanity",
+    "All in One Accessibility javascript",
+    "Sanity Plugin All in One Accessibility",
+    "sanity-plugin-all-in-one-accessibility"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skynettechnologies/sanity-plugin-all-in-one-accessibility"
+  },
+  "bugs": {
+    "url": "https://github.com/skynettechnologies/sanity-plugin-all-in-one-accessibility/issues"
+  },
+  "homepage": "https://github.com/skynettechnologies/sanity-plugin-all-in-one-accessibility#readme",
+  "license": "MIT",
+  "author": "Skynet Technologies USA LLC <developer3@skynettechnologies.com>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
+    "format": "prettier --write --cache --ignore-unknown .",
+    "link-watch": "plugin-kit link-watch",
+    "lint": "eslint .",
+    "prepublishOnly": "npm run build",
+    "watch": "pkg-utils watch --strict"
+  },
+  "devDependencies": {
+    "@sanity/pkg-utils": "^10.9.0",
+    "@sanity/plugin-kit": "^6.0.3",
+    "@types/react": "^19.0.10",
+    "@typescript-eslint/eslint-plugin": "^8.25.0",
+    "@typescript-eslint/parser": "^8.25.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-config-sanity": "^7.1.4",
+    "eslint-plugin-prettier": "^5.2.3",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "prettier": "^3.5.2",
+    "prettier-plugin-packagejson": "^2.5.8",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.2.0",
+    "sanity": "^6.3.0",
+    "styled-components": "^6.4.3",
+    "typescript": "^5.7.3"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "sanity": "^4 || ^5 || ^6"
+  },
+  "engines": {
+    "node": ">=20.19 <22 || >=22.12"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "tsc": false,
+      "incompatiblePlugin": false
+    }
+  },
+  "browserslist": [
+    "extends @sanity/browserslist-config"
+  ]
+}

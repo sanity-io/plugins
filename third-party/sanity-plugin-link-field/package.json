@@ -1,0 +1,140 @@
+{
+  "name": "sanity-plugin-link-field",
+  "version": "2.1.0",
+  "description": "A custom Link field for Sanity Studio",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "links",
+    "portable-text"
+  ],
+  "homepage": "https://github.com/winteragency/sanity-plugin-link-field#readme",
+  "bugs": {
+    "url": "https://github.com/winteragency/sanity-plugin-link-field/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/winteragency/sanity-plugin-link-field.git"
+  },
+  "license": "MIT",
+  "author": "Winter Agency <info@winteragency.se>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./helpers": {
+      "source": "./src/helpers.ts",
+      "import": "./dist/helpers.js",
+      "default": "./dist/helpers.js"
+    },
+    "./component": {
+      "source": "./src/component.ts",
+      "import": "./dist/component.js",
+      "default": "./dist/component.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
+    "format": "prettier --write --cache --ignore-unknown .",
+    "link-watch": "plugin-kit link-watch",
+    "lint": "eslint .",
+    "prepublishOnly": "npm run build",
+    "prepare": "lefthook install",
+    "watch": "pkg-utils watch --strict",
+    "check:types": "tsc --pretty --noEmit",
+    "check:format": "prettier --check .",
+    "fix:format": "prettier --write .",
+    "fix:lint": "eslint src/ --fix --quiet",
+    "test": "vitest run",
+    "test:example": "npm run build && cd example && npm install && npm test"
+  },
+  "dependencies": {
+    "@sanity/icons": "^3",
+    "@sanity/ui": "^4",
+    "lucide-react": "^1.22.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.1.0",
+    "@commitlint/config-conventional": "^21.1.0",
+    "@eslint/js": "^9.39.4",
+    "@sanity/client": "^7.27.0",
+    "@sanity/pkg-utils": "^10.7.2",
+    "@sanity/plugin-kit": "^6.0.0",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/git": "^10.0.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^19.2.17",
+    "@vitejs/plugin-react": "^5.1.4",
+    "conventional-changelog-conventionalcommits": "^9.3.1",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^28.1.0",
+    "lefthook": "^2.1.9",
+    "prettier": "^3.9.2",
+    "prettier-plugin-packagejson": "^3.0.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "rxjs": "^7.8.2",
+    "sanity": "^6.9.2",
+    "sanity-plugin-internationalized-array": "^5.3.0",
+    "semantic-release": "^25.0.5",
+    "semantic-release-license": "^1.0.3",
+    "styled-components": "^6.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.62.0",
+    "vitest": "^4.1.9"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "sanity": "^5 || ^6",
+    "styled-components": "^6"
+  },
+  "engines": {
+    "node": ">=22.12",
+    "npm": ">=11.17.0"
+  },
+  "packageManager": "npm@11.17.0",
+  "lint-staged": {
+    "*.js": "eslint --cache --fix"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "eslintImports": false,
+      "nodeEngine": false
+    }
+  },
+  "browserslist": "extends @sanity/browserslist-config",
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "./helpers": {
+        "import": "./dist/helpers.js",
+        "default": "./dist/helpers.js"
+      },
+      "./component": {
+        "import": "./dist/component.js",
+        "default": "./dist/component.js"
+      },
+      "./package.json": "./package.json"
+    }
+  }
+}

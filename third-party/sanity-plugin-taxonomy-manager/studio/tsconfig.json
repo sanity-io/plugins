@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.settings.json",
+  "compilerOptions": {
+    "paths": {
+      "sanity-plugin-taxonomy-manager": ["../src"],
+      "sanity-plugin-taxonomy-manager/*": ["../src/*"]
+    }
+  },
+  "include": ["."]
+}

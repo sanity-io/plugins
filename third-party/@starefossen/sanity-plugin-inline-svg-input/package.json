@@ -1,0 +1,92 @@
+{
+  "name": "@starefossen/sanity-plugin-inline-svg-input",
+  "version": "1.3.7",
+  "description": "Sanity plugin to upload and preview inline SVGs",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "svg",
+    "inline-svg",
+    "upload",
+    "custom-input",
+    "svg-field",
+    "svg-input",
+    "custom"
+  ],
+  "homepage": "https://www.sanity.io/plugins/sanity-plugin-inline-svg-input",
+  "bugs": {
+    "url": "https://github.com/starefossen/sanity-plugin-inline-svg-input/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/starefossen/sanity-plugin-inline-svg-input.git"
+  },
+  "license": "MIT",
+  "author": "Eugene Boruhov <eugene@focusreactive.com>",
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs",
+      "source": "./src/index.ts",
+      "default": "./dist/index.esm.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.esm.js",
+  "types": "./dist/index.d.cts",
+  "files": [
+    "dist",
+    "sanity.json",
+    "v2-incompatible.js"
+  ],
+  "scripts": {
+    "build": "pkg-utils build --strict --check --clean",
+    "clean": "rimraf dist",
+    "format": "prettier --write --cache --ignore-unknown .",
+    "link-watch": "plugin-kit link-watch",
+    "lint": "eslint .",
+    "prepublishOnly": "npm run build",
+    "watch": "pkg-utils watch --strict"
+  },
+  "dependencies": {
+    "@sanity/incompatible-plugin": "^1.0.5",
+    "isomorphic-dompurify": "^2.31.0"
+  },
+  "devDependencies": {
+    "@sanity/pkg-utils": "^9.0.3",
+    "@sanity/plugin-kit": "^4.0.20",
+    "@sanity/ui": "^3.1.11",
+    "@types/react": "^19.2.2",
+    "@types/styled-components": "^5.1.35",
+    "@typescript-eslint/eslint-plugin": "^8.46.3",
+    "@typescript-eslint/parser": "^8.46.3",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-sanity": "^7.1.4",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^3.6.2",
+    "prettier-plugin-packagejson": "^2.5.19",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-is": "^19.2.0",
+    "rimraf": "^6.1.0",
+    "sanity": "^4.14.1",
+    "styled-components": "^6.1.19",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@sanity/ui": "^1 || ^2 || ^3",
+    "react": "^18 || >=19.0.0-0",
+    "react-dom": "^18 || >=19.0.0-0",
+    "sanity": "^3 || ^4",
+    "styled-components": "^5 || ^6"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "module"
+}
