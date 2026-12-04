@@ -1691,6 +1691,7 @@ snapshots:
 				"@sanity/client": "catalog:",
 				"@sanity/color": "catalog:",
 				"@sanity/icons": "catalog:",
+				"@sanity/telemetry": "catalog:",
 				"@sanity/ui": "catalog:",
 				"@sanity/util": {
 					"specifier": "next-major",
