@@ -29,6 +29,10 @@ export default defineConfig({
     ...(sanityPluginKitOxlint.ignorePatterns ?? []),
     '**/storybook-static/*',
     'turbo/generators/config.ts',
+    // SAPP-5002 rehearsal: imported third-party plugins, measured by dev/third-party-harness, and
+    // that harness's command-line scripts
+    'third-party/**',
+    'dev/third-party-harness/**',
     // Illustrative docs referencing optional third-party form libraries
     // (formik, react-hook-form, @tanstack/react-form, zod); not built or published
     'plugins/@sanity/form-toolkit/examples/**',

@@ -1,5 +1,7 @@
 packages:
   - dev/*
+  # SAPP-5002 rehearsal: one dependency holder per imported third-party plugin
+  - dev/third-party-deps/*
   - e2e
   - packages/*
   - packages/@repo/*

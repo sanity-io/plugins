@@ -43,6 +43,8 @@ build/Release
 
 # Dependency directories
 node_modules/
+# SAPP-5002 rehearsal: link.mjs points these symlinks at the dependency holders
+third-party/**/node_modules
 jspm_packages/
 
 # Snowpack dependency directory (https://snowpack.dev/)
