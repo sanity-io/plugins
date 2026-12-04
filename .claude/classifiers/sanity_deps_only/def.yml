@@ -90,12 +90,13 @@ prompt: |
   - @sanity/vercel-protection-bypass
   - @sanity/vision
 
-  A version specifier change means only the version number or version range changes. The new value must stay a registry version or range (for example 1.2.3, ^1.2.3, ~1.2.3, 1.2.3-alpha.1, or a compound range with ||), or stay the same kind of specifier it already was:
-  - catalog: or catalog:<name> may only change if the catalog name is unchanged
-  - workspace: protocol may only change if it was already a workspace: specifier for the same package
-  - The catalog alias ui5 may change only if its value remains npm:@sanity/ui@<version> and only the version changes.
+  A version specifier change means only the version number or version range changes, and both the old and new values keep the same specifier form:
+  - A registry version or range (for example 1.2.3, ^1.2.3, ~1.2.3, 1.2.3-alpha.1, or a compound range with ||) may only change to another registry version or range.
+  - catalog: or catalog:<name> may only remain catalog: or catalog:<name> with the same catalog name; changing between catalog: or catalog:<name> and any other specifier form is not allowed.
+  - workspace: protocol may only change from one workspace: specifier to another workspace: specifier for the same package; changing between workspace: and any other specifier form is not allowed.
+  - The catalog alias ui5 may change only if both the old and new values are npm:@sanity/ui@<version> and only the version changes.
 
-  Answer other if any specifier is added, removed, or changed to (or between) npm: (except the ui5 case above), git:, github:, git+ssh:, https:, http:, file:, link:, portal:, or a tarball URL. Switching an allowlisted name onto a different package is not allowed.
+  Answer other if any specifier is added, removed, changes specifier form (for example catalog: or workspace: to a registry version or range, or vice versa), or is changed to (or between) npm: (except the ui5 case above), git:, github:, git+ssh:, https:, http:, file:, link:, portal:, or a tarball URL. Switching an allowlisted name onto a different package is not allowed.
 
   Answer allowed only when all of these hold:
 
@@ -106,8 +107,8 @@ prompt: |
   - No other field changes: not name, version, scripts, exports, engines, packageManager, or any other key.
 
   For pnpm-workspace.yaml in the diff:
-  - The only changes allowed are version numbers or version ranges of dependencies that are on the allowlist, in the default catalog or in overrides.
-  - The catalog alias ui5 is allowlisted; a change is allowed only if the value remains npm:@sanity/ui@<version> and only the version changes.
+  - The only changes allowed are version specifier changes, as defined above, of dependencies that are on the allowlist, in the default catalog or in overrides (both the old and new values must keep the same specifier form, so catalog: or catalog:<name> overrides such as catalog:next or catalog:legacy may not be rewritten to a version number, range, or different catalog).
+  - The catalog alias ui5 is allowlisted; a change is allowed only if both the old and new values are npm:@sanity/ui@<version> and only the version changes.
   - Any change under catalogs: (named catalogs such as peer, peer-next-major, legacy or next) is not allowed, even for an allowlisted package.
   - No entry is added or removed, even if it is on the allowlist.
   - No other key changes: not packages, allowBuilds, onlyBuiltDependencies, patchedDependencies, packageExtensions or any other setting.
