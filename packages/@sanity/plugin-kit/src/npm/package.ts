@@ -7,12 +7,8 @@ import validateNpmPackageName from 'validate-npm-package-name'
 import type {InjectOptions, PackageData} from '../actions/inject'
 import type {PackageJson, SanityPlugin} from '../actions/verify/types'
 import {expectedScripts} from '../actions/verify/validations'
-import {
-  forcedDevPackageVersions,
-  forcedPackageVersions,
-  forcedPeerPackageVersions,
-} from '../configs/forced-package-versions'
-import {cliName, requiredNodeEngine} from '../constants'
+import {forcedDevPackageVersions, forcedPackageVersions} from '../configs/forced-package-versions'
+import {cliName, studioTargetOf, studioTargets} from '../constants'
 import {writeJsonFile} from '../util/files'
 import {githubUrlToObject} from '../util/github-url'
 import log from '../util/log'
@@ -139,6 +135,7 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
   } = options
   const {flags} = options
   const prev = prevPkg || {}
+  const studioTarget = studioTargets[studioTargetOf(prev)]
 
   const useOxfmt = flags.oxfmt !== false
   const useOxlint = flags.oxlint !== false
@@ -185,7 +182,7 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
       ...(addPeers || {}),
       ...(await resolveLatestVersions(defaultPeerDependencies)),
     },
-    forcedPeerPackageVersions,
+    studioTarget.peerDependencies,
   )
 
   const source = flags.typescript ? './src/index.ts' : './src/index.js'
@@ -235,7 +232,7 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
     devDependencies: sortKeys(devDependencies),
     peerDependencies: sortKeys(peerDependencies),
     engines: {
-      node: requiredNodeEngine,
+      node: studioTarget.node,
     },
     ...(sanityPlugin ? {sanityPlugin} : {}),
   }

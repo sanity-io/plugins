@@ -1,6 +1,7 @@
 {
   "extends": ["@sanity/tsconfig/strictest"],
   "include": [
+    "scripts/**/*.ts",
     "src/**/*.ts",
     "src/choosealicense-list.d.ts",
     "test/**/*.ts",

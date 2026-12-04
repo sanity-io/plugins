@@ -51,6 +51,7 @@
   },
   "scripts": {
     "build": "tsdown",
+    "generate:v7-export-changes": "node scripts/generate-v7-export-changes.ts",
     "prepack": "turbo run build",
     "prepare": "turbo run build"
   },
