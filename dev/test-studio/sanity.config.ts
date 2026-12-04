@@ -55,6 +55,7 @@ import {smartlingExample} from '#smartling'
 import {studioSecretsExample} from '#studio-secrets'
 import {tableExample} from '#table'
 import {themerExample} from '#themer'
+import {thirdPartyWorkspaces} from '#third-party'
 import {transifexExample} from '#transifex'
 import {translationsTabExample} from '#translations-tab'
 import {unsplashExample} from '#unsplash'
@@ -196,4 +197,5 @@ export default defineConfig([
     basePath: '/cross-dataset-duplicator-target',
     plugins: [structureTool(), crossDatasetDuplicatorExample(), themerTool({title: 'Not Themer'})],
   },
+  ...thirdPartyWorkspaces({projectId, dataset}),
 ])
