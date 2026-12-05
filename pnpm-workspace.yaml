@@ -29,7 +29,7 @@ catalog:
   '@portabletext/to-html': ^5.0.3
   '@portabletext/types': ^4.0.3
   '@sanity/asset-utils': ^2.3.0
-  '@sanity/client': ^8.17.0
+  '@sanity/client': ^8.18.0
   '@sanity/color': ^3.0.9
   '@sanity/icons': ^5.4.0
   '@sanity/image-url': ^2.2.0
