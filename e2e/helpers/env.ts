@@ -81,9 +81,7 @@ export function resolveE2eEnv(): E2eEnv {
 
   const baseUrlRaw = process.env.SANITY_E2E_BASE_URL ?? 'http://localhost:3333'
   const baseUrl = baseUrlRaw.replace(/\/$/, '')
-  try {
-    void new URL(baseUrl)
-  } catch {
+  if (!URL.canParse(baseUrl)) {
     errors.push(`SANITY_E2E_BASE_URL — invalid URL: ${baseUrlRaw}`)
   }
 

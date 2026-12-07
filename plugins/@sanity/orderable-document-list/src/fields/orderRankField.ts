@@ -29,8 +29,7 @@ export const orderRankField = (config: RankFieldConfig): FieldDefinition<'string
     ...rest,
     name: ORDER_FIELD_NAME,
     type: 'string',
-    initialValue: async (value, {getClient}) => {
-      void value
+    initialValue: async (_value, {getClient}) => {
       const direction = newItemPosition === 'before' ? 'asc' : 'desc'
 
       const lastDocOrderRank = await getClient({apiVersion: API_VERSION}).fetch<string | undefined>(

@@ -365,6 +365,7 @@ export default function GraphView({
 
                   if (image) {
                     ctx.save()
+                    // oxlint-disable-next-line react/todo
                     try {
                       const dur = 700
                       const f = softEasing(

@@ -32,7 +32,6 @@
   "imports": {
     "#constants": "./src/tool/constants.ts",
     "#context": "./src/tool/context.ts",
-    "#reducer": "./src/tool/reducer.ts",
     "#types": "./src/tool/types.ts"
   },
   "exports": {
