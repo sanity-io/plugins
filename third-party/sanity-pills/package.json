@@ -1,0 +1,75 @@
+{
+  "name": "sanity-pills",
+  "description": "A collection of utilities and helpers for the Sanity.io Studio.",
+  "version": "2.1.0",
+  "author": "Corey Ward <corey@hey.com>",
+  "license": "MPL-2.0",
+  "repository": "https://github.com/coreyward/sanity-pills",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "/dist"
+  ],
+  "sideEffects": false,
+  "dependencies": {
+    "slugify": "^1.4.6"
+  },
+  "peerDependencies": {
+    "@sanity/types": "^5.10.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@sanity/types": "^5.10.0",
+    "@size-limit/preset-small-lib": "^12.0.0",
+    "eslint": "^9.39.2",
+    "eslint-import-resolver-typescript": "^4.4.3",
+    "eslint-plugin-import-x": "^4.15.2",
+    "jiti": "^2.6.1",
+    "prettier": "^3.8.1",
+    "size-limit": "^12.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.0",
+    "vitest": "^4.0.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "tsc --noEmit",
+    "build": "tsup",
+    "prepublishOnly": "pnpm build",
+    "size": "size-limit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "size-limit": [
+    {
+      "path": "dist/index.mjs",
+      "limit": "10 KB"
+    },
+    {
+      "path": "dist/index.js",
+      "limit": "15 KB"
+    }
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.10.0",
+  "pnpm": {
+    "overrides": {
+      "@isaacs/brace-expansion": "^5.0.1",
+      "glob": "^10.5.0",
+      "js-yaml": "^4.1.1",
+      "vite": "^7.1.5"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+coverage/
+*.d.ts
+*.config.ts
+v2-incompatible.js
+commitlint.config.js
+lint-staged.config.js
