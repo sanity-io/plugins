@@ -3,7 +3,7 @@ import {Button, Text, Box, Badge, Flex} from '@sanity/ui'
 import {SLOT_PADDING_X} from '../../hooks'
 import {Tooltip} from '@sanity/ui/tooltip'
 import {useCallback, useContext} from 'react'
-import {RouterContext} from 'sanity/router'
+import {RouterContext} from 'sanity/_singletons'
 import {usePaneRouter} from 'sanity/structure'
 
 import {activeConceptId, isActiveConcept} from '../../core/activeConcept'

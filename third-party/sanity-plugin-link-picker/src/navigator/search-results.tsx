@@ -1,6 +1,7 @@
 import {Box, Flex, Text} from '@sanity/ui'
 import {useMemo} from 'react'
-import {usePerspective, useTranslation, type PerspectiveStack, type QueryParams} from 'sanity'
+import {usePerspective, type PerspectiveStack, type QueryParams} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {normalizeLinkHref} from '../href'
 import {linkPickerLocaleNamespace} from '../i18n'

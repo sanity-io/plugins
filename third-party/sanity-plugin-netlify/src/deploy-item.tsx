@@ -31,7 +31,7 @@ import {
   useToast,
 } from '@sanity/ui'
 
-import { FormField } from 'sanity'
+import { FormField } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import DeployHistory from './deploy-history'
 import DeployStatus from './deploy-status'
 import { useClient } from './hook/useClient'

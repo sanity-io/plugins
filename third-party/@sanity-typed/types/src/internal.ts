@@ -55,7 +55,6 @@ import type {
   ReferenceRule,
   ReferenceValue as ReferenceValueNative,
   RuleDef,
-  ScheduledPublishingPluginOptions,
   SchemaPluginOptions as SchemaPluginOptionsNative,
   SlugDefinition as SlugDefinitionNative,
   SlugRule,
@@ -1224,7 +1223,6 @@ type WorkspaceOptions<
   Omit<WorkspaceOptionsNative, "beta">,
   ConfigBase<TTypeDefinition, TPluginOptions> & {
     beta?: BetaFeatures;
-    scheduledPublishing?: ScheduledPublishingPluginOptions;
   }
 >;
 

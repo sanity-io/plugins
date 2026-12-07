@@ -1,4 +1,4 @@
-import {defineLocaleResourceBundle} from 'sanity'
+import {defineLocaleResourceBundle} from 'sanity/i18n'
 
 import {I18N_NAMESPACE} from '../constants'
 

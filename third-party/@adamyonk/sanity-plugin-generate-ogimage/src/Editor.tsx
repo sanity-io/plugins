@@ -1,5 +1,7 @@
+import {CloseIcon} from '@sanity/icons/Close'
+import {DownloadIcon} from '@sanity/icons/Download'
+import {GenerateIcon} from '@sanity/icons/Generate'
 import {Button, Card, Flex, Inline, Spinner, Stack, Text} from '@sanity/ui'
-import {CloseIcon, GenerateIcon, DownloadIcon} from '@sanity/icons'
 import {DialogLabels, EditorLayout, SanityDocument} from './types'
 import * as React from 'react'
 
@@ -55,7 +57,7 @@ const Editor: React.FC<EditorProps> = (props) => {
         style={{textAlign: 'right'}}
       >
         <Flex justify="space-between" align="center">
-          <Inline space={3}>
+          <Inline gap={3}>
             <Text size={3} weight="semibold">
               {dialog?.title || 'Create image'}
             </Text>
@@ -104,7 +106,7 @@ const Editor: React.FC<EditorProps> = (props) => {
           style={{maxWidth: '350px', flex: '1 0 200px'}}
           sizing="border"
         >
-          <Stack space={4}>
+          <Stack gap={4}>
             {fields.map((field) => (
               <EditorField
                 key={field.name}
@@ -127,7 +129,7 @@ const Editor: React.FC<EditorProps> = (props) => {
           shadow={3}
           sizing="border"
         >
-          <Stack space={3}>
+          <Stack gap={3}>
             <LayoutsPicker
               layouts={layouts}
               activeLayout={activeLayout}

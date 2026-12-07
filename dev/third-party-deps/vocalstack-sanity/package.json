@@ -1,0 +1,21 @@
+{
+  "name": "third-party-deps-vocalstack-sanity",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/@vocalstack/sanity (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@sanity/ui": "^4.4.14",
+    "@vocalstack/js-sdk": "2.6.0"
+  }
+}

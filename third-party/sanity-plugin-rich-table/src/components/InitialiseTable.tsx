@@ -1,6 +1,7 @@
 import {Box, Button, Card, Flex, Text} from '@sanity/ui'
 import {ComponentType, useCallback, useEffect, useRef, useState} from 'react'
-import {FormPatch, FormPatchJSONValue, OperationsAPI, PatchEvent, SANITY_PATCH_TYPE} from 'sanity'
+import {FormPatch, FormPatchJSONValue, OperationsAPI, PatchEvent} from 'sanity'
+import {SANITY_PATCH_TYPE} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {ColumnHeader} from '../schemas/columnHeader.object'
 import {RichTableRowType} from '../schemas/row.object'

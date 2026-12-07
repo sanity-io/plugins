@@ -7,8 +7,8 @@
     "#*": "./src/*/index.tsx"
   },
   "scripts": {
-    "build": "sanity build -y",
-    "dev": "sanity dev --no-auto-updates",
+    "build": "node ../third-party-harness/link.mjs && sanity build -y",
+    "dev": "node ../third-party-harness/link.mjs && sanity dev --no-auto-updates",
     "typegen": "sanity schema extract --force --enforce-required-fields --workspace home && sanity typegen generate"
   },
   "dependencies": {
@@ -88,6 +88,7 @@
     "@vitejs/devtools-rolldown": "^0.4.12",
     "@vitejs/devtools-vite": "^0.4.12",
     "oxc-transform-react": "catalog:",
+    "sass": "catalog:",
     "typescript": "catalog:"
   },
   "engines": {

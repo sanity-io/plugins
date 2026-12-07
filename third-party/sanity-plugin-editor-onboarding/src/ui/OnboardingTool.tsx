@@ -1,5 +1,6 @@
 import {Box, Card, Grid, Stack, Text} from '@sanity/ui'
-import {useTranslation, type Tool} from 'sanity'
+import {type Tool} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {ONBOARDING_NAMESPACE} from '../i18n/index'
 import {ConventionsPanel} from './ConventionsPanel'

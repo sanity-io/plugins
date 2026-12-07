@@ -1,7 +1,7 @@
 import { defineType } from "sanity";
 import SEOTitleFeedback from "../components/SEOTitleFeedback";
 import SEODescriptionFeedback from "../components/SEODescriptionFeedback";
-import SEOMetaFieldsWrapper from "../components/SEOMetaFieldsWrapper";
+import SEOMetaFieldsWrapper from "../components/SEOMetaFieldsWrapperBoundary";
 import SchemaWizardFieldInput from "../components/pro/SchemaWizardFieldInput";
 
 const schema = defineType({

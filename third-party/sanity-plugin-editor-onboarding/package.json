@@ -79,7 +79,7 @@
   },
   "peerDependencies": {
     "react": "^19.2",
-    "sanity": "^6.14.1",
+    "sanity": "^6.28.0 || ^7.0.0-0",
     "styled-components": "^6.1"
   },
   "engines": {

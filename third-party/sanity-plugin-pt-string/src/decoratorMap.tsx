@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import styled from 'styled-components'
 import {BlockDecoratorRenderProps} from '@portabletext/editor'
 
@@ -11,7 +12,7 @@ const Code = styled.code`
   background: var(--card-code-bg-color);
 `
 
-export const decoratorMap: Map<string, (props: BlockDecoratorRenderProps) => JSX.Element> = new Map(
+export const decoratorMap: Map<string, (props: BlockDecoratorRenderProps) => ReactElement> = new Map(
   [
     ['strong', (props) => <Strong>{props.children}</Strong>],
     ['em', (props) => <em>{props.children}</em>],

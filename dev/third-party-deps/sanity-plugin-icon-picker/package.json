@@ -1,0 +1,26 @@
+{
+  "name": "third-party-deps-sanity-plugin-icon-picker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-icon-picker (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "@sanity/icons": "^3.7.4",
+    "@sanity/mutator": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/ui": "^2.15.7",
+    "@sanity/util": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "decamelize": "3.2.0",
+    "framework7-icons": "^5.0.5",
+    "groq": "catalog:next",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-icons": "^4.8.0",
+    "react-virtualized-auto-sizer": "^1.0.5",
+    "react-window": "^1.8.6",
+    "sanity": "catalog:next",
+    "styled-components": "catalog:"
+  }
+}

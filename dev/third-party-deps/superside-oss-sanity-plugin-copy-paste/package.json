@@ -1,0 +1,22 @@
+{
+  "name": "third-party-deps-superside-oss-sanity-plugin-copy-paste",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/@superside-oss/sanity-plugin-copy-paste (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@sanity/ui": "^1.3.0",
+    "nanoid": "^4.0.1",
+    "react-icons": "^4.8.0"
+  }
+}

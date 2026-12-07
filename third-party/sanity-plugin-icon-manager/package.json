@@ -48,6 +48,7 @@
   "dependencies": {
     "@iconify/react": "^4.1.1",
     "@iconify/utils": "^2.1.9",
+    "@sanity/icons": "^3.7.4",
     "@sanity/incompatible-plugin": "^1.0.4",
     "@sanity/ui": "^2.8.8",
     "dompurify": "^3.0.5",
@@ -86,8 +87,8 @@
     "typescript": "^5.5.4"
   },
   "peerDependencies": {
-    "react": "^18",
-    "sanity": ">=3.23.0"
+    "react": "^18 || ^19",
+    "sanity": "^6.28.0 || ^7.0.0-0"
   },
   "engines": {
     "node": ">=18"

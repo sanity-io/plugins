@@ -17,7 +17,6 @@ import {
   type ArrayOfObjectsItemMember,
   type FieldMember,
   type FIXME,
-  FormInput,
   type FormPatch,
   isArraySchemaType,
   isObjectSchemaType,
@@ -31,6 +30,7 @@ import {
   type SchemaType,
   set,
 } from 'sanity'
+import {FormInput} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 type ModalFormProps = ArrayOfObjectsInputProps & {
   editablePath: Path

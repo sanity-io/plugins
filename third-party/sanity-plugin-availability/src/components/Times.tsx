@@ -1,7 +1,8 @@
 import React from 'react'
 import {Box, Card, Flex, Stack, Button, Autocomplete} from '@sanity/ui'
 import {TrashIcon} from '@sanity/icons'
-import {FormFieldValidationStatus, ArrayOfObjectsMember} from 'sanity'
+import {ArrayOfObjectsMember} from 'sanity'
+import {FormFieldValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {handleAutocompleteFilter} from '../helpers/handleAutocompleteFilter'
 import {getValidationTone} from '../helpers/getValidationTone'

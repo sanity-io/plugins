@@ -1,9 +1,11 @@
+import { lazy } from 'react'
 import { definePlugin } from 'sanity'
 import { route } from 'sanity/router'
 
 import { default as deployIcon } from './netlify-icon'
 import type { NetlifyConfig } from './types'
-import Netlify from './netlify'
+
+const Netlify = lazy(() => import('./netlify'))
 
 export const netlifyTool = definePlugin<NetlifyConfig | void>(
   (options) => {

@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo } from 'react'
-import { useClient, useCurrentUser, DEFAULT_STUDIO_CLIENT_OPTIONS } from 'sanity'
+import { useClient, useCurrentUser } from 'sanity'
+import { DEFAULT_STUDIO_CLIENT_OPTIONS } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import { createPreviewSecret } from 'sanity-plugin-preview-auth-validate'
 
 /** @public */

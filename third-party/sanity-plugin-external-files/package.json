@@ -22,8 +22,16 @@
   "author": "Henrique Doro <opensource@hdoro.dev>",
   "license": "Apache-2.0",
   "dependencies": {
+    "@sanity/client": "^6.22.0",
+    "@sanity/color": "^3.0.6",
+    "@sanity/icons": "^3.4.0",
+    "@sanity/image-url": "^1.0.2",
+    "@sanity/schema": "^3.58.0",
+    "@sanity/types": "^3.58.0",
+    "@sanity/ui": "^2.8.9",
     "@xstate/react": "^3.2.2",
     "clipboard": "^2.0.11",
+    "lodash": "^4.17.21",
     "mime": "^4.0.4",
     "nanoid": "^5.0.7",
     "react-dropzone": "^14.2.3",
@@ -32,18 +40,10 @@
     "xstate": "^4.38.3"
   },
   "devDependencies": {
-    "@sanity/client": "^6.22.0",
-    "@sanity/color": "^3.0.6",
-    "@sanity/icons": "^3.4.0",
-    "@sanity/image-url": "^1.0.2",
-    "@sanity/schema": "^3.58.0",
-    "@sanity/types": "^3.58.0",
-    "@sanity/ui": "^2.8.9",
     "@types/react": "^18.3.9",
     "@types/react-dom": "^18.3.0",
     "@types/styled-components": "^5.1.34",
     "concurrently": "^9.0.1",
-    "lodash": "^4.17.21",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sanity": "^3.58.0",
@@ -51,7 +51,9 @@
     "typescript": "^5.6.2"
   },
   "peerDependencies": {
-    "sanity": "^3.50.0",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19",
+    "sanity": "^6.28.0 || ^7.0.0-0",
     "styled-components": "^5 || ^6"
   },
   "bugs": {

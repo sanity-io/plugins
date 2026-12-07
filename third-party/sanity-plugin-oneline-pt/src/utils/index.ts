@@ -1,5 +1,4 @@
-import {type Patch} from '@portabletext/editor'
-import {FormPatch, type PortableTextTextBlock, SANITY_PATCH_TYPE} from 'sanity'
+import {type PortableTextTextBlock} from 'sanity'
 
 export function toPlainText(blocks?: PortableTextTextBlock[]): string | undefined {
   if (!blocks) return undefined
@@ -19,8 +18,4 @@ export function toPlainText(blocks?: PortableTextTextBlock[]): string | undefine
       // join the paragraphs leaving split by two linebreaks
       .join('\n\n')
   )
-}
-
-export function toFormPatches(patches: Patch[]): FormPatch[] {
-  return patches.map((p: Patch) => ({...p, patchType: SANITY_PATCH_TYPE}) as FormPatch)
 }

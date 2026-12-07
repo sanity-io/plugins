@@ -1,17 +1,22 @@
 import {Flex} from '@sanity/ui'
+import {lazy, Suspense} from 'react'
 import {DiffComponent, DiffProps, ObjectDiff} from 'sanity'
 
 import {IconManagerType} from '../../types/IconManagerType'
-import IconDiffChangeList from './IconDiffChangeList'
-import IconDiffWrapper from './IconDiffWrapper'
+
+// The diff imports Studio internals that may only load lazily
+const IconDiffChangeList = lazy(() => import('./IconDiffChangeList'))
+const IconDiffWrapper = lazy(() => import('./IconDiffWrapper'))
 
 const IconManagerFieldDiff: DiffComponent<ObjectDiff<IconManagerType>> =
   function IconManagerFieldDiff(props: DiffProps<ObjectDiff<IconManagerType>>) {
     return (
-      <Flex direction='column'>
-        <IconDiffWrapper {...props} />
-        <IconDiffChangeList {...props} />
-      </Flex>
+      <Suspense fallback={null}>
+        <Flex direction='column'>
+          <IconDiffWrapper {...props} />
+          <IconDiffChangeList {...props} />
+        </Flex>
+      </Suspense>
     )
   }
 

@@ -1,5 +1,6 @@
 import {Card, Grid} from '@sanity/ui'
-import {ActiveToolLayoutProps, LoadingBlock, useClient, useProjectId} from 'sanity'
+import {ActiveToolLayoutProps, useClient, useProjectId} from 'sanity'
+import {LoadingBlock} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import useSWR from 'swr'
 import {SidebarContent} from './components/SidebarContent'
 import {Walkthrough} from './data/types'

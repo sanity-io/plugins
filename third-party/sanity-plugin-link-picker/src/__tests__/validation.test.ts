@@ -1,7 +1,8 @@
 import {createClient} from '@sanity/client'
 import {Schema} from '@sanity/schema'
 import {createInstance} from 'i18next'
-import type {LocaleSource, ValidationContext} from 'sanity'
+import type {ValidationContext} from 'sanity'
+import type {LocaleSource} from 'sanity/i18n'
 import {describe, expect, it, vi} from 'vitest'
 
 import {

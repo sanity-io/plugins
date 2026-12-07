@@ -52,13 +52,13 @@
   },
   "dependencies": {
     "@sanity-image/url-builder": "^1.2.0",
-    "@sanity/icons": "^5.2.3"
+    "@sanity/icons": "^5.2.3",
+    "@sanity/ui": "^4.0.0"
   },
   "peerDependencies": {
-    "@sanity/ui": "^4.0.0",
     "react": "^19",
     "react-dom": "^19",
-    "sanity": "^6.0.0",
+    "sanity": "^6.28.0 || ^7.0.0-0",
     "styled-components": "^6.1.15"
   },
   "devDependencies": {

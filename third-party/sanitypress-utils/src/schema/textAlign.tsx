@@ -1,6 +1,6 @@
 import React from 'react'
 import { defineField } from 'sanity'
-import { TextInputWithPresets } from '@/ui/TextInputWithPresets'
+import { TextInputWithPresets } from '../ui/TextInputWithPresets'
 import {
 	MdFormatAlignLeft,
 	MdFormatAlignCenter,

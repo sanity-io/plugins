@@ -143,7 +143,7 @@ export const StepItem: React.FC<
           )}
           <Flex paddingLeft={1}>
             <Button
-              size={0}
+              fontSize={0}
               mode="bleed"
               padding={2}
               icon={open ? ChevronUpIcon : ChevronDownIcon}

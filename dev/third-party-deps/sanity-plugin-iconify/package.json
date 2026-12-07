@@ -1,0 +1,28 @@
+{
+  "name": "third-party-deps-sanity-plugin-iconify",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-iconify (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "@iconify/react": "^6.0.2",
+    "@iconify/utils": "^3.1.7",
+    "@sanity/icons": "^5.2.1",
+    "@sanity/mutator": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/ui": "^4.0.1",
+    "@sanity/util": "catalog:next",
+    "@tanstack/react-query": "^5.102.8",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "change-case": "^5.4.4",
+    "downshift": "^9.4.0",
+    "groq": "catalog:next",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sanity": "catalog:next",
+    "styled-components": "catalog:",
+    "ts-pattern": "^5.9.0",
+    "use-debounce": "^10.1.1"
+  }
+}

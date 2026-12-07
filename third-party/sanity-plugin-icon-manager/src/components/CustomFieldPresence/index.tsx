@@ -1,6 +1,7 @@
 import {Flex} from '@sanity/ui'
 import {ReactNode} from 'react'
-import {FieldMember, FieldPresenceWithOverlay, ObjectInputProps} from 'sanity'
+import {FieldMember, ObjectInputProps} from 'sanity'
+import {FieldPresenceWithOverlay} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useAppStoreContext} from '../../store/context'
 

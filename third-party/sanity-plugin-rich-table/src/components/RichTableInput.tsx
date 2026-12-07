@@ -5,19 +5,18 @@ import {
   UploadIcon,
   WarningOutlineIcon,
 } from '@sanity/icons'
+import {isIndexSegment, isKeySegment} from '@sanity/types'
 import {Box, Button, Card, Flex, Inline, Stack, Switch, Text, Tooltip, useToast} from '@sanity/ui'
 import {ChangeEvent, ComponentType, Suspense, useCallback, useMemo, useState} from 'react'
 import {
   getPublishedId,
   getVersionFromId,
-  isIndexSegment,
-  isKeySegment,
   ObjectInputProps,
   pathToString,
-  useDocumentOperation,
   useFormValue,
 } from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentOperation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {createGlobalStyle, styled} from 'styled-components'
 
 import {useDialogRouteState} from '../hooks/useDialogRouteState'

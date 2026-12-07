@@ -1,9 +1,7 @@
-import {Box, Stack} from '@sanity/ui'
-import {ObjectInputProps, ObjectSchemaType, set, unset} from 'sanity'
-import {ActionsMenu} from './ActionsMenu'
-import {VideoPreview} from './VideoPreview'
-import {VideoSearch} from './VideoSearch'
-import {YoutubeVideoData} from '../utils'
+'use client'
+
+import {Suspense, lazy} from 'react'
+import {ObjectInputProps, ObjectSchemaType} from 'sanity'
 
 export type YoutubeObject = {
   id: string
@@ -17,30 +15,13 @@ export type YoutubeInputProps = ObjectInputProps<YoutubeObject, ObjectSchemaType
 
 type Props = YoutubeInputProps & {apiKey: string}
 
+const LazyYoutubeInputComponent = lazy(() => import('./InputComponent.lazy'))
+
 export function YoutubeInputComponent(props: Props) {
-  function reset() {
-    props.onChange(unset())
-  }
-
-  function patchData(data: YoutubeVideoData) {
-    props.onChange(set(data))
-  }
-
   return (
-    <Stack space={3}>
-      {!props.value?.id && <VideoSearch apiKey={props.apiKey} onSubmit={patchData} />}
-      {!!props.value?.id && (
-        <Box style={{position: 'relative'}}>
-          <VideoPreview id={props.value.id} title={props.value.title} />
-          <ActionsMenu
-            onReset={reset}
-            apiKey={props.apiKey}
-            onReplace={patchData}
-            details={props.value}
-          />
-        </Box>
-      )}
-    </Stack>
+    <Suspense fallback={null}>
+      <LazyYoutubeInputComponent {...props} />
+    </Suspense>
   )
 }
 

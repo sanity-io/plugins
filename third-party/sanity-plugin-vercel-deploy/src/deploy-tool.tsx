@@ -2,7 +2,7 @@ import { definePlugin } from 'sanity'
 import { route } from 'sanity/router'
 
 import { default as deployIcon } from './deploy-icon'
-import VercelDeploy from './vercel-deploy'
+import {VercelDeployBoundary} from './vercel-deploy-boundary'
 
 import type { VercelDeployConfig } from './types'
 
@@ -19,7 +19,7 @@ export const vercelDeployTool = definePlugin<VercelDeployConfig | void>(
           name: name || 'vercel-deploy',
           title: title || 'Deploy',
           icon: icon || deployIcon,
-          component: VercelDeploy,
+          component: VercelDeployBoundary,
           options: config,
           router,
         },

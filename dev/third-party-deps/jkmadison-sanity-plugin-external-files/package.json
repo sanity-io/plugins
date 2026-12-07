@@ -1,0 +1,33 @@
+{
+  "name": "third-party-deps-jkmadison-sanity-plugin-external-files",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/@jkmadison/sanity-plugin-external-files (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@sanity/client": "^8.17.0",
+    "@sanity/color": "^3.0.9",
+    "@sanity/icons": "^1",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/ui": "^3",
+    "@xstate/react": "^3.2.2",
+    "clipboard": "^2.0.11",
+    "lodash": "^4.17.21",
+    "mime": "^3.0.0",
+    "nanoid": "^4.0.2",
+    "react-dropzone": "^14.2.3",
+    "react-rx": "^7.1.0",
+    "rxjs": "^7.8.2",
+    "xstate": "^4.38.3"
+  }
+}

@@ -43,7 +43,7 @@ const EditorField: React.FC<EditorFieldProps> = ({field, data = {}, updateData, 
   if (UNSUPORTED_TYPES.includes(type)) {
     return (
       <Box marginTop={2}>
-        <Stack space={2}>
+        <Stack gap={2}>
           <Text size={1} weight="semibold">
             {label}
           </Text>
@@ -82,7 +82,7 @@ const EditorField: React.FC<EditorFieldProps> = ({field, data = {}, updateData, 
 
   return (
     <Box marginTop={2}>
-      <Stack space={2}>
+      <Stack gap={2}>
         <Text size={1} weight="semibold">
           {label}
         </Text>

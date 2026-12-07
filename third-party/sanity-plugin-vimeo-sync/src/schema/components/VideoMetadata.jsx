@@ -1,7 +1,7 @@
 import {LinkIcon} from '@sanity/icons/Link'
 import {Box, Button, Flex, Stack, Text} from '@sanity/ui'
 import {useCallback} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {vimeoSyncLocaleNamespace} from '../../i18n'
 

@@ -1,6 +1,7 @@
 import {Card, Flex, Spinner, Stack, Text} from '@sanity/ui'
 import {useEffect, useState} from 'react'
-import {useClient, useTranslation} from 'sanity'
+import {useClient} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {vimeoSyncLocaleNamespace} from '../i18n'
 import {VideoMetadata} from './components/VideoMetadata'

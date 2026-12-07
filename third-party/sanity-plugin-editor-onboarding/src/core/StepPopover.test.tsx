@@ -11,7 +11,7 @@ afterEach(cleanup)
 
 // The plugin's own strings come from Sanity's i18n, which needs a Studio. These
 // tests are about structure and behaviour, so the raw keys are enough.
-vi.mock('sanity', () => ({useTranslation: () => ({t: (key: string) => key})}))
+vi.mock('sanity/i18n', () => ({useTranslation: () => ({t: (key: string) => key})}))
 
 function renderPopover(props: Partial<StepPopoverProps> = {}) {
   const merged: StepPopoverProps = {

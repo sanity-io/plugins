@@ -1,5 +1,5 @@
 import {Button, Card, Flex, Portal, Stack, Text} from '@sanity/ui'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {styled} from 'styled-components'
 
 import {ONBOARDING_NAMESPACE} from '../i18n/index'

@@ -56,6 +56,7 @@
     "test:watch": "jest --watch"
   },
   "dependencies": {
+    "@sanity/icons": "^3.7.4",
     "@sanity/incompatible-plugin": "^1.0.4",
     "@sanity/ui": "^2.15.7",
     "decamelize": "3.2.0",
@@ -63,7 +64,6 @@
     "react-icons": "^4.8.0",
     "react-virtualized-auto-sizer": "^1.0.5",
     "react-window": "^1.8.6",
-    "sanity": "^3",
     "styled-components": "^6.1.16"
   },
   "devDependencies": {
@@ -104,7 +104,7 @@
     "react": "^18.3 || ^19",
     "react-dom": "^18.3 || ^19",
     "react-is": "^18.3 || ^19",
-    "sanity": "^3"
+    "sanity": "^3 || ^7.0.0-0"
   },
   "engines": {
     "node": ">=14"

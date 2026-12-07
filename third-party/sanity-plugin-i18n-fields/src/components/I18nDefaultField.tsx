@@ -1,4 +1,5 @@
-import {MemberField, ObjectFieldProps} from 'sanity'
+import {ObjectFieldProps} from 'sanity'
+import {MemberField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {I18nFieldType, I18nFieldsConfig} from '../types/I18nFields'
 import useSetupCssVars from '../hooks/useSetupCssVars'
 import useValidationInfo from '../hooks/useValidationInfo'

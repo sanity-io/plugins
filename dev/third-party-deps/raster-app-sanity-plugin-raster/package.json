@@ -1,0 +1,22 @@
+{
+  "name": "third-party-deps-raster-app-sanity-plugin-raster",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/@raster-app/sanity-plugin-raster (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "styled-components": "catalog:",
+    "sanity": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/util": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/mutator": "catalog:next",
+    "groq": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@raster-app/react": "0.2.1",
+    "@sanity/icons": "^3.7.4 || ^5.2.2",
+    "@sanity/ui": "^4.2.3"
+  }
+}

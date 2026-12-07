@@ -13,19 +13,19 @@ import {useCallback, useState, type ReactNode} from 'react'
 import {
   ArrayDefinition,
   BlockDefinition,
-  ChangeIndicator,
   PortableTextChild,
   TypedObject,
   type PortableTextBlock,
   type PortableTextInputProps,
   type PortableTextSpan,
 } from 'sanity'
+import {ChangeIndicator} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import styled from 'styled-components'
 import {Toolbar} from './Toolbar'
 import {decoratorMap} from './decoratorMap'
+import {toFormPatches} from './patchUtils'
 import {ptStringType} from './schema'
 import {PtStringOptions} from './types'
-import {toFormPatches} from './utils'
 
 const EMPTY_ARRAY: [] = []
 
@@ -195,7 +195,15 @@ export function InputComponent({
   const renderDecorator: RenderDecoratorFunction = useCallback(
     (props) => {
       const CustomDecoratorComponent = props.schemaType.component
-      if (CustomDecoratorComponent) return <CustomDecoratorComponent {...props} />
+      if (CustomDecoratorComponent) {
+        return (
+          <CustomDecoratorComponent
+            {...props}
+            title={props.schemaType.title}
+            renderDefault={() => <>{props.children}</>}
+          />
+        )
+      }
       return (decoratorMap.get(props.value) ?? ((props) => props.children))(props)
     },
     [schemaType?.options],

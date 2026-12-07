@@ -1,6 +1,6 @@
 import type {ComponentType, ReactNode} from 'react'
 import type {Path} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 /**
  * Wraps a block object's in-cell preview so double-clicking it opens the block in

@@ -3,7 +3,7 @@ import {EditIcon, TrashIcon} from '@sanity/icons'
 import {Box, Button, Flex, Popover, Stack, Text} from '@sanity/ui'
 import {ComponentType} from 'react'
 import {Path} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {usePopoverA11y} from '../usePopoverA11y'
 

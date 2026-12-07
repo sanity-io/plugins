@@ -1,7 +1,7 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {Box, Flex, Text} from '@sanity/ui'
 import {Tooltip} from '@sanity/ui/tooltip'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {vimeoSyncLocaleNamespace} from '../../i18n'
 

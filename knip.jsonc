@@ -1,5 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
+  // SAPP-5002 rehearsal: imported third-party plugins and their dependency holders
+  "ignore": ["third-party/**"],
+  "ignoreWorkspaces": ["dev/third-party-deps/*"],
   "ignoreExportsUsedInFile": {
     "interface": true,
     "type": true,

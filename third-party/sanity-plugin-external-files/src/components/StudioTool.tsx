@@ -1,13 +1,13 @@
-import React from 'react'
+import React, { lazy, Suspense } from 'react'
 import { VendorConfiguration } from '../types'
-import Browser from './Browser/Browser'
-import CredentialsProvider from './Credentials/CredentialsProvider'
+
+const LazyStudioTool = lazy(() => import('./StudioTool.lazy'))
 
 const StudioTool: React.FC<VendorConfiguration> = (props) => {
   return (
-    <CredentialsProvider vendorConfig={props}>
-      <Browser vendorConfig={props} />
-    </CredentialsProvider>
+    <Suspense fallback={null}>
+      <LazyStudioTool {...props} />
+    </Suspense>
   )
 }
 

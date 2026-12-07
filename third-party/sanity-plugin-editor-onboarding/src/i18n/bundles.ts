@@ -1,4 +1,4 @@
-import {defineLocaleResourceBundle} from 'sanity'
+import {defineLocaleResourceBundle} from 'sanity/i18n'
 
 import enUS from './locales/en-US'
 import {ONBOARDING_NAMESPACE} from './index'

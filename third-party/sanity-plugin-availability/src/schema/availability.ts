@@ -1,6 +1,6 @@
 import {defineField, Path} from 'sanity'
 
-import Availability from '../components/Availability'
+import Availability from '../components/AvailabilityInput'
 import {DAYS_OF_THE_WEEK} from '../helpers/data'
 import {AvailabilityDay} from '../helpers/types'
 

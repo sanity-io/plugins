@@ -84,7 +84,7 @@
   },
   "peerDependencies": {
     "react": "^19.2",
-    "sanity": "^6.10.0"
+    "sanity": "^6.28.0 || ^7.0.0-0"
   },
   "peerDependenciesMeta": {
     "react": {

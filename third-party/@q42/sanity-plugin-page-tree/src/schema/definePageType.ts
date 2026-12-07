@@ -1,4 +1,5 @@
 import { compact } from 'lodash';
+import { createElement } from 'react';
 import { defineField, defineType, DocumentDefinition, SlugOptions } from 'sanity';
 
 import { PageTreeField } from '../components/PageTreeField';
@@ -53,7 +54,7 @@ const basePageFields = (config: PageTreeConfig, options: Options, ownType: Docum
             isUnique: () => true,
           },
           components: {
-            input: props => SlugField({ ...props, config }),
+            input: props => createElement(SlugField, { ...props, config }),
           },
           validation: Rule => Rule.required().custom(slugValidator(config)),
           group: options.fieldsGroupName,
@@ -70,7 +71,7 @@ const basePageFields = (config: PageTreeConfig, options: Options, ownType: Docum
           validation: Rule => Rule.required().custom(parentValidator(config, ownType.name)),
           group: options.fieldsGroupName,
           components: {
-            field: props => PageTreeField({ ...props, config, mode: 'select-parent' }),
+            field: props => createElement(PageTreeField, { ...props, config, mode: 'select-parent' }),
           },
         }),
       ]

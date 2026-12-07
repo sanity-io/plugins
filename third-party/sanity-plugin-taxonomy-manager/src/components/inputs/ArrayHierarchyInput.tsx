@@ -2,7 +2,7 @@ import type {ArrayFieldProps} from 'sanity'
 
 import type {SemanticSearchConfig} from '../../types'
 
-import {HierarchyInput} from './HierarchyInput'
+import {HierarchyInputBoundary} from './HierarchyInputBoundary'
 
 type ArrayHierarchyInputProps = ArrayFieldProps & {
   semanticSearch?: SemanticSearchConfig
@@ -152,5 +152,5 @@ type ArrayHierarchyInputProps = ArrayFieldProps & {
  * @see {@link branchFilter} for filtering by a branch within a concept scheme
  */
 export function ArrayHierarchyInput(props: ArrayHierarchyInputProps) {
-  return <HierarchyInput {...props} componentName="ArrayHierarchyInput" />
+  return <HierarchyInputBoundary {...props} componentName="ArrayHierarchyInput" />
 }

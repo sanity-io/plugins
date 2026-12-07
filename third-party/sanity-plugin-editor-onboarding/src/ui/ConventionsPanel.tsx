@@ -1,6 +1,7 @@
 import {Badge, Box, Button, Card, Checkbox, Flex, Select, Spinner, Stack, Text} from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
-import {useClient, useCurrentLocale, useSchema, useTranslation} from 'sanity'
+import {useClient, useSchema} from 'sanity'
+import {useCurrentLocale, useTranslation} from 'sanity/i18n'
 
 import {CONVENTION_SAMPLE_LIMIT, MIN_EVIDENCE, type Convention} from '../ai/conventions'
 import {classifyError, findConventions, type ConventionError} from '../ai/findConventions'

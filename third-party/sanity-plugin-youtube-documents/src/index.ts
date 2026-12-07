@@ -1,6 +1,6 @@
 import {definePlugin} from 'sanity'
 
-import {YouTubeDocumentsTool} from './components/YouTubeDocumentsTool'
+import {YouTubeDocumentsToolBoundary} from './components/YouTubeDocumentsToolBoundary'
 import {youTubeVideoType} from './schemaTypes/youTubeVideoType'
 
 export const youTubeDocuments = definePlugin(() => {
@@ -11,7 +11,7 @@ export const youTubeDocuments = definePlugin(() => {
       {
         name: 'youtube-documents',
         title: 'YouTube Documents',
-        component: YouTubeDocumentsTool,
+        component: YouTubeDocumentsToolBoundary,
       },
     ],
   }

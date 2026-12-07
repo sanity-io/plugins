@@ -1,7 +1,8 @@
 import {Box, Button, Card, Text} from '@sanity/ui'
 import {useVirtualizer} from '@tanstack/react-virtual'
 import React, {useEffect, useMemo, useRef} from 'react'
-import {SanityDefaultPreview, useTranslation} from 'sanity'
+import {SanityDefaultPreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 
 import {linkPickerLocaleNamespace} from '../i18n'
 import {NAVIGATOR_MAX_HEIGHT, VIRTUAL_LIST_OVERSCAN, VIRTUAL_ROW_ESTIMATE_SIZE} from './constants'

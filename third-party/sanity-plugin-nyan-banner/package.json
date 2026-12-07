@@ -88,8 +88,10 @@
     "@sanity/ui": "^2.15.18",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "sanity": "^3.89.0",
     "styled-components": "^6.1.18"
+  },
+  "peerDependencies": {
+    "sanity": "^3.89.0 || ^7.0.0-0"
   },
   "overrides": {
     "prismjs": "^1.30.0",

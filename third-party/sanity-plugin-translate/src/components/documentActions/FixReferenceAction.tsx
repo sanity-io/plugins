@@ -1,7 +1,8 @@
 import { TranslateIcon } from '@sanity/icons';
 import { useToast } from '@sanity/ui';
 import { useMemo, useState } from 'react';
-import { DocumentActionProps, useClient, useTranslation } from 'sanity';
+import { DocumentActionProps, useClient } from 'sanity';
+import { useTranslation } from 'sanity/i18n';
 
 import { TranslationPluginOptions } from '../../types/TranslationPluginOptions';
 import { API, I18N_NAMESPACE } from '../../utils/constants';
