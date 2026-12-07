@@ -1,0 +1,89 @@
+{
+  "name": "sanity-plugin-netlify",
+  "version": "1.4.0",
+  "description": "Trigger Netlify Deploy Hooks from your Sanity Studio",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "netlify",
+    "deploy",
+    "webhook"
+  ],
+  "homepage": "https://github.com/jclusso/sanity-plugin-netlify#readme",
+  "bugs": {
+    "url": "https://github.com/jclusso/sanity-plugin-netlify/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/jclusso/sanity-plugin-netlify.git"
+  },
+  "license": "MIT",
+  "author": "Jarrett Lusso <jclusso@gmail.com>",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "source": "./src/index.ts",
+      "require": "./dist/index.js",
+      "import": "./dist/index.esm.js",
+      "default": "./dist/index.esm.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.esm.js",
+  "source": "./src/index.ts",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "sanity.json",
+    "src",
+    "v2-incompatible.js"
+  ],
+  "scripts": {
+    "build": "run-s clean && plugin-kit verify-package --silent && pkg-utils build --strict && pkg-utils --strict",
+    "clean": "rimraf dist",
+    "format": "prettier --write --cache --ignore-unknown .",
+    "link-watch": "plugin-kit link-watch",
+    "lint": "eslint '**/*.+(ts|js|tsx|jsx)'",
+    "prepublishOnly": "run-s build",
+    "watch": "pkg-utils watch --strict"
+  },
+  "dependencies": {
+    "@sanity/icons": "^3.0.0",
+    "@sanity/incompatible-plugin": "^1.0.4",
+    "@sanity/ui": "^2.0.0",
+    "axios": "^1.6.0",
+    "nanoid": "^3.1.20",
+    "spacetime": "^6.16.0",
+    "swr": "^2.0.0"
+  },
+  "devDependencies": {
+    "@sanity/pkg-utils": "^2.2.3",
+    "@sanity/plugin-kit": "^3.1.4",
+    "@types/react": "^18.0.27",
+    "@typescript-eslint/eslint-plugin": "^5.49.0",
+    "@typescript-eslint/parser": "^5.49.0",
+    "eslint": "^8.32.0",
+    "eslint-config-prettier": "^8.6.0",
+    "eslint-config-sanity": "^6.0.0",
+    "eslint-plugin-prettier": "^4.2.1",
+    "eslint-plugin-react": "^7.32.1",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^2.8.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-is": "^18.2.0",
+    "rimraf": "^4.1.2",
+    "sanity": "^5.0.0",
+    "styled-components": "^6.1.0",
+    "typescript": "^4.9.4"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "sanity": "^6.28.0 || ^7.0.0-0"
+  },
+  "engines": {
+    "node": ">=14"
+  }
+}

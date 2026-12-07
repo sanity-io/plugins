@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.settings",
+  "include": [
+    "./src",
+    "./dev",
+    "./e2e",
+    "./package.config.ts",
+    "./playwright.config.ts",
+    "./oxfmt.config.ts",
+    "./oxlint.config.ts"
+  ],
+  "compilerOptions": {
+    "paths": {
+      // The dev studio imports the plugin by name; resolve it to the source
+      "sanity-plugin-link-picker": ["./src/index.ts"]
+    }
+  }
+}

@@ -6,5 +6,10 @@ import pluginKitStylelint from '@sanity/plugin-kit/stylelint'
 /** @type {import('stylelint').Config} */
 export default {
   ...pluginKitStylelint,
-  ignoreFiles: [...(pluginKitStylelint.ignoreFiles ?? []), '**/storybook-static/**'],
+  ignoreFiles: [
+    ...(pluginKitStylelint.ignoreFiles ?? []),
+    '**/storybook-static/**',
+    // SAPP-5002 rehearsal: imported third-party plugins keep their own styles
+    'third-party/**',
+  ],
 }

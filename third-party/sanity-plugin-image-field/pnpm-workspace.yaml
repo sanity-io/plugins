@@ -1,0 +1,38 @@
+packages:
+  - playground
+
+allowBuilds:
+  esbuild: true
+
+# This ensures that all transitive dependencies are resolved from trusted
+# sources, reducing the risk of supply chain attacks.
+# See: https://pnpm.io/settings#blockexoticsubdeps
+blockExoticSubdeps: true
+
+# The minimum number of minutes that must pass after a version is published
+# before pnpm will install it. This applies to all dependencies, including
+# transitive ones.
+minimumReleaseAge: 300 # 5 hours
+
+overrides:
+  adm-zip@<0.6.1: "^0.6.1"
+  baseline-browser-mapping@>=2.0.0 <2.11.0: "^2.11.0"
+  brace-expansion@>=2.0.0 <2.1.4: "^2.1.4"
+  brace-expansion@>=3.0.0 <5.0.12: "^5.0.12"
+  browserslist@<4.28.7: "^4.28.7"
+  dompurify@<3.4.17: "^3.4.17"
+  esbuild@>=0.17.0 <0.28.1: "^0.28.1"
+  fflate@>=0.8.0 <0.8.3: "^0.8.3"
+  js-yaml@<3.15.2: "^3.15.2"
+  js-yaml@>=4.0.0 <4.3.2: "^4.3.2"
+  linkify-it@<5.0.2: "^5.0.2"
+  nanoid@<3.3.18: "^3.3.18"
+  nanoid@>=4.0.0 <5.1.16: "^5.1.16"
+  picomatch@>=4.0.0 <4.0.4: "^4.0.4"
+  postcss@<8.5.23: "^8.5.23"
+  smol-toml@<1.9.0: "^1.9.0"
+  tar@<7.5.21: "^7.5.21"
+  undici@<6.28.0: "^6.28.0"
+  undici@>=7.0.0 <7.30.1: "^7.30.1"
+  uuid@<11.1.1: "^11.1.1"
+  zod@>=4.0.0 <4.6.6: "^4.6.6"

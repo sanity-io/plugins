@@ -1,0 +1,27 @@
+{
+  "name": "third-party-deps-sanity-plugin-netlify",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-netlify (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "@sanity/icons": "^3.0.0",
+    "@sanity/incompatible-plugin": "^1.0.4",
+    "@sanity/mutator": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/ui": "^2.0.0",
+    "@sanity/util": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "axios": "^1.6.0",
+    "groq": "catalog:next",
+    "nanoid": "^3.1.20",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "rxjs": "^7.8.2",
+    "sanity": "catalog:next",
+    "spacetime": "^6.16.0",
+    "styled-components": "catalog:",
+    "swr": "^2.0.0"
+  }
+}

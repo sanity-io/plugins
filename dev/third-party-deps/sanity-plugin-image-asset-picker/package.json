@@ -1,0 +1,23 @@
+{
+  "name": "third-party-deps-sanity-plugin-image-asset-picker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-plugin-image-asset-picker (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "@sanity/icons": "^3.7.4",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/mutator": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/types": "catalog:next",
+    "@sanity/ui": "^2.15.7",
+    "@sanity/util": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "groq": "catalog:next",
+    "phosphor-react": "^1.4.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sanity": "catalog:next",
+    "styled-components": "catalog:"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "sanity-plugin-gemini-ai-images",
+  "version": "1.4.0",
+  "description": "AI-powered image generation for Sanity Studio using Google Gemini with series generation support",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "gemini",
+    "ai",
+    "image-generation",
+    "text-to-image",
+    "series-generation",
+    "batch-generation"
+  ],
+  "homepage": "https://github.com/ncklrs/sanity-plugin-gemini-ai-images#readme",
+  "bugs": {
+    "url": "https://github.com/ncklrs/sanity-plugin-gemini-ai-images/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ncklrs/sanity-plugin-gemini-ai-images.git"
+  },
+  "license": "MIT",
+  "author": "Nick Jensen",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sanity/icons": "^3.8.0",
+    "@sanity/ui": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "sanity": "^3.0.0",
+    "typescript": "^5.9.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "sanity": "^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0-0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

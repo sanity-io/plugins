@@ -1,0 +1,61 @@
+{
+  "name": "sanity-plugin-autocomplete-input",
+  "version": "2.0.0",
+  "license": "MIT",
+  "type": "module",
+  "types": "./lib/index.d.ts",
+  "module": "./lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "default": "./lib/index.js"
+    }
+  },
+  "browserslist": "> 0.5%, last 2 versions, not dead",
+  "files": [
+    "lib"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LiamMartens/sanity-plugin-autocomplete-input"
+  },
+  "bugs": {
+    "url": "https://github.com/LiamMartens/sanity-plugin-autocomplete-input/issues"
+  },
+  "author": {
+    "name": "Liam Martens",
+    "email": "liam@freighter.studio"
+  },
+  "devDependencies": {
+    "@swc/cli": "^0.1.63",
+    "@swc/core": "^1.3.99",
+    "@types/node": "^20.9.4",
+    "@types/react": "^18.2.38",
+    "@types/react-dom": "^18.2.17",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sanity": "^3.0.0",
+    "styled-components": "^6.1.1",
+    "typescript": "~5.3.2"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "sanity": "^3.0.0 || ^4 || ^5 || ^6 || ^7.0.0-0",
+    "styled-components": "^6.0.0"
+  },
+  "dependencies": {
+    "@sanity/ui": "^1.9.3",
+    "just-compact": "^3.2.0",
+    "just-pick": "^4.2.0",
+    "just-safe-get": "^4.2.0",
+    "just-unique": "^4.2.0",
+    "npm-run-all": "^4.1.5"
+  },
+  "scripts": {
+    "build:js": "swc ./src -d ./lib",
+    "build:types": "tsc -p .",
+    "build": "run-p build:*"
+  }
+}

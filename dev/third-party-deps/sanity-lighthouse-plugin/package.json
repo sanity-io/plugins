@@ -1,0 +1,29 @@
+{
+  "name": "third-party-deps-sanity-lighthouse-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime dependencies of third-party/sanity-lighthouse-plugin (SAPP-5002 rehearsal)",
+  "dependencies": {
+    "@sanity/icons": "^2.11.8",
+    "@sanity/mutator": "catalog:next",
+    "@sanity/schema": "catalog:next",
+    "@sanity/studio-secrets": "^2.0.2",
+    "@sanity/types": "catalog:next",
+    "@sanity/ui": "^1.2.2",
+    "@sanity/util": "catalog:next",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@wojtekmaj/react-daterange-picker": "^5.0.2",
+    "axios": "^1.4.0",
+    "chart.js": "^4.3.0",
+    "groq": "catalog:next",
+    "react": "catalog:",
+    "react-chartjs-2": "^5.2.0",
+    "react-dom": "catalog:",
+    "react-helmet": "^6.1.0",
+    "react-minimal-pie-chart": "^8.4.0",
+    "sanity": "catalog:next",
+    "styled-components": "catalog:",
+    "validator": "^13.9.0"
+  }
+}
