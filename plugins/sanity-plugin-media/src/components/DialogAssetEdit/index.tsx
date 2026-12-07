@@ -272,9 +272,10 @@ const DialogAssetEdit = (props: Props) => {
   }, [client, currentAsset, locales])
 
   // Submit react-hook-form
+  const itemAsset = assetItem?.asset
   const onSubmit: SubmitHandler<AssetFormData> = useCallback(
     (formData) => {
-      if (!assetItem?.asset) {
+      if (!itemAsset) {
         return
       }
 
@@ -288,8 +289,8 @@ const DialogAssetEdit = (props: Props) => {
 
       dispatch(
         assetsActions.updateRequest({
-          asset: assetItem?.asset,
-          closeDialogId: assetItem?.asset._id,
+          asset: itemAsset,
+          closeDialogId: itemAsset._id,
           formData: {
             ...sanitizedFormData,
             // Map tags to sanity references
@@ -311,7 +312,7 @@ const DialogAssetEdit = (props: Props) => {
         }),
       )
     },
-    [assetItem?.asset, currentAsset, dispatch],
+    [itemAsset, currentAsset, dispatch],
   )
 
   // Listen for asset mutations and update snapshot

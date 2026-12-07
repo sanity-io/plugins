@@ -296,9 +296,7 @@ export default function EditCaptionDialog({asset, track, onUpdate, onClose}: Pro
 
       if (urlChanged) {
         if (!selectedFile && vttUrl.trim()) {
-          try {
-            void new URL(vttUrl.trim())
-          } catch {
+          if (!URL.canParse(vttUrl.trim())) {
             toast.push({
               title: 'Invalid URL',
               status: 'error',

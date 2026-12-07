@@ -24,6 +24,14 @@ function getMediaTagNames(schemaType?: AssetSourceComponentProps['schemaType']):
   return Array.from(unique)
 }
 
+function assetsListenQuery(excludeMediaLibraryClause: string): string {
+  return groq`*[_type in ["sanity.fileAsset", "sanity.imageAsset"] && !(_id in path("drafts.**"))${excludeMediaLibraryClause}]`
+}
+
+const TAGS_LISTEN_QUERY = groq`*[_type == "${TAG_DOCUMENT_NAME}" && !(_id in path("drafts.**"))]`
+
+const FOLDERS_LISTEN_QUERY = groq`*[_type == "${FOLDER_DOCUMENT_NAME}" && !(_id in path("drafts.**"))]`
+
 function createAssetHandler(dispatch: Dispatch) {
   return (update: MutationEvent) => {
     const {documentId, result, transition} = update
@@ -94,17 +102,13 @@ export function useBrowserInit(
       : ''
 
     const assetSubscription = client
-      .listen(
-        groq`*[_type in ["sanity.fileAsset", "sanity.imageAsset"] && !(_id in path("drafts.**"))${excludeMediaLibraryClause}]`,
-      )
+      .listen(assetsListenQuery(excludeMediaLibraryClause))
       .subscribe(createAssetHandler(dispatch))
 
-    const tagSubscription = client
-      .listen(groq`*[_type == "${TAG_DOCUMENT_NAME}" && !(_id in path("drafts.**"))]`)
-      .subscribe(createTagHandler(dispatch))
+    const tagSubscription = client.listen(TAGS_LISTEN_QUERY).subscribe(createTagHandler(dispatch))
 
     const folderSubscription = client
-      .listen(groq`*[_type == "${FOLDER_DOCUMENT_NAME}" && !(_id in path("drafts.**"))]`)
+      .listen(FOLDERS_LISTEN_QUERY)
       .subscribe(() => dispatch(foldersActions.fetchRequest()))
 
     return () => {

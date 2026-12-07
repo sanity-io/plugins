@@ -18,9 +18,8 @@ const CARD_WIDTH = 240
 
 type VirtuosoSlotProps = ComponentPropsWithRef<'div'> & {context?: unknown}
 
-const GridList = ({context, style, ...rest}: VirtuosoSlotProps) => {
+const GridList = ({context: _context, style, ...rest}: VirtuosoSlotProps) => {
   // `context` is a Virtuoso prop, not a DOM attribute.
-  void context
   return (
     <div
       {...rest}
@@ -34,8 +33,7 @@ const GridList = ({context, style, ...rest}: VirtuosoSlotProps) => {
   )
 }
 
-const GridItem = ({context, style, ...rest}: VirtuosoSlotProps) => {
-  void context
+const GridItem = ({context: _context, style, ...rest}: VirtuosoSlotProps) => {
   return <div {...rest} style={{...style, height: CARD_HEIGHT, width: CARD_WIDTH}} />
 }
 

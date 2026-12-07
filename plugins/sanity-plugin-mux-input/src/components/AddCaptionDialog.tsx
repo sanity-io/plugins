@@ -222,9 +222,7 @@ export default function AddCaptionDialog({asset, onAdd, onClose}: Props) {
       }
 
       if (vttUrl.trim() && !selectedFile) {
-        try {
-          void new URL(vttUrl.trim())
-        } catch {
+        if (!URL.canParse(vttUrl.trim())) {
           toast.push({
             title: 'Invalid URL',
             status: 'error',
