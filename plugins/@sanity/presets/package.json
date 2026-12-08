@@ -45,7 +45,7 @@
     "@sanity/uuid": "catalog:"
   },
   "devDependencies": {
-    "@sanity/ailf": "^7.41.0",
+    "@sanity/ailf": "^7.42.2",
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
     "@testing-library/jest-dom": "catalog:",
