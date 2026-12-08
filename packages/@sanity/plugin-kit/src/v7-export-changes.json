@@ -7037,10 +7037,7 @@
         "recordStructureTool",
         "useTimeZone"
       ],
-      "6.24.0": [
-        "useStudioPreference",
-        "useStudioPreferenceList"
-      ],
+      "6.24.0": ["useStudioPreference", "useStudioPreferenceList"],
       "6.26.0": [
         "NO_UPSELL_DATA",
         "ReleaseAvatarIcon",
@@ -7059,12 +7056,7 @@
       ]
     },
     "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli": {
-      "6.26.0": [
-        "SchemaError",
-        "createDefaultIcon",
-        "generateStudioManifest",
-        "resolveConfig"
-      ]
+      "6.26.0": ["SchemaError", "createDefaultIcon", "generateStudioManifest", "resolveConfig"]
     },
     "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy": {
       "6.27.0": [
@@ -7571,12 +7563,7 @@
       ]
     },
     "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/router": {
-      "6.26.0": [
-        "STICKY_PARAMS",
-        "_createNode",
-        "decodeJsonParams",
-        "encodeJsonParams"
-      ]
+      "6.26.0": ["STICKY_PARAMS", "_createNode", "decodeJsonParams", "encodeJsonParams"]
     },
     "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure": {
       "6.27.0": [
@@ -7610,12 +7597,7 @@
         "useDocumentPane",
         "useStructureTool"
       ],
-      "6.28.0": [
-        "ORDER_BY_IDS_PARAM_FIELD",
-        "PaneContent",
-        "useDocumentTitle",
-        "usePaneOptions"
-      ]
+      "6.28.0": ["ORDER_BY_IDS_PARAM_FIELD", "PaneContent", "useDocumentTitle", "usePaneOptions"]
     }
   }
 }
