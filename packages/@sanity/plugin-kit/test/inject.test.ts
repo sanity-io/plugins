@@ -3,7 +3,42 @@ import path from 'path'
 
 import {expect, test} from 'vitest'
 
-import {fileContainsValidator, runCliCommand, testFixture} from './fixture-utils'
+import type {PackageJson} from '../src/actions/verify/types'
+import {validateSanityPackages} from '../src/actions/verify/validations'
+import {
+  fileContainsValidator,
+  initTestArgs,
+  readFile,
+  runCliCommand,
+  testFixture,
+} from './fixture-utils'
+
+test(
+  'plugin-kit inject ranges sanity packages from the sanity peer floor',
+  {timeout: 120_000},
+  async () => {
+    await testFixture({
+      fixturePath: 'inject/valid',
+      relativeOutPath: '../sanity-packages',
+      command: async ({fixtureDir, outputDir}) => {
+        cpSync(fixtureDir, outputDir, {recursive: true})
+        return runCliCommand('inject', [outputDir, ...initTestArgs])
+      },
+      assert: async ({result: {stderr}, outputDir}) => {
+        expect(stderr, 'should have empty stderr').toBe('')
+
+        const pkg: PackageJson = JSON.parse(await readFile(path.join(outputDir, 'package.json')))
+        expect(pkg.peerDependencies).toMatchObject({
+          groq: '^6.27.0 || ^7.0.0',
+          sanity: '^6.27.0 || ^7.0.0-0',
+        })
+        expect(pkg.dependencies).toMatchObject({'@sanity/types': '^6.27.0 || ^7.0.0'})
+        expect(pkg.devDependencies).toMatchObject({'@sanity/util': '^6.27.0 || ^7.0.0'})
+        expect(validateSanityPackages(pkg)).toEqual([])
+      },
+    })
+  },
+)
 
 test(
   'plugin-kit inject --preset semver-workflow into existing plugin directory',

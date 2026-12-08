@@ -44,6 +44,23 @@ export const studioTargets = {
   },
 } as const
 
+/**
+ * The packages sanity-io/sanity publishes with every `sanity` release, at its version. A plugin that
+ * depends on one ranges it from the floor of its `sanity` peer range, so a Studio on that floor
+ * shares its copy: `init` and `inject` write such ranges, and `verify-package` checks them.
+ */
+export const sanityPackages = [
+  '@sanity/access-ui',
+  '@sanity/diff',
+  '@sanity/mutator',
+  '@sanity/schema',
+  '@sanity/types',
+  '@sanity/util',
+  '@sanity/validation',
+  '@sanity/vision',
+  'groq',
+] as const
+
 export type StudioTarget = keyof typeof studioTargets
 
 export const defaultStudioTarget: StudioTarget = 'v6-v7'
