@@ -63,7 +63,7 @@ catalog:
   dequal: ^2.0.3
   groq: ^6.27.0
   groq-js: ^2.0.4
-  jsdom: ^29.1.1
+  jsdom: ^31.0.1
   lexorank: ^1.0.5
   lightningcss: ^1.33.0
   lodash-es: ^4.18.1
