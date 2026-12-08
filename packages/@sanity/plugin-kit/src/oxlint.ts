@@ -8,9 +8,10 @@ import type {OxlintConfig} from 'oxlint'
  * type-aware rules and TypeScript type checking enabled (via `oxlint-tsgolint`), warnings denied,
  * the React, React Compiler, import, promise, a11y and unicorn rule sets turned on, and the
  * `@sanity/plugin-kit/oxlint-plugin` rules loaded as a JS plugin: CSS modules are imported with
- * `import * as styles` or named imports, which Lightning CSS can tree-shake. The experimental
- * `plugin-kit/studio-v7-exports`, `plugin-kit/sanity-ui-dependency` and `plugin-kit/sanity-ui-styles`
- * rules are off until a plugin turns them on.
+ * `import * as styles` or named imports, which Lightning CSS can tree-shake, and a plugin that
+ * imports `@sanity/ui` lists it in `dependencies` and imports its stylesheet at every entrypoint
+ * that uses it. The experimental `plugin-kit/studio-v7-exports` rule is off until a plugin turns it
+ * on.
  *
  * Re-export it from an `oxlint.config.ts` next to the `package.json` that runs oxlint (the
  * repository root in a monorepo, otherwise the plugin directory):
@@ -128,10 +129,10 @@ const config: OxlintConfig = {
     'import/no-commonjs': 'error',
     'import/no-unassigned-import': ['error', {allow: ['**/*.css']}],
     'plugin-kit/no-css-module-default-import': 'error',
+    'plugin-kit/sanity-ui-dependency': 'error',
+    'plugin-kit/sanity-ui-styles': 'error',
     // Experimental and opt-in: built on sanity releases that are not stable yet (6.28.0 and v7)
     'plugin-kit/studio-v7-exports': 'off',
-    'plugin-kit/sanity-ui-dependency': 'off',
-    'plugin-kit/sanity-ui-styles': 'off',
     'no-restricted-globals': [
       'error',
       {name: '__dirname', message: 'Use path.dirname(fileURLToPath(import.meta.url)) instead'},

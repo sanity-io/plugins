@@ -105,7 +105,7 @@ const sanityUiDependency = defineRule({
     type: 'problem',
     docs: {
       description:
-        'Experimental. Require `@sanity/ui`, or the npm alias it is imported through, in the `dependencies` of the package.json of a published package that imports it.',
+        'Require `@sanity/ui`, or the npm alias it is imported through, in the `dependencies` of the package.json of a published package that imports it.',
     },
     messages: {
       wrongField:
@@ -226,7 +226,7 @@ const sanityUiStyles = defineRule({
     type: 'problem',
     docs: {
       description:
-        "Experimental. Require each entrypoint that imports `@sanity/ui` v4 or v5, itself or through the package's own modules, to import that major's stylesheet, so the plugin does not rely on the studio loading it.",
+        "Require each entrypoint that imports `@sanity/ui` v4 or v5, itself or through the package's own modules, to import that major's stylesheet, so the plugin does not rely on the studio loading it.",
     },
     fixable: 'code',
     messages: {
@@ -277,17 +277,16 @@ const sanityUiStyles = defineRule({
  *   that Studio v7 moves, removes or makes `@internal`, from sanity's v6 to v7 export changes
  *   report, and no imports whose new path needs a later Studio v6 than the plugin's `sanity` peer
  *   range allows. Moved imports are rewritten to the new path when that floor has it.
- * - `plugin-kit/sanity-ui-dependency` (experimental, off by default): a package that imports
- *   `@sanity/ui`, or an npm alias of it, lists it in `dependencies`.
- * - `plugin-kit/sanity-ui-styles` (experimental, off by default): each entrypoint that uses
- *   `@sanity/ui` v4 or v5, itself or through the package's own modules, imports that major's
- *   stylesheet.
+ * - `plugin-kit/sanity-ui-dependency`: a package that imports `@sanity/ui`, or an npm alias of it,
+ *   lists it in `dependencies`.
+ * - `plugin-kit/sanity-ui-styles`: each entrypoint that uses `@sanity/ui` v4 or v5, itself or
+ *   through the package's own modules, imports that major's stylesheet.
  *
- * Experimental: try these early by turning them on. Their results are not authoritative yet: they
- * are built on sanity releases that are not stable (6.28.0 and v7), so a rule can be slightly wrong,
- * and a finding is a prompt to look, not a verdict. Their behaviour may change once 6.28.0 is
- * published and once v7 is stable. Turn them on in `oxlint.config.ts` with `rules` entries such as
- * `'plugin-kit/studio-v7-exports': 'error'`.
+ * `plugin-kit/studio-v7-exports` is experimental: try it early by turning it on. Its results are not
+ * authoritative yet: it is built on sanity releases that are not stable (6.28.0 and v7), so it can be
+ * slightly wrong, and a finding is a prompt to look, not a verdict. Its behaviour may change once
+ * 6.28.0 is published and once v7 is stable. Turn it on in `oxlint.config.ts` with
+ * `'plugin-kit/studio-v7-exports': 'error'` in `rules`.
  *
  * The shared config registers the plugin itself; reference this entry point from `jsPlugins` only
  * when assembling an oxlint config from scratch.

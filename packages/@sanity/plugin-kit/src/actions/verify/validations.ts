@@ -31,8 +31,7 @@ function filesWithSuffixes(fileBases: string[], suffixes: string[]): string[] {
 export function validateNodeEngine(packageJson: PackageJson) {
   const target = studioTargetOf(packageJson)
   const {node} = studioTargets[target]
-  const forTarget =
-    packageJson.sanityPlugin?.studio === undefined ? '' : ` for the "${target}" Studio target`
+  const forTarget = ` for the "${target}" Studio target`
   if (packageJson.engines?.node !== node) {
     return [
       outdent`
@@ -55,23 +54,14 @@ const SANITY_V6_FLOOR_NOTE = outdent`
   exports from a later version is reported with the version the range needs.
 `
 
-const EXPERIMENTAL_NOTE = outdent`
-  Experimental: try these early by turning them on. Their results are not authoritative yet: they
-  are built on sanity releases that are not stable (6.28.0 and v7), so a rule can be slightly wrong,
-  and a finding is a prompt to look, not a verdict. Their behaviour may change once 6.28.0 is
-  published and once v7 is stable.
-`
-
 /**
  * The peer dependencies of `sanity` and `sanity` itself must be peers with the ranges of the
- * plugin's Studio target (`sanityPlugin.studio`), so the plugin shares the studio's copy and
- * declares the versions that Studio major supports.
+ * plugin's Studio target (`sanityPlugin.studio`, `"v6-v7"` by default), so the plugin shares the
+ * studio's copy and declares the versions that Studio major supports.
  */
 export function validatePeerDependencies(packageJson: PackageJson): string[] {
   const studio = packageJson.sanityPlugin?.studio
-  // Experimental and opt-in: a plugin turns this check on by setting `sanityPlugin.studio`
-  if (studio === undefined) return []
-  if (!isStudioTarget(studio)) {
+  if (studio !== undefined && !isStudioTarget(studio)) {
     return [
       outdent`
         package.json "sanityPlugin.studio" must be one of ${Object.keys(studioTargets)
@@ -112,10 +102,12 @@ export function validatePeerDependencies(packageJson: PackageJson): string[] {
 
   return [
     outdent`
-      package.json peer dependencies do not match the "${target}" Studio target:
+      package.json peer dependencies do not match the "${target}" Studio target${
+        studio === undefined
+          ? ` (the default; set "sanityPlugin": {"studio": "v7"} for Studio v7 only)`
+          : ''
+      }:
       ${errors.join('\n')}${sanityRangeError ? `\n\n${SANITY_V6_FLOOR_NOTE}` : ''}
-
-      ${EXPERIMENTAL_NOTE}
     `.trimStart(),
   ]
 }
@@ -291,7 +283,7 @@ function formatExportsPath(segments: string[]): string {
  * a parallel CJS build anymore. This flags:
  *
  * - `require` export conditions
- * - `.cjs` export targets, when the plugin sets `sanityPlugin.studio` (experimental and opt-in)
+ * - `.cjs` export targets
  * - the top-level `main` field
  * - the top-level `module` field
  */
@@ -311,10 +303,8 @@ export function validateEsmOnly(packageJson: PackageJson): string[] {
     offenders.push(`- a "require" export condition at ${conditionPath}`)
   }
 
-  if (packageJson.sanityPlugin?.studio !== undefined) {
-    for (const targetPath of findCjsTargets(packageJson.exports, [])) {
-      offenders.push(`- a .cjs file at ${targetPath} (experimental check)`)
-    }
+  for (const targetPath of findCjsTargets(packageJson.exports, [])) {
+    offenders.push(`- a .cjs file at ${targetPath}`)
   }
 
   if (!offenders.length) {
