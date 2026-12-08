@@ -1,5 +1,13 @@
 # @sanity/themer
 
+## 2.0.1
+
+### Patch Changes
+
+- [#2523](https://github.com/sanity-io/plugins/pull/2523) [`ab1ed97`](https://github.com/sanity-io/plugins/commit/ab1ed97338afa0f26221c37e46b6540118e6db8e) Thanks [@stipsan](https://github.com/stipsan)! - Declare `sideEffects` in `package.json`. Only stylesheets and the files that import them are marked as having side effects, so bundlers can tree-shake everything else.
+
+- [#2498](https://github.com/sanity-io/plugins/pull/2498) [`4fdf2af`](https://github.com/sanity-io/plugins/commit/4fdf2af46e0723ce492f1f40b09634ef08393ed5) Thanks [@stipsan](https://github.com/stipsan)! - Import `@sanity/ui/styles.css` at both entries (`@sanity/themer` and `@sanity/themer/tool`), so the plugin no longer relies on the studio loading the stylesheet of `@sanity/ui`
+
 ## 2.0.0
 
 ### Major Changes

@@ -1,6 +1,6 @@
 {
   "name": "sanity-plugin-latex-input",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "LaTeX input for Portable Text Editor in Sanity Studio.",
   "keywords": [
     "latex",

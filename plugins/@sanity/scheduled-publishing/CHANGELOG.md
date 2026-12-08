@@ -1,5 +1,17 @@
 # @sanity/scheduled-publishing
 
+## 2.0.2
+
+### Patch Changes
+
+- [#2523](https://github.com/sanity-io/plugins/pull/2523) [`ab1ed97`](https://github.com/sanity-io/plugins/commit/ab1ed97338afa0f26221c37e46b6540118e6db8e) Thanks [@stipsan](https://github.com/stipsan)! - Declare `sideEffects` in `package.json`. Only stylesheets and the files that import them are marked as having side effects, so bundlers can tree-shake everything else.
+
+- [#2523](https://github.com/sanity-io/plugins/pull/2523) [`ab1ed97`](https://github.com/sanity-io/plugins/commit/ab1ed97338afa0f26221c37e46b6540118e6db8e) Thanks [@stipsan](https://github.com/stipsan)! - Move styling from vanilla-extract to CSS Modules. The stylesheet still ships as the `./bundle.css` export and keeps the same rules, now with content-hashed class names.
+
+- [#2498](https://github.com/sanity-io/plugins/pull/2498) [`4fdf2af`](https://github.com/sanity-io/plugins/commit/4fdf2af46e0723ce492f1f40b09634ef08393ed5) Thanks [@stipsan](https://github.com/stipsan)! - Import `@sanity/ui/styles.css` at the plugin's entry, so it no longer relies on the studio loading the stylesheet of `@sanity/ui`
+
+- [#2496](https://github.com/sanity-io/plugins/pull/2496) [`f67771a`](https://github.com/sanity-io/plugins/commit/f67771a6d09c6c4bd25fd1ec557a827718d373d6) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Log usage telemetry when a schedule is created, rescheduled, deleted or published now, and when the Schedules tool is opened. The events carry only where the action started (the document action or the tool) and, for deletes, how many schedules were deleted; no document or schedule IDs, content or user data.
+
 ## 2.0.1
 
 ### Patch Changes
