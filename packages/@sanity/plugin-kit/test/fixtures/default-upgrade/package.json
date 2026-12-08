@@ -1,0 +1,21 @@
+{
+  "name": "sanity-plugin-default-upgrade",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "@sanity/ui": "^4.4.14",
+    "react": "^19.2.2",
+    "sanity": "^6.0.0 || ^7.0.0-0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

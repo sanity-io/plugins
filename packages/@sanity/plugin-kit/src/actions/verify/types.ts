@@ -1,6 +1,8 @@
 import type {VerifyPackageConfig} from './verify-common'
 
 export interface SanityPlugin {
+  /** The Studio majors the plugin supports, a key of `studioTargets`. */
+  studio?: string
   verifyPackage?: VerifyPackageConfig
 }
 

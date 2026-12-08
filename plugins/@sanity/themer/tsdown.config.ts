@@ -18,7 +18,9 @@ export default defineConfig({
   // `import '@sanity/themer/bundle.css'` injected — which is why package.json
   // lists `./dist/tool.js` in `sideEffects` next to `*.css`: flagged
   // side-effect free, bundlers may bypass the entry and drop the bare CSS
-  // import with it before the stylesheet's own side-effect status is consulted
+  // import with it before the stylesheet's own side-effect status is consulted.
+  // Both entries also import `@sanity/ui/styles.css`, so `./dist/index.js` is
+  // listed for the same reason
   css: {
     fileName: 'bundle.css',
     // Readable output keeps CSS diffs between published versions easy to review
