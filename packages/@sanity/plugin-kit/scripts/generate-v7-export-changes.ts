@@ -5,7 +5,7 @@
  *
  *   pnpm --filter @sanity/plugin-kit generate:v7-export-changes [--ref <ref>] [--dry-run] [--changeset]
  *
- * `--ref` takes a branch, tag or commit and defaults to `next-major`; `--sha` is another name for it.
+ * `--ref` takes a branch, tag or commit and defaults to `main`; `--sha` is another name for it.
  * The file is left alone when it already has the data at that ref, even if its `source.sha` names
  * an older commit. `--dry-run` only reports whether the data changed, `--changeset` also writes a
  * changeset for `@sanity/plugin-kit` when it did, and `--pending <file>` names another copy of the
@@ -31,7 +31,7 @@ const {values} = parseArgs({
   },
 })
 if (values.ref && values.sha) throw new Error('Pass --ref or --sha, not both')
-const ref = values.ref ?? values.sha ?? 'next-major'
+const ref = values.ref ?? values.sha ?? 'main'
 
 const output = new URL('../src/v7-export-changes.json', import.meta.url)
 const result = await regenerate({

@@ -84,7 +84,7 @@ test.each([
 ])('leaves %s alone when only the commit differs', async (_, text) => {
   await writeFile(output, text)
   const result = await regenerate({
-    ref: 'next-major',
+    ref: 'main',
     output,
     changeset,
     fetch: fakeGitHub(reports(committed)),
@@ -107,7 +107,7 @@ test('writes changed data formatted, with a changeset', {timeout: 30_000}, async
   })
 
   const result = await regenerate({
-    ref: 'next-major',
+    ref: 'main',
     output,
     changeset,
     fetch: fakeGitHub(upstream),
@@ -130,7 +130,7 @@ Update the Studio v7 export changes that \`plugin-kit/studio-v7-exports\` checks
 `)
 
   const again = await regenerate({
-    ref: 'next-major',
+    ref: 'main',
     output,
     changeset,
     fetch: fakeGitHub(upstream),
@@ -141,7 +141,7 @@ Update the Studio v7 export changes that \`plugin-kit/studio-v7-exports\` checks
 test('a dry run reports a change without writing', async () => {
   await writeFile(output, committedText)
   const result = await regenerate({
-    ref: 'next-major',
+    ref: 'main',
     output,
     changeset,
     dryRun: true,
@@ -162,7 +162,7 @@ test('writes nothing when the pending copy already has the data', async () => {
     JSON.stringify({...updated, source: {...updated.source, sha: 'b'.repeat(40)}}),
   )
   const result = await regenerate({
-    ref: 'next-major',
+    ref: 'main',
     output,
     pending,
     changeset,
@@ -179,7 +179,7 @@ test('writes the data when the file is missing or the pending copy differs', asy
   await writeFile(pending, committedText)
   const format = vi.fn<Formatter>(async (text) => text)
   const result = await regenerate({
-    ref: 'next-major',
+    ref: 'main',
     output,
     pending,
     fetch: fakeGitHub(reports(updated)),

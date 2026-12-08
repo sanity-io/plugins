@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "sanity-io/sanity",
-    "sha": "345f4b506f75cb163e1334c7a85f0b0f9ac44174",
+    "sha": "bd23c8869687f89fd2b16fe53d600f0f9f713ef7",
     "directory": "packages/@repo/test-dts-exports/export-changes"
   },
   "v6Releases": {
@@ -1772,7 +1772,7 @@
       "from": "sanity",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties."
+      "note": "Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties. A workspace's `unstable_sources` entries move onto the workspace itself, and a source that pointed at a different project or dataset becomes another workspace, with its own `name` and `basePath`."
     },
     {
       "name": "SourceClientOptions",
@@ -5027,7 +5027,7 @@
       "from": "sanity",
       "kind": "runtime",
       "fate": "removed",
-      "note": "Removed in v7. Use `useWorkspace` from `sanity` instead: each workspace is a single source now, with the same properties."
+      "note": "Removed in v7. Use `useWorkspace` from `sanity` instead: each workspace is a single source now, with the same properties. A workspace's `unstable_sources` entries move onto the workspace itself, and a source that pointed at a different project or dataset becomes another workspace, with its own `name` and `basePath`."
     },
     {
       "name": "useStudioFeedbackTags",
@@ -5398,7 +5398,7 @@
       "from": "sanity/_unstable-embedded",
       "kind": "type",
       "fate": "removed",
-      "note": "Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties."
+      "note": "Removed in v7. Use `Workspace` from `sanity` instead: each workspace is a single source now, with the same properties. A workspace's `unstable_sources` entries move onto the workspace itself, and a source that pointed at a different project or dataset becomes another workspace, with its own `name` and `basePath`."
     },
     {
       "name": "SourceClientOptions",

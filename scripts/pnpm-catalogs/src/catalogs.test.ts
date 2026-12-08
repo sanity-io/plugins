@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url'
 
 import {expect, test} from 'vitest'
 
-import {nextCatalogDistTag, STUDIO_V7_IS_GENERALLY_AVAILABLE} from './nextCatalogDistTag.ts'
+import {NEXT_CATALOG_DIST_TAG, STUDIO_V7_IS_GENERALLY_AVAILABLE} from './nextCatalogDistTag.ts'
 
 /**
  * Bots and Renovate should not be able to change these catalogs in a pull
@@ -91,32 +91,23 @@ test('CRLF line endings read the same catalogs', () => {
   expect(readWorkspaceCopy((source) => source.replace(/\n/g, '\r\n'))).toEqual(readCatalogs())
 })
 
-test('next catalog is the dist-tag from STUDIO_V7_IS_GENERALLY_AVAILABLE', () => {
-  const tag = nextCatalogDistTag()
-  const message = nextCatalogMessage(STUDIO_V7_IS_GENERALLY_AVAILABLE)
-  expect(message).toContain('STUDIO_V7_IS_GENERALLY_AVAILABLE')
-  expect(message).toContain('scripts/pnpm-catalogs/src/nextCatalogDistTag.ts')
-  expect(message).toContain(`\`${tag}\``)
-  const entries = readCatalogs()['next']
-  const expected = Object.fromEntries(NEXT_CATALOG_PACKAGES.map((name) => [name, tag]))
+test('next catalog is the NEXT_CATALOG_DIST_TAG dist-tag', () => {
+  const expected = Object.fromEntries(
+    NEXT_CATALOG_PACKAGES.map((name) => [name, NEXT_CATALOG_DIST_TAG]),
+  )
 
-  expect(entries, message).toEqual(expected)
+  expect(
+    readCatalogs()['next'],
+    `The \`next\` catalog must be the \`${NEXT_CATALOG_DIST_TAG}\` dist-tag, not a pinned version. ` +
+      'That tag comes from NEXT_CATALOG_DIST_TAG in scripts/pnpm-catalogs/src/nextCatalogDistTag.ts.',
+  ).toEqual(expected)
 })
 
-test('the GA switch is STUDIO_V7_IS_GENERALLY_AVAILABLE', () => {
-  expect(nextCatalogDistTag(false)).toBe('next-major')
-  expect(nextCatalogDistTag(true)).toBe('next')
-  expect(nextCatalogDistTag()).toBe(nextCatalogDistTag(STUDIO_V7_IS_GENERALLY_AVAILABLE))
-  expect(nextCatalogMessage(false)).toBe(
-    'The `next` catalog must be the `next-major` dist-tag, not a pinned version. ' +
-      'That tag comes from STUDIO_V7_IS_GENERALLY_AVAILABLE in scripts/pnpm-catalogs/src/nextCatalogDistTag.ts. ' +
-      'It is false, so every entry is `next-major`. When Studio v7 is GA, flip that constant to true and the catalog must be `next`.',
-  )
-  expect(nextCatalogMessage(true)).toBe(
-    'The `next` catalog must be the `next` dist-tag, not a pinned version. ' +
-      'That tag comes from STUDIO_V7_IS_GENERALLY_AVAILABLE in scripts/pnpm-catalogs/src/nextCatalogDistTag.ts. ' +
-      'It is true, so every entry is `next`.',
-  )
+test('STUDIO_V7_IS_GENERALLY_AVAILABLE matches the sanity that dev/test-studio locks', () => {
+  const version = lockedTestStudioSanity()
+  expect(version, 'dev/test-studio must lock a Studio v7 `sanity`').toMatch(/^7\./)
+
+  expect(STUDIO_V7_IS_GENERALLY_AVAILABLE, gaMessage(version)).toBe(!version.startsWith('7.0.0-'))
 })
 
 function lockedCatalogMessage(catalog: 'peer-next-major' | 'legacy'): string {
@@ -127,17 +118,34 @@ function lockedCatalogMessage(catalog: 'peer-next-major' | 'legacy'): string {
   )
 }
 
-function nextCatalogMessage(studioV7IsGenerallyAvailable: boolean): string {
-  const tag = nextCatalogDistTag(studioV7IsGenerallyAvailable)
-  const state = studioV7IsGenerallyAvailable
-    ? 'It is true, so every entry is `next`.'
-    : 'It is false, so every entry is `next-major`. When Studio v7 is GA, flip that constant to true and the catalog must be `next`.'
-
+function gaMessage(version: string): string {
   return (
-    `The \`next\` catalog must be the \`${tag}\` dist-tag, not a pinned version. ` +
-    'That tag comes from STUDIO_V7_IS_GENERALLY_AVAILABLE in scripts/pnpm-catalogs/src/nextCatalogDistTag.ts. ' +
-    state
+    `dev/test-studio locks sanity ${version}. ` +
+    (STUDIO_V7_IS_GENERALLY_AVAILABLE
+      ? 'That is a 7.0.0 prerelease, so Studio v7 is not GA yet and STUDIO_V7_IS_GENERALLY_AVAILABLE must be false.'
+      : 'That is past the 7.0.0 prereleases, so Studio v7 is GA: set STUDIO_V7_IS_GENERALLY_AVAILABLE to true.') +
+    ' The constant is in scripts/pnpm-catalogs/src/nextCatalogDistTag.ts.'
   )
+}
+
+/** The `sanity` version in the lockfile for `dev/test-studio`, which installs `catalog:next`. */
+function lockedTestStudioSanity(): string {
+  const output = execFileSync(
+    'pnpm',
+    [
+      '-C',
+      join(workspaceDir, 'dev/test-studio'),
+      '--config.verify-deps-before-run=false',
+      'list',
+      'sanity',
+      '--json',
+      '--depth=0',
+      '--lockfile-only',
+    ],
+    {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']},
+  )
+  const [project]: [{dependencies: {sanity: {version: string}}}] = JSON.parse(output)
+  return project.dependencies.sanity.version
 }
 
 /**

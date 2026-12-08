@@ -1,15 +1,13 @@
 /**
- * The one switch for the `next` catalog in `pnpm-workspace.yaml`.
- *
- * `false` means every entry is the `next-major` dist-tag. Flip this to `true`
- * when Studio v7 is generally available: the catalog must then be the `next`
- * dist-tag. The catalog tests read this constant and name it in their failure.
+ * The dist-tag every `catalogs.next` entry in `pnpm-workspace.yaml` must be. sanity-io/sanity
+ * publishes `next` from its `main`, which carries the Studio v7 prereleases. It does not depend
+ * on whether Studio v7 is generally available.
+ */
+export const NEXT_CATALOG_DIST_TAG = 'next'
+
+/**
+ * Whether Studio v7 is generally available. It is not: the newest v7 is a 7.0.0 prerelease. The
+ * catalog tests check this against the `sanity` that `dev/test-studio` locks, so flip it in the
+ * change that locks a v7 past the 7.0.0 prereleases.
  */
 export const STUDIO_V7_IS_GENERALLY_AVAILABLE = false
-
-/** Dist-tag every `catalogs.next` entry must be. */
-export function nextCatalogDistTag(
-  studioV7IsGenerallyAvailable: boolean = STUDIO_V7_IS_GENERALLY_AVAILABLE,
-): 'next' | 'next-major' {
-  return studioV7IsGenerallyAvailable ? 'next' : 'next-major'
-}
