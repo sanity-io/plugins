@@ -99,7 +99,7 @@ catalog:
 catalogs:
   # SIX SEVEN ¯\_(ツ)_/¯
   peer:
-    '@portabletext/editor': ^7.10.7
+    '@portabletext/editor': ^8.3.0
     easymde: ^2.18
     react: ^19.2.2
     react-dom: ^19.2.2
