@@ -7,7 +7,7 @@ on:
     inputs:
       ref:
         description: The sanity-io/sanity branch, tag or commit to read the export changes report from
-        default: next-major
+        default: main
         required: true
         type: string
 
@@ -31,7 +31,7 @@ jobs:
       BRANCH: actions/update-v7-export-changes
       DATA: packages/@sanity/plugin-kit/src/v7-export-changes.json
       GENERATE: packages/@sanity/plugin-kit/scripts/generate-v7-export-changes.ts
-      REF: ${{ inputs.ref || 'next-major' }}
+      REF: ${{ inputs.ref || 'main' }}
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     steps:

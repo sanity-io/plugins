@@ -23,7 +23,7 @@
       "enabled": false
     },
     {
-      "description": "The pnpm `next` catalog is the dist-tag (`next-major` until Studio v7 is GA, then `next`), not a pinned version. Leave it alone so Renovate does not re-pin it to a timestamped prerelease",
+      "description": "The pnpm `next` catalog is the `next` dist-tag, not a pinned version. Leave it alone so Renovate does not re-pin it to a prerelease",
       "matchDepTypes": ["pnpm.catalog.next"],
       "enabled": false
     },

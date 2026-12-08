@@ -314,21 +314,6 @@ function BadgeV5() {
   )
 }
 
-function IndicatorV5() {
-  return (
-    <ui5.HStack gap={3}>
-      {TONES.map((tone) => (
-        <ui5.Indicator key={tone} label={tone} tone={tone} />
-      ))}
-      <ui5.IndicatorStack>
-        <ui5.Indicator label="positive" tone="positive" />
-        <ui5.Indicator label="caution" tone="caution" />
-        <ui5.Indicator label="critical" tone="critical" />
-      </ui5.IndicatorStack>
-    </ui5.HStack>
-  )
-}
-
 function CheckboxV4() {
   return (
     <Stack gap={3}>
@@ -571,8 +556,13 @@ function TooltipV5() {
 
 function PopoverV5() {
   return (
-    <ui5.Popover content={<ui5.Text size={1}>Popover content</ui5.Text>}>
-      <ui5.Button level="secondary" text="Open" />
+    <ui5.Popover>
+      <ui5.Popover.Trigger>
+        <ui5.Button level="secondary" text="Open" />
+      </ui5.Popover.Trigger>
+      <ui5.Popover.Content>
+        <ui5.Text size={1}>Popover content</ui5.Text>
+      </ui5.Popover.Content>
     </ui5.Popover>
   )
 }
@@ -628,11 +618,6 @@ const CATALOG: CatalogEntry[] = [
     V5: IconButtonV5,
   },
   {name: 'Badge', classes: ['sui-Badge'], V4: BadgeV4, V5: BadgeV5},
-  {
-    name: 'Indicator, IndicatorStack',
-    classes: ['sui-Indicator', 'sui-IndicatorStack'],
-    V5: IndicatorV5,
-  },
   {
     name: 'Checkbox',
     classes: ['sui-Checkbox', 'sui-CheckboxInput'],
