@@ -8,4 +8,7 @@ export default defineConfig({
   },
   styledComponents: true,
   reactCompiler: {transform: 'oxc'},
+  // Moves CSS imports Rolldown leaves in content-hashed chunks into the entries, so only the
+  // entries are side-effectful
+  experimental: {hoistCssImportsToEntry: true},
 }) satisfies Promise<UserConfig | UserConfig[]>

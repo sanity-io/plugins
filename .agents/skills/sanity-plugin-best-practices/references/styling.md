@@ -177,7 +177,6 @@ Mirror `@sanity/themer` (the `AGENTS.md` section `CSS modules` explains each pie
 ```ts
 // plugins/@sanity/themer/tsdown.config.ts (abridged; copy its comments too)
 import {defineConfig} from '@sanity/tsdown-config'
-import {Features} from 'lightningcss'
 import type {UserConfig} from 'tsdown'
 
 export default defineConfig({
@@ -186,7 +185,6 @@ export default defineConfig({
     fileName: 'bundle.css',
     minify: false,
     modules: {generateScopedName: '[content-hash]_[local]'},
-    lightningcss: {exclude: Features.LightDark},
   },
   experimental: {hoistCssImportsToEntry: true},
 }) satisfies Promise<UserConfig | UserConfig[]>
@@ -197,9 +195,8 @@ every build — nothing to hand-edit there. Hashing each stylesheet's content in
 (`[content-hash]_[local]`) gives a release that changes a file's styles new names, so a page that
 loads two releases' stylesheets can't style elements with the wrong release's rules.
 
-**2. Add the build deps** in `package.json`: `"@tsdown/css": "catalog:"` and
-`"lightningcss": "catalog:"` under `devDependencies` — both are build-time only, never runtime
-`dependencies`.
+**2. Add the build dep** in `package.json`: `"@tsdown/css": "catalog:"` under `devDependencies`. It
+is build-time only, never a runtime `dependencies` entry, and it brings in `lightningcss` itself.
 
 **3. Generate typings.** Add a `generate:<name>` script (`cmk --clean --project <path>`) to
 `packages/@repo/css-modules-kit/package.json` and chain it into `generate`; give the plugin a
@@ -494,6 +491,29 @@ source (this is the existing pattern):
 // plugins/sanity-plugin-latex-input/src/css.d.ts
 declare module 'katex/dist/katex.min.css'
 ```
+
+Plain Node can't load a `.css` file, so a built entry that imports one throws
+`ERR_UNKNOWN_FILE_EXTENSION` when a Node script or a server framework imports the plugin.
+`@sanity/ui/styles.css` is safe: its `node` export condition resolves to a no-op shim. Most
+dependencies export a raw `.css` path instead, and `experimental.hoistCssImportsToEntry` (on in
+every plugin) copies an import of it from a lazy chunk into the entry as it is. Bundle such
+stylesheets into the plugin's own `bundle.css`, which the `css` option publishes behind the same
+kind of conditional export, and keep the import where the component uses it:
+
+```ts
+// plugins/sanity-plugin-asset-source-unsplash/tsdown.config.ts (abridged; copy its comments too)
+export default defineConfig({
+  reactCompiler: {transform: 'oxc'},
+  deps: {alwaysBundle: [/^react-photo-album\/.+\.css$/]},
+  css: {fileName: 'bundle.css', minify: false, target: false},
+  experimental: {hoistCssImportsToEntry: true},
+}) satisfies Promise<UserConfig | UserConfig[]>
+```
+
+`target: false` ships the stylesheet as its authors wrote it; lowering it for the
+`@sanity/browserslist-config` targets would, for example, swap `light-dark()` for Lightning CSS's
+polyfill. Add `"@tsdown/css": "catalog:"` to `devDependencies`, and a test that loads the built entry
+in a plain Node process (`plugins/sanity-plugin-asset-source-unsplash/src/nodeEsm.test.ts`).
 
 ---
 

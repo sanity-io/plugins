@@ -1,5 +1,4 @@
 import {defineConfig} from '@sanity/tsdown-config'
-import {Features} from 'lightningcss'
 import type {UserConfig} from 'tsdown'
 
 export default defineConfig({
@@ -19,12 +18,6 @@ export default defineConfig({
       // wrong release's rules. The test studio compiles the same files with this pattern
       // (`dev/test-studio/sanity.cli.ts`), so it renders the names this build ships
       generateScopedName: '[content-hash]_[local]',
-    },
-    lightningcss: {
-      // The `@sanity/browserslist-config` targets predate `light-dark()`, and Lightning CSS's
-      // polyfill doesn't follow the computed `color-scheme`, so it ships as authored. See
-      // https://github.com/parcel-bundler/lightningcss/issues/873
-      exclude: Features.LightDark,
     },
   },
   // Moves CSS imports Rolldown leaves in content-hashed chunks into the entries, so only the

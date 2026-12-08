@@ -1,5 +1,4 @@
 import {defineConfig} from '@sanity/tsdown-config'
-import {Features} from 'lightningcss'
 import type {UserConfig} from 'tsdown'
 
 export default defineConfig({
@@ -35,18 +34,9 @@ export default defineConfig({
       // `identifiers: 'safe'` did for vanilla-extract). And the test studio,
       // which compiles the same files with Vite (`dev/test-studio/sanity.cli.ts`
       // mirrors this pattern), produces the very names this build ships.
-      // `@tsdown/css` sets `cssModules` itself from this option, over anything
-      // in `lightningcss` below, so the rest of the scoping stays at Lightning
-      // CSS's defaults
+      // `@tsdown/css` sets `cssModules` itself from this option, so the rest of
+      // the scoping stays at Lightning CSS's defaults
       generateScopedName: '[content-hash]_[local]',
-    },
-    lightningcss: {
-      // The `@sanity/browserslist-config` targets predate `light-dark()`, and
-      // Lightning CSS polyfills it with `--lightningcss-light`/`-dark` toggles
-      // added to every `color-scheme` declaration rather than by following the
-      // computed `color-scheme`, so both ship as authored instead. See
-      // https://github.com/parcel-bundler/lightningcss/issues/873
-      exclude: Features.LightDark,
     },
   },
   // Moves CSS imports Rolldown leaves in content-hashed chunks into the entries, so only the

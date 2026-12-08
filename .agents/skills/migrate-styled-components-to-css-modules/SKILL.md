@@ -161,7 +161,6 @@ In the workspace's `tsdown.config.ts`, drop `styledComponents: true` and add the
 
 ```ts
 import {defineConfig} from '@sanity/tsdown-config'
-import {Features} from 'lightningcss'
 import type {UserConfig} from 'tsdown'
 
 export default defineConfig({
@@ -170,7 +169,6 @@ export default defineConfig({
     fileName: 'bundle.css',
     minify: false,
     modules: {generateScopedName: '[content-hash]_[local]'},
-    lightningcss: {exclude: Features.LightDark},
   },
   experimental: {hoistCssImportsToEntry: true},
 }) satisfies Promise<UserConfig | UserConfig[]>
@@ -218,8 +216,8 @@ Run `pnpm css:types` to generate them.
 
 In the workspace's `package.json`:
 
-- **Add** dev dependencies `"@tsdown/css": "catalog:"` and `"lightningcss": "catalog:"`. Both are
-  build-time only — never runtime `dependencies`.
+- **Add** dev dependency `"@tsdown/css": "catalog:"`. It is build-time only, never a runtime
+  `dependencies` entry. It brings in `lightningcss` itself, so the plugin doesn't list that.
 - **Remove** the `styled-components` entry from `peerDependencies`, and any
   `babel-plugin-styled-components` devDependency.
 - **Peer alignment:** when the workspace depends on `@sanity/ui` (which peers on styled-components),
@@ -303,7 +301,7 @@ Migrate styling from styled-components to CSS Modules, published as the `./bundl
       `CSSProperties` interfaces
 - [ ] `tsdown.config.ts`: `styledComponents` removed, themer's `css` option added
 - [ ] css-modules-kit script, `prebuild`, and tsconfig `rootDirs`/`cmkOptions` added
-- [ ] `package.json`: `@tsdown/css` and `lightningcss` devDeps added; `styled-components` peer
+- [ ] `package.json`: `@tsdown/css` devDep added; `styled-components` peer
       removed; `sanity` / `@sanity/ui` peer variants verified aligned in `pnpm-lock.yaml`
 - [ ] `vitest.config.ts` sets `css: {include: [/\.module\.css$/]}`
 - [ ] `dist/bundle.css` emitted with all rules; package-exports snapshot updated

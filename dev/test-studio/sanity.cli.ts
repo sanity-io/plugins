@@ -44,7 +44,7 @@ export default defineCliConfig({
       // `container-name`s and `@keyframes` along with the classes, where PostCSS modules would
       // leave the first two global, and with the pattern of the plugins' `tsdown.config.ts`
       // (`generateScopedName`, hashing each stylesheet's content) the studio renders the very names
-      // the builds ship. The CLI's own `lightningcss.exclude` (`Features.LightDark`) survives the merge.
+      // the builds ship.
       css: {
         transformer: 'lightningcss',
         lightningcss: {cssModules: {pattern: '[content-hash]_[local]'}},
