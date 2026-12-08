@@ -258,7 +258,13 @@ export default function WorkflowTool(props: WorkflowToolProps) {
       const item = data.find((doc) => doc?._metadata?.documentId === rubric.draggableId)
 
       return (
-        <div {...provided.draggableProps} {...provided.dragHandleProps} ref={provided.innerRef}>
+        <div
+          {...provided.draggableProps}
+          {...provided.dragHandleProps}
+          ref={provided.innerRef}
+          // `DraggableStyle` is an interface, so only a copy of it fits the `--*` index signature `CSSProperties` gets from `ui5`
+          style={{...provided.draggableProps.style}}
+        >
           {item ? (
             <DocumentCard
               // Assumed false, if it's dragging it's not disabled

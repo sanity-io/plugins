@@ -57,24 +57,27 @@ const IconDisc = styled.span`
   left: 2px;
 `
 
+interface AssistAvatarStyle extends CSSProperties {
+  '--ai-avatar-stroke-color': string
+  '--ai-avatar-disc-color': string
+}
+
 export function AssistAvatar(props: {state?: 'present' | 'active'}) {
   const {state = 'present'} = props
   const scheme = useColorSchemeValue()
 
-  const style = useMemo(() => {
+  const style = useMemo<AssistAvatarStyle>(() => {
     if (scheme === 'dark') {
-      // oxlint-disable-next-line no-unsafe-type-assertion
       return {
-        [`--ai-avatar-stroke-color`]: purple[400].hex,
-        [`--ai-avatar-disc-color`]: purple[600].hex,
-      } as CSSProperties
+        '--ai-avatar-stroke-color': purple[400].hex,
+        '--ai-avatar-disc-color': purple[600].hex,
+      }
     }
 
-    // oxlint-disable-next-line no-unsafe-type-assertion
     return {
-      [`--ai-avatar-stroke-color`]: purple[500].hex,
-      [`--ai-avatar-disc-color`]: purple[600].hex,
-    } as CSSProperties
+      '--ai-avatar-stroke-color': purple[500].hex,
+      '--ai-avatar-disc-color': purple[600].hex,
+    }
   }, [scheme])
 
   return (

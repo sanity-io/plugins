@@ -8,8 +8,8 @@ import {type CustomPropertyName, getUi5Stylesheet} from './stylesheet'
  * Themer would have to do to theme it:
  *
  * - `off`: nothing, the way the Studio renders v5 today
- * - `scales`: the palette replaces v5's scales (`--blue-*`, `--gray-*`,
- *   `--white`, `--black`, …) on the preview
+ * - `scales`: the palette replaces v5's scales (`--sui-blue-*`, `--sui-gray-*`,
+ *   `--sui-white`, `--sui-black`, …) on the preview
  * - `tokens`: the scales, and the `:root` tokens that read them declared
  *   again on the preview, so that they resolve against the replaced scales
  */
@@ -22,9 +22,9 @@ function scaleColors(palette: GeneratedColorPalette): Map<CustomPropertyName, st
 
   for (const [hue, value] of Object.entries(palette)) {
     if (typeof value === 'string') {
-      colors.set(`--${hue}`, value)
+      colors.set(`--sui-${hue}`, value)
     } else {
-      for (const [tint, color] of Object.entries(value)) colors.set(`--${hue}-${tint}`, color)
+      for (const [tint, color] of Object.entries(value)) colors.set(`--sui-${hue}-${tint}`, color)
     }
   }
 
