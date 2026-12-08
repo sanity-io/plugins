@@ -1005,16 +1005,16 @@ snapshots:
 			"name": "@sanity/block-insert-picker",
 			"dependencies": {
 				"@portabletext/plugin-input-rule": {
-					"specifier": "^6.0.21",
-					"version": "6.0.22",
+					"specifier": "^7.0.32",
+					"version": "7.0.32",
 				},
 				"@sanity/icons": "catalog:",
 				"@sanity/ui": "catalog:",
 			},
 			"devDependencies": {
 				"@portabletext/editor": {
-					"specifier": "^7.12.3",
-					"version": "7.12.4",
+					"specifier": "^8.3.0",
+					"version": "8.3.0",
 				},
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
@@ -13756,37 +13756,6 @@ snapshots:
 			},
 		},
 
-		"@portabletext/editor@7.12.4": {
-			"integrity": "sha512-Hq9Wu4IS24p7sIQnvY/IIkDBq6VNf6Yc2CwSkSATAvjKvC3OfQ2wt4JPgH3++uLx5YTLl9ASukja4eWoXoYF5w==",
-			"engines": {"node": ">=20.19 <22 || >=22.12"},
-			"peerDependencies": {
-				"@types/react": {
-					"version": "19.3.3",
-					"below": true,
-				},
-				"react": {
-					"specifier": "^19.2.8",
-					"version": "19.3.1",
-				},
-				"supports-color": {
-					"version": "11.0.0",
-					"below": true,
-				},
-			},
-			"dependencies": {
-				"@portabletext/html": "1.2.0",
-				"@portabletext/keyboard-shortcuts": "2.1.4",
-				"@portabletext/markdown": "1.5.0",
-				"@portabletext/patches": "2.0.6",
-				"@portabletext/schema": "2.2.4",
-				"@portabletext/to-html": "5.0.3",
-				"@xstate/react": "6.1.0",
-				"debug": "4.4.3",
-				"scroll-into-view-if-needed": "3.2.1",
-				"xstate": "5.33.5",
-			},
-		},
-
 		"@portabletext/editor@8.3.0": {
 			"integrity": "sha512-SInacsp3kixjKl35fHNasJiUXtBFpp1wvnEPT3uMTM8wwf9FgMenrIePtSnppXnxMqOPguV7dSYfX86E/xkc7g==",
 			"engines": {"node": ">=22.12"},
@@ -13846,11 +13815,6 @@ snapshots:
 			},
 		},
 
-		"@portabletext/keyboard-shortcuts@2.1.4": {
-			"integrity": "sha512-oIIYUjr2At34+Nrl409HVRTO8T1wAEExAKVQIvGnuS2ZkJMvJN2tn7oPK1ImIZoQbizikHW+o3hqVSNd0agLlA==",
-			"engines": {"node": ">=20.19 <22 || >=22.12"},
-		},
-
 		"@portabletext/keyboard-shortcuts@3.0.2": {
 			"integrity": "sha512-S9E7wirl7zl/7vvMgl4lyufhUOh+4U1XJb1S6tnGhGInsrTBIxvW4tHym1TjMrCYaLd+4flT+KDMOd6ulNCU6w==",
 			"engines": {"node": ">=22.12"},
@@ -13864,14 +13828,6 @@ snapshots:
 				"@portabletext/schema": "2.2.4",
 				"@portabletext/toolkit": "5.0.2",
 				"markdown-it": "14.3.3",
-			},
-		},
-
-		"@portabletext/patches@2.0.6": {
-			"integrity": "sha512-qki7QMrZz3FJ60XNPFDMQgn8RerfKPaLWAyNJ/wg83gpoNlPFevwYxwCsH8OahVDmaCy30QZrPgj7k0tWb97uA==",
-			"engines": {"node": ">=20.19 <22 || >=22.12"},
-			"dependencies": {
-				"@sanity/diff-match-patch": "3.2.1",
 			},
 		},
 
@@ -13962,29 +13918,6 @@ snapshots:
 					},
 				},
 			],
-		},
-
-		"@portabletext/plugin-input-rule@6.0.22": {
-			"integrity": "sha512-sdre1lIX5E9s13iGZ4T043xNaNjpmv6y/sI3wzkDv+f1AQ+by8JbaqUDrr9qFhMMBPDk3apTpNx6v+Ugxh+5pg==",
-			"engines": {"node": ">=20.19 <22 || >=22.12"},
-			"peerDependencies": {
-				"@portabletext/editor": {
-					"specifier": "^7.12.2",
-					"version": "7.12.4",
-				},
-				"@types/react": {
-					"version": "19.3.3",
-					"below": true,
-				},
-				"react": {
-					"specifier": "^19.2",
-					"version": "19.3.1",
-				},
-			},
-			"dependencies": {
-				"@xstate/react": "6.1.0",
-				"xstate": "5.33.5",
-			},
 		},
 
 		"@portabletext/plugin-input-rule@7.0.32": {
