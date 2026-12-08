@@ -1990,6 +1990,7 @@ snapshots:
 			"devDependencies": {
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
+				"@tsdown/css": "catalog:",
 				"@types/node": {
 					"specifier": "^24.19.4",
 					"version": "24.19.4",
@@ -2599,6 +2600,7 @@ snapshots:
 				"@sanity/tsconfig": "catalog:",
 				"@sanity/tsdown-config": "catalog:",
 				"@testing-library/react": "catalog:",
+				"@tsdown/css": "catalog:",
 				"@types/node": {
 					"specifier": "^24.19.4",
 					"version": "24.19.4",

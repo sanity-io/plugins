@@ -26,17 +26,31 @@
   ],
   "type": "module",
   "sideEffects": [
-    "./dist/UnsplashPhotoGallery-DKfQVcdU.js",
+    "./dist/bundle.css",
     "./dist/index.js"
   ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./bundle.css": {
+      "types": "./dist/bundle-css.d.ts",
+      "browser": "./dist/bundle.css",
+      "style": "./dist/bundle.css",
+      "node": "./dist/bundle-css.js",
+      "default": "./dist/bundle-css.js"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
+      "./bundle.css": {
+        "types": "./dist/bundle-css.d.ts",
+        "browser": "./dist/bundle.css",
+        "style": "./dist/bundle.css",
+        "node": "./dist/bundle-css.js",
+        "default": "./dist/bundle-css.js"
+      },
       "./package.json": "./package.json"
     }
   },
@@ -52,6 +66,7 @@
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
+    "@tsdown/css": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "oxc-transform-react": "catalog:",
@@ -67,5 +82,8 @@
   },
   "engines": {
     "node": ">=22.12"
+  },
+  "inlinedDependencies": {
+    "react-photo-album": "3.6.2"
   }
 }

@@ -27,17 +27,31 @@
   ],
   "type": "module",
   "sideEffects": [
-    "./dist/MuxMediaPlayer-BW_nHDUP.js",
+    "./dist/bundle.css",
     "./dist/index.js"
   ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/_exports/index.ts",
+    "./bundle.css": {
+      "types": "./dist/bundle-css.d.ts",
+      "browser": "./dist/bundle.css",
+      "style": "./dist/bundle.css",
+      "node": "./dist/bundle-css.js",
+      "default": "./dist/bundle-css.js"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
+      "./bundle.css": {
+        "types": "./dist/bundle-css.d.ts",
+        "browser": "./dist/bundle.css",
+        "style": "./dist/bundle.css",
+        "node": "./dist/bundle-css.js",
+        "default": "./dist/bundle-css.js"
+      },
       "./package.json": "./package.json"
     }
   },
@@ -71,6 +85,7 @@
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
     "@testing-library/react": "catalog:",
+    "@tsdown/css": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
@@ -90,5 +105,8 @@
   },
   "engines": {
     "node": ">=22.12"
+  },
+  "inlinedDependencies": {
+    "@videojs/react": "10.8.0"
   }
 }
