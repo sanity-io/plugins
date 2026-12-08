@@ -13,7 +13,9 @@ import {
 
 import {Button} from '../ui-components/button/Button'
 
-import {descriptionRoot, imageLayout} from './UpsellPanel.css'
+import * as styles from './UpsellPanel.module.css'
+
+const imageLayout = {vertical: styles.imageVertical, horizontal: styles.imageHorizontal}
 
 type UpsellData = NonNullable<UpsellDataResult['upsellData']>
 
@@ -125,7 +127,7 @@ function UpsellCard(
           />
         )}
         <Box
-          className={descriptionRoot}
+          className={styles.descriptionRoot}
           paddingX={3}
           paddingY={layout === 'horizontal' ? HORIZONTAL_PADDING_Y : 3}
         >

@@ -6,7 +6,7 @@ import type {ReactNode} from 'react'
 import {stockProperties, toStyle, type Ui5Mapping, ui5Properties} from './palette'
 import type {TokenSource} from './stylesheet'
 
-import {mono, reference, scope, swatch} from './Ui5Tool.css'
+import {mono, reference, scope, swatch} from './Ui5Tool.module.css'
 
 export interface PreviewSettings {
   /** The preset the preview applies, or `null` for the theme the Studio applies */

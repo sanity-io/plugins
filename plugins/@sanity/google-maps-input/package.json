@@ -26,6 +26,10 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/bundle.css",
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -53,6 +57,7 @@
   },
   "scripts": {
     "build": "tsdown",
+    "prebuild": "pnpm --filter @repo/css-modules-kit run generate:google-maps-input",
     "prepack": "turbo run build"
   },
   "dependencies": {
@@ -63,11 +68,11 @@
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
-    "@sanity/vanilla-extract-vite-plugin": "catalog:",
+    "@tsdown/css": "catalog:",
     "@types/google.maps": "^3.65.5",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vanilla-extract/css": "catalog:",
+    "lightningcss": "catalog:",
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

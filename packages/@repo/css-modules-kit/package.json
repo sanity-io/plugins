@@ -5,8 +5,13 @@
   "description": "Runs css-modules-kit's codegen for the CSS modules in the monorepo. Its own package because css-modules-kit needs the TypeScript 6 compiler API (`@typescript/typescript6`, aliased as `typescript` here), which the TypeScript 7 the rest of the repo runs on does not ship.",
   "type": "module",
   "scripts": {
-    "generate": "pnpm run generate:themer",
+    "generate": "pnpm run generate:color-input && pnpm run generate:google-maps-input && pnpm run generate:scheduled-publishing && pnpm run generate:test-studio && pnpm run generate:themer && pnpm run generate:workflow",
+    "generate:color-input": "cmk --clean --project ../../../plugins/@sanity/color-input",
+    "generate:google-maps-input": "cmk --clean --project ../../../plugins/@sanity/google-maps-input",
+    "generate:scheduled-publishing": "cmk --clean --project ../../../plugins/@sanity/scheduled-publishing",
+    "generate:test-studio": "cmk --clean --project ../../../dev/test-studio",
     "generate:themer": "cmk --clean --project ../../../plugins/@sanity/themer",
+    "generate:workflow": "cmk --clean --project ../../../plugins/sanity-plugin-workflow",
     "prepare": "pnpm run generate"
   },
   "devDependencies": {

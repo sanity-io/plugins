@@ -37,7 +37,6 @@
     "@sanity/studio-secrets": "workspace:*",
     "@sanity/table": "workspace:*",
     "@sanity/ui": "catalog:",
-    "@sanity/vanilla-extract-vite-plugin": "catalog:",
     "@sanity/vercel-protection-bypass": "workspace:*",
     "@sanity/vision": "catalog:legacy",
     "react": "catalog:legacy",

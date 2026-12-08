@@ -5,8 +5,7 @@
  * {@link https://github.com/casesandberg/react-color/blob/v2.19.3/src/components/common/Alpha.js | react-color's Alpha}
  * (MIT, Copyright (c) 2015 Case Sandberg). See the plugin LICENSE.
  */
-import {assignInlineVars} from '@vanilla-extract/dynamic'
-import {useRef, type ReactElement} from 'react'
+import {useRef, type CSSProperties, type ReactElement} from 'react'
 
 import {Checkboard} from './Checkboard'
 import * as alpha from './helpers/alpha'
@@ -20,19 +19,17 @@ import type {
   RGBColor,
 } from './types'
 
-import {
-  checkboardLayer,
-  container,
-  gradientLayer,
-  gradientVar,
-  pointer,
-  pointerKnob,
-  pointerLeftVar,
-  pointerTopVar,
-  radiusVar,
-  root,
-  shadowVar,
-} from './Alpha.css'
+import * as styles from './Alpha.module.css'
+
+interface AlphaStyle extends CSSProperties {
+  '--color-input-alpha-radius'?: string | undefined
+  '--color-input-alpha-shadow'?: string | undefined
+  '--color-input-alpha-gradient': string
+  '--color-input-alpha-pointer-left'?: string | undefined
+  '--color-input-alpha-pointer-top'?: string | undefined
+}
+
+const pointer = {horizontal: styles.pointerHorizontal, vertical: styles.pointerVertical}
 
 export interface AlphaProps {
   rgb: RGBColor
@@ -83,29 +80,30 @@ export function Alpha({
       : `linear-gradient(to right, rgba(${rgb.r},${rgb.g},${rgb.b}, 0) 0%, rgba(${rgb.r},${rgb.g},${rgb.b}, 1) 100%)`
   const pointerDirection = direction === 'vertical' ? 'vertical' : 'horizontal'
 
+  const style: AlphaStyle = {
+    '--color-input-alpha-radius': radius,
+    '--color-input-alpha-shadow': shadow,
+    '--color-input-alpha-gradient': gradient,
+    '--color-input-alpha-pointer-left':
+      pointerDirection === 'horizontal' ? `${alphaValue * 100}%` : undefined,
+    '--color-input-alpha-pointer-top':
+      pointerDirection === 'vertical' ? `${alphaValue * 100}%` : undefined,
+  }
+
   return (
-    <div
-      className={root}
-      style={assignInlineVars({
-        [radiusVar]: radius,
-        [shadowVar]: shadow,
-        [gradientVar]: gradient,
-        [pointerLeftVar]: pointerDirection === 'horizontal' ? `${alphaValue * 100}%` : undefined,
-        [pointerTopVar]: pointerDirection === 'vertical' ? `${alphaValue * 100}%` : undefined,
-      })}
-    >
-      <div className={checkboardLayer}>
+    <div className={styles.root} style={style}>
+      <div className={styles.checkboardLayer}>
         <Checkboard renderers={renderers} />
       </div>
-      <div className={gradientLayer} />
+      <div className={styles.gradientLayer} />
       <div
-        className={container}
+        className={styles.container}
         ref={containerRef}
         onTouchMove={handleChange}
         onTouchStart={handleChange}
       >
         <div className={pointer[pointerDirection]}>
-          <div className={pointerKnob} />
+          <div className={styles.pointerKnob} />
         </div>
       </div>
     </div>

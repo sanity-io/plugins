@@ -1,0 +1,56 @@
+.root {
+  width: var(--color-input-width);
+}
+
+.saturationCard {
+  position: relative;
+  height: 5em;
+}
+
+.sliderCard {
+  position: relative;
+  height: 10px;
+}
+
+.alphaCard {
+  position: relative;
+  height: 10px;
+}
+
+/*
+ * The doubled class doubles specificity so the white checkerboard base wins over Card's own
+ * `background-color` (same 0-1-0 specificity, but the styled-components rule is injected later
+ * and would win the tie)
+ */
+.alphaCard.alphaCard {
+  background: #fff;
+}
+
+.previewCard {
+  position: relative;
+  min-width: 4em;
+}
+
+.previewCard.previewCard {
+  background: #fff;
+}
+
+.colorBox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-input-preview-bg);
+}
+
+.readOnlyContainer {
+  margin-top: 6rem;
+  background-color: var(--card-bg-color);
+  position: relative;
+  width: 100%;
+}
+
+.fieldsBox {
+  width: 200px;
+}

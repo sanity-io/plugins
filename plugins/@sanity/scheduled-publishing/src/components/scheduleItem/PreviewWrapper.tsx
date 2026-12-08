@@ -25,7 +25,7 @@ import DateWithTooltip from './dateWithTooltip/DateWithTooltip'
 import StateReasonFailedInfo from './StateReasonFailedInfo'
 import User from './User'
 
-import {statusDotPlaceholder} from './PreviewWrapper.css'
+import * as styles from './PreviewWrapper.module.css'
 
 interface Props<TLink extends ElementType | undefined = undefined> {
   children?: ReactNode
@@ -157,7 +157,7 @@ function PreviewWrapper<TLink extends ElementType | undefined = undefined>(props
                   {publishedDocumentId ? (
                     <ScheduleItemStatusIndicator publishedDocumentId={publishedDocumentId} />
                   ) : (
-                    <Box className={statusDotPlaceholder} />
+                    <Box className={styles.statusDotPlaceholder} />
                   )}
                 </Box>
               </Flex>

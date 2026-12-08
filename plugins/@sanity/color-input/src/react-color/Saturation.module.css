@@ -1,0 +1,40 @@
+.root {
+  position: absolute;
+  inset: 0;
+  background: var(--color-input-saturation-hue);
+  border-radius: var(--color-input-saturation-radius);
+}
+
+.white {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--color-input-saturation-radius);
+  background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+}
+
+.black {
+  position: absolute;
+  inset: 0;
+  box-shadow: var(--color-input-saturation-shadow);
+  border-radius: var(--color-input-saturation-radius);
+  background: linear-gradient(to top, #000, rgba(0, 0, 0, 0));
+}
+
+.pointer {
+  position: absolute;
+  top: var(--color-input-saturation-pointer-top);
+  left: var(--color-input-saturation-pointer-left);
+  cursor: default;
+}
+
+.pointerKnob {
+  width: 4px;
+  height: 4px;
+  box-shadow:
+    0 0 0 1.5px #fff,
+    inset 0 0 1px 1px rgba(0, 0, 0, 0.3),
+    0 0 1px 2px rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translate(-2px, -2px);
+}

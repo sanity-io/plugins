@@ -1,24 +1,26 @@
 import {Flex} from '@sanity/ui'
-import {assignInlineVars} from '@vanilla-extract/dynamic'
-import type {ComponentProps} from 'react'
+import type {ComponentProps, CSSProperties} from 'react'
 import tinycolor from 'tinycolor2'
 
 import type {Color, ColorChangeHandler} from './react-color'
 
-import {colorBox, colorBoxContainer, colorListWrap, swatchBackgroundVar} from './ColorList.css'
+import * as styles from './ColorList.module.css'
+
+interface ColorBoxStyle extends CSSProperties {
+  '--color-input-swatch-bg': string
+}
 
 function ColorListWrap(props: ComponentProps<typeof Flex>) {
-  return <Flex {...props} className={colorListWrap} />
+  return <Flex {...props} className={styles.colorListWrap} />
 }
 
 function ColorBoxContainer(props: ComponentProps<'div'>) {
-  return <div {...props} className={colorBoxContainer} />
+  return <div {...props} className={styles.colorBoxContainer} />
 }
 
 function ColorBox({backgroundColor}: {backgroundColor: string}) {
-  return (
-    <div className={colorBox} style={assignInlineVars({[swatchBackgroundVar]: backgroundColor})} />
-  )
+  const style: ColorBoxStyle = {'--color-input-swatch-bg': backgroundColor}
+  return <div className={styles.colorBox} style={style} />
 }
 
 interface ValidatedColor {

@@ -6,13 +6,18 @@
  * (MIT, Copyright (c) 2015 Case Sandberg). See the plugin LICENSE. The upstream
  * `children` cloning branch is dropped as it is unused here.
  */
-import {assignInlineVars} from '@vanilla-extract/dynamic'
-import type {ReactElement} from 'react'
+import type {CSSProperties, ReactElement} from 'react'
 
 import * as checkboardHelper from './helpers/checkboard'
 import type {CheckboardRenderers, RenderersProps} from './types'
 
-import {backgroundImageVar, borderRadiusVar, boxShadowVar, checkboard} from './Checkboard.css'
+import * as styles from './Checkboard.module.css'
+
+interface CheckboardStyle extends CSSProperties {
+  '--color-input-checkboard-radius'?: string | undefined
+  '--color-input-checkboard-shadow'?: string | undefined
+  '--color-input-checkboard-bg'?: string | undefined
+}
 
 const EMPTY_RENDERERS: CheckboardRenderers = {}
 
@@ -33,14 +38,10 @@ export function Checkboard({
   boxShadow,
 }: CheckboardProps): ReactElement {
   const background = checkboardHelper.get(white, grey, size, renderers.canvas)
-  return (
-    <div
-      className={checkboard}
-      style={assignInlineVars({
-        [borderRadiusVar]: borderRadius,
-        [boxShadowVar]: boxShadow,
-        [backgroundImageVar]: background ? `url(${background}) center left` : undefined,
-      })}
-    />
-  )
+  const style: CheckboardStyle = {
+    '--color-input-checkboard-radius': borderRadius,
+    '--color-input-checkboard-shadow': boxShadow,
+    '--color-input-checkboard-bg': background ? `url(${background}) center left` : undefined,
+  }
+  return <div className={styles.checkboard} style={style} />
 }
