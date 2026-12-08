@@ -1,0 +1,137 @@
+import {parseSync, type ESTree} from 'vite'
+
+import type {MovedExports} from './movedExports'
+
+export interface RewrittenImport {
+  statement: 'import' | 'export'
+  name: string
+  from: string
+  to: string
+  /** Offset of the imported name in the original code. */
+  start: number
+}
+
+export interface Edit {
+  start: number
+  end: number
+  text: string
+}
+
+export interface MovedImports {
+  /** Replacements for each statement that names a moved export, in source order. */
+  edits: Edit[]
+  rewritten: RewrittenImport[]
+}
+
+/** Matches modules with an `import … from` or `export … from` statement for `sanity` or one of its entries. */
+export const IMPORTS_SANITY = /\bfrom\s*["']sanity(?:\/[^"']*)?["']/
+
+type Specifier =
+  | ESTree.ImportSpecifier
+  | ESTree.ImportDefaultSpecifier
+  | ESTree.ImportNamespaceSpecifier
+  | ESTree.ExportSpecifier
+
+function nameOf(node: ESTree.ModuleExportName): string {
+  return node.type === 'Literal' ? node.value : node.name
+}
+
+/** The node naming what a specifier reads from the module it imports or re-exports from, if it is a moved value. */
+function movedNode(
+  specifier: Specifier,
+  moved: Map<string, string>,
+): ESTree.ModuleExportName | undefined {
+  switch (specifier.type) {
+    case 'ImportDefaultSpecifier':
+    case 'ImportNamespaceSpecifier':
+      return undefined
+    case 'ImportSpecifier':
+      if (specifier.importKind === 'type') return undefined
+      return moved.has(nameOf(specifier.imported)) ? specifier.imported : undefined
+    case 'ExportSpecifier':
+      if (specifier.exportKind === 'type') return undefined
+      return moved.has(nameOf(specifier.local)) ? specifier.local : undefined
+    default: {
+      const unexpected: never = specifier
+      throw new Error(`Unexpected specifier ${JSON.stringify(unexpected)}`)
+    }
+  }
+}
+
+/**
+ * Finds every `import {…} from` and `export {…} from` statement that names a moved export, and the
+ * statements that replace it: the moved names come from the entry they live on now and everything
+ * else keeps its specifier. A replacement keeps the line count of the statement it replaces, so
+ * every other line stays where it was. Statements that name no moved export are left untouched.
+ */
+export function findMovedImports(
+  code: string,
+  filename: string,
+  movedExports: MovedExports,
+): MovedImports | null {
+  const {program} = parseSync(filename, code)
+  const edits: Edit[] = []
+  const rewritten: RewrittenImport[] = []
+
+  for (const node of program.body) {
+    if (node.type !== 'ImportDeclaration' && node.type !== 'ExportNamedDeclaration') continue
+    if (!node.source) continue
+    const from = node.source.value
+    const moved = movedExports.get(from)
+    if (!moved) continue
+    const keyword = node.type === 'ImportDeclaration' ? 'import' : 'export'
+    if ((node.type === 'ImportDeclaration' ? node.importKind : node.exportKind) === 'type') continue
+
+    const kept: Specifier[] = []
+    const byTarget = new Map<string, Specifier[]>()
+    for (const specifier of node.specifiers) {
+      const imported = movedNode(specifier, moved)
+      if (!imported) {
+        kept.push(specifier)
+        continue
+      }
+      const name = nameOf(imported)
+      const to = moved.get(name)!
+      byTarget.set(to, [...(byTarget.get(to) ?? []), specifier])
+      rewritten.push({statement: keyword, name, from, to, start: imported.start})
+    }
+    if (byTarget.size === 0) continue
+
+    const text = (specifier: Specifier) => code.slice(specifier.start, specifier.end)
+    const statements: string[] = []
+    if (kept.length > 0) {
+      const unbraced = kept.filter(
+        (specifier) => specifier.type !== 'ImportSpecifier' && specifier.type !== 'ExportSpecifier',
+      )
+      const braced = kept.filter(
+        (specifier) => specifier.type === 'ImportSpecifier' || specifier.type === 'ExportSpecifier',
+      )
+      const clause = [
+        ...unbraced.map(text),
+        ...(braced.length > 0 ? [`{${braced.map(text).join(', ')}}`] : []),
+      ]
+      statements.push(`${keyword} ${clause.join(', ')} from ${JSON.stringify(from)}`)
+    }
+    for (const [to, specifiers] of byTarget) {
+      statements.push(`${keyword} {${specifiers.map(text).join(', ')}} from ${JSON.stringify(to)}`)
+    }
+    const lines = code.slice(node.start, node.end).split('\n').length - 1
+    edits.push({
+      start: node.start,
+      end: node.end,
+      text: `${statements.join('; ')};${'\n'.repeat(lines)}`,
+    })
+  }
+
+  return edits.length > 0 ? {edits, rewritten} : null
+}
+
+export function applyEdits(code: string, edits: readonly Edit[]): string {
+  let result = ''
+  let offset = 0
+  for (const {start, end, text} of edits) {
+    result += code.slice(offset, start) + text
+    offset = end
+  }
+  return result + code.slice(offset)
+}

@@ -8,6 +8,7 @@ import {
 } from './src/hierarchicalDocumentList'
 import {internationalizedArrayExample} from './src/internationalizedArray'
 import {mediaExample} from './src/media'
+import {movedExportsExample} from './src/movedExports'
 
 const projectId = process.env.SANITY_E2E_PROJECT_ID || 'a1psl692'
 const fallbackDataset = process.env.SANITY_E2E_DATASET || 'plugins'
@@ -47,6 +48,7 @@ function createWorkspace(name: string, title: string, dataset: string): Workspac
       internationalizedArrayExample(),
       hierarchicalDocumentListExample(),
       mediaExample(),
+      movedExportsExample(),
     ],
     schema: {types: [smokeTestDocument]},
   }

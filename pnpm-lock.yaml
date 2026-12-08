@@ -438,6 +438,10 @@ snapshots:
 					"specifier": "^7.21.7",
 					"version": "7.21.7",
 				},
+				"vite": {
+					"specifier": "^8.4.1",
+					"version": "8.4.1",
+				},
 				"vitest": {
 					"specifier": "^5.0.5",
 					"version": "5.1.2",
@@ -563,11 +567,16 @@ snapshots:
 				"styled-components": "catalog:",
 			},
 			"devDependencies": {
+				"@sanity/vite-plugin-moved-exports": "workspace:*",
 				"@tsconfig/vite-react": {
 					"specifier": "^8.1.1",
 					"version": "8.1.2",
 				},
 				"@types/react": "catalog:",
+				"e2e-v6-style-plugin": {
+					"specifier": "file:./fixtures/v6-style-plugin",
+					"version": "file:dev/e2e-studio/fixtures/v6-style-plugin",
+				},
 				"typescript": "catalog:",
 			},
 		},
@@ -631,10 +640,7 @@ snapshots:
 					"version": "10.6.10",
 				},
 				"styled-components": "catalog:",
-				"vite": {
-					"specifier": "^8.3.4",
-					"version": "8.4.1",
-				},
+				"vite": "catalog:",
 				"vitest": {
 					"specifier": "catalog:",
 					"with": {
@@ -951,6 +957,25 @@ snapshots:
 				},
 				"tsdown": "catalog:",
 				"typescript": "catalog:",
+			},
+		},
+
+		"packages/@sanity/vite-plugin-moved-exports": {
+			"name": "@sanity/vite-plugin-moved-exports",
+			"devDependencies": {
+				"@sanity/tsconfig": "catalog:",
+				"@sanity/tsdown-config": "catalog:",
+				"@types/node": {
+					"specifier": "^24.19.4",
+					"version": "24.19.4",
+				},
+				"sanity": {
+					"specifier": "next-major",
+					"version": "7.0.0-next-major.20261207235713",
+				},
+				"tsdown": "catalog:",
+				"typescript": "catalog:",
+				"vite": "catalog:",
 			},
 		},
 
@@ -24322,6 +24347,22 @@ snapshots:
 				"inherits": "2.0.4",
 				"readable-stream": "3.6.2",
 				"stream-shift": "1.0.3",
+			},
+		},
+
+		"e2e-v6-style-plugin@file:dev/e2e-studio/fixtures/v6-style-plugin": {
+			"peerDependencies": {
+				"react": {
+					"specifier": "*",
+					"version": "19.3.1",
+				},
+				"sanity": {
+					"specifier": "*",
+					"version": "7.0.0-next-major.20261207235713",
+					"with": {
+						"supports-color": "8.1.1",
+					},
+				},
 			},
 		},
 

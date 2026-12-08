@@ -42,6 +42,8 @@ export default defineConfig({
     // Runs sanity 6.27.0. The monorepo typechecks next-major only, with no tsconfig
     // paths to give this studio its own `sanity`, so the v6/v7 mix is not part of `pnpm lint`.
     'dev/test-studio-legacy/**',
+    // Stands in for a v6 plugin installed from npm, so it keeps the imports the Studio v7 rules report
+    'dev/e2e-studio/fixtures/**',
   ],
   rules: {
     // This monorepo builds plugins with React Compiler, so unlike the plugin-kit preset

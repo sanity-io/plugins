@@ -134,9 +134,10 @@ Sessions can be compared in the DevTools UI to diff bundle changes between build
 
 ## Tooling Packages
 
-| Package                                               | Description                                             |
-| ----------------------------------------------------- | ------------------------------------------------------- |
-| [`@sanity/plugin-kit`](./packages/@sanity/plugin-kit) | CLI toolkit for developing and verifying Sanity plugins |
+| Package                                                                             | Description                                                            |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [`@sanity/plugin-kit`](./packages/@sanity/plugin-kit)                               | CLI toolkit for developing and verifying Sanity plugins                |
+| [`@sanity/vite-plugin-moved-exports`](./packages/@sanity/vite-plugin-moved-exports) | Rewrites imports of exports Studio v7 moved in a studio's dependencies |
 
 ## Contributing
 

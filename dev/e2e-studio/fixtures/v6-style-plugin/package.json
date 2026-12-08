@@ -1,0 +1,17 @@
+{
+  "name": "e2e-v6-style-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Stands for an installed plugin that still imports exports the v6 way, which @sanity/vite-plugin-moved-exports rewrites",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "peerDependencies": {
+    "react": "*",
+    "sanity": "*"
+  }
+}

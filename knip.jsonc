@@ -40,6 +40,10 @@
         "tsrs",
       ],
     },
+    "dev/e2e-studio": {
+      // Installed through `file:` and imported by package name, as a plugin from npm would be
+      "entry": ["fixtures/*/index.{js,d.ts}"],
+    },
     "dev/test-studio": {
       "entry": ["migrations/**/*.ts"],
       "project": ["src/**/*.{ts,tsx}"],
@@ -83,6 +87,11 @@
         "styled-components",
         "@types/react",
       ],
+    },
+    "packages/@sanity/vite-plugin-moved-exports": {
+      "project": ["src/**/*.ts"],
+      // The tests read the installed `sanity` through `require.resolve` and Vite, never an import
+      "ignoreDependencies": ["sanity"],
     },
     "plugins/@sanity/assist": {
       "project": ["src/**/*.{ts,tsx}"],

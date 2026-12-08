@@ -20,8 +20,10 @@
     "styled-components": "catalog:"
   },
   "devDependencies": {
+    "@sanity/vite-plugin-moved-exports": "workspace:*",
     "@tsconfig/vite-react": "^8.1.1",
     "@types/react": "catalog:",
+    "e2e-v6-style-plugin": "file:./fixtures/v6-style-plugin",
     "typescript": "catalog:"
   }
 }
