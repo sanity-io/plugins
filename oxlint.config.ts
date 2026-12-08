@@ -110,7 +110,7 @@ export default defineConfig({
               ...(sharedRestrictedImportsOptions.paths ?? []),
               {
                 name: 'styled-components',
-                message: 'Style with vanilla-extract (`*.css.ts`) instead.',
+                message: 'Style with CSS Modules (`*.module.css`) instead.',
               },
             ],
           },

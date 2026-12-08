@@ -21,6 +21,11 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/growthbook/index.js",
+    "./dist/index.js",
+    "./dist/launchDarkly/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",

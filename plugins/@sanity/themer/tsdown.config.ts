@@ -15,10 +15,10 @@ export default defineConfig({
   // (`browser`/`style` resolve to the stylesheet, `node`/`default` to a no-op
   // shim), like `@sanity/vision` ships its styles. The `tool` entry is the only
   // one with styles, so it is the only one that gets the self-referential
-  // `import '@sanity/themer/bundle.css'` injected — which is why package.json
-  // lists `./dist/tool.js` in `sideEffects` next to `*.css`: flagged
-  // side-effect free, bundlers may bypass the entry and drop the bare CSS
-  // import with it before the stylesheet's own side-effect status is consulted.
+  // `import '@sanity/themer/bundle.css'` injected — which is why the build
+  // lists `./dist/tool.js` in `package.json#sideEffects` next to the stylesheet:
+  // flagged side-effect free, bundlers may bypass the entry and drop the bare
+  // CSS import with it before the stylesheet's own side-effect status is consulted.
   // Both entries also import `@sanity/ui/styles.css`, so `./dist/index.js` is
   // listed for the same reason
   css: {
@@ -49,4 +49,7 @@ export default defineConfig({
       exclude: Features.LightDark,
     },
   },
+  // Moves CSS imports Rolldown leaves in content-hashed chunks into the entries, so only the
+  // entries are side-effectful
+  experimental: {hoistCssImportsToEntry: true},
 }) satisfies Promise<UserConfig | UserConfig[]>

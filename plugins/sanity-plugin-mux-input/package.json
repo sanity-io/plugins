@@ -26,6 +26,10 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/MuxMediaPlayer-BW_nHDUP.js",
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/_exports/index.ts",

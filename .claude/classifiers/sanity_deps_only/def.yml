@@ -86,7 +86,6 @@ prompt: |
   - @sanity/ui
   - @sanity/util
   - @sanity/uuid
-  - @sanity/vanilla-extract-vite-plugin
   - @sanity/vercel-protection-bypass
   - @sanity/vision
 

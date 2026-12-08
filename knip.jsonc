@@ -17,7 +17,6 @@
     "pnpm-workspace.yaml": ["catalog", "unlisted"],
   },
   "ignoreDependencies": [
-    "@vanilla-extract/css",
     "oxc-transform-react",
     // `stylelint.config.mjs` extends them through the `@sanity/plugin-kit/stylelint` preset, which
     // resolves them from plugin-kit's own dependencies so plugins need not install them
