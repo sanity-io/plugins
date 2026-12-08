@@ -87,12 +87,12 @@ export const useDuplicateWithTranslationsAction = ({
     // Async function that does the actual work
     async function performDuplication(): Promise<void> {
       if (!metadataDocument) {
-        return Promise.reject(new Error('Metadata document not found'))
+        throw new Error('Metadata document not found')
       }
 
       const translationsArray = metadataDocument[TRANSLATIONS_ARRAY_NAME]
       if (!translationsArray || translationsArray.length === 0) {
-        return Promise.reject(new Error('No translations found in metadata document'))
+        throw new Error('No translations found in metadata document')
       }
 
       // 1. Duplicate the document and its localized versions
@@ -143,7 +143,7 @@ export const useDuplicateWithTranslationsAction = ({
       )
 
       if (duplicateMetadata.disabled) {
-        return Promise.reject(new Error('Cannot duplicate document'))
+        throw new Error('Cannot duplicate document')
       }
 
       const duplicateMetadataSuccess = firstValueFrom(
