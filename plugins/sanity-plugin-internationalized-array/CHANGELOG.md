@@ -1,5 +1,13 @@
 # sanity-plugin-internationalized-array
 
+## 6.0.2
+
+### Patch Changes
+
+- [#2523](https://github.com/sanity-io/plugins/pull/2523) [`ab1ed97`](https://github.com/sanity-io/plugins/commit/ab1ed97338afa0f26221c37e46b6540118e6db8e) Thanks [@stipsan](https://github.com/stipsan)! - Declare `sideEffects` in `package.json`. Only stylesheets and the files that import them are marked as having side effects, so bundlers can tree-shake everything else.
+
+- [#2539](https://github.com/sanity-io/plugins/pull/2539) [`26b0876`](https://github.com/sanity-io/plugins/commit/26b0876790c3930c14f2eb270be960aabaf9cf1c) Thanks [@stipsan](https://github.com/stipsan)! - Replace deprecated `paths` with `path` in array schema custom validation errors
+
 ## 6.0.1
 
 ### Patch Changes

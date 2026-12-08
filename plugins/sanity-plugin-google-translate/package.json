@@ -1,6 +1,6 @@
 {
   "name": "sanity-plugin-google-translate",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Translate your content with Google Translate directly from your Sanity Studio",
   "keywords": [
     "sanity",

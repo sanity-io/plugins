@@ -1,5 +1,13 @@
 # @sanity/block-insert-picker
 
+## 2.0.1
+
+### Patch Changes
+
+- [#2540](https://github.com/sanity-io/plugins/pull/2540) [`94b4aa6`](https://github.com/sanity-io/plugins/commit/94b4aa6e8d05d6611fb6074a9854113659c29687) Thanks [@stipsan](https://github.com/stipsan)! - Support `@portabletext/editor` v8, the major Sanity Studio ships from v6.27 and in v7. The `@portabletext/editor` peer range is now `^8.3.0` (was `^7.10.7`) and `@portabletext/plugin-input-rule` is updated to `^7.0.32`, so installing the plugin next to a supported Studio no longer reports unmet peer dependencies.
+
+- [#2523](https://github.com/sanity-io/plugins/pull/2523) [`ab1ed97`](https://github.com/sanity-io/plugins/commit/ab1ed97338afa0f26221c37e46b6540118e6db8e) Thanks [@stipsan](https://github.com/stipsan)! - Declare `sideEffects` in `package.json`. Only stylesheets and the files that import them are marked as having side effects, so bundlers can tree-shake everything else.
+
 ## 2.0.0
 
 ### Major Changes

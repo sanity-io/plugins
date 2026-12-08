@@ -1,6 +1,6 @@
 {
   "name": "@sanity/plugin-kit",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "description": "Enhanced Sanity.io plugin development experience",
   "keywords": [
     "bootstrap",

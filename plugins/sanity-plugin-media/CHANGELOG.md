@@ -1,5 +1,15 @@
 # sanity-plugin-media
 
+## 7.1.0
+
+### Minor Changes
+
+- [#2223](https://github.com/sanity-io/plugins/pull/2223) [`09dc2ef`](https://github.com/sanity-io/plugins/commit/09dc2efa098792238ad6f71cf5007685a2b23f90) Thanks [@trostum](https://github.com/trostum)! - Add search, tag and folder filters to the "Choose a replacement image" dialog, and ask for confirmation before replacing. The dialog runs its own search across all images, independent of the browser's current search and filters, and the confirmation step shows the current and replacement image side by side with the number of documents that will be updated.
+
+### Patch Changes
+
+- [#2523](https://github.com/sanity-io/plugins/pull/2523) [`ab1ed97`](https://github.com/sanity-io/plugins/commit/ab1ed97338afa0f26221c37e46b6540118e6db8e) Thanks [@stipsan](https://github.com/stipsan)! - Declare `sideEffects` in `package.json`. Only stylesheets and the files that import them are marked as having side effects, so bundlers can tree-shake everything else.
+
 ## 7.0.0
 
 ### Major Changes
