@@ -5,10 +5,10 @@ import ui5StylesCss from 'ui5/styles.css?raw'
 
 /**
  * Where a v5 color token gets its color from, in Themer's terms: from a scale
- * a Themer palette replaces — `--blue-*` for the accent, `--gray-*` for the
- * text, `--white`/`--black` for the backgrounds — from a scale Themer leaves
- * stock (the other hues), or from a color written straight into the
- * stylesheet, which no palette reaches.
+ * a Themer palette replaces — `--sui-blue-*` for the accent, `--sui-gray-*` for
+ * the text, `--sui-white`/`--sui-black` for the backgrounds — from a scale
+ * Themer leaves stock (the other hues), or from a color written straight into
+ * the stylesheet, which no palette reaches.
  */
 export type TokenSource = 'accent' | 'text' | 'background' | 'stock' | 'fixed'
 
@@ -22,11 +22,11 @@ export interface Ui5Token {
 }
 
 export interface Ui5Stylesheet {
-  /** The scales: `--white`, `--black` and every `--<hue>-<tint>` */
+  /** The scales: `--sui-white`, `--sui-black` and every `--sui-<hue>-<tint>` */
   scales: Ui5Token[]
   /** The color tokens declared on `:root` that are not scales */
   semantic: Ui5Token[]
-  /** The `--tone-*` scale of each tone class */
+  /** The color tokens each tone class declares again from its hue's scale */
   tones: {tone: Tone; tokens: Ui5Token[]}[]
   /** Every custom property declared on `:root`, colors or not, as declared */
   root: ReadonlyMap<CustomPropertyName, string>
@@ -54,7 +54,7 @@ const THEMER_SCALES: Partial<Record<string, TokenSource>> = {
 const PALETTE_ORDER = Object.keys(buildPalette().light)
 const PALETTE_HUES = new Set(PALETTE_ORDER)
 
-const SCALE_TOKEN = /^--([a-z]+)(?:-(\d+))?$/
+const SCALE_TOKEN = /^--sui-([a-z]+)(?:-(\d+))?$/
 const VAR_REFERENCE = /var\(\s*(--[\w-]+)/g
 /** A color written as a literal — a relative color (`rgb(from …)`) reads another color instead */
 const LITERAL_COLOR =
@@ -64,7 +64,7 @@ function isCustomPropertyName(name: string): name is CustomPropertyName {
   return name.startsWith('--')
 }
 
-/** The hue of a scale token — `white`, `black`, or the hue of a `--<hue>-<tint>` — or `null` for any other token */
+/** The hue of a scale token — `white`, `black`, or the hue of a `--sui-<hue>-<tint>` — or `null` for any other token */
 export function scaleHue(name: string): string | null {
   const [, hue, tint] = SCALE_TOKEN.exec(name) ?? []
 
@@ -210,7 +210,8 @@ function parseUi5Stylesheet(css: string): Ui5Stylesheet {
 
   // What a component reads, classified the way it renders without a tone:
   // the `:root` definitions, the tokens only toned elements declare, and the
-  // `--tone-*` scale — whose source depends on the tone, so it gets them all
+  // tokens the tone classes declare again — whose source depends on the tone,
+  // so they get them all
   const globalTokens = new Map<string, Ui5Token>(rootTokens.map((token) => [token.name, token]))
   const tonedOnly = Array.from(toned.keys()).filter((name) => !root.has(name))
   for (const token of colorTokens(tonedOnly, new Map([...root, ...toned]))) {
@@ -228,7 +229,7 @@ function parseUi5Stylesheet(css: string): Ui5Stylesheet {
     const matched = rules.filter((rule) =>
       patterns.some((pattern) => pattern.test(rule.selectorText)),
     )
-    // A component's own custom properties (`--background-color`, …) only
+    // A component's own custom properties (`--sui-background-color`, …) only
     // pass a global token on, so they are followed through to it
     const local = new Map<string, string>()
     for (const rule of matched) {

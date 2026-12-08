@@ -474,8 +474,9 @@ function Findings({readings}: {readings: ReadonlyMap<string, string> | undefined
           title="Themer's palettes map onto v5's scales"
         >
           v5's stock scales are the palette Themer starts from, so the accent can replace{' '}
-          <code>--blue-*</code>, the text color <code>--gray-*</code>, and the backgrounds{' '}
-          <code>--white</code> and <code>--black</code>, like they replace those scales for v4.
+          <code>--sui-blue-*</code>, the text color <code>--sui-gray-*</code>, and the backgrounds{' '}
+          <code>--sui-white</code> and <code>--sui-black</code>, like they replace those scales for
+          v4.
         </FindingCard>
 
         <FindingCard
@@ -504,11 +505,11 @@ function Findings({readings}: {readings: ReadonlyMap<string, string> | undefined
           title="v5's tokens resolve once, on :root"
         >
           {rootTokens.size} tokens read the scales from <code>:root</code> (
-          <code>--foreground-high</code>, <code>--separator-low</code>, …) and resolve there, so
-          scales replaced on an element further down don&apos;t reach them. A theme has to go on{' '}
-          <code>:root</code>, or declare these tokens again where it goes — which Themer&apos;s
-          theme cards and split preview need. Only toned elements (<code>sui-tone-*</code>) resolve
-          them anew.
+          <code>--sui-foreground-high</code>, <code>--sui-separator-low</code>, …) and resolve
+          there, so scales replaced on an element further down don&apos;t reach them. A theme has to
+          go on <code>:root</code>, or declare these tokens again where it goes — which
+          Themer&apos;s theme cards and split preview need. Only toned elements (
+          <code>sui-tone-*</code>) resolve them anew.
         </FindingCard>
 
         <FindingCard
@@ -526,9 +527,9 @@ function Findings({readings}: {readings: ReadonlyMap<string, string> | undefined
           status="info"
           title="The accent reaches less of v5"
         >
-          Primary buttons are neutral in v5 — <code>--background-high-emphasized</code> reads the
-          text scale — and links inherit the text color. The accent only colors checked controls,
-          selected list items, focus rings and some code tokens.
+          Primary buttons are neutral in v5 — <code>--sui-background-high-emphasized</code> reads
+          the text scale — and links inherit the text color. The accent only colors checked
+          controls, selected list items, focus rings and some code tokens.
         </FindingCard>
 
         <FindingCard

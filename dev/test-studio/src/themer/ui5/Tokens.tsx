@@ -41,7 +41,7 @@ function isFixed(token: Ui5Token): boolean {
 
 function probeProperty(token: Ui5Token): ProbeProperty {
   if (/\bsolid\b/.test(token.value)) return 'outline-color'
-  if (token.name.startsWith('--shadow-')) return 'box-shadow'
+  if (token.name.startsWith('--sui-shadow-')) return 'box-shadow'
 
   return 'background-color'
 }
@@ -183,9 +183,9 @@ function ToneTable({readings}: {readings: Readings}) {
           Tones
         </Heading>
         <Text muted size={1}>
-          Each <code>sui-tone-*</code> class maps a scale onto <code>--tone-50</code> to{' '}
-          <code>--tone-950</code>, and the surface tokens of toned elements read those. Only the
-          neutral tone reads a scale Themer replaces.
+          Each <code>sui-tone-*</code> class declares the surface tokens (
+          <code>--sui-background-low</code>, <code>--sui-separator-high</code>, …) again from its
+          hue&apos;s scale. Only the neutral tone reads a scale Themer replaces.
         </Text>
       </Stack>
       {tones.map(({tone, tokens}) => {
