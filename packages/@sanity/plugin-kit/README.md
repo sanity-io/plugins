@@ -308,18 +308,11 @@ plugin turns it on with `'plugin-kit/studio-v7-exports': 'error'`:
   so entrypoints that never render it, such as migrations, are left alone. v3 and older ship no
   stylesheet. `--fix` adds the import.
 
-The data behind `plugin-kit/studio-v7-exports` is `src/v7-export-changes.json`, generated from
-[`v6-v7-export-changes.json` and `v6-first-available.json`](https://github.com/sanity-io/sanity/tree/main/packages/%40repo/test-dts-exports/export-changes)
-in sanity-io/sanity at the commit its `source.sha` names. The
-[Update Studio v7 export changes if needed](https://github.com/sanity-io/plugins/actions/workflows/update-v7-export-changes-if-needed.yml)
-workflow regenerates it from `main` every day, or from the branch, tag or commit you give it
-when you run it, and opens a pull request when the data changed. To regenerate it yourself from the
-head of `main`, run (add `--ref <branch, tag or commit>` to read another ref, or `--dry-run` to
-only check whether the data changed):
-
-```sh
-pnpm --filter @sanity/plugin-kit generate:v7-export-changes
-```
+The data behind `plugin-kit/studio-v7-exports` is the `lib/export-changes.json` that `sanity`
+ships from 7.0.0 on: every v6 export that v7 moves, removes or makes `@internal`, and the first v6
+release that exports each one at its new path. The rule reads it from the `sanity` the linted
+package resolves, and only reports once that `sanity` ships the file: with Studio v6 installed, it
+reports nothing. It never fetches anything.
 
 ## Verify plugin package
 

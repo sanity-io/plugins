@@ -2,6 +2,7 @@ import {defineRule, type ESTree, type Fixer} from '@oxlint/plugins'
 
 import {studioTargets} from './constants.ts'
 import {findPackageJson} from './package-json.ts'
+import type {ExportChange, ExportChangesData} from './sanity-export-changes.ts'
 import {
   compareVersions,
   formatVersion,
@@ -9,29 +10,6 @@ import {
   readSanityRange,
   type Version,
 } from './sanity-peer-range.ts'
-
-/** One entry of `v7-export-changes.json`. */
-export interface ExportChange {
-  name: string
-  from: string
-  kind: string
-  fate: string
-  to?: string
-  toName?: string
-  /** For a move to a `sanity` entry: the first v6 release that exports it from `to`. */
-  v6Since?: string
-  note?: string
-  tags?: {v6: string; v7: string}
-}
-
-/** The data `scripts/generate-v7-export-changes.ts` writes. */
-export interface ExportChangesData {
-  /** The last stable v6 release, and the next one that is planned. */
-  v6Releases: {publishedThrough: string; planned: string}
-  changes: readonly ExportChange[]
-  /** The names of each internals entry by the first v6 release that exports them there. */
-  internalsFirstAvailable: Record<string, Record<string, readonly string[]>>
-}
 
 const INTERNALS = 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 /** Internals entries that only lazily loaded code may import (the studio's first-load rule). */
@@ -141,22 +119,36 @@ function v6FloorOf(filename: string): Version | null {
 }
 
 /** `v6Since` when it is above `floor`, as the version to raise the floor to. */
-function aboveFloor(v6Since: string | undefined, floor: Version | null): string | undefined {
-  if (!floor || v6Since === undefined) return undefined
+function aboveFloor(v6Since: string | null | undefined, floor: Version | null): string | undefined {
+  if (!floor || !v6Since) return undefined
   const since = parseVersion(v6Since)
   return since && compareVersions(since, floor) > 0 ? v6Since : undefined
 }
 
-/**
- * The rule for one set of export changes, so tests can run it on their own data.
- */
-export function studioV7Exports({v6Releases, changes, internalsFirstAvailable}: ExportChangesData) {
+/** Whether `floor` supports a v6 that has no release exporting `change` from its new path. */
+function notOnV6(change: ExportChange, floor: Version | null): boolean {
+  return floor !== null && change.v6Since === null
+}
+
+interface ExportChangesIndex {
+  bySource: Map<string, Map<string, ExportChange>>
+  /** The first v6 release that exports each name, or `null` for none, by the entry it exports it from. */
+  sinceByTarget: Map<string, Map<string, string | null>>
+  internalsFirstAvailable: ExportChangesData['internalsFirstAvailable']
+  /** Says so when `since` is only planned. */
+  plannedNote: (since: string) => string
+}
+
+function indexExportChanges({
+  v6Releases,
+  changes,
+  internalsFirstAvailable,
+}: ExportChangesData): ExportChangesIndex {
   const publishedThrough = parseVersion(v6Releases.publishedThrough)
   const bySource = new Map<string, Map<string, ExportChange>>()
-  /** The first v6 release that exports each name, by the entry it exports it from. */
-  const sinceByTarget = new Map<string, Map<string, string>>()
+  const sinceByTarget = new Map<string, Map<string, string | null>>()
   for (const [entry, releases] of Object.entries(internalsFirstAvailable)) {
-    const names = new Map<string, string>()
+    const names = new Map<string, string | null>()
     for (const [release, released] of Object.entries(releases)) {
       for (const name of released) names.set(name, release)
     }
@@ -166,19 +158,36 @@ export function studioV7Exports({v6Releases, changes, internalsFirstAvailable}: 
     let names = bySource.get(change.from)
     if (!names) bySource.set(change.from, (names = new Map()))
     names.set(change.name, change)
-    if (change.fate === 'moved' && change.to && change.v6Since) {
+    if (change.fate === 'moved' && change.to && change.v6Since !== undefined) {
       let targets = sinceByTarget.get(change.to)
       if (!targets) sinceByTarget.set(change.to, (targets = new Map()))
       targets.set(change.toName ?? change.name, change.v6Since)
     }
   }
 
-  /** Says so when `since` is only planned. */
-  function plannedNote(since: string): string {
-    const version = parseVersion(since)
-    return version && publishedThrough && compareVersions(version, publishedThrough) > 0
-      ? ` (${since} is planned, but not published as a stable release yet)`
-      : ''
+  return {
+    bySource,
+    sinceByTarget,
+    internalsFirstAvailable,
+    plannedNote(since) {
+      const version = parseVersion(since)
+      return version && publishedThrough && compareVersions(version, publishedThrough) > 0
+        ? ` (${since} is planned, but not published as a stable release yet)`
+        : ''
+    },
+  }
+}
+
+/**
+ * The rule, checking each file against the export changes `dataFor` gives for it. Files without
+ * any are not checked.
+ */
+export function studioV7Exports(dataFor: (filename: string) => ExportChangesData | undefined) {
+  const indexes = new WeakMap<ExportChangesData, ExportChangesIndex>()
+  function indexFor(data: ExportChangesData): ExportChangesIndex {
+    let index = indexes.get(data)
+    if (!index) indexes.set(data, (index = indexExportChanges(data)))
+    return index
   }
 
   return defineRule({
@@ -186,7 +195,7 @@ export function studioV7Exports({v6Releases, changes, internalsFirstAvailable}: 
       type: 'problem',
       docs: {
         description:
-          "Experimental. Disallow imports of `sanity` exports that Studio v7 moves, removes or makes `@internal`, from the v6 to v7 export changes report, and imports that the plugin's v6 floor does not have. Moved imports are rewritten to the new path when the plugin's v6 floor exports it there.",
+          "Experimental. Disallow imports of `sanity` exports that Studio v7 moves, removes or makes `@internal`, from the export changes `sanity` publishes, and imports that the plugin's v6 floor does not have. Moved imports are rewritten to the new path when the plugin's v6 floor exports it there.",
       },
       fixable: 'code',
       messages: {
@@ -197,6 +206,8 @@ export function studioV7Exports({v6Releases, changes, internalsFirstAvailable}: 
           "`{{name}}` from `{{from}}` is only exported by Studio v6 from {{since}}{{planned}}, and this plugin's `sanity` peer range allows v6 from {{floor}}. Raise the v6 part of the range to `^{{since}}`.",
         notOnV6:
           "`{{name}}` from `{{from}}` is not exported by any Studio v6 release, and this plugin's `sanity` peer range allows v6. Keep it out of code that runs on v6, or support Studio v7 only.",
+        movedNotOnV6:
+          "`{{name}}` from `{{from}}` moved in Studio v7 to `{{to}}`, which no Studio v6 release exports, and this plugin's `sanity` peer range allows v6. Support Studio v7 only to import it from `{{to}}`, or keep this import, with a disable comment, while the plugin supports v6.{{lazy}}",
         removed: '`{{name}}` from `{{from}}`: {{note}}',
         internal:
           '`{{name}}` from `{{from}}` is `@internal` on Studio v7 (`@{{v6}}` on v6): it can change or disappear in any release.',
@@ -204,6 +215,10 @@ export function studioV7Exports({v6Releases, changes, internalsFirstAvailable}: 
       schema: [],
     },
     create(context) {
+      const exportChanges = dataFor(context.filename)
+      if (!exportChanges) return {}
+      const {bySource, sinceByTarget, internalsFirstAvailable, plannedNote} =
+        indexFor(exportChanges)
       const floor = v6FloorOf(context.filename)
       const floorText = floor ? formatVersion(floor) : ''
 
@@ -218,7 +233,11 @@ export function studioV7Exports({v6Releases, changes, internalsFirstAvailable}: 
         for (const specifier of node.specifiers) {
           const sourceName = sourceNameOf(specifier)
           const change = sourceName === undefined ? undefined : names?.get(sourceName)
-          if (change?.fate === 'moved' && !aboveFloor(change.v6Since, floor)) {
+          if (
+            change?.fate === 'moved' &&
+            !notOnV6(change, floor) &&
+            !aboveFloor(change.v6Since, floor)
+          ) {
             fixable.set(specifier, change)
           }
         }
@@ -231,8 +250,8 @@ export function studioV7Exports({v6Releases, changes, internalsFirstAvailable}: 
           if (!change) {
             if (!targets || !floor) continue
             const v6Since = targets.get(sourceName)
-            if (v6Since === undefined) {
-              if (internalsFirstAvailable[source]) {
+            if (v6Since === undefined || v6Since === null) {
+              if (v6Since === null || internalsFirstAvailable[source]) {
                 context.report({
                   node: specifier,
                   messageId: 'notOnV6',
@@ -261,7 +280,13 @@ export function studioV7Exports({v6Releases, changes, internalsFirstAvailable}: 
           if (change.fate === 'moved') {
             const since = aboveFloor(change.v6Since, floor)
             const to = change.to!
-            if (since) {
+            if (notOnV6(change, floor)) {
+              context.report({
+                node: specifier,
+                messageId: 'movedNotOnV6',
+                data: {...data, to, lazy: lazyNote(to)},
+              })
+            } else if (since) {
               context.report({
                 node: specifier,
                 messageId: 'movedAboveFloor',
