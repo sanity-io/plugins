@@ -197,8 +197,8 @@ snapshots:
 					"version": "18.0.1",
 				},
 				"@hookform/resolvers": {
-					"specifier": "^4.1.3",
-					"version": "4.1.3",
+					"specifier": "^7.0.12",
+					"version": "7.0.12",
 				},
 				"@portabletext/block-tools": {
 					"specifier": "^5.2.0",
@@ -450,14 +450,14 @@ snapshots:
 			},
 			"media": {
 				"@hookform/resolvers": {
-					"specifier": "^6.0.2",
-					"version": "6.0.2",
+					"specifier": "^7.0.12",
+					"version": "7.0.12",
 				},
 			},
 			"next": {
 				"groq": {
 					"specifier": "next-major",
-					"version": "7.0.0-next-major.20261207232504",
+					"version": "7.0.0-next-major.20261207235713",
 				},
 			},
 		},
@@ -9093,27 +9093,9 @@ snapshots:
 			},
 		},
 
-		"@hookform/resolvers@4.1.3": {
-			"integrity": "sha512-Jsv6UOWYTrEFJ/01ZrnwVXs7KDvP8XIo115i++5PWvNkNvkrsTfGiLS6w+eJ57CYtUtDQalUWovCZDHFJ8u1VQ==",
+		"@hookform/resolvers@7.0.12": {
+			"integrity": "sha512-2sEml326+/Ha5OuiqXQOfpTxIAx2Y+FDhvgoI9cbiNjb6aWqBkj0KWnhP0DHuj5VoG/WXtNabWjykknfLCIy5Q==",
 			"peerDependencies": {
-				"react-hook-form": {
-					"specifier": "^7.0.0",
-					"version": "7.93.0",
-				},
-			},
-			"dependencies": {
-				"@standard-schema/utils": "0.3.0",
-			},
-		},
-
-		"@hookform/resolvers@6.0.2": {
-			"integrity": "sha512-e2dqUOlaGuirKVOd/iZWk/Yg5zeaGw7t0hSc3LzxL3o7eZGwZkTyEbBL8H52m0wRKEsNLWoMGOiXGHbPHTXlEQ==",
-			"peerDependencies": {
-				"@sinclair/typebox": {
-					"specifier": ">=0.25.24",
-					"version": "0.25.24",
-					"optional": true,
-				},
 				"@standard-schema/spec": {
 					"specifier": "^1.0.0",
 					"version": "1.1.0",
@@ -9133,11 +9115,12 @@ snapshots:
 					"optional": true,
 				},
 				"ajv-formats": {
-					"specifier": "^2.1.1",
+					"specifier": "^2.1.1 || ^3.0.0",
+					"version": "3.0.1",
 					"optional": true,
 				},
 				"arktype": {
-					"specifier": "^2.0.0",
+					"specifier": "^2.0.0 || ^3.0.0",
 					"optional": true,
 				},
 				"ata-validator": {
@@ -9161,7 +9144,7 @@ snapshots:
 					"optional": true,
 				},
 				"fluentvalidation-ts": {
-					"specifier": "^3.0.0",
+					"specifier": "^3.0.0 || ^4.0.0 || ^5.0.0",
 					"optional": true,
 				},
 				"fp-ts": {
@@ -9192,6 +9175,10 @@ snapshots:
 					"specifier": "^3.3.2",
 					"optional": true,
 				},
+				"typebox": {
+					"specifier": "^1.0.0",
+					"optional": true,
+				},
 				"valibot": {
 					"specifier": ">=0.31.0 || ^1.0.0-beta.4 || ^1.0.0-rc",
 					"version": "1.6.0",
@@ -9203,6 +9190,7 @@ snapshots:
 				},
 				"yup": {
 					"specifier": "^1.0.0",
+					"version": "0.32.11",
 					"optional": true,
 				},
 				"zod": {
@@ -26103,8 +26091,8 @@ snapshots:
 			"engines": {"node": ">=22.12"},
 		},
 
-		"groq@7.0.0-next-major.20261207232504": {
-			"integrity": "sha512-SwTPWgesvPITPlnHos7dBchkxaaIycB+XFopgNPaZdN2JVzsERIH5X7/2k38UO2jmsXI/gYmUVAZUWI/3KuiVw==",
+		"groq@7.0.0-next-major.20261207235713": {
+			"integrity": "sha512-bLaZyORT51QkugNup0kd9Qnx4oRUiByyrslZawkjessbmn0ESrinlGVdR8T5KIGoNEhJ0G0oaRQzPHf2xA9Ozw==",
 			"engines": {"node": ">=24.11"},
 		},
 
