@@ -33,16 +33,16 @@ catalog:
   '@sanity/color': ^3.0.9
   '@sanity/icons': ^5.4.1
   '@sanity/image-url': ^2.2.0
-  '@sanity/mutator': ^6.28.0
+  '@sanity/mutator': ^6.28.0 || ^7.0.0
   '@sanity/pkg-utils': ^14.3.5
   '@sanity/preview-url-secret': ^4.1.5
-  '@sanity/schema': ^6.28.0
+  '@sanity/schema': ^6.28.0 || ^7.0.0
   '@sanity/telemetry': '^1.1.0'
   '@sanity/tsconfig': ^2.2.1
   '@sanity/tsdown-config': ^0.35.5
-  '@sanity/types': ^6.28.0
+  '@sanity/types': ^6.28.0 || ^7.0.0
   '@sanity/ui': ^4.4.16
-  '@sanity/util': ^6.28.0
+  '@sanity/util': ^6.28.0 || ^7.0.0
   '@sanity/uuid': ^3.0.3
   '@sanity/vision': ^6.28.0
   '@tanstack/react-virtual': ^3.14.32
@@ -61,7 +61,7 @@ catalog:
   '@xstate/react': ^6.1.0
   date-fns: ^4.4.0
   dequal: ^2.0.3
-  groq: ^6.28.0
+  groq: ^6.28.0 || ^7.0.0
   groq-js: ^2.0.4
   jsdom: ^29.1.1
   lexorank: ^1.0.5

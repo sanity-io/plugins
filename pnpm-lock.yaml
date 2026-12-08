@@ -317,7 +317,7 @@ snapshots:
 					"version": "2.0.3",
 				},
 				"groq": {
-					"specifier": "^6.28.0",
+					"specifier": "^6.28.0 || ^7.0.0",
 					"version": "6.28.0",
 				},
 				"groq-js": {
