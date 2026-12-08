@@ -310,8 +310,12 @@ plugin turns it on with `'plugin-kit/studio-v7-exports': 'error'`:
 
 The data behind `plugin-kit/studio-v7-exports` is `src/v7-export-changes.json`, generated from
 [`v6-v7-export-changes.json` and `v6-first-available.json`](https://github.com/sanity-io/sanity/tree/next-major/packages/%40repo/test-dts-exports/export-changes)
-in sanity-io/sanity at the commit its `source.sha` names. To refresh it from the head of
-`next-major`, run (add `--sha <commit>` to pin another commit):
+in sanity-io/sanity at the commit its `source.sha` names. The
+[Update Studio v7 export changes if needed](https://github.com/sanity-io/plugins/actions/workflows/update-v7-export-changes-if-needed.yml)
+workflow regenerates it from `next-major` every day, or from the branch, tag or commit you give it
+when you run it, and opens a pull request when the data changed. To regenerate it yourself from the
+head of `next-major`, run (add `--ref <branch, tag or commit>` to read another ref, or `--dry-run` to
+only check whether the data changed):
 
 ```sh
 pnpm --filter @sanity/plugin-kit generate:v7-export-changes
