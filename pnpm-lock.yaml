@@ -233,7 +233,7 @@ snapshots:
 					"version": "2.2.0",
 				},
 				"@sanity/pkg-utils": {
-					"specifier": "^14.3.4",
+					"specifier": "^14.3.5",
 					"version": "14.3.5",
 				},
 				"@sanity/preview-url-secret": {
