@@ -1,5 +1,5 @@
 ---
-"@sanity/plugin-kit": patch
+'@sanity/plugin-kit': patch
 ---
 
 fix(deps): update linters
