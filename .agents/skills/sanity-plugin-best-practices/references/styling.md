@@ -4,18 +4,19 @@ How to style plugin UI without paying an unnecessary runtime cost or breaking St
 
 ## Priority order
 
-[vanilla-extract](https://vanilla-extract.style) is the styling solution for everything you author in
-this monorepo — both static and dynamic styles, in new plugins and in existing ones (which are being
-migrated off `styled-components`). It compiles to a static stylesheet at build time (zero per-render
-and per-instance runtime cost), produces type-safe, locally-scoped class names, and lives next to the
-component in a `.css.ts` file. `@sanity/google-maps-input` is the reference implementation (migrated
-in [PR #1417](https://github.com/sanity-io/plugins/pull/1417)).
+CSS Modules are the styling solution for everything you author in this monorepo — both static and
+dynamic styles, in new plugins and in existing ones (which are being migrated off
+`styled-components`). Each component gets a colocated `X.module.css`, which `@tsdown/css` compiles
+with [Lightning CSS](https://lightningcss.dev) into one static `dist/bundle.css` at build time: no
+per-render or per-instance runtime cost, locally scoped class names, and typings generated from the
+stylesheet so a misspelled class fails `pnpm lint`. `@sanity/themer` is the reference setup;
+`@sanity/color-input` shows the dynamic patterns.
 
 Decide as follows:
 
-1. **vanilla-extract `style()`** — for static styles (the common case).
-2. **vanilla-extract `createVar()` + `assignInlineVars()`** — for styles that must read the live
-   `@sanity/ui` theme, or vary with props or state.
+1. **A class in a CSS module** — for static styles (the common case).
+2. **A CSS module rule that reads a custom property, set from the inline `style`** — for styles
+   that must read the live `@sanity/ui` theme, or vary with props or state.
 3. **Import a third-party `.css`** once at module scope — for prebuilt stylesheets you don't author
    (katex, easymde, react-photo-album).
 4. **Never** render raw `<style>` tags or insert CSS with the `useInsertionEffect` hook. If
@@ -25,14 +26,14 @@ Decide as follows:
 
 `styled-components` is otherwise **not** one of the options above. It is the Studio's legacy styling
 library — still present in some plugins, but on its way out. Don't add it for ordinary styling, and
-migrate existing styling usage to vanilla-extract (see
+migrate existing styling usage to CSS Modules (see
 [Migrating off styled-components](#migrating-off-styled-components)). Its only sanctioned use is the
 last-resort CSS-in-JS escape hatch in rule 4.
 
 > There is no reason to write `styled-components`, even when the plugin is built on `@sanity/ui`
 > (most are). Using `@sanity/ui` does not make `styled-components` a good fit for customizing it or
-> reading its theme: read tokens with the `useTheme_v2()` hook and forward them into vanilla-extract
-> instead (see [Dynamic styling](#dynamic-styling-with-vanilla-extract)).
+> reading its theme: read tokens with the `useTheme_v2()` hook and forward them into a CSS module
+> through custom properties instead (see [Dynamic styling](#dynamic-styling-with-css-modules)).
 
 ---
 
@@ -112,295 +113,228 @@ function useInjectStyles(css: string) {
 > it — or `<style>` tags — to ship **CSS rules**.
 
 > **The one escape hatch.** If you genuinely must install CSS from JS — the CSS is built from runtime
-> data and can be _any_ CSS, so a fixed `style()` + `createVar()` cannot express it — reach for
-> `styled-components` instead of hand-rolling injection. It is the most performant CSS-in-JS option
-> and inserts styles correctly (via `useInsertionEffect` internally, deduplicated through the CSSOM).
-> This is genuinely rare — exhaust vanilla-extract first; we try our best to never need CSS-in-JS.
+> data and can be _any_ CSS, so a fixed class reading custom properties cannot express it — reach
+> for `styled-components` instead of hand-rolling injection. It is the most performant CSS-in-JS
+> option and inserts styles correctly (via `useInsertionEffect` internally, deduplicated through the
+> CSSOM). This is genuinely rare — exhaust CSS Modules first; we try our best to never need
+> CSS-in-JS.
 
 ---
 
-## Preferred: vanilla-extract (zero-runtime CSS)
+## Preferred: CSS Modules (zero-runtime CSS)
 
-Author styles in a colocated `.css.ts` file with `style()` from `@vanilla-extract/css`. Each call
-returns a unique, scoped class-name string; pass it to a component's `className`. The styles are
-extracted to a single static stylesheet at build time, so there is no per-render or per-instance
-cost and no theme or specificity leakage.
+Author styles in a colocated `X.module.css` and import it as a namespace
+(`import * as styles from './X.module.css'`) or with named imports. Each class is renamed to a
+unique, scoped name; pass it to a component's `className`. The styles are extracted to a single
+static stylesheet at build time, so there is no per-render or per-instance cost and no theme or
+specificity leakage.
 
-```ts
-// plugins/@sanity/google-maps-input/src/input/StaticMapPreview.css.ts
-import {style} from '@vanilla-extract/css'
+```css
+/* plugins/@sanity/google-maps-input/src/input/StaticMapPreview.module.css */
+.staticMapContainer {
+  cursor: pointer;
+}
 
-export const staticMapContainer = style({
-  cursor: 'pointer',
-})
-export const staticMapImage = style({
-  width: '100%',
-  height: 'auto',
-  display: 'block',
-  verticalAlign: 'top',
-})
+.staticMapImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  vertical-align: top;
+}
 ```
 
 ```tsx
 // plugins/@sanity/google-maps-input/src/input/StaticMapPreview.tsx
 import {StaticMap} from '@vis.gl/react-google-maps'
 
-import {staticMapContainer, staticMapImage} from './StaticMapPreview.css'
+import * as styles from './StaticMapPreview.module.css'
 
 export function StaticMapPreview({url}: {url: string}) {
   return (
-    <div className={staticMapContainer}>
-      <StaticMap className={staticMapImage} url={url} />
+    <div className={styles.staticMapContainer}>
+      <StaticMap className={styles.staticMapImage} url={url} />
     </div>
   )
 }
 ```
+
+Never default-import a CSS module: `plugin-kit/no-css-module-default-import` reports it, the
+generated typings have no default export, and Lightning CSS can only see which classes a module
+reads through a namespace or named import. Keep each import next to the component that uses it —
+never gather stylesheets in an entry file; the build moves the imports where they need to go.
 
 Compose `@sanity/ui` primitives and pass the class through their `className` prop just like a DOM
 element. For anything reused — or any `@sanity/ui` primitive you restyle — wrap it in its own small
 component rather than spreading `className` across the tree (see
 [Keep the component layer](#keep-the-component-layer-encapsulation)).
 
-### vanilla-extract setup
+### CSS Modules setup
 
-vanilla-extract needs a build/transform step. Mirror `@sanity/google-maps-input`:
+Mirror `@sanity/themer` (the `AGENTS.md` section `CSS modules` explains each piece):
 
-**1. Enable the tsdown integration** so the build extracts a `dist/bundle.css`:
+**1. Enable the `css` option** in `tsdown.config.ts`, so the build extracts a `dist/bundle.css`:
 
 ```ts
-// plugins/@sanity/google-maps-input/tsdown.config.ts
+// plugins/@sanity/themer/tsdown.config.ts (abridged; copy its comments too)
 import {defineConfig} from '@sanity/tsdown-config'
+import {Features} from 'lightningcss'
 import type {UserConfig} from 'tsdown'
 
 export default defineConfig({
-  reactCompiler: true,
-  vanillaExtract: true,
+  reactCompiler: {transform: 'oxc'},
+  css: {
+    fileName: 'bundle.css',
+    minify: false,
+    modules: {generateScopedName: '[content-hash]_[local]'},
+    lightningcss: {exclude: Features.LightDark},
+  },
+  experimental: {hoistCssImportsToEntry: true},
 }) satisfies Promise<UserConfig | UserConfig[]>
 ```
 
-This also wires up the `./bundle.css` export in `package.json` automatically, keeping it in sync on
-every build — nothing to hand-edit there.
+The build writes the conditional `./bundle.css` export and `package.json#sideEffects` itself on
+every build — nothing to hand-edit there. Hashing each stylesheet's content into the class names
+(`[content-hash]_[local]`) gives a release that changes a file's styles new names, so a page that
+loads two releases' stylesheets can't style elements with the wrong release's rules.
 
-**2. Add the build deps** in `package.json`:
+**2. Add the build deps** in `package.json`: `"@tsdown/css": "catalog:"` and
+`"lightningcss": "catalog:"` under `devDependencies` — both are build-time only, never runtime
+`dependencies`.
 
-```json
-{
-  "devDependencies": {
-    "@sanity/vanilla-extract-vite-plugin": "catalog:",
-    "@vanilla-extract/css": "catalog:"
-  }
-}
-```
+**3. Generate typings.** Add a `generate:<name>` script (`cmk --clean --project <path>`) to
+`packages/@repo/css-modules-kit/package.json` and chain it into `generate`; give the plugin a
+`"prebuild": "pnpm --filter @repo/css-modules-kit run generate:<name>"`; and copy themer's
+`tsconfig.json` (`src/**/*.module.css` in `include`, `rootDirs: [".", "generated"]`, and
+`cmkOptions`). `pnpm css:types` then writes a gitignored `X.module.css.d.ts` under `generated/`.
 
-`@vanilla-extract/css` is **build-time only** — its `style()` / `createVar()` calls compile away —
-so it stays a `devDependency`, never a runtime `dependency`.
-
-**3. Register the Vite plugin in the plugin's own `vitest.config.ts`.** The package-exports test
-resolves this workspace package's own `exports` map — whose `.` entry points at `./src/index.ts` for
-monorepo-internal dev consumption, not `dist/index.js` — so it transitively imports real `.css.ts`
-source and needs the plugin to compile it. Use `@sanity/vanilla-extract-vite-plugin` instead of the
-upstream `@vanilla-extract/vite-plugin` — it's faster. The exported `vanillaExtractPlugin()` API is a
-drop-in match:
-
-```ts
-// plugins/@sanity/google-maps-input/vitest.config.ts
-import {vanillaExtractPlugin} from '@sanity/vanilla-extract-vite-plugin'
-import {defineConfig} from 'vitest/config'
-
-export default defineConfig({
-  plugins: [vanillaExtractPlugin()],
-  // ...
-})
-```
-
-The test studio already registers this plugin globally in `sanity.cli.ts` — you don't need to touch
-that file for a new plugin.
-
-#### Disabling runtime styles in tests
-
-These are **separate** concerns — do not confuse them:
-
-| Concern                                      | What solves it                                                          |
-| -------------------------------------------- | ----------------------------------------------------------------------- |
-| `.css.ts` must compile / class names resolve | Keep `vanillaExtractPlugin()` in `vitest.config.ts` (required)          |
-| Avoid injecting CSS into jsdom for speed     | `'@vanilla-extract/css/disableRuntimeStyles'` in `setupFiles` (default) |
-
-In browser-like environments (`jsdom` / `happy-dom`), vanilla-extract injects real styles into the
-document when `.css.ts` runs. That is often desirable, but it can slow tests down. Since plugin
-tests assert class names, DOM structure, and behavior — not computed styles — every vanilla-extract
-plugin's `vitest.config.ts` includes
-[`disableRuntimeStyles`](https://vanilla-extract.style/documentation/test-environments/#disabling-runtime-styles)
-in `setupFiles` (the generator emits it when you opt into styling):
+**4. Let Vitest compile the modules.** The package-exports test resolves this workspace package's
+own `exports` map — whose `.` entry points at `./src/index.ts` — so it imports the real modules.
+Vitest's stand-in for an unprocessed CSS module is a default export only, so a namespace import
+reads `undefined` from it. Have Vite compile them instead:
 
 ```ts
 // vitest.config.ts
-import {vanillaExtractPlugin} from '@sanity/vanilla-extract-vite-plugin'
 import {defineConfig} from 'vitest/config'
 
 export default defineConfig({
-  plugins: [vanillaExtractPlugin()],
   test: {
-    setupFiles: ['@vanilla-extract/css/disableRuntimeStyles'],
+    css: {include: [/\.module\.css$/]},
     // ...
   },
 })
 ```
 
-`setupFiles` entries resolve through Vite, so the bare package specifier works directly — no
-wrapper `vitest.setup.ts` needed.
-
-Nuance for this monorepo:
-
-1. **`disableRuntimeStyles` does not replace the Vite plugin.** Package-exports tests and any
-   import path that pulls `.css.ts` source still need `vanillaExtractPlugin()`.
-2. **It only has an effect under `jsdom` / `happy-dom`.** The default Vitest env here is `node`
-   (see `AGENTS.md` Testing), where there is no document to inject into — the entry is a harmless
-   no-op that protects any suite later switched to jsdom (via `environment` or a per-file
-   `// @vitest-environment jsdom` pragma) from paying the injection cost.
-3. **Remove it (or scope it away) when a test genuinely needs real CSS** — asserting layout,
-   CSS-driven visibility, `getComputedStyle`, or anything that depends on real rules being
-   present. That is the only reason to deviate from the default.
-
-Finally, the catalog carries the build deps (add them if missing) and knip ignores the
-build-time-only css package:
-
-```yaml
-# pnpm-workspace.yaml
-catalog:
-  '@sanity/vanilla-extract-vite-plugin': ^0.1.0
-  '@vanilla-extract/css': ^1.20.1
-```
-
-```jsonc
-// knip.jsonc
-"ignoreDependencies": ["@vanilla-extract/css"]
-```
+The test studio compiles workspace plugins' modules from source with the same Lightning CSS
+pattern (`css.transformer: 'lightningcss'` in `dev/test-studio/sanity.cli.ts`), so a new plugin
+renders the names its build ships in `pnpm dev` with no extra steps.
 
 > **New plugins get this for free.** `pnpm generate "new plugin"` wires all of the above
-> automatically when you opt into styling — the `rollup` option, the `./bundle.css` export, the
-> catalog devDeps, the `vitest.config.ts` plugin + `disableRuntimeStyles` setup, and an example
-> `Tool.css.ts`. The test studio already registers the Vite plugin globally, so generated plugins
-> render in `pnpm dev` with no extra steps.
+> automatically when you opt into styling — the `css` option, the devDeps, the typings script and
+> tsconfig setup, the `vitest.config.ts` setting, and an example `Tool.module.css`.
 
 ---
 
-## Dynamic styling with vanilla-extract
+## Dynamic styling with CSS Modules
 
 When a style must follow the live `@sanity/ui` theme, or change with props or state, you do **not**
-need `styled-components`. Declare a CSS variable with `createVar()`, reference it from a static
-`style()` rule, then assign its value at runtime with `assignInlineVars()` from
-`@vanilla-extract/dynamic` on the element's `style` prop. Read theme tokens with `@sanity/ui`'s
-`useTheme_v2()` hook (the v2 theme API — `color`, `space`, `radius`, `font`) and bridge them in a
-small wrapper component — the `ResultViewWrapper` pattern from
+need `styled-components`. Reference a custom property from a static rule, then set its value at
+runtime on the element's `style` prop. Read theme tokens with `@sanity/ui`'s `useTheme_v2()` hook
+(the v2 theme API — `color`, `space`, `radius`, `font`) and bridge them in a small wrapper
+component — the `ResultViewWrapper` pattern from
 [sanity-io/sanity#13333](https://github.com/sanity-io/sanity/pull/13333):
 
-```ts
-// ResultView.css.ts
-import {createVar, style} from '@vanilla-extract/css'
-
-export const codeFamilyVar = createVar()
-export const space2Var = createVar()
-export const syntaxStringVar = createVar()
-
-export const resultViewWrapper = style({
-  fontFamily: codeFamilyVar,
-  padding: space2Var,
-  color: syntaxStringVar,
-})
+```css
+/* ResultView.module.css */
+.resultViewWrapper {
+  font-family: var(--vision-result-view-code-family);
+  padding: var(--vision-result-view-space-2);
+  color: var(--vision-result-view-syntax-string);
+}
 ```
 
 ```tsx
 // ResultView.tsx
 import {rem, useTheme_v2 as useThemeV2} from '@sanity/ui'
-import {assignInlineVars} from '@vanilla-extract/dynamic'
-import {type ReactNode} from 'react'
+import type {CSSProperties, ReactNode} from 'react'
 
-import {codeFamilyVar, resultViewWrapper, space2Var, syntaxStringVar} from './ResultView.css'
+import * as styles from './ResultView.module.css'
+
+interface ResultViewStyle extends CSSProperties {
+  '--vision-result-view-code-family': string
+  '--vision-result-view-space-2': string
+  '--vision-result-view-syntax-string': string
+}
 
 function ResultViewWrapper({children}: {children: ReactNode}) {
   const {color, font, space} = useThemeV2()
+  const style: ResultViewStyle = {
+    '--vision-result-view-code-family': font.code.family,
+    '--vision-result-view-space-2': rem(space[2]),
+    '--vision-result-view-syntax-string': color.syntax.string,
+  }
 
   return (
-    <div
-      className={resultViewWrapper}
-      style={assignInlineVars({
-        [codeFamilyVar]: font.code.family,
-        [space2Var]: `${rem(space[2])}`,
-        [syntaxStringVar]: color.syntax.string,
-      })}
-    >
+    <div className={styles.resultViewWrapper} style={style}>
       {children}
     </div>
   )
 }
 ```
 
-`assignInlineVars` only emits the variables you pass (a `null` / `undefined` value is omitted), so
-one class can be reused with different runtime values across instances. The variable definitions
-stay in the static stylesheet; only the few changing values ride along as inline custom properties.
-The same applies to prop- or state-driven values — pass them through `assignInlineVars` instead of
-branching on a styled-components prop.
+React omits `undefined` values, so one class can be reused with different runtime values across
+instances; only the few changing values ride along as inline custom properties. The same applies
+to prop- or state-driven values — set a custom property instead of branching on a
+styled-components prop.
 
-> **Dependency note:** unlike `@vanilla-extract/css`, `@vanilla-extract/dynamic` is a small (~1 kB)
-> **runtime** helper, so a plugin that uses it lists it under `dependencies` (not `devDependencies`)
-> and adds a catalog entry:
->
-> ```yaml
-> # pnpm-workspace.yaml
-> catalog:
->   '@vanilla-extract/dynamic': ^2.1.5
-> ```
+- **Name custom properties per plugin and component.** Lightning CSS scopes classes, keyframes and
+  container names, but not custom properties (`dashedIdents` stays off), and custom properties
+  inherit. Two components that both use `--radius` read each other's values through the tree, so
+  name them `--<plugin>-<component>-<value>`.
+- **Type the inline `style`** through an interface extending `CSSProperties`, never a type
+  assertion.
 
 For the remaining things `styled-components` was used for in this repo:
 
-- **Variants / conditional styles** → `styleVariants({primary: {...}, critical: {...}})`, then pick
-  the class by key. Plain composition is `style([base, extra])`.
-- **Animations** → `keyframes()` from `@vanilla-extract/css` (returns a name you reference in
-  `animationName`), instead of injecting `@keyframes` through a `<style>` tag.
-- **Theming a third-party widget's own classes** (e.g. CodeMirror/EasyMDE) → `globalStyle()` scoped
-  under a local wrapper class so it cannot leak, bridging theme values through a CSS variable:
+- **Variants / conditional styles** → one class per variant, picked from an object map
+  (`const pointer = {horizontal: styles.pointerHorizontal, vertical: styles.pointerVertical}`), or
+  conditional composition with `clsx`. Rules shared by several variants go in a selector list
+  (`.imageVertical, .imageHorizontal {...}`).
+- **Animations** → `@keyframes` in the module. Lightning CSS scopes the name per file, so keep the
+  `@keyframes` in the same module as the `animation` that uses it.
+- **Theming a third-party widget's own classes** (e.g. CodeMirror/EasyMDE) → `:global()` scoped
+  under a local wrapper class so it cannot leak, bridging theme values through a custom property:
 
-  ```ts
-  import {createVar, globalStyle, style} from '@vanilla-extract/css'
-
-  export const fg = createVar()
-  export const markdownInput = style({})
-
-  globalStyle(`${markdownInput} .CodeMirror`, {
-    color: fg,
-  })
+  ```css
+  .markdownInput :global(.CodeMirror) {
+    color: var(--markdown-input-fg);
+  }
   ```
 
-  Set `fg` on the wrapper element with `assignInlineVars` exactly as above; the descendant inherits
-  it.
+  Set `--markdown-input-fg` on the wrapper element exactly as above; the descendant inherits it.
 
 ---
 
 ## Keep the component layer (encapsulation)
 
-vanilla-extract hands you a class-name string, not a component — but a migration must **not** turn
-that into raw `className=` props sprinkled across the tree. A `styled(Box)` element already _is_ a
-named component with its own API; replacing it with `<Box className={...}>` at every call site leaks
+A CSS module hands you class-name strings, not components — but a migration must **not** turn that
+into raw `className=` props sprinkled across the tree. A `styled(Box)` element already _is_ a named
+component with its own API; replacing it with `<Box className={...}>` at every call site leaks
 styling details into the markup and leaves the composition uglier than before. **The component
 composition should be as clean as it was with `styled-components`, or cleaner.**
 
-Wrap each styled element in a small component (keep it next to the `.css.ts`, e.g. in a
+Wrap each styled element in a small component (keep it next to the `.module.css`, e.g. in a
 `*.styled.tsx`) that spreads props onto the underlying `@sanity/ui` primitive or DOM element and
 applies the class. The import and JSX stay identical to the styled-components version — callers never
 touch a class name.
 
 Given a shared stylesheet:
 
-```ts
-// Component.css.ts
-import {style} from '@vanilla-extract/css'
-
-export const dot = style({
-  selectors: {
-    // override the default overflow
-    '&&': {overflow: 'sticky'},
-  },
-})
+```css
+/* Component.module.css */
+/* Doubled to override the overflow @sanity/ui's Box sets on itself */
+.dot.dot {
+  overflow: hidden;
+}
 ```
 
 **Incorrect** — the class bleeds onto a raw primitive at the call site:
@@ -409,10 +343,10 @@ export const dot = style({
 // Component.tsx
 import {Box} from '@sanity/ui'
 
-import {dot} from './Component.css'
+import * as styles from './Component.module.css'
 
 function Component() {
-  return <Box className={dot} display="grid" />
+  return <Box className={styles.dot} display="grid" />
 }
 ```
 
@@ -422,10 +356,10 @@ function Component() {
 // Component.tsx
 import {Box} from '@sanity/ui'
 
-import {dot} from './Component.css'
+import * as styles from './Component.module.css'
 
 function Dot() {
-  return <Box className={dot} display="grid" />
+  return <Box className={styles.dot} display="grid" />
 }
 
 function Component() {
@@ -435,7 +369,7 @@ function Component() {
 
 This is how [sanity-io/sanity#13333](https://github.com/sanity-io/sanity/pull/13333) migrated
 `@sanity/vision`: each `*.styled.tsx` was kept (or recreated) as a thin component layer over the new
-`*.css.ts`, preserving every export name and call site.
+stylesheet, preserving every export name and call site.
 
 ```tsx
 // QueryErrorDialog.styled.tsx — same `ErrorCode` API as the styled-components version
@@ -443,20 +377,20 @@ import {Code} from '@sanity/ui'
 import {clsx} from 'clsx/lite'
 import {type ComponentProps} from 'react'
 
-import {errorCode} from './QueryErrorDialog.css'
+import * as styles from './QueryErrorDialog.module.css'
 
 export function ErrorCode({className, ...props}: ComponentProps<typeof Code>) {
-  return <Code {...props} className={clsx(errorCode, className)} />
+  return <Code {...props} className={clsx(styles.errorCode, className)} />
 }
 ```
 
 - **Type the wrapper** with `ComponentProps<typeof Primitive>` (or `ComponentProps<'a'>` for a DOM
   element).
-- **Merge, don't clobber, `className`.** A fixed `className={errorCode}` after `{...props}` silently
-  drops a `className` a caller passes in. Pull `className` out of props and merge it —
-  `clsx(errorCode, className)`. Prefer `import {clsx} from 'clsx/lite'` when only joining strings
-  (the usual case); reach for full `clsx` only if you need the object/array API. A
-  `` `${errorCode} ${className ?? ''}` `` template literal also works.
+- **Merge, don't clobber, `className`.** A fixed `className={styles.errorCode}` after `{...props}`
+  silently drops a `className` a caller passes in. Pull `className` out of props and merge it —
+  `clsx(styles.errorCode, className)`. Prefer `import {clsx} from 'clsx/lite'` when only joining
+  strings (the usual case); reach for full `clsx` only if you need the object/array API. A
+  `` `${styles.errorCode} ${className ?? ''}` `` template literal also works.
 - **Refs need no `forwardRef`** — in React 19 `ref` is a regular prop, so `ComponentProps<typeof Flex>`
   already includes it and spreading `{...props}` forwards a caller's `ref` to the wrapped primitive
   (`forwardRef` is banned by lint; see [`refs.md`](./refs.md)):
@@ -465,7 +399,7 @@ export function ErrorCode({className, ...props}: ComponentProps<typeof Code>) {
   import {clsx} from 'clsx/lite'
 
   export function Root({className, ...props}: ComponentProps<typeof Flex>) {
-    return <Flex {...props} className={clsx(root, className)} />
+    return <Flex {...props} className={clsx(styles.root, className)} />
   }
   ```
 
@@ -483,66 +417,60 @@ export function ErrorCode({className, ...props}: ComponentProps<typeof Code>) {
     return (
       <Card
         {...props}
-        className={clsx(resultContainer, isInvalid && resultContainerInvalid, className)}
+        className={clsx(
+          styles.resultContainer,
+          isInvalid && styles.resultContainerInvalid,
+          className,
+        )}
       />
     )
   }
   ```
 
-- **Map a dynamic scalar** (theme token, measured value, per-instance color) to a CSS variable with
-  `assignInlineVars` inside the wrapper (see
-  [Dynamic styling](#dynamic-styling-with-vanilla-extract)).
+- **Map a dynamic scalar** (theme token, measured value, per-instance color) to a custom property
+  set inside the wrapper (see [Dynamic styling](#dynamic-styling-with-css-modules)).
 
 ---
 
-## Overriding `@sanity/ui` styles: the `&&` trick
+## Overriding `@sanity/ui` styles: the doubled class
 
 With styled-components, `const OverrideCard = styled(Card)` always wins: styled-components inserts the
 override's rules into the CSSOM **after** `Card`'s own rules, so equal-specificity declarations
-resolve in your favor and you never think about ordering. vanilla-extract does **not** control how or
-when stylesheets load, so a plain class can lose that ordering battle against the styles `@sanity/ui`
-sets on its own components.
+resolve in your favor and you never think about ordering. A static stylesheet does **not** control
+how or when it loads relative to `@sanity/ui`'s styles, so a plain class can lose that ordering
+battle against the styles `@sanity/ui` sets on its own components.
 
-When an override doesn't take effect, double the class selector with `selectors: {'&&': {...}}` to
-raise specificity (it resolves to `.cls.cls`) so it reliably wins. Use `'&&::before'` / `'&&::after'`
-for pseudo-elements. (vanilla-extract's `selectors` must target the element via `&`; `&&` simply
-references it twice.)
+When an override doesn't take effect, double the class selector (`.cls.cls`) to raise specificity so
+it reliably wins. Use `.cls.cls::before` / `.cls.cls::after` for pseudo-elements.
 
-```ts
-// QueryErrorDialog.css.ts (sanity-io/sanity#13333)
-import {style} from '@vanilla-extract/css'
-
-// `&&` is needed to override the color @sanity/ui's Code sets on itself.
-export const errorCode = style({
-  selectors: {
-    '&&': {
-      color: 'var(--card-muted-fg-color)',
-    },
-  },
-})
+```css
+/* QueryErrorDialog.module.css */
+/* Doubled to override the color @sanity/ui's Code sets on itself */
+.errorCode.errorCode {
+  color: var(--card-muted-fg-color);
+}
 ```
 
-```ts
-// VisionGui.css.ts (sanity-io/sanity#13333) — override the background @sanity/ui's Card sets
-export const header = style({
-  borderBottom: '1px solid var(--card-border-color)',
-  selectors: {
-    '&&': {
-      background: 'var(--card-bg-color)',
-    },
-  },
-})
+```css
+/* VisionGui.module.css — override the background @sanity/ui's Card sets */
+.header {
+  border-bottom: 1px solid var(--card-border-color);
+}
+
+.header.header {
+  background: var(--card-bg-color);
+}
 ```
 
-Reach for `&&` only when you are genuinely overriding a primitive's built-in style; plain `style()`
-is enough for everything else.
+Reach for the doubled class only when you are genuinely overriding a primitive's built-in style; a
+single class is enough for everything else.
 
 ---
 
 ## Third-party CSS imports
 
 Prebuilt stylesheets shipped by a dependency are consumed by importing the `.css` once at module
-scope — you are not authoring these, so vanilla-extract does not apply:
+scope — you are not authoring these, so CSS Modules do not apply:
 
 ```ts
 // plugins/sanity-plugin-latex-input/src/components/LatexPreview.tsx
@@ -572,27 +500,27 @@ declare module 'katex/dist/katex.min.css'
 ## Migrating off styled-components
 
 `styled-components` is the Studio's legacy styling library (a `@sanity/ui` peer). It still works, but
-**no new code uses it for styling and existing usage is migrated to vanilla-extract** — this section
+**no new code uses it for styling and existing usage is migrated to CSS Modules** — this section
 covers the patterns; the
-[`migrate-styled-components-to-vanilla-extract`](../../migrate-styled-components-to-vanilla-extract/SKILL.md)
-skill covers the step-by-step procedure (config, dependencies, verification). Don't add `styled-components` for
-ordinary styling, and convert a
-component's styling to vanilla-extract when you work on it rather than extending the styled-components
-code. (The one usage that legitimately stays is genuinely-dynamic CSS-in-JS — arbitrary CSS built
-from runtime data that no `style()` + `createVar()` can express, the escape hatch in the
-[priority order](#priority-order). Ordinary styling always migrates.)
+[`migrate-styled-components-to-css-modules`](../../migrate-styled-components-to-css-modules/SKILL.md)
+skill covers the step-by-step procedure (config, dependencies, verification). Don't add
+`styled-components` for ordinary styling, and convert a component's styling to CSS Modules when you
+work on it rather than extending the styled-components code. (The one usage that legitimately stays
+is genuinely-dynamic CSS-in-JS — arbitrary CSS built from runtime data that no class reading custom
+properties can express, the escape hatch in the [priority order](#priority-order). Ordinary styling
+always migrates.)
 
 The migration is mechanical, reusing the patterns above:
 
-- `styled(Primitive)` / `styled.div` → a `style()` rule plus a thin wrapper component that keeps the
-  same name and API, so call sites don't change. See
+- `styled(Primitive)` / `styled.div` → a class plus a thin wrapper component that keeps the same
+  name and API, so call sites don't change. See
   [Keep the component layer](#keep-the-component-layer-encapsulation).
-- Theme reads (`({theme}) => theme.sanity...`) → `useTheme_v2()` + `assignInlineVars` over a
-  `createVar()`. See [Dynamic styling](#dynamic-styling-with-vanilla-extract).
-- `css` variants → `styleVariants`; `keyframes` → vanilla-extract `keyframes`; descendant or
-  third-party selectors → `globalStyle` scoped under a wrapper class.
-- Overriding a primitive's own styles often needs the `selectors: {'&&': {...}}` trick that
-  styled-components got for free via CSSOM ordering (see the `&&` trick section above).
+- Theme reads (`({theme}) => theme.sanity...`) → `useTheme_v2()` + a custom property set inline.
+  See [Dynamic styling](#dynamic-styling-with-css-modules).
+- `css` variants → one class per variant; `keyframes` → `@keyframes` in the module; descendant or
+  third-party selectors → `:global()` scoped under a wrapper class.
+- Overriding a primitive's own styles often needs the doubled class that styled-components got for
+  free via CSSOM ordering (see the doubled class section above).
 
 For example, the markdown CodeMirror theming moves from a `styled(Box)` template:
 
@@ -605,25 +533,21 @@ const MarkdownInputStyles = styled(Box)`
 `
 ```
 
-to a colocated `.css.ts` with `globalStyle` + a variable set from the theme (see
-[Dynamic styling](#dynamic-styling-with-vanilla-extract) for wiring the variable via `useTheme_v2()`):
+to a colocated `.module.css` with `:global()` + a custom property set from the theme (see
+[Dynamic styling](#dynamic-styling-with-css-modules) for wiring it via `useTheme_v2()`):
 
-```ts
-// After — MarkdownInput.css.ts
-import {createVar, globalStyle, style} from '@vanilla-extract/css'
-
-export const fg = createVar()
-export const markdownInput = style({})
-
-globalStyle(`${markdownInput} .CodeMirror.CodeMirror`, {
-  color: fg,
-})
+```css
+/* After — MarkdownInput.module.css */
+.markdownInput :global(.CodeMirror.CodeMirror) {
+  color: var(--markdown-input-fg);
+}
 ```
 
 **Migrate carefully.** The goal is identical visual output — verify the result against the original
 (theme tokens, spacing, specificity). Where styled-components silently won on source order, you may
-need `&&` to match. During a plugin **transfer/port**, do not migrate styling in the same PR: keep it
-building as-is and do the migration in a dedicated follow-up PR (see the `plugin-transfer` skill).
+need the doubled class to match. During a plugin **transfer/port**, do not migrate styling in the
+same PR: keep it building as-is and do the migration in a dedicated follow-up PR (see the
+`plugin-transfer` skill).
 
 > **Lock in a finished migration.** Once a plugin no longer imports `styled-components`, ban it via
 > `no-restricted-imports` in `@sanity/plugin-kit/oxlint` (or a local `oxlint.config.ts` override) so it cannot creep back — this is how `@sanity/vision`
@@ -664,11 +588,10 @@ still match other packages — if they fork, keep the devDependency. See `AGENTS
 ## Inline `style={{}}` props
 
 Inline styles are acceptable for a single, genuinely dynamic value (e.g. a measured `transform` or a
-user-picked color on one element). When the value feeds a vanilla-extract variable, set it with
-`assignInlineVars` (typed, and it strips the wrapping `var(...)` for you) rather than hand-writing
-the custom property. For anything static or repeated, prefer `@sanity/ui` props or a vanilla-extract
-class — plain inline styles are recreated every render and cannot use pseudo-classes or media
-queries.
+user-picked color on one element). When the value feeds a CSS module, set a namespaced custom
+property through a typed `CSSProperties` interface rather than writing the property itself inline.
+For anything static or repeated, prefer `@sanity/ui` props or a CSS module class — plain inline
+styles are recreated every render and cannot use pseudo-classes or media queries.
 
 Never interleave inline style writes with layout reads (`offsetWidth`, `getBoundingClientRect()`):
 that forces synchronous reflows. See the `vercel-react-best-practices` rule `js-batch-dom-css`
@@ -678,21 +601,19 @@ that forces synchronous reflows. See the `vercel-react-best-practices` rule `js-
 
 ## See also
 
-- [`migrate-styled-components-to-vanilla-extract`](../../migrate-styled-components-to-vanilla-extract/SKILL.md)
+- [`migrate-styled-components-to-css-modules`](../../migrate-styled-components-to-css-modules/SKILL.md)
   skill → the step-by-step procedure for migrating a plugin off styled-components (inventory,
   config, dependencies, snapshot, verification).
+- `AGENTS.md` → `CSS modules` — the typings, scoping and test studio details of this monorepo's
+  CSS Modules toolchain.
 - `vercel-react-best-practices` → `rules/js-batch-dom-css.md` (batch DOM/CSS writes, prefer classes),
   `rules/rendering-hoist-jsx.md`, and the rendering section generally.
 - `plugin-transfer` skill → don't migrate styling during a transfer (do it in a follow-up PR);
   dependency alignment for `styled-components` and `sanity` peers.
 - [sanity-io/sanity#13333](https://github.com/sanity-io/sanity/pull/13333) — reference migration of
-  `@sanity/vision`: the component-layer (encapsulation) pattern and the `&&` specificity trick.
-- [vanilla-extract](https://vanilla-extract.style) — `style`, `createVar`, `styleVariants`,
-  `keyframes`, `globalStyle`; and
-  [`@vanilla-extract/dynamic`](https://vanilla-extract.style/documentation/packages/dynamic/) for
-  `assignInlineVars`.
-- [vanilla-extract test environments](https://vanilla-extract.style/documentation/test-environments/#disabling-runtime-styles)
-  — when to use `disableRuntimeStyles` in Vitest/jsdom (see
-  [Disabling runtime styles in tests](#disabling-runtime-styles-in-tests)).
+  `@sanity/vision`: the component-layer (encapsulation) pattern and the doubled-class specificity
+  trick.
+- [Lightning CSS CSS modules](https://lightningcss.dev/css-modules.html) — what gets scoped
+  (classes, `@keyframes`, container names), `:global()`, and composition.
 - [`@sanity/ui`](https://www.sanity.io/ui) for theme tokens, the `useTheme_v2()` hook, and
   primitives.
