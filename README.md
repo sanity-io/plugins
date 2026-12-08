@@ -134,9 +134,10 @@ Sessions can be compared in the DevTools UI to diff bundle changes between build
 
 ## Tooling Packages
 
-| Package                                               | Description                                             |
-| ----------------------------------------------------- | ------------------------------------------------------- |
-| [`@sanity/plugin-kit`](./packages/@sanity/plugin-kit) | CLI toolkit for developing and verifying Sanity plugins |
+| Package                                                                                                                                         | Description                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [`@sanity/plugin-kit`](./packages/@sanity/plugin-kit)                                                                                           | CLI toolkit for developing and verifying Sanity plugins                                           |
+| [`@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules`](./packages/@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules) | Temporary fix that lets a v6 studio run on v7 before its plugins support v7, in node_modules only |
 
 ## Contributing
 

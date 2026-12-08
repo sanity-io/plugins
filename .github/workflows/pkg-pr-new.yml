@@ -76,6 +76,7 @@ jobs:
 
               if (packageName.startsWith("@sanity/")) {
                 packagePath = `./plugins/@sanity/${packageName.slice("@sanity/".length)}`
+                if (!fs.existsSync(packagePath)) packagePath = `./packages/${packageName}`
               } else if (packageName.startsWith("sanity-plugin-")) {
                 packagePath = `./plugins/${packageName}`
               }

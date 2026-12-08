@@ -83,6 +83,11 @@
         "@types/react",
       ],
     },
+    "packages/@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules": {
+      "project": ["src/**/*.ts"],
+      // The tests read the installed `sanity` through `require.resolve` and Vite, never an import
+      "ignoreDependencies": ["sanity"],
+    },
     "plugins/@sanity/assist": {
       "project": ["src/**/*.{ts,tsx}"],
     },
