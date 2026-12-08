@@ -62,14 +62,12 @@ export default (config: ArrayFactoryConfig) => {
           (item) => item && !item[LANGUAGE_FIELD_NAME] && item._key,
         )
         if (itemsMissingLanguage.length > 0) {
-          return {
-            message:
-              'Language is required for each array item. Run the migration to update your data from the old format.',
-            paths: itemsMissingLanguage.flatMap((item) => [
-              [{_key: item._key}],
-              [{_key: item._key}, 'value'],
-            ]),
-          }
+          const message =
+            'Language is required for each array item. Run the migration to update your data from the old format.'
+          return itemsMissingLanguage.flatMap((item) => [
+            {message, path: [{_key: item._key}]},
+            {message, path: [{_key: item._key}, 'value']},
+          ])
         }
 
         // Early return for simple cases to avoid expensive operations
@@ -121,10 +119,10 @@ export default (config: ArrayFactoryConfig) => {
           (item) => item?.[LANGUAGE_FIELD_NAME] && !languageIds.has(item[LANGUAGE_FIELD_NAME]),
         )
         if (nonLanguageKeys.length) {
-          return {
+          return nonLanguageKeys.map((item) => ({
             message: `Array item keys must be valid languages registered to the field type`,
-            paths: nonLanguageKeys.map((item) => [{_key: item._key}]),
-          }
+            path: [{_key: item._key}],
+          }))
         }
 
         // Check for duplicate language keys (more efficient)
@@ -142,10 +140,10 @@ export default (config: ArrayFactoryConfig) => {
         }
 
         if (duplicateValues.length) {
-          return {
+          return duplicateValues.map((item) => ({
             message: 'There can only be one field per language',
-            paths: duplicateValues.map((item) => [{_key: item._key}]),
-          }
+            path: [{_key: item._key}],
+          }))
         }
 
         return true
