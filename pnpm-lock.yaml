@@ -1565,7 +1565,7 @@ snapshots:
 			},
 			"devDependencies": {
 				"@sanity/ailf": {
-					"specifier": "^7.41.0",
+					"specifier": "^7.42.2",
 					"version": "7.42.2",
 				},
 				"@sanity/tsconfig": "catalog:",
