@@ -6,8 +6,7 @@
 export const NEXT_CATALOG_DIST_TAG = 'next'
 
 /**
- * Whether Studio v7 is generally available. It is not: the newest v7 is a 7.0.0 prerelease. The
- * catalog tests check this against the `sanity` that `dev/test-studio` locks, so flip it in the
- * change that locks a v7 past the 7.0.0 prereleases.
+ * Whether Studio v7 is generally available. It is: sanity 7.0.0 is published as `latest`. The
+ * catalog tests check this against the `sanity` that `dev/test-studio` locks.
  */
-export const STUDIO_V7_IS_GENERALLY_AVAILABLE = false
+export const STUDIO_V7_IS_GENERALLY_AVAILABLE = true

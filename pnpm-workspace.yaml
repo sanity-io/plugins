@@ -132,7 +132,7 @@ catalogs:
   # dev/test-studio and dev/e2e-studio. The `next` dist-tag, not a pinned version:
   # sanity publishes it from its `main`, which carries the Studio v7 prereleases.
   # The catalog tests require every entry below to be NEXT_CATALOG_DIST_TAG from
-  # scripts/pnpm-catalogs, and check STUDIO_V7_IS_GENERALLY_AVAILABLE (false)
+  # scripts/pnpm-catalogs, and check STUDIO_V7_IS_GENERALLY_AVAILABLE (true)
   # against the `sanity` this locks. Auto-updates stays enabled: `sanity build`
   # checks the installed `sanity` and `@sanity/vision` against the CDN, which is
   # this tag's lockfile resolution, not the tag string.
