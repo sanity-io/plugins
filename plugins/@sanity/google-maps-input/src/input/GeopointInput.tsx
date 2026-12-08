@@ -14,7 +14,7 @@ import {MissingApiKeyCard} from './ApiKeyMessages'
 import {GeopointSelect} from './GeopointSelect'
 import {StaticMapPreview} from './StaticMapPreview'
 
-import {dialogInnerContainer} from './GeopointInput.css'
+import * as styles from './GeopointInput.module.css'
 
 const EMPTY_PATH: Path = []
 
@@ -151,7 +151,7 @@ export function GeopointInput(props: GeopointInputProps) {
           ref={dialogRef}
           width={1}
         >
-          <div className={dialogInnerContainer}>
+          <div className={styles.dialogInnerContainer}>
             <APIProvider apiKey={config.apiKey}>
               <MapApiGate>
                 <GeopointSelect

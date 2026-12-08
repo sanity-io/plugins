@@ -24,7 +24,7 @@ import type {Ui5Mapping} from './palette'
 import type {PreviewSettings} from './Preview'
 import {Tokens} from './Tokens'
 
-import {header, intro, mappingControl, root, themeControl} from './Ui5Tool.css'
+import {header, intro, mappingControl, root, themeControl} from './Ui5Tool.module.css'
 
 const SECTIONS = [
   {name: 'overview', title: 'Overview'},

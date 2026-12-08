@@ -33,7 +33,7 @@ import {Schedules} from './schedules'
 import SchedulesContextMenu from './schedulesContextMenu/SchedulesContextMenu'
 import {ToolCalendar} from './toolCalendar'
 
-import {column} from './Tool.css'
+import * as styles from './Tool.module.css'
 
 function ScheduledDraftsBanner() {
   const router = useRouter()
@@ -137,7 +137,7 @@ export default function Tool() {
         <Flex flex={1} height="fill">
           {/* LHS Column */}
           <Box
-            className={column}
+            className={styles.column}
             display={['none', 'none', 'none', 'flex']}
             style={{
               flexDirection: 'column',
@@ -153,7 +153,7 @@ export default function Tool() {
             />
           </Box>
           {/* RHS Column */}
-          <Flex className={column} direction="column" flex={1} overflow="hidden">
+          <Flex className={styles.column} direction="column" flex={1} overflow="hidden">
             <ScheduledDraftsBanner />
             <TimeZoneButtonElementQuery
               style={{

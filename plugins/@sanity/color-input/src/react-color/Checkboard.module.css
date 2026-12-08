@@ -1,0 +1,7 @@
+.checkboard {
+  border-radius: var(--color-input-checkboard-radius);
+  box-shadow: var(--color-input-checkboard-shadow);
+  position: absolute;
+  inset: 0;
+  background: var(--color-input-checkboard-bg);
+}

@@ -1,0 +1,16 @@
+/* `TimeZoneButton` renders both sizes, with these class names, and the element query picks one */
+.root :global(.button-small) {
+  display: block;
+}
+
+.root :global(.button-large) {
+  display: none;
+}
+
+.root[data-eq-min~='2'] :global(.button-small) {
+  display: none;
+}
+
+.root[data-eq-min~='2'] :global(.button-large) {
+  display: block;
+}

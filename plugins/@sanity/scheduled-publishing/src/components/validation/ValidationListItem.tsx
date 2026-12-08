@@ -6,7 +6,7 @@ import {type ButtonTone, Text, Box, Flex} from '@sanity/ui'
 import {MenuItem} from '@sanity/ui/menu'
 import {useCallback} from 'react'
 
-import {wrappingText} from './ValidationListItem.css'
+import * as styles from './ValidationListItem.module.css'
 
 const MENU_ITEM_TONES: Record<'error' | 'warning' | 'info', ButtonTone> = {
   error: 'critical',
@@ -61,7 +61,7 @@ export function ValidationListItem(props: ValidationListItemProps) {
       <Flex gap={2} flex={1} paddingLeft={3} direction="column">
         {path && (
           <Text
-            className={wrappingText}
+            className={styles.wrappingText}
             size={1}
             weight="semibold"
             as="div"
@@ -72,7 +72,7 @@ export function ValidationListItem(props: ValidationListItemProps) {
         )}
         {message && (
           <Text
-            className={wrappingText}
+            className={styles.wrappingText}
             size={1}
             textOverflow={truncate ? 'ellipsis' : undefined}
             as="div"

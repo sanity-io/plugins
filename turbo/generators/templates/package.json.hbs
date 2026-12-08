@@ -24,7 +24,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-{{#if hasVanillaExtract}}
+{{#if hasCssModules}}
     "./bundle.css": {
       "types": "./dist/bundle-css.d.ts",
       "browser": "./dist/bundle.css",
@@ -41,6 +41,9 @@
   ],
   "scripts": {
     "build": "tsdown",
+{{#if hasCssModules}}
+    "prebuild": "pnpm --filter @repo/css-modules-kit run generate:{{ cssTypesName name }}",
+{{/if}}
     "prepack": "turbo run build"
   },
 {{#if dependencies}}
@@ -53,11 +56,13 @@
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
+{{#if hasCssModules}}
+    "@tsdown/css": "catalog:",
+{{/if}}
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-{{#if hasVanillaExtract}}
-    "@sanity/vanilla-extract-vite-plugin": "catalog:",
-    "@vanilla-extract/css": "catalog:",
+{{#if hasCssModules}}
+    "lightningcss": "catalog:",
 {{/if}}
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
@@ -80,7 +85,7 @@
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
-{{#if hasVanillaExtract}}
+{{#if hasCssModules}}
       "./bundle.css": {
         "types": "./dist/bundle-css.d.ts",
         "browser": "./dist/bundle.css",

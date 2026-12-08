@@ -4,7 +4,7 @@ import {type ComponentType, type ElementType, type ReactNode, useMemo} from 'rea
 
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 
-import {previewWrapper, subtitleText} from './MenuItem.css'
+import * as styles from './MenuItem.module.css'
 
 const FONT_SIZE = 1
 const SUBTITLE_FONT_SIZE = 0
@@ -72,7 +72,7 @@ export function MenuItem<E extends ElementType = 'button'>({
       <Flex align="center" gap={2}>
         {preview && (
           <Box
-            className={previewWrapper}
+            className={styles.previewWrapper}
             style={{opacity: disabled ? 0.25 : undefined}}
             paddingRight={__unstable_space ? 1 : 0}
           >
@@ -101,7 +101,7 @@ export function MenuItem<E extends ElementType = 'button'>({
             </Text>
             {__unstable_subtitle && (
               <Text
-                className={subtitleText}
+                className={styles.subtitleText}
                 size={SUBTITLE_FONT_SIZE}
                 textOverflow="ellipsis"
                 weight="medium"

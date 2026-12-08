@@ -25,9 +25,9 @@
   ],
   "type": "module",
   "sideEffects": [
+    "./dist/bundle.css",
     "./dist/index.js",
-    "./dist/tool.js",
-    "*.css"
+    "./dist/tool.js"
   ],
   "types": "./dist/index.d.ts",
   "imports": {
@@ -86,7 +86,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "lightningcss": "^1.33.0",
+    "lightningcss": "catalog:",
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

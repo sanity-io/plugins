@@ -1,6 +1,5 @@
 import {createRequire} from 'node:module'
 
-import {vanillaExtractPlugin} from '@sanity/vanilla-extract-vite-plugin'
 import {defineCliConfig} from 'sanity/cli'
 import {mergeConfig, type UserConfig} from 'vite'
 
@@ -34,7 +33,13 @@ export default defineCliConfig({
   unstable_bundledDev: true,
   vite(viteConfig, {command}): UserConfig {
     let nextConfig = mergeConfig(viteConfig, {
-      plugins: [vanillaExtractPlugin()],
+      // Workspace plugins resolve to their source here, so their `*.module.css` files are compiled
+      // by Vite. Lightning CSS with the pattern of the plugins' `tsdown.config.ts` renders the very
+      // class names the builds ship, like `dev/test-studio/sanity.cli.ts` does
+      css: {
+        transformer: 'lightningcss',
+        lightningcss: {cssModules: {pattern: '[content-hash]_[local]'}},
+      },
       // An alias rather than a `resolveId` plugin: the dep optimizer applies aliases but not
       // plugins, and serving one copy optimized and another raw breaks on CJS dependencies.
       resolve: {alias: legacyStudioAliases},

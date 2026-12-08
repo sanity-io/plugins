@@ -35,7 +35,7 @@ import {
 } from './Preview'
 import {getUi5Stylesheet, TONES} from './stylesheet'
 
-import {catalogRow, tokenList, tokenName} from './Ui5Tool.css'
+import {catalogRow, tokenList, tokenName} from './Ui5Tool.module.css'
 
 interface CatalogEntry {
   name: string

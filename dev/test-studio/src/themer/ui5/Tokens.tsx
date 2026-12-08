@@ -15,7 +15,15 @@ import {
 import {probe, type ProbeProperty, useProbeReadings} from './probes'
 import {getUi5Stylesheet, scaleHue, type TokenSource, type Ui5Token} from './stylesheet'
 
-import {hueLabel, mono, outlineSwatch, shadowSwatch, strip, swatch, tokenRow} from './Ui5Tool.css'
+import {
+  hueLabel,
+  mono,
+  outlineSwatch,
+  shadowSwatch,
+  strip,
+  swatch,
+  tokenRow,
+} from './Ui5Tool.module.css'
 
 type Readings = ReadonlyMap<string, string> | undefined
 type Variant = 'current' | 'stock'

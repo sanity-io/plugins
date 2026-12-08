@@ -6,7 +6,7 @@
  * (MIT, Copyright (c) 2015 Case Sandberg). See the plugin LICENSE.
  *
  * @remarks
- * Theme-driven colors are applied via vanilla-extract CSS variables set by the
+ * Theme-driven colors are applied via CSS custom properties set by the
  * parent (`ColorPickerFields`).
  */
 import {
@@ -22,7 +22,7 @@ import {
 
 import {useDrag} from './helpers/useDrag'
 
-import {input, label as labelClass, labelDrag, wrap} from './EditableInput.css'
+import * as styles from './EditableInput.module.css'
 
 const DEFAULT_ARROW_OFFSET = 1
 
@@ -142,10 +142,10 @@ export function EditableInput({
   })
 
   return (
-    <div className={wrap}>
+    <div className={styles.wrap}>
       <input
         id={inputId}
-        className={input}
+        className={styles.input}
         ref={inputRef}
         value={inputValue}
         onKeyDown={handleKeyDown}
@@ -158,7 +158,7 @@ export function EditableInput({
         <label
           htmlFor={inputId}
           ref={labelRef}
-          className={dragLabel ? `${labelClass} ${labelDrag}` : labelClass}
+          className={dragLabel ? `${styles.label} ${styles.labelDrag}` : styles.label}
         >
           {label}
         </label>

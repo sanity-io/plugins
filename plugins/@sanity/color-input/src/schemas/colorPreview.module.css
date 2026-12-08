@@ -1,0 +1,9 @@
+.colorPreview {
+  background-color: var(--color-input-color-preview-bg);
+  opacity: var(--color-input-color-preview-opacity);
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+}

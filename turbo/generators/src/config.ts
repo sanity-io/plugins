@@ -176,6 +176,43 @@ async function promptStudioSupport(inquirer: Inquirer): Promise<StudioSupport> {
   return studioSupport
 }
 
+const skipWithoutCssModules = (data: {hasCssModules?: boolean}) =>
+  data.hasCssModules ? undefined : 'no styling selected; skipping CSS Modules setup'
+
+/**
+ * The plugin's `@repo/css-modules-kit` script name, e.g. `workflow` for `sanity-plugin-workflow`
+ * and `themer` for `@sanity/themer`
+ */
+function cssTypesName(name: string): string {
+  return name.replace(/^@sanity\//, '').replace(/^sanity-plugin-/, '')
+}
+
+/**
+ * Registers the plugin with `@repo/css-modules-kit`, whose `generate` script writes the typings of
+ * every CSS module in the monorepo; the plugin's `prebuild` runs its own script
+ */
+function cssTypesActions(): PlopTypes.ActionType[] {
+  const path = '{{ turbo.paths.root }}/packages/@repo/css-modules-kit/package.json'
+  return [
+    {
+      type: 'append',
+      path,
+      pattern: /"generate": "(?<insertion>)/,
+      template: 'pnpm run generate:{{ cssTypesName name }} && ',
+      separator: '',
+      skip: skipWithoutCssModules,
+    },
+    {
+      type: 'append',
+      path,
+      pattern: /"generate": "[^"]*",(?<insertion>)/,
+      template:
+        '    "generate:{{ cssTypesName name }}": "cmk --clean --project ../../../plugins/{{ name }}",',
+      skip: skipWithoutCssModules,
+    },
+  ]
+}
+
 /**
  * Registers the plugin's example in a test studio: its dependency, example file, import and entry
  * in the Home workspace. `dev/test-studio-legacy` runs the oldest Studio v6 that `catalog:peer` allows,
@@ -221,6 +258,7 @@ function testStudioActions(studio: 'test-studio' | 'test-studio-legacy'): PlopTy
 export default function generator(plop: PlopTypes.NodePlopAPI): void {
   // Register a helper to output JSON (useful for arrays like keywords)
   plop.setHelper('json', (value) => JSON.stringify(value))
+  plop.setHelper('cssTypesName', cssTypesName)
   // A v7-only plugin can't use `catalog:peer`, which also accepts v6
   plop.setHelper('peerCatalog', (studioSupport: StudioSupport) =>
     studioSupport === 'v7' ? 'catalog:peer-next-major' : 'catalog:peer',
@@ -409,25 +447,24 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
         default: defaultExport,
       })
 
-      // Step 5: Ask about styling. New (greenfield) plugins use vanilla-extract — never
+      // Step 5: Ask about styling. New (greenfield) plugins use CSS Modules — never
       // styled-components — per the sanity-plugin-best-practices skill.
-      const {hasVanillaExtract} = await inquirer.prompt<{hasVanillaExtract: boolean}>({
+      const {hasCssModules} = await inquirer.prompt<{hasCssModules: boolean}>({
         type: 'confirm',
-        name: 'hasVanillaExtract',
-        message:
-          'Will this plugin include styling? (sets up vanilla-extract; recommended for any UI)',
+        name: 'hasCssModules',
+        message: 'Will this plugin include styling? (sets up CSS Modules; recommended for any UI)',
         default: true,
       })
 
       const studioSupport = await promptStudioSupport(inquirer)
 
       // Version starts at 0.0.1 for new plugins (replaces the OIDC setup package).
-      // `hasStyledComponents` is always false for new plugins (greenfield uses vanilla-extract).
+      // `hasStyledComponents` is always false for new plugins (greenfield uses CSS Modules).
       return {
         name,
         description,
         pluginNamedExport,
-        hasVanillaExtract,
+        hasCssModules,
         hasStyledComponents: false,
         studioSupport,
         version: '0.0.1',
@@ -457,10 +494,9 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
       {
         // Only scaffolded when styling was requested; Tool.tsx imports it conditionally
         type: 'add',
-        path: '{{ turbo.paths.root }}/plugins/{{ name }}/src/components/Tool.css.ts',
-        templateFile: 'templates/src/components/Tool.css.ts.hbs',
-        skip: (data: {hasVanillaExtract?: boolean}) =>
-          data.hasVanillaExtract ? undefined : 'no styling selected; skipping Tool.css.ts',
+        path: '{{ turbo.paths.root }}/plugins/{{ name }}/src/components/Tool.module.css',
+        templateFile: 'templates/src/components/Tool.module.css.hbs',
+        skip: skipWithoutCssModules,
       },
       {
         type: 'add',
@@ -487,6 +523,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
         path: '{{ turbo.paths.root }}/plugins/{{ name }}/tsconfig.json',
         templateFile: 'templates/tsconfig.json.hbs',
       },
+      ...cssTypesActions(),
       ...testStudioActions('test-studio'),
       ...testStudioActions('test-studio-legacy'),
       // Add workspace to knip.jsonc
@@ -600,8 +637,8 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
         hasStyledComponents,
         studioSupport,
         // Transfers keep their existing styled-components; styling is never migrated to
-        // vanilla-extract during the initial port (see the plugin-transfer skill).
-        hasVanillaExtract: false,
+        // CSS Modules during the initial port (see the plugin-transfer skill).
+        hasCssModules: false,
         version,
         originalRepositoryUrl,
         originalSourceUrl,

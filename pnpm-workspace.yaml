@@ -39,12 +39,11 @@ catalog:
   '@sanity/schema': ^6.27.0
   '@sanity/telemetry': '^1.1.0'
   '@sanity/tsconfig': ^2.2.1
-  '@sanity/tsdown-config': ^0.31.2
+  '@sanity/tsdown-config': ^0.35.5
   '@sanity/types': ^6.27.0
   '@sanity/ui': ^4.4.15
   '@sanity/util': ^6.27.0
   '@sanity/uuid': ^3.0.3
-  '@sanity/vanilla-extract-vite-plugin': ^0.3.5
   '@sanity/vision': ^6.27.0
   '@tanstack/react-virtual': ^3.14.31
   '@testing-library/jest-dom': ^7.0.1
@@ -57,8 +56,6 @@ catalog:
   '@types/react-dom': ^19.3.0
   '@types/react-is': ^19.3.0
   '@types/video.js': ^7.3.58
-  '@vanilla-extract/css': ^1.21.3
-  '@vanilla-extract/dynamic': ^2.1.5
   '@vis.gl/react-google-maps': ^1.10.2
   '@vitest/coverage-v8': ^5.0.5
   '@xstate/react': ^6.1.0
@@ -68,6 +65,7 @@ catalog:
   groq-js: ^2.0.4
   jsdom: ^29.1.1
   lexorank: ^1.0.5
+  lightningcss: ^1.33.0
   lodash-es: ^4.18.1
   motion: ^14.14.0
   nanoid: ^6.0.2
@@ -240,7 +238,6 @@ minimumReleaseAgeExclude:
   - verkit
   - vite
   - vitest
-  - yuku-parser
 
 overrides:
   '@types/node': 'catalog:'
@@ -278,13 +275,6 @@ overrides:
 publicHoistPattern:
   # Allows setting vite/client in dev/test-studio/tsconfig.json without installing vite
   - 'vite'
-  # `@sanity/vanilla-extract-vite-plugin` matches every `*.css.{js,ts,…}` module, including ones
-  # inside node_modules, and compiles them in a vanilla-extract runtime context. `@bynder/compact-view`
-  # ships a plain `Styles.css.js` (a CSS string it injects into a shadow root, not a vanilla-extract
-  # module) and declares no dependencies, so the compile only resolves `@vanilla-extract/css/adapter`
-  # when pnpm happens to hoist it into the hidden `.pnpm/node_modules` directory. Public-hoisting makes
-  # that resolution deterministic instead of relying on the implicit hoist layout.
-  - '@vanilla-extract/css'
 
 trustPolicy: no-downgrade
 trustPolicyExcludePrune: true

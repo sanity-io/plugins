@@ -21,6 +21,10 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/hubspot/index.js",
+    "./dist/mailchimp/index.js"
+  ],
   "exports": {
     "./form-renderer": "./src/form-renderer/index.ts",
     "./form-schema": "./src/form-schema/index.ts",

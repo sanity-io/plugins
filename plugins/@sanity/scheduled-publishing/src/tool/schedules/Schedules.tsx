@@ -9,7 +9,7 @@ import {useSchedules} from '../contexts/schedules'
 import EmptySchedules from './EmptySchedules'
 import VirtualList from './VirtualList'
 
-import {panel} from './Schedules.css'
+import * as styles from './Schedules.module.css'
 
 export const Schedules = () => {
   const {activeSchedules, selectedDate, scheduleState} = useSchedules()
@@ -20,7 +20,7 @@ export const Schedules = () => {
     <Box style={{height: '100%'}}>
       {mode === 'upsell' && <SchedulesUpsellPanel />}
       {activeSchedules.length === 0 ? (
-        <Container className={panel} width={1} padding={4} paddingTop={4}>
+        <Container className={styles.panel} width={1} padding={4} paddingTop={4}>
           <EmptySchedules scheduleState={scheduleState} selectedDate={selectedDate} />
         </Container>
       ) : (
@@ -51,7 +51,7 @@ function SchedulesUpsellPanel() {
   const upsell = useSchedulePublishingUpsell()
 
   return (
-    <Container className={panel} width={1} padding={4} paddingBottom={1}>
+    <Container className={styles.panel} width={1} padding={4} paddingBottom={1}>
       <UpsellPanel layout="horizontal" upsell={upsell} />
     </Container>
   )

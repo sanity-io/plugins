@@ -24,7 +24,7 @@ import {
 import {probe, type ProbeProperty, useProbeReadings} from './probes'
 import {getUi5Stylesheet} from './stylesheet'
 
-import {usageRow} from './Ui5Tool.css'
+import {usageRow} from './Ui5Tool.module.css'
 
 type ProbeAttributes = ReturnType<typeof probe>
 

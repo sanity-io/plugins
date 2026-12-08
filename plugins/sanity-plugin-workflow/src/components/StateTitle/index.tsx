@@ -6,10 +6,10 @@ import type {ComponentProps} from 'react'
 import type {State} from '../../types'
 import {Status} from './Status'
 
-import {stickyCard} from './index.css'
+import * as styles from './index.module.css'
 
 function StyledStickyCard(props: ComponentProps<typeof Card>) {
-  return <Card {...props} className={stickyCard} />
+  return <Card {...props} className={styles.stickyCard} />
 }
 
 type StateTitleProps = {
