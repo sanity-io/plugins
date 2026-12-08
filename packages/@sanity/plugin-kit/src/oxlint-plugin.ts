@@ -6,8 +6,8 @@ import {definePlugin, defineRule, type ESTree} from '@oxlint/plugins'
 
 import type {PackageJson} from './actions/verify/types'
 import {findPackageJson, type NearestPackageJson} from './package-json.ts'
+import {exportChangesFor} from './sanity-export-changes.ts'
 import {studioV7Exports} from './studio-v7-exports.ts'
-import exportChanges from './v7-export-changes.json' with {type: 'json'}
 
 const CSS_MODULE_SUFFIX = '.module.css'
 
@@ -274,9 +274,10 @@ const sanityUiStyles = defineRule({
  * - `plugin-kit/no-css-module-default-import`: CSS modules must be imported with
  *   `import * as styles` or named imports, never a default import.
  * - `plugin-kit/studio-v7-exports` (experimental, off by default): no imports of `sanity` exports
- *   that Studio v7 moves, removes or makes `@internal`, from sanity's v6 to v7 export changes
- *   report, and no imports whose new path needs a later Studio v6 than the plugin's `sanity` peer
- *   range allows. Moved imports are rewritten to the new path when that floor has it.
+ *   that Studio v7 moves, removes or makes `@internal`, and no imports whose new path needs a later
+ *   Studio v6 than the plugin's `sanity` peer range allows. Moved imports are rewritten to the new
+ *   path when that floor has it. It reads the export changes the plugin's `sanity` ships, and
+ *   reports nothing while that `sanity` ships none (Studio v6, and the first v7 prereleases).
  * - `plugin-kit/sanity-ui-dependency`: a package that imports `@sanity/ui`, or an npm alias of it,
  *   lists it in `dependencies`.
  * - `plugin-kit/sanity-ui-styles`: each entrypoint that uses `@sanity/ui` v4 or v5, itself or
@@ -297,7 +298,7 @@ const plugin = definePlugin({
   meta: {name: 'plugin-kit'},
   rules: {
     'no-css-module-default-import': noCssModuleDefaultImport,
-    'studio-v7-exports': studioV7Exports(exportChanges),
+    'studio-v7-exports': studioV7Exports(exportChangesFor),
     'sanity-ui-dependency': sanityUiDependency,
     'sanity-ui-styles': sanityUiStyles,
   },
