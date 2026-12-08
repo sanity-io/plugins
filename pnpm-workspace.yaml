@@ -76,7 +76,7 @@ catalog:
   oxlint-tsgolint: ^7.0.2003
   react: ^19.3.1
   react-dom: ^19.3.1
-  react-hook-form: ^7.90.0
+  react-hook-form: ^7.93.0
   react-is: ^19.3.1
   react-photo-album: ^3.6.0
   react-rx: ^7.1.0
