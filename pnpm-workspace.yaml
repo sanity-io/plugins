@@ -62,6 +62,7 @@ catalog:
   '@vis.gl/react-google-maps': ^1.10.2
   '@vitest/coverage-v8': ^5.0.5
   '@xstate/react': ^6.1.0
+  clsx: ^2.1.1
   date-fns: ^4.4.0
   dequal: ^2.0.3
   groq: ^6.27.0
