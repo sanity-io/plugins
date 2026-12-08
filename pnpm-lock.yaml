@@ -332,6 +332,10 @@ snapshots:
 					"specifier": "^6.27.0",
 					"version": "6.27.0",
 				},
+				"groq-js": {
+					"specifier": "^2.0.4",
+					"version": "2.0.4",
+				},
 				"jsdom": {
 					"specifier": "^29.1.1",
 					"version": "29.1.1",
@@ -1308,7 +1312,7 @@ snapshots:
 				},
 				"@types/react": "catalog:",
 				"@types/react-dom": "catalog:",
-				"groq-js": "2.0.4",
+				"groq-js": "catalog:",
 				"jsdom": "catalog:",
 				"oxc-transform-react": "catalog:",
 				"react": "catalog:",
