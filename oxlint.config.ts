@@ -60,10 +60,8 @@ export default defineConfig({
     'react/void-use-memo': 'error',
     // One import statement per module, with type-only names as inline `type` specifiers.
     'import/no-duplicates': ['error', {preferInline: true}],
-    // This monorepo opts in to the experimental plugin-kit rules, which are off in the preset
+    // This monorepo opts in to the experimental plugin-kit rule, which is off in the preset
     'plugin-kit/studio-v7-exports': 'error',
-    'plugin-kit/sanity-ui-dependency': 'error',
-    'plugin-kit/sanity-ui-styles': 'error',
   },
   overrides: [
     {

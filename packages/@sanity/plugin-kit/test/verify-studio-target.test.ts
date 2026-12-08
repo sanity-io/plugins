@@ -6,8 +6,10 @@ import {
   validatePeerDependencies,
 } from '../src/actions/verify/validations'
 
-test('the peer range checks are opt-in through sanityPlugin.studio', () => {
-  expect(validatePeerDependencies({peerDependencies: {react: '^18', sanity: '^3.0.0'}})).toEqual([])
+test('the peer range checks run for the default v6-v7 target', () => {
+  const [error] = validatePeerDependencies({peerDependencies: {react: '^18', sanity: '^3.0.0'}})
+  expect(error).toContain('"peerDependencies"."react" must be "^19.2.2"')
+  expect(error).toContain('"peerDependencies"."sanity" must allow Studio v7')
 })
 
 test('the v6-v7 target accepts any v6 floor that also allows v7', () => {
@@ -31,7 +33,6 @@ test('the v6-v7 target accepts any v6 floor that also allows v7', () => {
     })
     expect(error, sanity).toContain('"peerDependencies"."sanity" must allow Studio v7')
     expect(error, sanity).toContain('plugin-kit/studio-v7-exports')
-    expect(error, sanity).toContain('Experimental:')
   }
 })
 

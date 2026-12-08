@@ -28,34 +28,31 @@ async function fixturePackageJson(): Promise<PackageJson> {
   return JSON.parse(await readFile(`${fixtureDir}package.json`, 'utf8'))
 }
 
-test(
-  'the default config reports nothing from the experimental rules',
-  {timeout: 60_000},
-  async () => {
-    expect(await pluginKitFindings('oxlint.config.ts')).toEqual([])
-  },
-)
-
-test('the experimental rules report the fixture once turned on', {timeout: 60_000}, async () => {
-  expect((await pluginKitFindings('oxlint.opt-in.config.ts')).toSorted()).toEqual([
+test('the default config reports the @sanity/ui rules', {timeout: 60_000}, async () => {
+  expect((await pluginKitFindings('oxlint.config.ts')).toSorted()).toEqual([
     'plugin-kit(sanity-ui-dependency)',
     'plugin-kit(sanity-ui-styles)',
-    'plugin-kit(studio-v7-exports)',
   ])
 })
 
-test('verify-package adds no failures without sanityPlugin.studio', async () => {
-  const packageJson = await fixturePackageJson()
-  expect(validateEsmOnly(packageJson)).toEqual([])
-  expect(validatePeerDependencies(packageJson)).toEqual([])
-  expect(validateNodeEngine(packageJson)).toEqual([])
-})
+test(
+  'the experimental studio-v7-exports rule reports once turned on',
+  {timeout: 60_000},
+  async () => {
+    expect((await pluginKitFindings('oxlint.opt-in.config.ts')).toSorted()).toEqual([
+      'plugin-kit(sanity-ui-dependency)',
+      'plugin-kit(sanity-ui-styles)',
+      'plugin-kit(studio-v7-exports)',
+    ])
+  },
+)
 
-test('verify-package runs the experimental checks with sanityPlugin.studio', async () => {
-  const packageJson = {...(await fixturePackageJson()), sanityPlugin: {studio: 'v6-v7'}}
+test('verify-package checks the default v6-v7 target and .cjs export targets', async () => {
+  const packageJson = await fixturePackageJson()
   expect(validateEsmOnly(packageJson)[0]).toContain('a .cjs file at exports["."]["default"]')
   expect(validatePeerDependencies(packageJson)).toEqual([])
+  expect(validateNodeEngine(packageJson)).toEqual([])
   expect(
     validatePeerDependencies({...packageJson, peerDependencies: {sanity: '^6.27.0'}})[0],
-  ).toContain('Experimental:')
+  ).toContain('the default; set "sanityPlugin": {"studio": "v7"} for Studio v7 only')
 })

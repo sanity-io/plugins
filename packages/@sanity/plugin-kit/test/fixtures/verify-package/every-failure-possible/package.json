@@ -32,8 +32,5 @@
     "printWidth": 100,
     "semi": false,
     "singleQuote": true
-  },
-  "sanityPlugin": {
-    "studio": "v6-v7"
   }
 }
