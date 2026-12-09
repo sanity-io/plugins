@@ -50,6 +50,7 @@
     "vite": "catalog:"
   },
   "peerDependencies": {
+    "sanity": "catalog:peer-next-major",
     "vite": "^8.4.0"
   },
   "engines": {

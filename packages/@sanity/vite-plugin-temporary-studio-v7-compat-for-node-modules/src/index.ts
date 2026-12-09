@@ -92,8 +92,8 @@ interface TransformContext {
  *
  * It never rewrites code outside `node_modules`: an import of a moved export in the studio's own
  * code fails the build with an error that says what to import instead. What v7 moved and removed
- * is read from the `lib/export-changes.json` file the installed `sanity` package publishes, so on
- * a Studio without it, such as v6, the plugin does nothing.
+ * is read from the `lib/export-changes.json` file the installed `sanity` package publishes, so
+ * when the installed `sanity` does not publish it, the plugin does nothing.
  *
  * @public
  */
