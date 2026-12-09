@@ -18,6 +18,7 @@ export const verifyPackageConfigDefaults = {
   'pkg-utils': true,
   'nodeEngine': true,
   'peerDependencies': true,
+  'sanityPackages': true,
   'srcIndex': true,
   'bannedFiles': true,
   'oxfmt': true,

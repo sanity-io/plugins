@@ -18,7 +18,9 @@
     },
     "./package.json": "./package.json"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@sanity/types": "^3.0.0"
+  },
   "devDependencies": {
     "parcel": "^2.7.0",
     "react": "^18.2.0",

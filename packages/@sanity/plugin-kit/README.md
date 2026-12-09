@@ -270,6 +270,15 @@ floor is the highest version among the moved and internals imports the plugin us
 uses none of them can stay on `^6.0.0 || ^7.0.0-0`. A range the rule cannot read, such as
 `catalog:`, counts as the default.
 
+The packages sanity publishes with every release, at its version (`@sanity/access-ui`,
+`@sanity/diff`, `@sanity/mutator`, `@sanity/schema`, `@sanity/types`, `@sanity/util`,
+`@sanity/validation`, `@sanity/vision` and `groq`), range from the same floor as the `sanity` peer,
+so a Studio on that floor shares its copy instead of installing another one for the plugin: the v6
+floor for `v6-v7` (`^6.27.0 || ^7.0.0` with the default peer), the v7 floor for `v7` (`^7.0.0`),
+never an older major. `init` and `inject` write those ranges for the ones a plugin lists, and
+`verify-package` checks them in `dependencies`, `devDependencies` and `peerDependencies`. Turn the
+check off with `"sanityPlugin": {"verifyPackage": {"sanityPackages": false}}`.
+
 The shared oxlint config holds the import rules. `plugin-kit/sanity-ui-dependency` and
 `plugin-kit/sanity-ui-styles` are on; turn one off with `'plugin-kit/sanity-ui-styles': 'off'` in
 the `rules` of `oxlint.config.ts`. `plugin-kit/studio-v7-exports` is experimental and off until a
@@ -327,6 +336,7 @@ Verify that the plugin package is configured correctly by running:
   - ESM-only configuration (bans CJS `main`/`module` fields, `require` export conditions and `.cjs` export targets)
   - @sanity/pkg-utils devDependency (and required major version)
   - `engines.node` and the peer dependency ranges of the plugin's [Studio target](#supporting-studio-v6-and-v7)
+  - `@sanity/types`, `groq` and the other packages sanity publishes with every release ranged from the floor of the `sanity` peer
   - no publishing of `src` via the `files` array
 - Check for redundant legacy tooling config (for example Babel) and deprecated build tools
 - Check that the plugin is formatted with oxfmt using the shared `@sanity/plugin-kit/oxfmt` preset (and that no legacy prettier config remains)
@@ -588,6 +598,7 @@ Provide a sanityPlugin config in package.json (defaults shown):
       "pkg-utils": true,
       "nodeEngine": true,
       "peerDependencies": true,
+      "sanityPackages": true,
       "srcIndex": true,
       "bannedFiles": true,
       "oxfmt": true,

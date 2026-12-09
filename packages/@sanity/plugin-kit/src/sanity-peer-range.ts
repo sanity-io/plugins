@@ -43,6 +43,21 @@ function lowerBounds(range: string): Bound[] | undefined {
   return bounds
 }
 
+/** The lowest version a range allows, or `undefined` when it is not a range this reads. */
+export function rangeFloor(range: string): Version | undefined {
+  return lowerBounds(range)
+    ?.map(({version}) => version)
+    .reduce((lowest, version) => (compareVersions(version, lowest) < 0 ? version : lowest))
+}
+
+/**
+ * The range for one of the `sanityPackages` in a plugin with the `sanity` peer range `sanityRange`:
+ * the same range without prerelease tags, so it has the same floor and allows the same majors.
+ */
+export function sanityPackageRange(sanityRange: string): string {
+  return sanityRange.replace(/(\d)-[\w.-]+/g, '$1')
+}
+
 export interface SanityRange {
   /** The lowest Studio v6 version the range allows, `null` when it allows none. */
   v6: Version | null

@@ -4,6 +4,7 @@ import {
   validateEsmOnly,
   validateNodeEngine,
   validatePeerDependencies,
+  validateSanityPackages,
 } from '../src/actions/verify/validations'
 
 test('the peer range checks run for the default v6-v7 target', () => {
@@ -67,6 +68,83 @@ test('sanity and its peers must not be dependencies', () => {
     peerDependencies: {sanity: '^6.27.0 || ^7.0.0-0'},
   })
   expect(error).toContain('"styled-components" is in "dependencies"')
+})
+
+test('sanity packages range from the v6 floor of a v6-v7 sanity peer', () => {
+  for (const range of ['^6.27.0 || ^7.0.0', '^6.27.0', '>=6.27.0 <8']) {
+    expect(
+      validateSanityPackages({
+        peerDependencies: {'sanity': '^6.27.0 || ^7.0.0-0', '@sanity/vision': range},
+        dependencies: {'@sanity/types': range},
+        devDependencies: {groq: range},
+      }),
+      range,
+    ).toEqual([])
+  }
+
+  const [error] = validateSanityPackages({
+    peerDependencies: {sanity: '^6.28.0 || ^7.0.0-0'},
+    dependencies: {'@sanity/types': '^6.27.0 || ^7.0.0', '@sanity/util': '^6.28.0'},
+    devDependencies: {'@sanity/schema': '^7.0.0', 'groq': '^3.4.0'},
+  })
+  expect(error).toContain(
+    'from another floor than the "sanity" peer (^6.28.0 || ^7.0.0-0, from 6.28.0)',
+  )
+  expect(error).toContain('- "dependencies"."@sanity/types" is ^6.27.0 || ^7.0.0, from 6.27.0')
+  expect(error).toContain('- "devDependencies"."@sanity/schema" is ^7.0.0, from 7.0.0')
+  expect(error).toContain('- "devDependencies"."groq" is ^3.4.0, from 3.4.0')
+  expect(error).not.toContain('@sanity/util')
+  expect(error).toContain(
+    [
+      '"@sanity/types": "^6.28.0 || ^7.0.0"',
+      '"@sanity/schema": "^6.28.0 || ^7.0.0"',
+      '"groq": "^6.28.0 || ^7.0.0"',
+    ].join(',\n'),
+  )
+})
+
+test('sanity packages range from the v7 floor of a v7 only plugin, never a v6 one', () => {
+  const sanityPlugin = {studio: 'v7'}
+  expect(
+    validateSanityPackages({
+      sanityPlugin,
+      peerDependencies: {sanity: '^7.0.0-0'},
+      dependencies: {'@sanity/types': '^7.0.0'},
+    }),
+  ).toEqual([])
+
+  const [error] = validateSanityPackages({
+    sanityPlugin,
+    peerDependencies: {sanity: '^7.0.0-0'},
+    dependencies: {'@sanity/types': '^6.28.0 || ^7.0.0'},
+  })
+  expect(error).toContain('- "dependencies"."@sanity/types" is ^6.28.0 || ^7.0.0, from 6.28.0')
+  expect(error).toContain('"@sanity/types": "^7.0.0"')
+})
+
+test('sanity packages range from the target default when there is no sanity peer', () => {
+  expect(validateSanityPackages({dependencies: {'@sanity/types': '^6.27.0'}})).toEqual([])
+  expect(
+    validateSanityPackages({
+      sanityPlugin: {studio: 'v7'},
+      dependencies: {'@sanity/types': '^6.27.0'},
+    })[0],
+  ).toContain('"@sanity/types": "^7.0.0"')
+})
+
+test('ranges the sanity packages check cannot read are left alone', () => {
+  expect(
+    validateSanityPackages({
+      peerDependencies: {sanity: 'catalog:peer'},
+      dependencies: {'@sanity/types': '^3.0.0'},
+    }),
+  ).toEqual([])
+  expect(
+    validateSanityPackages({
+      peerDependencies: {sanity: '^6.27.0 || ^7.0.0-0'},
+      dependencies: {'@sanity/types': 'catalog:', '@sanity/util': 'workspace:^'},
+    }),
+  ).toEqual([])
 })
 
 test('an unknown target is an error', () => {

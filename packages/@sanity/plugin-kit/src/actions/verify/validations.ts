@@ -9,10 +9,17 @@ import {
   defaultStudioTarget,
   isStudioTarget,
   minPkgUtilsMajor,
+  sanityPackages,
   studioTargetOf,
   studioTargets,
 } from '../../constants'
-import {readSanityRange} from '../../sanity-peer-range'
+import {
+  compareVersions,
+  formatVersion,
+  rangeFloor,
+  readSanityRange,
+  sanityPackageRange,
+} from '../../sanity-peer-range'
 import {fileExists, readFile, readJsonFile} from '../../util/files'
 import {outdent} from '../../util/outdent'
 import type {PackageJson} from './types'
@@ -108,6 +115,48 @@ export function validatePeerDependencies(packageJson: PackageJson): string[] {
           : ''
       }:
       ${errors.join('\n')}${sanityRangeError ? `\n\n${SANITY_V6_FLOOR_NOTE}` : ''}
+    `.trimStart(),
+  ]
+}
+
+/**
+ * The `sanityPackages` (`@sanity/types`, `groq`, …) must range from the floor of the `sanity` peer
+ * range, or of the target's default when the plugin declares none: the v6 floor for a plugin that
+ * supports Studio v6 and v7, the v7 floor for a Studio v7 only plugin. A range that starts lower or
+ * higher makes a Studio on that floor install another copy for the plugin.
+ */
+export function validateSanityPackages(packageJson: PackageJson): string[] {
+  const sanityRange =
+    packageJson.peerDependencies?.sanity ??
+    studioTargets[studioTargetOf(packageJson)].peerDependencies.sanity
+  const floor = rangeFloor(sanityRange)
+  if (!floor) return []
+
+  const errors: string[] = []
+  const names = new Set<string>()
+  for (const field of ['dependencies', 'devDependencies', 'peerDependencies'] as const) {
+    for (const name of sanityPackages) {
+      const range = packageJson[field]?.[name]
+      const rangeStart = range === undefined ? undefined : rangeFloor(range)
+      if (rangeStart && compareVersions(rangeStart, floor) !== 0) {
+        errors.push(`- "${field}"."${name}" is ${range}, from ${formatVersion(rangeStart)}`)
+        names.add(name)
+      }
+    }
+  }
+  if (!errors.length) return []
+
+  const expected = sanityPackageRange(sanityRange)
+  return [
+    outdent`
+      package.json ranges sanity packages from another floor than the "sanity" peer (${sanityRange}, from ${formatVersion(floor)}):
+      ${errors.join('\n')}
+
+      sanity publishes these packages with every release, at its own version. Range them from the same
+      floor as the "sanity" peer, so a Studio on that floor shares its copy instead of installing
+      another one for the plugin:
+
+      ${[...names].map((name) => `"${name}": "${expected}"`).join(',\n')}
     `.trimStart(),
   ]
 }

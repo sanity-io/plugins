@@ -142,6 +142,23 @@ To skip this validation add the following to your package.json:
 }
 ----------------------------------------------------------
 [error] 
+package.json ranges sanity packages from another floor than the "sanity" peer (^6.27.0 || ^7.0.0-0, from 6.27.0):
+- "dependencies"."@sanity/types" is ^3.0.0, from 3.0.0
+
+sanity publishes these packages with every release, at its own version. Range them from the same
+floor as the "sanity" peer, so a Studio on that floor shares its copy instead of installing
+another one for the plugin:
+
+"@sanity/types": "^6.27.0 || ^7.0.0"
+
+To skip this validation add the following to your package.json:
+"sanityPlugin": {
+   "verifyPackage": {
+      "sanityPackages": false
+   }
+}
+----------------------------------------------------------
+[error] 
 Found legacy prettier configuration: [.prettierrc, package.json ("prettier" key)].
 
 plugin-kit has replaced prettier with oxfmt. Remove the prettier config (custom options can

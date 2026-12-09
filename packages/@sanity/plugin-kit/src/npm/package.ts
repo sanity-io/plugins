@@ -8,7 +8,8 @@ import type {InjectOptions, PackageData} from '../actions/inject'
 import type {PackageJson, SanityPlugin} from '../actions/verify/types'
 import {expectedScripts} from '../actions/verify/validations'
 import {forcedDevPackageVersions, forcedPackageVersions} from '../configs/forced-package-versions'
-import {cliName, studioTargetOf, studioTargets} from '../constants'
+import {cliName, sanityPackages, studioTargetOf, studioTargets} from '../constants'
+import {sanityPackageRange} from '../sanity-peer-range'
 import {writeJsonFile} from '../util/files'
 import {githubUrlToObject} from '../util/github-url'
 import log from '../util/log'
@@ -136,6 +137,9 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
   const {flags} = options
   const prev = prevPkg || {}
   const studioTarget = studioTargets[studioTargetOf(prev)]
+  const sanityPackageVersions = Object.fromEntries(
+    sanityPackages.map((name) => [name, sanityPackageRange(studioTarget.peerDependencies.sanity)]),
+  )
 
   const useOxfmt = flags.oxfmt !== false
   const useOxlint = flags.oxlint !== false
@@ -166,7 +170,7 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
       ...(addDeps || {}),
       ...(await resolveLatestVersions(defaultDependencies)),
     },
-    forcedPackageVersions,
+    {...forcedPackageVersions, ...sanityPackageVersions},
   )
   const devDependencies = forceDependencyVersions(
     {
@@ -174,7 +178,7 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
       ...(prev.devDependencies || {}),
       ...(await resolveLatestVersions([...newDevDependencies, ...defaultDevDependencies])),
     },
-    forcedDevPackageVersions,
+    {...forcedDevPackageVersions, ...sanityPackageVersions},
   )
   const peerDependencies = forceDependencyVersions(
     {
@@ -182,7 +186,7 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
       ...(addPeers || {}),
       ...(await resolveLatestVersions(defaultPeerDependencies)),
     },
-    studioTarget.peerDependencies,
+    {...studioTarget.peerDependencies, ...sanityPackageVersions},
   )
 
   const source = flags.typescript ? './src/index.ts' : './src/index.js'
