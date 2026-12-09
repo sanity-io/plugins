@@ -1,5 +1,13 @@
 # @sanity/plugin-kit
 
+## 12.1.0
+
+### Minor Changes
+
+- [#2547](https://github.com/sanity-io/plugins/pull/2547) [`610e060`](https://github.com/sanity-io/plugins/commit/610e0603e826db7a50dc26f7becdea75dd7ad83d) Thanks [@stipsan](https://github.com/stipsan)! - `plugin-kit/studio-v7-exports` reads the Studio v7 export changes from the `lib/export-changes.json` that the plugin's `sanity` ships, and never fetches anything. It only reports once the plugin has a `sanity` that ships the file (sanity 7.0.0 and later): with Studio v6 installed, it reports nothing. A moved export that no Studio v6 release exports at its new path is reported instead of rewritten while the plugin supports v6.
+
+- [#2556](https://github.com/sanity-io/plugins/pull/2556) [`ca30bad`](https://github.com/sanity-io/plugins/commit/ca30bad26dcc666c31e3575c2232db34894efd5d) Thanks [@stipsan](https://github.com/stipsan)! - `verify-package` checks that `@sanity/types`, `groq` and the other packages sanity publishes with every release (`@sanity/access-ui`, `@sanity/diff`, `@sanity/mutator`, `@sanity/schema`, `@sanity/util`, `@sanity/validation` and `@sanity/vision`) range from the same floor as the plugin's `sanity` peer, in `dependencies`, `devDependencies` and `peerDependencies`: the v6 floor for a plugin that supports Studio v6 and v7, the v7 floor for a Studio v7 only plugin. A Studio on that floor then shares its copy instead of installing another one for the plugin. `init` and `inject` write `^6.27.0 || ^7.0.0` for the ones a plugin lists, or `^7.0.0` with `"sanityPlugin": {"studio": "v7"}`. Turn the check off with `"sanityPlugin": {"verifyPackage": {"sanityPackages": false}}`.
+
 ## 12.0.0
 
 ### Major Changes

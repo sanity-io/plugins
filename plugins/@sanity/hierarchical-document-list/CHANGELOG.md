@@ -1,5 +1,11 @@
 # @sanity/hierarchical-document-list
 
+## 5.0.2
+
+### Patch Changes
+
+- [#2553](https://github.com/sanity-io/plugins/pull/2553) [`35c3255`](https://github.com/sanity-io/plugins/commit/35c3255d41b7b1e030856964139ab4a56d7cdd00) Thanks [@stipsan](https://github.com/stipsan)! - Accept Studio v7's `@sanity/mutator` and `@sanity/util` alongside v6 (`^6.28.0 || ^7.0.0`), so a v7 Studio no longer installs v6 copies of them for the plugin
+
 ## 5.0.1
 
 ### Patch Changes

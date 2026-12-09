@@ -1,5 +1,11 @@
 # sanity-plugin-workflow
 
+## 4.0.2
+
+### Patch Changes
+
+- [#2555](https://github.com/sanity-io/plugins/pull/2555) [`228e22c`](https://github.com/sanity-io/plugins/commit/228e22c2b3b22da4b1c52f244340118652430bbc) Thanks [@stipsan](https://github.com/stipsan)! - Fix a type error in the dragged document card's style against Studio v7 builds whose `@sanity/ui` v5 types accept `--*` CSS properties
+
 ## 4.0.1
 
 ### Patch Changes
