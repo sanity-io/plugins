@@ -956,7 +956,7 @@ snapshots:
 				},
 				"sanity": {
 					"specifier": "next",
-					"version": "7.0.1-next.11",
+					"version": "7.0.1-next.29",
 				},
 				"tsdown": "catalog:",
 				"typescript": "catalog:",
