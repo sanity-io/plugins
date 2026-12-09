@@ -17,6 +17,9 @@ rewrites import statements. It does not change studio config or plugin options.
 
 ## Usage
 
+Requires Sanity Studio v7 (`sanity` peer `^7.0.0-0`) and Vite 8.4 or later, which the Studio v7 CLI
+already uses.
+
 Add it to the `vite` option in `sanity.cli.ts`:
 
 ```ts
@@ -40,8 +43,7 @@ export default defineConfig({
 })
 ```
 
-Any other Vite setup that bundles a studio adds it to `plugins` the same way. It needs Vite 8.4 or
-later, which the Studio v7 CLI already uses.
+Any other Vite setup that bundles a studio adds it to `plugins` the same way.
 
 ### Options
 
@@ -111,8 +113,8 @@ import is reported once per process. Nothing is logged in the browser.
 
 - **Which exports moved or were removed** comes from `lib/export-changes.json` in the installed
   `sanity` package, the list of exports v7 moved or removed, by the v6 entry they were imported
-  from. There is no list to keep up to date, and on a Studio that does not publish it (v6) the
-  plugin changes nothing. Only runtime exports are rewritten, since types never reach the bundle.
+  from. There is no list to keep up to date, and when the installed `sanity` does not publish it,
+  the plugin changes nothing. Only runtime exports are rewritten, since types never reach the bundle.
   Whatever entry the list names is the target: an internals entry, a public one such as
   `sanity/i18n` or `sanity/_singletons`, or another package.
 - **Renamed exports** are imported under their new name with the old one as the alias:
