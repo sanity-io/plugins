@@ -1,5 +1,13 @@
 # @sanity/assist
 
+## 7.0.2
+
+### Patch Changes
+
+- [#2553](https://github.com/sanity-io/plugins/pull/2553) [`35c3255`](https://github.com/sanity-io/plugins/commit/35c3255d41b7b1e030856964139ab4a56d7cdd00) Thanks [@stipsan](https://github.com/stipsan)! - Accept Studio v7's `@sanity/mutator` and `@sanity/types` alongside v6 (`^6.28.0 || ^7.0.0`), so a v7 Studio no longer installs v6 copies of them for the plugin
+
+- [#2555](https://github.com/sanity-io/plugins/pull/2555) [`228e22c`](https://github.com/sanity-io/plugins/commit/228e22c2b3b22da4b1c52f244340118652430bbc) Thanks [@stipsan](https://github.com/stipsan)! - Type the AI avatar's CSS custom properties instead of casting them, so the plugin typechecks against Studio v7 builds whose `@sanity/ui` v5 types accept `--*` properties
+
 ## 7.0.1
 
 ### Patch Changes

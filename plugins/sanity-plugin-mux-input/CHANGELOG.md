@@ -1,5 +1,13 @@
 # sanity-plugin-mux-input
 
+## 6.0.2
+
+### Patch Changes
+
+- [#2546](https://github.com/sanity-io/plugins/pull/2546) [`b0fab89`](https://github.com/sanity-io/plugins/commit/b0fab8925467d440ed345ed917bf00bb62969951) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - fix(typegen): 🤖 ✨
+
+- [#2332](https://github.com/sanity-io/plugins/pull/2332) [`9d8b29f`](https://github.com/sanity-io/plugins/commit/9d8b29f44e9dad4c8f5a48b09810e8c7a81c9f4d) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `use-device-pixel-ratio` dependency. The thumbnail dialog reads `devicePixelRatio` directly, rounded down and capped at 2 as before.
+
 ## 6.0.1
 
 ### Patch Changes

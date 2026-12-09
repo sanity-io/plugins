@@ -1,5 +1,11 @@
 # @sanity/form-toolkit
 
+## 4.0.2
+
+### Patch Changes
+
+- [#2333](https://github.com/sanity-io/plugins/pull/2333) [`b6e917c`](https://github.com/sanity-io/plugins/commit/b6e917c458eedf97381d9be8aa8927d974caa51e) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `h3` dependency. The Nuxt.js/Nitro variant of the HubSpot and Mailchimp handlers is still marked as an h3 event handler, without importing h3.
+
 ## 4.0.1
 
 ### Patch Changes
