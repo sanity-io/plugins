@@ -27,7 +27,7 @@
   ],
   "type": "module",
   "sideEffects": [
-    "./dist/MuxMediaPlayer-BIdW-fMY.js",
+    "./dist/MuxMediaPlayer-68d9c7cf.js",
     "./dist/index.js"
   ],
   "types": "./dist/index.d.ts",
