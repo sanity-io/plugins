@@ -52,8 +52,7 @@
     "@mailchimp/mailchimp_marketing": "^3.0.80",
     "@sanity/icons": "catalog:",
     "@sanity/sanity-plugin-async-list": "workspace:^",
-    "@sanity/ui": "catalog:",
-    "h3": "^1.15.11"
+    "@sanity/ui": "catalog:"
   },
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
