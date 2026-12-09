@@ -956,9 +956,17 @@ snapshots:
 				},
 				"sanity": {
 					"specifier": "next",
-					"version": "7.0.1-next.11",
+					"version": "7.0.1-next.29",
+					"with": {
+						"supports-color": "8.1.1",
+					},
 				},
-				"tsdown": "catalog:",
+				"tsdown": {
+					"specifier": "catalog:",
+					"with": {
+						"@vitejs/devtools": "0.4.12",
+					},
+				},
 				"typescript": "catalog:",
 				"vite": "catalog:",
 			},
