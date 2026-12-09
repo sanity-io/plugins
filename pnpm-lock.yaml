@@ -430,6 +430,10 @@ snapshots:
 					"specifier": "^7.21.7",
 					"version": "7.21.7",
 				},
+				"vite": {
+					"specifier": "^8.4.1",
+					"version": "8.4.1",
+				},
 				"vitest": {
 					"specifier": "^5.0.5",
 					"version": "5.1.2",
@@ -620,10 +624,7 @@ snapshots:
 					"version": "10.6.10",
 				},
 				"styled-components": "catalog:",
-				"vite": {
-					"specifier": "^8.3.4",
-					"version": "8.4.1",
-				},
+				"vite": "catalog:",
 				"vitest": {
 					"specifier": "catalog:",
 					"with": {
@@ -942,6 +943,24 @@ snapshots:
 					},
 				},
 				"typescript": "catalog:",
+			},
+		},
+
+		"packages/@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules": {
+			"devDependencies": {
+				"@sanity/tsconfig": "catalog:",
+				"@sanity/tsdown-config": "catalog:",
+				"@types/node": {
+					"specifier": "^24.19.4",
+					"version": "24.19.4",
+				},
+				"sanity": {
+					"specifier": "next",
+					"version": "7.0.1-next.11",
+				},
+				"tsdown": "catalog:",
+				"typescript": "catalog:",
+				"vite": "catalog:",
 			},
 		},
 

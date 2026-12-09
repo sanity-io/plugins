@@ -1,0 +1,58 @@
+{
+  "name": "@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules",
+  "version": "0.0.0",
+  "description": "Temporary Vite plugin that lets a studio that works on Sanity Studio v6 run on v7 before its plugins support v7, by fixing their imports inside node_modules only, never the studio's own code",
+  "keywords": [
+    "sanity",
+    "sanity-io",
+    "studio",
+    "vite",
+    "vite-plugin"
+  ],
+  "homepage": "https://github.com/sanity-io/plugins/tree/main/packages/@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules#readme",
+  "bugs": {
+    "url": "https://github.com/sanity-io/plugins/issues"
+  },
+  "license": "MIT",
+  "author": "Sanity.io <hello@sanity.io>",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/sanity-io/plugins.git",
+    "directory": "packages/@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "turbo run build"
+  },
+  "devDependencies": {
+    "@sanity/tsconfig": "catalog:",
+    "@sanity/tsdown-config": "catalog:",
+    "@types/node": "catalog:",
+    "sanity": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "peerDependencies": {
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
