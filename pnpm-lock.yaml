@@ -431,8 +431,8 @@ snapshots:
 					"version": "7.21.7",
 				},
 				"vite": {
-					"specifier": "^8.4.1",
-					"version": "8.4.1",
+					"specifier": "^8.4.2",
+					"version": "8.4.2",
 				},
 				"vitest": {
 					"specifier": "^5.0.5",
@@ -8210,7 +8210,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^7.0.0 || ^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"optional": true,
 				},
 			},
@@ -8235,7 +8235,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^7.0.0 || ^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"optional": true,
 				},
 			},
@@ -8255,7 +8255,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"optional": true,
 				},
 			},
@@ -10491,7 +10491,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 				},
 			},
 			"dependencies": {
@@ -10947,7 +10947,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^5.1.0 || ^6.0.0 || ^7.0.0 || ^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 				},
 			},
 			"dependencies": {
@@ -15228,7 +15228,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"optional": true,
 				},
 			},
@@ -15565,7 +15565,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": ">= 8",
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"optional": true,
 				},
 			},
@@ -15590,7 +15590,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": ">= 8",
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"optional": true,
 				},
 			},
@@ -15705,7 +15705,7 @@ snapshots:
 				"react": "19.3.1",
 				"react-is": "19.3.1",
 				"semver": "7.8.6",
-				"vite": "8.4.1",
+				"vite": "8.4.2",
 				"zod": "4.6.7",
 			},
 			"snapshots": [
@@ -15831,7 +15831,7 @@ snapshots:
 				"obug": "3.0.0",
 				"ora": "9.4.1",
 				"rxjs": "7.8.2",
-				"vite": "8.4.1",
+				"vite": "8.4.2",
 				"wrap-ansi": "9.0.2",
 				"zod": "4.6.7",
 			},
@@ -15850,7 +15850,7 @@ snapshots:
 					"below": true,
 				},
 				"vite": {
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"below": true,
 				},
 			},
@@ -16003,7 +16003,7 @@ snapshots:
 				"tar-stream": "3.3.0",
 				"tinyglobby": "0.2.17",
 				"valibot": "1.6.0",
-				"vite": "8.4.1",
+				"vite": "8.4.2",
 				"which": "6.0.1",
 				"wrap-ansi": "9.0.2",
 				"yaml": "2.9.1",
@@ -16660,7 +16660,7 @@ snapshots:
 					"version": "7.0.2",
 				},
 				"vite": {
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"below": true,
 				},
 			},
@@ -16864,7 +16864,7 @@ snapshots:
 				"strip-ansi": "7.2.0",
 				"tar-fs": "3.1.4",
 				"tar-stream": "3.3.0",
-				"vite": "8.4.1",
+				"vite": "8.4.2",
 				"ws": "8.23.1",
 				"xdg-basedir": "5.1.0",
 			},
@@ -17212,7 +17212,7 @@ snapshots:
 					"version": "7.0.2",
 				},
 				"vite": {
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"below": true,
 				},
 			},
@@ -17815,7 +17815,7 @@ snapshots:
 				"rxjs": "7.8.2",
 				"semver": "7.8.6",
 				"tar": "8.1.4",
-				"vite": "8.4.1",
+				"vite": "8.4.2",
 				"zod": "4.6.7",
 			},
 			"snapshots": [
@@ -18511,7 +18511,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 				},
 			},
 			"dependencies": {
@@ -18595,7 +18595,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 				},
 			},
 			"dependencies": {
@@ -20990,7 +20990,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "*",
-					"version": "8.4.1",
+					"version": "8.4.2",
 				},
 			},
 			"dependencies": {
@@ -21013,7 +21013,7 @@ snapshots:
 					"below": true,
 				},
 				"vite": {
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"below": true,
 				},
 			},
@@ -21041,7 +21041,7 @@ snapshots:
 					"below": true,
 				},
 				"vite": {
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"below": true,
 				},
 				"vue": {
@@ -21074,7 +21074,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "*",
-					"version": "8.4.1",
+					"version": "8.4.2",
 				},
 			},
 			"dependencies": {
@@ -21129,7 +21129,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "*",
-					"version": "8.4.1",
+					"version": "8.4.2",
 				},
 			},
 			"dependencies": {
@@ -21171,7 +21171,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 				},
 			},
 			"dependencies": {
@@ -21187,7 +21187,7 @@ snapshots:
 					"version": "1.65.2",
 				},
 				"vite": {
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"below": true,
 				},
 				"vitest": {
@@ -21209,7 +21209,7 @@ snapshots:
 			"integrity": "sha512-UvTlIB4osaz0vknd6wLEs8EOC2HVQ2XdzN8FFzXQTHfOpzEjWYMHtSYQpLstJkipMrr+XoqJyys44J9TgFNiXA==",
 			"peerDependencies": {
 				"vite": {
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"below": true,
 				},
 				"vitest": {
@@ -21294,7 +21294,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^6.0.0 || ^7.0.0 || ^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 					"optional": true,
 				},
 			},
@@ -35371,8 +35371,8 @@ snapshots:
 			},
 		},
 
-		"vite@8.4.1": {
-			"integrity": "sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==",
+		"vite@8.4.2": {
+			"integrity": "sha512-d4dCHvfwICKgIMhjM/z7jeDck0b8i/Wx+gXXKNPeJ/kWiwssd8b0euHVSV1AXPJfnT/WcTIaxsueWBemexUpzw==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"hasBin": true,
 			"peerDependencies": {
@@ -35382,7 +35382,7 @@ snapshots:
 					"optional": true,
 				},
 				"@vitejs/devtools": {
-					"specifier": "^0.7.1 || ^0.8.0",
+					"specifier": "^0.7.1 || ^0.8.0 || ^0.9.0",
 					"version": "0.4.12",
 					"optional": true,
 				},
@@ -35435,7 +35435,7 @@ snapshots:
 				"lightningcss": "1.33.0",
 				"picomatch": "4.0.7",
 				"postcss": "8.5.34",
-				"rolldown": "1.3.4",
+				"rolldown": "1.4.0",
 				"tinyglobby": "0.2.17",
 			},
 			"optionalDependencies": {
@@ -35509,7 +35509,7 @@ snapshots:
 				},
 				"vite": {
 					"specifier": "^6.4.0 || ^7.0.0 || ^8.0.0",
-					"version": "8.4.1",
+					"version": "8.4.2",
 				},
 			},
 			"dependencies": {
