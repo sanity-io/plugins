@@ -2475,10 +2475,6 @@ snapshots:
 				"scroll-into-view-if-needed": "catalog:",
 				"suspend-react": "catalog:",
 				"swr": "catalog:",
-				"use-device-pixel-ratio": {
-					"specifier": "^1.1.2",
-					"version": "1.1.2",
-				},
 				"use-error-boundary": {
 					"specifier": "^2.0.6",
 					"version": "2.0.6",

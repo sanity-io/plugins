@@ -27,7 +27,7 @@
   ],
   "type": "module",
   "sideEffects": [
-    "./dist/MuxMediaPlayer-CqOo6ywi.js",
+    "./dist/MuxMediaPlayer-BIdW-fMY.js",
     "./dist/index.js"
   ],
   "types": "./dist/index.d.ts",
@@ -64,7 +64,6 @@
     "scroll-into-view-if-needed": "catalog:",
     "suspend-react": "catalog:",
     "swr": "catalog:",
-    "use-device-pixel-ratio": "^1.1.2",
     "use-error-boundary": "^2.0.6"
   },
   "devDependencies": {
