@@ -1555,24 +1555,6 @@ export type Form = {
   }
 }
 
-export type EmbeddingsArticleReference = {
-  _ref: string
-  _type: 'reference'
-  _weak?: boolean
-  [internalGroqTypeReferenceTo]?: 'embeddingsArticle'
-}
-
-export type EmbeddingsArticle = {
-  _id: string
-  _type: 'embeddingsArticle'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  title?: string
-  related?: EmbeddingsArticleReference
-  relatedDefaultPlugin?: EmbeddingsArticleReference
-}
-
 export type GoogleTranslateTest = {
   _id: string
   _type: 'googleTranslateTest'
@@ -2239,8 +2221,6 @@ export type AllSanitySchemaTypes =
   | Geopoint
   | FormField
   | Form
-  | EmbeddingsArticleReference
-  | EmbeddingsArticle
   | GoogleTranslateTest
   | LocalizedString
   | AssistImageDescriptionRepro
