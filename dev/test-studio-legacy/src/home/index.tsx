@@ -19,7 +19,6 @@ const INPUT_PLUGIN_TYPES = [
   'asyncListTest', // @sanity/sanity-plugin-async-list
   'codeTest', // @sanity/code-input
   'colorTest', // @sanity/color-input
-  'embeddingsArticle', // @sanity/embeddings-index-ui
   'form', // @sanity/form-toolkit
   'googleMapsTest', // @sanity/google-maps-input
   'hotspotArrayDemo', // sanity-plugin-hotspot-array

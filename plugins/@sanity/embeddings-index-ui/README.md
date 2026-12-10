@@ -1,12 +1,10 @@
 # Sanity Embeddings Index UI
 
-> ⚠️ **Deprecation Notice**
+> ⚠️ **This package is discontinued**
 >
-> The Embeddings Index API is deprecated and will be sunset in a future release. We recommend migrating to the new **Embeddings** feature, now natively available within Sanity datasets.
+> `@sanity/embeddings-index-ui` is no longer maintained and will stop working when the Embeddings Index API shuts down on 31 March 2027.
 >
-> The new Embeddings feature offers a more integrated experience with improved performance and full support going forward. **No new features or fixes will be made to this package.**
->
-> If you have questions or need migration support, please [open an issue](https://github.com/sanity-io/plugins/issues) or reach out via [Sanity Community Discord](https://discord.com/servers/sanity-1304483263171264613).
+> Migrate to [Dataset Embeddings](https://www.sanity.io/docs/content-lake/migrate-from-embeddings-index-api), which are built into Sanity datasets.
 
 ---
 
