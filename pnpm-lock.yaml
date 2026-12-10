@@ -373,7 +373,7 @@ snapshots:
 					"version": "19.3.1",
 				},
 				"react-hook-form": {
-					"specifier": "^7.90.0",
+					"specifier": "^7.93.0",
 					"version": "7.93.0",
 				},
 				"react-is": {
