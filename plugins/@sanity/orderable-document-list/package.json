@@ -4,7 +4,6 @@
   "description": "Drag-and-drop Document Ordering without leaving the Editing surface",
   "keywords": [
     "sanity",
-    "sanity-plugin",
     "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/orderable-document-list",

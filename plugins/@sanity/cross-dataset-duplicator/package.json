@@ -4,7 +4,6 @@
   "description": "Empower content editors to migrate Documents and Assets between Sanity Projects and Datasets from inside Sanity Studio",
   "keywords": [
     "sanity",
-    "sanity-plugin",
     "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/cross-dataset-duplicator#readme",

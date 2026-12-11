@@ -4,7 +4,6 @@
   "description": "Aprimo asset selector for Sanity",
   "keywords": [
     "sanity",
-    "sanity-plugin",
     "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-plugin-aprimo#readme",

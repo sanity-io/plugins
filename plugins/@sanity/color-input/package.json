@@ -9,7 +9,6 @@
     "headless",
     "realtime",
     "sanity",
-    "sanity-plugin",
     "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/%40sanity/color-input#readme",

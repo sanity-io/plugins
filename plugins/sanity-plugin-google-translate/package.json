@@ -4,7 +4,6 @@
   "description": "Translate your content with Google Translate directly from your Sanity Studio",
   "keywords": [
     "sanity",
-    "sanity-plugin",
     "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-plugin-google-translate#readme",
