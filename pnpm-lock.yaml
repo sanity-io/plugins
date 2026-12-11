@@ -261,7 +261,7 @@ snapshots:
 					"version": "3.0.3",
 				},
 				"@tanstack/react-virtual": {
-					"specifier": "^3.14.33",
+					"specifier": "^3.14.34",
 					"version": "3.14.34",
 				},
 				"@testing-library/jest-dom": {
