@@ -16,13 +16,18 @@ export interface ProjectData {
   category?: string
 }
 
-export interface UserApplication {
+export interface Application {
   id: string
-  projectId: string
-  title: string | null
-  type: string
-  urlType: 'internal' | 'external'
-  appHost: string
+  type: 'studio' | 'coreApp'
+  title: string
+  isSingleton: boolean
+  slug: string | null
+  externalUrl: string | null
 
   // … there are other props here, but we don't really care about them for our use case
+}
+
+export interface ApplicationsResponse {
+  nextCursor: string | null
+  data: Application[]
 }
