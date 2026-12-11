@@ -608,7 +608,10 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
       const description = latestPackageJson.description || ''
       const {repositoryUrl: originalRepositoryUrl, sourceUrl: originalSourceUrl} =
         getRepositoryUrls(latestPackageJson)
-      const keywords = latestPackageJson.keywords
+      // `plugin-kit/sanity-studio-plugin-keyword` fails `pnpm lint` without it
+      const keywords = latestPackageJson.keywords && [
+        ...new Set([...latestPackageJson.keywords, 'sanity-studio-plugin']),
+      ]
 
       // Filter and copy dependencies from the original plugin
       const dependencies = filterDependencies(latestPackageJson.dependencies)

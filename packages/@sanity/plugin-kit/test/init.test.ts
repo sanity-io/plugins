@@ -56,6 +56,7 @@ test('plugin-kit init --force in empty directory', {timeout: 120_000}, async () 
         name: pluginTestName,
         version: '1.0.0',
         description: '',
+        keywords: ['sanity', 'sanity-plugin', 'sanity-studio-plugin'],
         // author: 'Omitted from validation',
         license: 'MIT',
         type: 'module',

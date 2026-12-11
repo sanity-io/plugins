@@ -28,8 +28,9 @@ async function fixturePackageJson(): Promise<PackageJson> {
   return JSON.parse(await readFile(`${fixtureDir}package.json`, 'utf8'))
 }
 
-test('the default config reports the @sanity/ui rules', {timeout: 60_000}, async () => {
+test('the default config reports the @sanity/ui and keyword rules', {timeout: 60_000}, async () => {
   expect((await pluginKitFindings('oxlint.config.ts')).toSorted()).toEqual([
+    'plugin-kit(sanity-studio-plugin-keyword)',
     'plugin-kit(sanity-ui-dependency)',
     'plugin-kit(sanity-ui-styles)',
   ])
@@ -40,6 +41,7 @@ test(
   {timeout: 60_000},
   async () => {
     expect((await pluginKitFindings('oxlint.opt-in.config.ts')).toSorted()).toEqual([
+      'plugin-kit(sanity-studio-plugin-keyword)',
       'plugin-kit(sanity-ui-dependency)',
       'plugin-kit(sanity-ui-styles)',
       'plugin-kit(studio-v7-exports)',

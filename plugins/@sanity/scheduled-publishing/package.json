@@ -5,6 +5,7 @@
   "keywords": [
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "scheduled-publishing"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/scheduled-publishing#readme",

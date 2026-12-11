@@ -7,6 +7,7 @@
     "portable-text",
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "slash-commands"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/block-insert-picker#readme",

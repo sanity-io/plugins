@@ -487,3 +487,34 @@ ruleTester.run('sanity-ui-styles', plugin.rules['sanity-ui-styles'], {
     },
   ],
 })
+
+ruleTester.run('sanity-studio-plugin-keyword', plugin.rules['sanity-studio-plugin-keyword'], {
+  valid: [
+    {code: "export {plugin} from './plugin'", filename: fixture('studio-plugin-keyword')},
+    {code: "export {plugin} from './plugin'", filename: fixture('ui-private')},
+    {
+      name: 'only entrypoints are checked',
+      code: 'export const Input = () => null',
+      filename: fixture('ui-v4').replace('index.ts', 'Input.tsx'),
+    },
+  ],
+  invalid: [
+    {
+      code: "export {plugin} from './plugin'",
+      filename: fixture('studio-plugin-keyword-missing'),
+      errors: [{messageId: 'missing', data: {keyword: 'sanity-studio-plugin'}, line: 1, column: 0}],
+    },
+    {
+      name: 'a package.json without keywords, at an entrypoint behind a `source` condition',
+      code: "export {plugin} from './plugin'",
+      filename: fixture('ui-v4'),
+      errors: [{messageId: 'missing'}],
+    },
+    {
+      name: 'every entrypoint reports it',
+      code: 'export const schema = {}',
+      filename: fixture('ui-v4').replace('index.ts', 'schema.ts'),
+      errors: [{messageId: 'missing'}],
+    },
+  ],
+})

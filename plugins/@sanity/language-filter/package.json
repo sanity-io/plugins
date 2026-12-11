@@ -4,7 +4,8 @@
   "description": "A Sanity plugin that supports filtering localized fields by language",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/language-filter#readme",
   "bugs": {

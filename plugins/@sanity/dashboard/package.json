@@ -10,6 +10,7 @@
     "realtime",
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "sanity-tool"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/dashboard#readme",

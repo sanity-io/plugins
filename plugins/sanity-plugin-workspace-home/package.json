@@ -4,7 +4,8 @@
   "description": "A home screen for your multi-workspace Sanity Studio",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-plugin-workspace-home#readme",
   "bugs": {
