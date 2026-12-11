@@ -93,7 +93,7 @@ catalog:
   valibot: ^1.5.0
   validate-npm-package-name: ^8.0.0
   video.js: ^7.21.7
-  vite: ^8.4.1
+  vite: ^8.4.2
   vitest: ^5.0.5
   xstate: ^5.33.3
 
