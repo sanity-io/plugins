@@ -1,5 +1,13 @@
 # sanity-plugin-dashboard-widget-vercel
 
+## 5.0.2
+
+### Patch Changes
+
+- [#2576](https://github.com/sanity-io/plugins/pull/2576) [`266daa0`](https://github.com/sanity-io/plugins/commit/266daa04b14eb796b48fd232e4ba1986d036297a) Thanks [@stipsan](https://github.com/stipsan)! - Add `sanity-studio-plugin` to the package.json `keywords`, so npm searches for `keywords:sanity-studio-plugin` find this package
+
+- [#2338](https://github.com/sanity-io/plugins/pull/2338) [`b61fff9`](https://github.com/sanity-io/plugins/commit/b61fff94e7db7c9cbd42df5817a5d03ff311e9b8) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `object-hash` dependency. Deployment queries are now keyed by the deployment target's fields directly, and the Vercel token is no longer part of the query key.
+
 ## 5.0.1
 
 ### Patch Changes
