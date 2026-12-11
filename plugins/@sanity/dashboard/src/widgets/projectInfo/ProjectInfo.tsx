@@ -7,7 +7,8 @@ import {DashboardWidgetContainer} from '../../components/DashboardWidgetContaine
 import {WidgetContainer} from '../../containers/WidgetContainer'
 import {type DashboardWidget} from '../../types'
 import {useVersionedClient} from '../../versionedClient'
-import {type App, type ProjectInfoProps, type ProjectData, type UserApplication} from './types'
+import {fetchStudioApplications, getStudioTitle, getStudioUrl} from './studioApplications'
+import {type App, type Application, type ProjectInfoProps, type ProjectData} from './types'
 
 function isUrl(url?: string) {
   return url && /^https?:\/\//.test(url)
@@ -30,7 +31,7 @@ const NO_DATA: ProjectData[] = []
 
 export function ProjectInfo(props: ProjectInfoProps) {
   const {__experimental_before = NO_EXPERIMENTAL, data = NO_DATA} = props
-  const [studioApps, setStudioApps] = useState<UserApplication[] | {error: string} | undefined>()
+  const [studioApps, setStudioApps] = useState<Application[] | {error: string} | undefined>()
   const [graphQLApi, setGraphQLApi] = useState<string | {error: string} | undefined>()
   const versionedClient = useVersionedClient()
   const {projectId = 'unknown', dataset = 'unknown'} = versionedClient.config()
@@ -39,17 +40,15 @@ export function ProjectInfo(props: ProjectInfoProps) {
     const subscriptions: Subscription[] = []
 
     subscriptions.push(
-      versionedClient.observable
-        .request<UserApplication[]>({url: '/user-applications', tag: 'dashboard.project-info'})
-        .subscribe({
-          next: (result) => setStudioApps(result.filter((app) => app.type === 'studio')),
-          error: (error) => {
-            console.error('Error while resolving user applications', error)
-            setStudioApps({
-              error: 'Something went wrong while resolving user applications. See console.',
-            })
-          },
-        }),
+      fetchStudioApplications(versionedClient, projectId).subscribe({
+        next: setStudioApps,
+        error: (error) => {
+          console.error('Error while resolving applications', error)
+          setStudioApps({
+            error: 'Something went wrong while resolving applications. See console.',
+          })
+        },
+      }),
     )
 
     // ping assumed graphql endpoint
@@ -96,8 +95,8 @@ export function ProjectInfo(props: ProjectInfoProps) {
     // Handle studios
     ;(Array.isArray(studioApps) ? studioApps : []).forEach((app) => {
       apps.push({
-        title: app.title || 'Studio',
-        value: app.urlType === 'internal' ? `https://${app.appHost}.sanity.studio` : app.appHost,
+        title: getStudioTitle(app),
+        value: getStudioUrl(app),
       })
     })
 
