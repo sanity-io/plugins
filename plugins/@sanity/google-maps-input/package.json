@@ -9,7 +9,6 @@
     "headless",
     "realtime",
     "sanity",
-    "sanity-plugin",
     "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/google-maps-input#readme",
