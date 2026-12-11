@@ -6,6 +6,7 @@
     "dashboard",
     "plugin",
     "sanity",
+    "sanity-studio-plugin",
     "vercel",
     "widget"
   ],

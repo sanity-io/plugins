@@ -9,6 +9,7 @@
     "plugin",
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "video"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-plugin-mux-input#readme",
@@ -27,7 +28,7 @@
   ],
   "type": "module",
   "sideEffects": [
-    "./dist/MuxMediaPlayer-BIdW-fMY.js",
+    "./dist/MuxMediaPlayer-68d9c7cf.js",
     "./dist/index.js"
   ],
   "types": "./dist/index.d.ts",

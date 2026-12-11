@@ -35,6 +35,11 @@ test(
         expect(pkg.dependencies).toMatchObject({'@sanity/types': '^6.27.0 || ^7.0.0'})
         expect(pkg.devDependencies).toMatchObject({'@sanity/util': '^6.27.0 || ^7.0.0'})
         expect(validateSanityPackages(pkg)).toEqual([])
+        expect(pkg.keywords, 'keeps existing keywords').toEqual([
+          'sanity',
+          'test',
+          'sanity-studio-plugin',
+        ])
       },
     })
   },

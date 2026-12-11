@@ -279,10 +279,11 @@ never an older major. `init` and `inject` write those ranges for the ones a plug
 `verify-package` checks them in `dependencies`, `devDependencies` and `peerDependencies`. Turn the
 check off with `"sanityPlugin": {"verifyPackage": {"sanityPackages": false}}`.
 
-The shared oxlint config holds the import rules. `plugin-kit/sanity-ui-dependency` and
-`plugin-kit/sanity-ui-styles` are on; turn one off with `'plugin-kit/sanity-ui-styles': 'off'` in
-the `rules` of `oxlint.config.ts`. `plugin-kit/studio-v7-exports` is experimental and off until a
-plugin turns it on with `'plugin-kit/studio-v7-exports': 'error'`:
+The shared oxlint config holds the import rules. `plugin-kit/sanity-ui-dependency`,
+`plugin-kit/sanity-ui-styles` and `plugin-kit/sanity-studio-plugin-keyword` are on; turn one off
+with `'plugin-kit/sanity-ui-styles': 'off'` in the `rules` of `oxlint.config.ts`.
+`plugin-kit/studio-v7-exports` is experimental and off until a plugin turns it on with
+`'plugin-kit/studio-v7-exports': 'error'`:
 
 > **Experimental:** try it early by turning it on. Its results are not authoritative yet: it is
 > built on sanity releases that are not stable (6.28.0 and v7), so it can be slightly wrong, and a
@@ -316,6 +317,10 @@ plugin turns it on with `'plugin-kit/studio-v7-exports': 'error'`:
   through the package's own modules, statically or with `import()`; type-only imports do not count,
   so entrypoints that never render it, such as migrations, are left alone. v3 and older ship no
   stylesheet. `--fix` adds the import.
+- `plugin-kit/sanity-studio-plugin-keyword` requires `sanity-studio-plugin` in the package.json
+  `keywords` of a published (not `private`) package, so `keywords:sanity-studio-plugin` searches on
+  npm find it. oxlint only lints source files, so it reports at each entrypoint in the package.json
+  `exports`. `init` and `inject` add the keyword.
 
 The data behind `plugin-kit/studio-v7-exports` is the `lib/export-changes.json` that `sanity`
 ships from 7.0.0 on: every v6 export that v7 moves, removes or makes `@internal`, and the first v6

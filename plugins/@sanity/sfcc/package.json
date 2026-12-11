@@ -6,6 +6,7 @@
     "salesforce-commerce-cloud",
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "sfcc"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/sfcc#readme",

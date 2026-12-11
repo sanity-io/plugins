@@ -4,6 +4,7 @@
   "keywords": [
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "studio"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/%40sanity/debug-preview-url-secret-plugin#readme",

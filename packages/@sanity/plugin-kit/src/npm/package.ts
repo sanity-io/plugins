@@ -215,7 +215,10 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
     name: pluginName,
     version: prev.version ?? '1.0.0',
     description: description || '',
-    keywords: prev.keywords ?? ['sanity', 'sanity-plugin'],
+    // `plugin-kit/sanity-studio-plugin-keyword`, on in the shared oxlint config, requires it
+    keywords: [
+      ...new Set([...(prev.keywords ?? ['sanity', 'sanity-plugin']), 'sanity-studio-plugin']),
+    ],
     ...urlsFromOrigin(gitOrigin),
     ...repoFromOrigin(gitOrigin),
     license: license ? license.id : 'UNLICENSED',

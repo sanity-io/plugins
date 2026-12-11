@@ -4,7 +4,8 @@
   "description": "Store localized fields in an array to save on attributes",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-plugin-internationalized-array#readme",
   "bugs": {

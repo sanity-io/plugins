@@ -297,7 +297,7 @@ pnpm generate "copy plugin"
 The generator will:
 
 - Fetch metadata from the published npm package
-- Copy over `version`, `description`, and `keywords`
+- Copy over `version`, `description`, and `keywords`, adding `sanity-studio-plugin`, which `pnpm lint` requires of every published package
 - Copy over `dependencies`, automatically filtering out:
   - `@sanity/incompatible-plugin` (legacy Sanity Studio v2 compatibility shim, no longer needed)
   - `styled-components` (should always be a peer dependency)

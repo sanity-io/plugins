@@ -2,6 +2,10 @@
   "name": "sanity-plugin-test-plugin",
   "version": "1.0.0",
   "description": "",
+  "keywords": [
+    "sanity",
+    "test"
+  ],
   "homepage": "https://github.com/sanity-io/sanity#readme",
   "bugs": {
     "url": "https://github.com/sanity-io/sanity/issues"

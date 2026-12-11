@@ -267,6 +267,41 @@ const sanityUiStyles = defineRule({
   },
 })
 
+const SANITY_STUDIO_PLUGIN_KEYWORD = 'sanity-studio-plugin'
+
+/**
+ * oxlint only lints source files, so a published package missing the keyword is reported at each
+ * of its entrypoints, the files its package.json `exports` point at.
+ */
+const sanityStudioPluginKeyword = defineRule({
+  meta: {
+    type: 'problem',
+    docs: {
+      description: `Require \`${SANITY_STUDIO_PLUGIN_KEYWORD}\` in the \`keywords\` of the package.json of a published package, reported at each of its entrypoints.`,
+    },
+    messages: {
+      missing:
+        "Add `{{keyword}}` to the `keywords` of this package's package.json, so `keywords:{{keyword}}` searches on npm find it.",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      Program() {
+        const pkg = findPackageJson(context.filename)
+        if (!pkg || pkg.json.private) return
+        if (pkg.json.keywords?.includes(SANITY_STUDIO_PLUGIN_KEYWORD)) return
+        if (!entryFiles(pkg).has(path.resolve(context.filename))) return
+        context.report({
+          loc: {start: {line: 1, column: 0}, end: {line: 1, column: 0}},
+          messageId: 'missing',
+          data: {keyword: SANITY_STUDIO_PLUGIN_KEYWORD},
+        })
+      },
+    }
+  },
+})
+
 /**
  * [oxlint JS plugin](https://oxc.rs/docs/guide/usage/linter/js-plugins.html) with the rules the
  * shared `@sanity/plugin-kit/oxlint` config configures under the `plugin-kit/` prefix:
@@ -282,6 +317,8 @@ const sanityUiStyles = defineRule({
  *   lists it in `dependencies`.
  * - `plugin-kit/sanity-ui-styles`: each entrypoint that uses `@sanity/ui` v4 or v5, itself or
  *   through the package's own modules, imports that major's stylesheet.
+ * - `plugin-kit/sanity-studio-plugin-keyword`: a published package lists `sanity-studio-plugin` in
+ *   its package.json `keywords`, reported at each entrypoint.
  *
  * `plugin-kit/studio-v7-exports` is experimental: try it early by turning it on. Its results are not
  * authoritative yet: it is built on sanity releases that are not stable (6.28.0 and v7), so it can be
@@ -301,6 +338,7 @@ const plugin = definePlugin({
     'studio-v7-exports': studioV7Exports(exportChangesFor),
     'sanity-ui-dependency': sanityUiDependency,
     'sanity-ui-styles': sanityUiStyles,
+    'sanity-studio-plugin-keyword': sanityStudioPluginKeyword,
   },
 })
 

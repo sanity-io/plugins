@@ -5,7 +5,8 @@
   "keywords": [
     "latex",
     "plugin",
-    "sanity"
+    "sanity",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-plugin-latex-input#readme",
   "bugs": {
