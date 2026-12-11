@@ -273,8 +273,8 @@ snapshots:
 					"version": "16.3.3",
 				},
 				"@tsdown/css": {
-					"specifier": "^0.23.9",
-					"version": "0.23.9",
+					"specifier": "^0.23.10",
+					"version": "0.23.10",
 				},
 				"@types/lodash-es": {
 					"specifier": "^4.17.12",
@@ -934,12 +934,7 @@ snapshots:
 						"supports-color": "5.5.0",
 					},
 				},
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 				"typescript": "catalog:",
 			},
 		},
@@ -960,12 +955,7 @@ snapshots:
 						"supports-color": "8.1.1",
 					},
 				},
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 				"typescript": "catalog:",
 				"vite": "catalog:",
 			},
@@ -1028,12 +1018,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1074,12 +1059,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1172,12 +1152,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1255,12 +1230,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1289,12 +1259,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1325,12 +1290,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1357,12 +1317,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1410,12 +1365,7 @@ snapshots:
 				},
 				"sanity-plugin-internationalized-array": "workspace:*",
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1447,12 +1397,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1493,12 +1438,7 @@ snapshots:
 					"specifier": "next",
 					"version": "7.1.0-next.44",
 				},
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1580,12 +1520,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1621,12 +1556,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1657,12 +1587,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1693,12 +1618,7 @@ snapshots:
 						"supports-color": "8.1.1",
 					},
 				},
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1733,12 +1653,7 @@ snapshots:
 					"version": "7.1.0-next.44",
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1771,12 +1686,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1806,12 +1716,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1897,12 +1802,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1937,12 +1837,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -1974,12 +1869,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2058,12 +1948,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2111,12 +1996,7 @@ snapshots:
 						"supports-color": "8.1.1",
 					},
 				},
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2144,12 +2024,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2179,12 +2054,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2251,12 +2121,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2284,12 +2149,7 @@ snapshots:
 						"supports-color": "8.1.1",
 					},
 				},
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2316,12 +2176,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2363,12 +2218,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2411,12 +2261,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2442,12 +2287,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2485,12 +2325,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2529,12 +2364,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2572,12 +2402,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2619,12 +2444,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2652,12 +2472,7 @@ snapshots:
 						"supports-color": "8.1.1",
 					},
 				},
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2694,12 +2509,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2787,12 +2597,7 @@ snapshots:
 					"version": "7.1.0-next.44",
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2867,12 +2672,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2918,12 +2718,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2949,12 +2744,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -2980,12 +2770,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -3015,12 +2800,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -3088,12 +2868,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -3127,12 +2902,7 @@ snapshots:
 					},
 				},
 				"styled-components": "catalog:",
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 			},
 		},
 
@@ -3188,12 +2958,7 @@ snapshots:
 					"specifier": "^9.0.3",
 					"version": "9.0.3",
 				},
-				"tsdown": {
-					"specifier": "catalog:",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "catalog:",
 				"validate-npm-package-name": "catalog:",
 			},
 		},
@@ -16677,6 +16442,7 @@ snapshots:
 				},
 				"@tsdown/css": {
 					"specifier": "*",
+					"version": "0.23.10",
 					"optional": true,
 				},
 				"@types/node": {
@@ -16736,12 +16502,7 @@ snapshots:
 				"publint": "0.3.25",
 				"rxjs": "7.8.2",
 				"treeify": "1.1.0",
-				"tsdown": {
-					"version": "0.23.10",
-					"with": {
-						"@vitejs/devtools": "0.4.12",
-					},
-				},
+				"tsdown": "0.23.10",
 				"tsx": "4.23.15",
 				"zod": "4.6.7",
 				"zod-validation-error": "5.0.0",
@@ -17239,6 +17000,7 @@ snapshots:
 				},
 				"@tsdown/css": {
 					"specifier": "*",
+					"version": "0.23.10",
 					"optional": true,
 				},
 				"@types/node": {
@@ -17253,7 +17015,10 @@ snapshots:
 					"specifier": "*",
 					"optional": true,
 				},
-				"tsdown": "^0.23.0",
+				"tsdown": {
+					"specifier": "^0.23.0",
+					"version": "0.23.10",
+				},
 				"typescript": {
 					"specifier": "6.x || 7.x",
 					"version": "7.0.2",
@@ -17286,36 +17051,8 @@ snapshots:
 								"supports-color": "8.1.1",
 							},
 						},
-						"@tsdown/css": {
-							"version": "0.23.9",
-						},
 						"oxc-transform-react": {
 							"version": "0.158.0",
-						},
-						"tsdown": {
-							"version": "0.23.10",
-							"with": {
-								"@tsdown/css": "0.23.9",
-							},
-						},
-					},
-				},
-				{
-					"peerDependencies": {
-						"@babel/core": {
-							"version": "7.29.17",
-							"with": {
-								"supports-color": "8.1.1",
-							},
-						},
-						"oxc-transform-react": {
-							"version": "0.158.0",
-						},
-						"tsdown": {
-							"version": "0.23.10",
-							"with": {
-								"@vitejs/devtools": "0.4.12",
-							},
 						},
 					},
 				},
@@ -17325,12 +17062,6 @@ snapshots:
 							"version": "7.29.17",
 							"with": {
 								"supports-color": "5.5.0",
-							},
-						},
-						"tsdown": {
-							"version": "0.23.10",
-							"with": {
-								"@vitejs/devtools": "0.4.12",
 							},
 						},
 					},
@@ -19105,8 +18836,8 @@ snapshots:
 			"integrity": "sha512-5vJOITLZhafgnpR+UwLRDIGt5xsm/aLfY5tCpvjWajcrdj6/9EYg0RxvJW4eJ1JbkRpwz6bEcbu9jzw+xxOBCg==",
 		},
 
-		"@tsdown/css@0.23.9": {
-			"integrity": "sha512-tl9gMS1kCFpqjeWLnzG+2vxvXIQL7tp1HuwRrK0bSzbb4DLqpoFQ/cDvJORkRnEA244DbUEvl3xXM4jTeIqlmQ==",
+		"@tsdown/css@0.23.10": {
+			"integrity": "sha512-yHwjJWIGBtq+uF4+AgmXQoWeUyO5Ob0eo6/1q9F3rIalYhZZ5/e8yGqH9B4qOI2C97Z70ticuR0Wg45EjdmHlw==",
 			"engines": {"node": "^22.18.0 || ^24.11.0 || >=26.0.0"},
 			"peerDependencies": {
 				"jiti": {
@@ -19135,7 +18866,7 @@ snapshots:
 					"optional": true,
 				},
 				"tsdown": {
-					"specifier": "0.23.9",
+					"specifier": "0.23.10",
 					"version": "0.23.10",
 				},
 				"tsx": {
@@ -19150,7 +18881,7 @@ snapshots:
 			"dependencies": {
 				"lightningcss": "1.33.0",
 				"postcss-load-config": "6.0.1",
-				"rolldown": "1.4.0",
+				"rolldown": "1.5.0",
 			},
 		},
 
@@ -34518,6 +34249,7 @@ snapshots:
 				},
 				"@tsdown/css": {
 					"specifier": "0.23.10",
+					"version": "0.23.10",
 					"optional": true,
 				},
 				"@tsdown/exe": {
@@ -34526,6 +34258,7 @@ snapshots:
 				},
 				"@vitejs/devtools": {
 					"specifier": "*",
+					"version": "0.4.12",
 					"optional": true,
 				},
 				"publint": {
@@ -34572,22 +34305,6 @@ snapshots:
 				"unconfig-core": "7.5.0",
 				"verkit": "0.5.0",
 			},
-			"snapshots": [
-				{
-					"peerDependencies": {
-						"@tsdown/css": {
-							"version": "0.23.9",
-						},
-					},
-				},
-				{
-					"peerDependencies": {
-						"@vitejs/devtools": {
-							"version": "0.4.12",
-						},
-					},
-				},
-			],
 		},
 
 		"tslib@1.14.1": {
