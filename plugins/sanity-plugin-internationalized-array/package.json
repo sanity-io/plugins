@@ -1,6 +1,6 @@
 {
   "name": "sanity-plugin-internationalized-array",
-  "version": "6.0.3",
+  "version": "6.0.4",
   "description": "Store localized fields in an array to save on attributes",
   "keywords": [
     "sanity",

@@ -1,6 +1,6 @@
 {
   "name": "@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Temporary Vite plugin that lets a studio that works on Sanity Studio v6 run on v7 before its plugins support v7, by fixing their imports inside node_modules only, never the studio's own code",
   "keywords": [
     "sanity",
