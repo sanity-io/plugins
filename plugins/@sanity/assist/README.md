@@ -19,7 +19,6 @@
   - [Unsupported types](#unsupported-types)
   - [Date and datetime](#date-and-datetime)
   - [Hidden and readOnly fields](#hidden-and-readonly-fields)
-  - [Reference support](#reference-support)
   - [Troubleshooting](#troubleshooting)
 - [Included document types](#included-document-types)
 - [Field and type filters](#field-and-type-filters)
@@ -259,7 +258,7 @@ The following types are not supported, and behave as excluded types:
 
 - [Image](https://www.sanity.io/docs/image-type) (supported when image has custom fields)
 - [File](https://www.sanity.io/docs/file-type) (never supported, even when file has custom fields)
-- [Reference](https://www.sanity.io/docs/reference-type) (supported when configured with embeddingsIndex)
+- [Reference](https://www.sanity.io/docs/reference-type)
 
 Fields with these types will not be changed by the assistant, do not have AI Assist actions, and cannot be referenced in instructions.
 Objects where all fields are excluded or unsupported and arrays where all member types are excluded or unsupported
@@ -312,41 +311,6 @@ I.e., if an instruction makes a change during its execution that triggers anothe
 the running instruction will still consider these as if in their original state.
 If it is essential that AI Assist _never_ writes to a conditional field,
 it should be marked with `options.aiAssist.exclude: true`.
-
-### Reference support
-
-#### Create an Embeddings-index
-
-To enable AI assist for references, first, your project must have an existing [embeddings-index](https://www.sanity.io/docs/embeddings-index-api-overview)
-that includes the document types it should be able to reference.
-You can manage your indexes directly in the studio using the [Embeddings Index Dashboard plugin](https://github.com/sanity-io/embeddings-index-ui#embeddings-index-api-dashboard-for-sanity-studio).
-
-#### Set schema options
-
-Set `options.aiAssist.embeddingsIndex` for reference fields/types you want to enable reference instructions for.
-Reference fields with this option set can have instructions attached and will be visited when running instructions for object fields and arrays.
-AI Assist will use the embeddings-index, further filtered by the types allowed by the reference, to look up contextually relevant references.
-For arrays or portable text fields with references, one or more references can be added. Use the instruction text to control this.
-Example:
-
-```ts
-import {defineArrayMember} from 'sanity'
-defineField({
-  type: 'reference',
-  name: 'articleReference',
-  title: 'Article reference',
-  to: [{type: 'article'}],
-  options: {
-    aiAssist: {
-      embeddingsIndex: 'article-index',
-    },
-  },
-})
-```
-
-An example instruction attached to this field could be:
-`Given <Document field: Title> suggest a related article`
-Running it would use the `article-index` to find a related article based on the current document title.
 
 ### Troubleshooting
 
