@@ -42,12 +42,12 @@ describe('fetchStudioApplications', () => {
     })
   })
 
-  it('should request applications with the vX api version and no project hostname', async () => {
+  it('should request applications with the vX api version', async () => {
     const {client, withConfig} = setup([])
 
     await firstValueFrom(fetchStudioApplications(client, 'abc123'))
 
-    expect(withConfig).toHaveBeenCalledWith({apiVersion: 'vX', useProjectHostname: false})
+    expect(withConfig).toHaveBeenCalledWith({apiVersion: 'vX'})
   })
 
   it('should surface other errors', async () => {

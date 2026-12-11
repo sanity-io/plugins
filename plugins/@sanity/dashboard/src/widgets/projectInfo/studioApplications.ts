@@ -21,7 +21,7 @@ export function fetchStudioApplications(
   projectId: string,
 ): Observable<Application[]> {
   return client
-    .withConfig({apiVersion: APPLICATIONS_API_VERSION, useProjectHostname: false})
+    .withConfig({apiVersion: APPLICATIONS_API_VERSION})
     .observable.request<ApplicationsResponse>({
       url: `/projects/${encodeURIComponent(projectId)}/applications`,
       query: {type: 'studio', legacy: 'only', limit: 'none'},
