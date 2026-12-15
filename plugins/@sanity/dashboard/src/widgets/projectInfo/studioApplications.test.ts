@@ -24,9 +24,11 @@ function setup(data: Application[], error?: unknown) {
 }
 
 describe('fetchStudioApplications', () => {
-  it('should request the legacy studios of the project and keep those with a host', async () => {
+  it('should request legacy and registry studios and link directly to those with a host', async () => {
     const {client, request} = setup([
-      studio(),
+      studio({id: 'legacy', slug: 'legacy-studio'}),
+      studio({id: 'registry', slug: 'registry-studio'}),
+      studio({id: 'external', slug: null, externalUrl: 'https://studio.example.com'}),
       studio({id: 'singleton', isSingleton: true}),
       studio({id: 'no-host', slug: null}),
       studio({id: 'core-app', type: 'coreApp'}),
@@ -34,10 +36,14 @@ describe('fetchStudioApplications', () => {
 
     const result = await firstValueFrom(fetchStudioApplications(client, 'abc123'))
 
-    expect(result.map((app) => app.id)).toEqual(['app-1'])
+    expect(result.map(getStudioUrl)).toEqual([
+      'https://legacy-studio.sanity.studio',
+      'https://registry-studio.sanity.studio',
+      'https://studio.example.com',
+    ])
     expect(request).toHaveBeenCalledWith({
       url: '/projects/abc123/applications',
-      query: {type: 'studio', legacy: 'only', limit: 'none'},
+      query: {type: 'studio', legacy: 'true', limit: 'none'},
       tag: 'dashboard.project-info',
     })
   })
