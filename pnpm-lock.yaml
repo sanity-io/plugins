@@ -261,8 +261,8 @@ snapshots:
 					"version": "3.0.3",
 				},
 				"@tanstack/react-virtual": {
-					"specifier": "^3.14.33",
-					"version": "3.14.34",
+					"specifier": "^3.15.0",
+					"version": "3.15.0",
 				},
 				"@testing-library/jest-dom": {
 					"specifier": "^8.0.0",
@@ -17355,7 +17355,7 @@ snapshots:
 				"@sanity/telemetry": "1.1.0",
 				"@sanity/ui": "4.4.16",
 				"@sanity/uuid": "3.0.3",
-				"@tanstack/react-virtual": "3.14.34",
+				"@tanstack/react-virtual": "3.15.0",
 				"@uiw/react-codemirror": "4.25.14",
 				"@xstate/react": "6.1.0",
 				"cobe": "2.1.0",
@@ -18519,14 +18519,14 @@ snapshots:
 			},
 		},
 
-		"@tanstack/react-virtual@3.14.34": {
-			"integrity": "sha512-RxK8QJ84ZEiJvsH0Mcxkd2QvTDKkUpVxzlYj3cLm9pzjnkdKx79467YytZcNzA7hns6mjMuSHKsoMweQ0SNusA==",
+		"@tanstack/react-virtual@3.15.0": {
+			"integrity": "sha512-qGApCW2pcrz50lU5V4UR8PdtS6mNCH9vZq0POW64WFRn2SL/3YmqQEWuuHs1ejSUmuppi45oksqnuoygekHf6w==",
 			"peerDependencies": {
 				"react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
 				"react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
 			},
 			"dependencies": {
-				"@tanstack/virtual-core": "3.20.0",
+				"@tanstack/virtual-core": "3.21.0",
 			},
 			"snapshots": [
 				{
@@ -18552,8 +18552,8 @@ snapshots:
 			],
 		},
 
-		"@tanstack/virtual-core@3.20.0": {
-			"integrity": "sha512-rCoZM0eKlBOwhpZu9Ai/RRyGV4E8z4IrPRYB4wikodOAm70Ty322FEILocX/ZFC8x4AwUBbD7nC4DSDO0gZ93A==",
+		"@tanstack/virtual-core@3.21.0": {
+			"integrity": "sha512-O0MrvjOIoDo3tyRhYiMlIb0h1eOlHvpf6olbS61ZsXUOJXNrujJ+1/1psQa53nDPubfohlpvZ3disn4KyR7Wjg==",
 		},
 
 		"@testing-library/dom@10.4.2": {
@@ -32084,7 +32084,7 @@ snapshots:
 				"@sanity/uuid": "3.0.3",
 				"@sanity/validation": "6.27.0",
 				"@sentry/react": "11.23.0",
-				"@tanstack/react-virtual": "3.14.34",
+				"@tanstack/react-virtual": "3.15.0",
 				"@xstate/react": "6.1.0",
 				"clsx": "2.1.1",
 				"color2k": "2.2.0",
@@ -32300,7 +32300,7 @@ snapshots:
 				"@sanity/uuid": "3.0.3",
 				"@sanity/validation": "7.1.0-next.44",
 				"@sentry/react": "11.23.0",
-				"@tanstack/react-virtual": "3.14.34",
+				"@tanstack/react-virtual": "3.15.0",
 				"@xstate/react": "6.1.0",
 				"clsx": "2.1.1",
 				"color2k": "2.2.0",
