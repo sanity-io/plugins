@@ -24,7 +24,7 @@ export function fetchStudioApplications(
     .withConfig({apiVersion: APPLICATIONS_API_VERSION})
     .observable.request<ApplicationsResponse>({
       url: `/projects/${encodeURIComponent(projectId)}/applications`,
-      query: {type: 'studio', legacy: 'true', limit: 'none'},
+      query: {type: 'studio', limit: 'none'},
       tag: 'dashboard.project-info',
     })
     .pipe(

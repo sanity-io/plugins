@@ -43,7 +43,7 @@ describe('fetchStudioApplications', () => {
     ])
     expect(request).toHaveBeenCalledWith({
       url: '/projects/abc123/applications',
-      query: {type: 'studio', legacy: 'true', limit: 'none'},
+      query: {type: 'studio', limit: 'none'},
       tag: 'dashboard.project-info',
     })
   })
