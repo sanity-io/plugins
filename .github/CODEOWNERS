@@ -14,6 +14,8 @@
 
 # Personalization plugin
 /plugins/@sanity/personalization-plugin/ @sanity-io/solutions
+/plugins/@sanity/personalization-plugin/src/confidence/ @sanity-io/solutions @filipmyllari
+/plugins/@sanity/personalization-plugin/confidence.md @sanity-io/solutions @filipmyllari
 
 # The Mux input integration
 /plugins/sanity-plugin-mux-input @sanity-io/mux @sanity-io/media-library
