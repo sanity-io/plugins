@@ -416,7 +416,7 @@ snapshots:
 					"specifier": "^0.23.9",
 					"version": "0.23.9",
 				},
-				"tsrs": "7.1.0-rc.1",
+				"tsrs": "7.1.0-rc.5",
 				"typescript": "7.0.2",
 				"valibot": {
 					"specifier": "^1.5.0",
@@ -16330,7 +16330,7 @@ snapshots:
 					"below": true,
 				},
 				"tsrs": {
-					"version": "7.1.0-rc.1",
+					"version": "7.1.0-rc.5",
 					"below": true,
 				},
 				"typescript": {
@@ -18749,24 +18749,24 @@ snapshots:
 			},
 		},
 
-		"@tsrs/darwin-arm64@7.1.0-rc.1": {
-			"integrity": "sha512-gJ/897Ua83wKmqt0Lw/z4H5rPG7UaxPUG5W8aeKj5cMjHZooBhCjF+16OxU8D+AdAsOOjeOpMZVTQF9PRfAMFA==",
+		"@tsrs/darwin-arm64@7.1.0-rc.5": {
+			"integrity": "sha512-aQ3DaVQvjWqUvCOdnGQyn5bQyu5PqWWHp5jQUEpyy6u1CtZE5omlc9a9V+1HKTdA6B/mAyAKsMMFAT3LOvdWOA==",
 			"engines": {"node": ">=16.20.0"},
 			"cpu": ["arm64"],
 			"os": ["darwin"],
 			"optional": true,
 		},
 
-		"@tsrs/darwin-x64@7.1.0-rc.1": {
-			"integrity": "sha512-ysQ1Ovn140HiGwncBEbIpFcvQMGUBwx+uo+mKs2jHclW1Jo1lZTx86MRY6I6YEFmsaLziMsWps4yB+kN/Msayw==",
+		"@tsrs/darwin-x64@7.1.0-rc.5": {
+			"integrity": "sha512-ovs5JXIgkdLVsFMcUfENjwNWMGvSpDwhRtgxflfNh/0S7AhSzpz/TrAP0n5iHBWE8Vxku4bUG7dTISdC46bbrA==",
 			"engines": {"node": ">=16.20.0"},
 			"cpu": ["x64"],
 			"os": ["darwin"],
 			"optional": true,
 		},
 
-		"@tsrs/linux-arm64-gnu@7.1.0-rc.1": {
-			"integrity": "sha512-4yMdpgtRKTOaHecLLZYdZGbPw6kVIA9almzUwUHg/CMbwW2x2u7epmAH9ECSKdic8Bi7Vq58OZejLZFc+dVr4g==",
+		"@tsrs/linux-arm64-gnu@7.1.0-rc.5": {
+			"integrity": "sha512-NUwJuK+tzQJMTZdjn+70F0YN54Fzf1n06w3hZUOvVBQFVNeMX9qStZ/m9tRuhXzPvlyfks4nH/d5LbFcNaNlPw==",
 			"engines": {"node": ">=16.20.0"},
 			"cpu": ["arm64"],
 			"os": ["linux"],
@@ -18774,8 +18774,8 @@ snapshots:
 			"optional": true,
 		},
 
-		"@tsrs/linux-arm64-musl@7.1.0-rc.1": {
-			"integrity": "sha512-DtI6gDqzBqhE5DgF1I7R1mzf4PH7mMbITs/sNrEFr+BrEjNYl6T2K+mBb+C6SfakCOlh0s6GeAW2L+1E69jjjg==",
+		"@tsrs/linux-arm64-musl@7.1.0-rc.5": {
+			"integrity": "sha512-4j7dMK2+y2wHBZ8uWSpK3I1EZKJ6oUcOgg1lCYTTSv7kgoOyFeD9ZA88JRu+Jplr27D9PvUbvNwFTWDZXJvmiA==",
 			"engines": {"node": ">=16.20.0"},
 			"cpu": ["arm64"],
 			"os": ["linux"],
@@ -18783,8 +18783,8 @@ snapshots:
 			"optional": true,
 		},
 
-		"@tsrs/linux-x64-gnu@7.1.0-rc.1": {
-			"integrity": "sha512-3vSK1dH9VhHanVctgcc1p46SxWTa9flmCNUlTnSVJ/BV4yCKbJnZzAPE82lwlCcHd/ClvrV+vseQCefEzCyi5w==",
+		"@tsrs/linux-x64-gnu@7.1.0-rc.5": {
+			"integrity": "sha512-3CCnVIg9t/1cZen3dHOrFQ1XI643Rs2e63I54o1Eiw3lfiuSKlovCr5UhdZTBJoXNnCABIX7iJePr2LOqYx2nA==",
 			"engines": {"node": ">=16.20.0"},
 			"cpu": ["x64"],
 			"os": ["linux"],
@@ -18792,8 +18792,8 @@ snapshots:
 			"optional": true,
 		},
 
-		"@tsrs/linux-x64-musl@7.1.0-rc.1": {
-			"integrity": "sha512-q/bo8MvfB63RXHeE/T9S8Q+5vwIpoupeUmIZnx7nzDm7M0Z+IsFfehxVq6cF9/FvHi+YIdooZXodnmOjPegw+w==",
+		"@tsrs/linux-x64-musl@7.1.0-rc.5": {
+			"integrity": "sha512-RnbnCuO5l+/lXbqGpmcEyDYfEd91PQ/jPg3XwE1KCHTFCHBgAXe1rzaXuxmfTh4eLQcKbAuWSHhoi0IncI4fFA==",
 			"engines": {"node": ">=16.20.0"},
 			"cpu": ["x64"],
 			"os": ["linux"],
@@ -18801,16 +18801,16 @@ snapshots:
 			"optional": true,
 		},
 
-		"@tsrs/win32-arm64@7.1.0-rc.1": {
-			"integrity": "sha512-cHQvsXByxRLii+isWc1wIWbrE4fTqcZuimrjFyCywBPVSRLq3coyUCONbSWsVTKNx0gOqtZbwClnf6iMFrANqg==",
+		"@tsrs/win32-arm64@7.1.0-rc.5": {
+			"integrity": "sha512-AarprvHG3wldRBsYp4X4Y6CYDmj16lMoumZyDcA1WxSdk2y3GbbDntyAuGazmiJdo1hBw8sgwOOqG+4BsZobJg==",
 			"engines": {"node": ">=16.20.0"},
 			"cpu": ["arm64"],
 			"os": ["win32"],
 			"optional": true,
 		},
 
-		"@tsrs/win32-x64@7.1.0-rc.1": {
-			"integrity": "sha512-HuiELWrMuOq+sIaRhmhu3va70rLGbqwfO51qsuUyHeBBROmygtM/SpOA4APxSFgKC1Z5kVp9gPkpiEZ97hqKzw==",
+		"@tsrs/win32-x64@7.1.0-rc.5": {
+			"integrity": "sha512-IM86k72cyhEzFz4SrNS2CvAeh+Psn2DulOOUW9OCKgzjv4hXfXDGTRZO6XoWnrgOPyp192Bhouc+LAR7HCzD3w==",
 			"engines": {"node": ">=16.20.0"},
 			"cpu": ["x64"],
 			"os": ["win32"],
@@ -31723,7 +31723,7 @@ snapshots:
 				},
 				"tsrs": {
 					"specifier": "*",
-					"version": "7.1.0-rc.1",
+					"version": "7.1.0-rc.5",
 					"optional": true,
 				},
 				"typescript": {
@@ -34124,7 +34124,7 @@ snapshots:
 					"optional": true,
 				},
 				"tsrs": {
-					"version": "7.1.0-rc.1",
+					"version": "7.1.0-rc.5",
 					"below": true,
 				},
 				"tsx": {
@@ -34176,19 +34176,19 @@ snapshots:
 			"integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
 		},
 
-		"tsrs@7.1.0-rc.1": {
-			"integrity": "sha512-WZeipgB6Gz/F4OdmjTDUdmotxKAhK8jgLrVOtxF+vY8EpSwItCi1VAjNJ5uISmh6pJkQovK08iJpSU1BZk012Q==",
+		"tsrs@7.1.0-rc.5": {
+			"integrity": "sha512-XUutShrkHulq1oWJQWldEAL7/R6Cgy3PZV3jroYygOjHdlJpql9rEbdPj/kflE/0lTeHXJDHYoyz7s42FIjmmw==",
 			"engines": {"node": ">=16.20.0"},
 			"hasBin": true,
 			"optionalDependencies": {
-				"@tsrs/darwin-arm64": "7.1.0-rc.1",
-				"@tsrs/darwin-x64": "7.1.0-rc.1",
-				"@tsrs/linux-arm64-gnu": "7.1.0-rc.1",
-				"@tsrs/linux-arm64-musl": "7.1.0-rc.1",
-				"@tsrs/linux-x64-gnu": "7.1.0-rc.1",
-				"@tsrs/linux-x64-musl": "7.1.0-rc.1",
-				"@tsrs/win32-arm64": "7.1.0-rc.1",
-				"@tsrs/win32-x64": "7.1.0-rc.1",
+				"@tsrs/darwin-arm64": "7.1.0-rc.5",
+				"@tsrs/darwin-x64": "7.1.0-rc.5",
+				"@tsrs/linux-arm64-gnu": "7.1.0-rc.5",
+				"@tsrs/linux-arm64-musl": "7.1.0-rc.5",
+				"@tsrs/linux-x64-gnu": "7.1.0-rc.5",
+				"@tsrs/linux-x64-musl": "7.1.0-rc.5",
+				"@tsrs/win32-arm64": "7.1.0-rc.5",
+				"@tsrs/win32-x64": "7.1.0-rc.5",
 			},
 		},
 
