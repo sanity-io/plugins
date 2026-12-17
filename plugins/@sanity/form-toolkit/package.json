@@ -1,6 +1,6 @@
 {
   "name": "@sanity/form-toolkit",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "description": "Tool kit for integrating forms with a Sanity Studio",
   "keywords": [
     "sanity",
