@@ -73,6 +73,8 @@ The plugin reads flags from Confidence with an API client, so you need a Confide
 
 This plugin uses [@sanity/studio-secrets](https://www.npmjs.com/package/@sanity/studio-secrets) for storing the API client ID and secret. The first time you open a document that has an experiment you will be asked to provide them. They are stored in a private document on the dataset, so use an API client that can only read flags.
 
+That document is still included in any export of the dataset. See the [@sanity/studio-secrets caveat](https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/studio-secrets#caveat).
+
 Once you have entered the credentials, the plugin lists the flags in your Confidence account and their variants. Archived flags and flags without variants are left out. If flags are updated in Confidence you will need to refresh the page.
 
 The values stored for an experiment are the flag name (`hero-test` for `flags/hero-test`) and the variant name (`treatment` for `flags/hero-test/variants/treatment`).
