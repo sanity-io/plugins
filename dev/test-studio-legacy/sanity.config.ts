@@ -23,7 +23,6 @@ import {documentInternationalizationExample} from '#document-internationalizatio
 import {documentInternationalizationTranslationExample} from '#document-internationalization-translation'
 import {documentListWidgetExample} from '#document-list-widget'
 import {documentsPaneExample} from '#documents-pane'
-import {embeddingsIndexUiExample} from '#embeddings-index-ui'
 import {formToolkitExample} from '#form-toolkit'
 import {googleMapsInputExample} from '#google-maps-input'
 import {googleTranslateExample} from '#google-translate'
@@ -99,7 +98,6 @@ export default defineConfig([
       // Inputs, asset sources, panes and tools (no particular order beyond the above).
       assistExample(),
       googleTranslateExample(),
-      embeddingsIndexUiExample(),
       formToolkitExample(),
       googleMapsInputExample(),
       crossDatasetDuplicatorExample(),
