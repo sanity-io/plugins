@@ -249,7 +249,7 @@ snapshots:
 					"version": "2.2.1",
 				},
 				"@sanity/tsdown-config": {
-					"specifier": "^0.35.5",
+					"specifier": "^0.35.6",
 					"version": "0.35.6",
 				},
 				"@sanity/ui": {
