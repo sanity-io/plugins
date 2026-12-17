@@ -23,6 +23,7 @@
   ],
   "type": "module",
   "sideEffects": [
+    "./dist/confidence/index.js",
     "./dist/growthbook/index.js",
     "./dist/index.js",
     "./dist/launchDarkly/index.js"
@@ -30,6 +31,7 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./confidence": "./src/confidence/index.ts",
     "./growthbook": "./src/growthbook/index.ts",
     "./launchDarkly": "./src/launchDarkly/index.ts",
     "./package.json": "./package.json"
@@ -37,6 +39,7 @@
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
+      "./confidence": "./dist/confidence/index.js",
       "./growthbook": "./dist/growthbook/index.js",
       "./launchDarkly": "./dist/launchDarkly/index.js",
       "./package.json": "./package.json"
