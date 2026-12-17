@@ -1,5 +1,15 @@
 # @sanity/plugin-kit
 
+## 12.2.0
+
+### Minor Changes
+
+- [#2576](https://github.com/sanity-io/plugins/pull/2576) [`266daa0`](https://github.com/sanity-io/plugins/commit/266daa04b14eb796b48fd232e4ba1986d036297a) Thanks [@stipsan](https://github.com/stipsan)! - Add the `plugin-kit/sanity-studio-plugin-keyword` lint rule, on in the shared `@sanity/plugin-kit/oxlint` config, which requires `sanity-studio-plugin` in the package.json `keywords` of a published (not `private`) package. Turn it off with `'plugin-kit/sanity-studio-plugin-keyword': 'off'` in the `rules` of `oxlint.config.ts`. `init` and `inject` now add `sanity-studio-plugin` to the package.json `keywords`.
+
+### Patch Changes
+
+- [#2576](https://github.com/sanity-io/plugins/pull/2576) [`266daa0`](https://github.com/sanity-io/plugins/commit/266daa04b14eb796b48fd232e4ba1986d036297a) Thanks [@stipsan](https://github.com/stipsan)! - Add `sanity-studio-plugin` to the package.json `keywords`, so npm searches for `keywords:sanity-studio-plugin` find this package
+
 ## 12.1.0
 
 ### Minor Changes

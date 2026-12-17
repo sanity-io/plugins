@@ -1,5 +1,13 @@
 # @sanity/dashboard
 
+## 7.0.2
+
+### Patch Changes
+
+- [#2583](https://github.com/sanity-io/plugins/pull/2583) [`d990924`](https://github.com/sanity-io/plugins/commit/d9909241270df1a2d9dc21e0b0128b36ab62e961) Thanks [@mttdnt](https://github.com/mttdnt)! - The project info widget now links directly to both legacy and registry Studios using the project applications API.
+
+- [#2576](https://github.com/sanity-io/plugins/pull/2576) [`266daa0`](https://github.com/sanity-io/plugins/commit/266daa04b14eb796b48fd232e4ba1986d036297a) Thanks [@stipsan](https://github.com/stipsan)! - Add `sanity-studio-plugin` to the package.json `keywords`, so npm searches for `keywords:sanity-studio-plugin` find this package
+
 ## 7.0.1
 
 ### Patch Changes
