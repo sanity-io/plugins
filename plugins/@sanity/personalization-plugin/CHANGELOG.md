@@ -1,5 +1,15 @@
 # @sanity/personalization-plugin
 
+## 4.1.1
+
+### Patch Changes
+
+- [#2590](https://github.com/sanity-io/plugins/pull/2590) [`ca27089`](https://github.com/sanity-io/plugins/commit/ca27089d22853eaeb59f868918dfe6c21e5d1409) Thanks [@filipmyllari](https://github.com/filipmyllari)! - Link to the `@sanity/studio-secrets` caveat in the Confidence docs
+
+- [#2594](https://github.com/sanity-io/plugins/pull/2594) [`af8bd8f`](https://github.com/sanity-io/plugins/commit/af8bd8f074050f0c5e50b311211b291dad6cd739) Thanks [@stipsan](https://github.com/stipsan)! - Add README badges that show whether the package supports each Sanity Studio major its `sanity` peer range allows
+- Updated dependencies [[`af8bd8f`](https://github.com/sanity-io/plugins/commit/af8bd8f074050f0c5e50b311211b291dad6cd739)]:
+  - @sanity/studio-secrets@5.0.3
+
 ## 4.1.0
 
 ### Minor Changes

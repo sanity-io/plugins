@@ -1,5 +1,11 @@
 # @sanity/hierarchical-document-list
 
+## 5.0.4
+
+### Patch Changes
+
+- [#2594](https://github.com/sanity-io/plugins/pull/2594) [`af8bd8f`](https://github.com/sanity-io/plugins/commit/af8bd8f074050f0c5e50b311211b291dad6cd739) Thanks [@stipsan](https://github.com/stipsan)! - Add README badges that show whether the package supports each Sanity Studio major its `sanity` peer range allows
+
 ## 5.0.3
 
 ### Patch Changes
