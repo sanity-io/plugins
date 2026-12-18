@@ -4,6 +4,8 @@
 
 ![npm-v](https://img.shields.io/npm/v/sanity-plugin-media?style=flat-square)
 ![npm-dw](https://img.shields.io/npm/dw/sanity-plugin-media?style=flat-square)
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-media/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-media)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-media/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-media)
 
 A convenient way to browse, manage and refine your [Sanity](https://www.sanity.io/) assets.
 

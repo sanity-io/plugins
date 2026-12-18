@@ -1,16 +1,20 @@
 import licenses from '@rexxars/choosealicense-list'
 
 import type {PackageData} from '../actions/inject'
+import type {PackageJson} from '../actions/verify/types'
+import {studioTargetOf, studioTargets} from '../constants'
+import {readSanityRange} from '../sanity-peer-range'
 import {outdent} from './outdent'
 import type {User} from './user'
 
 export function generateReadme(data: PackageData) {
-  const {user, pluginName, license} = data
+  const {user, pluginName, license, pkg} = data
 
   return (
     outdent`
     # ${pluginName}
 
+    ${studioBadges(pluginName ?? 'unknown', pkg)}
 
     ${installationSnippet(pluginName ?? 'unknown')}
 
@@ -32,6 +36,25 @@ export function generateReadme(data: PackageData) {
     ${developTestSnippet()}
   ` + '\n'
   )
+}
+
+/**
+ * A badge for each Studio major the plugin's `sanity` peer range allows, v6 before v7, linking to the
+ * package's page on that major's are-we-vX-yet site. A range this does not read, such as
+ * `catalog:`, counts as its studio target's range.
+ */
+export function studioBadges(packageName: string, pkg: PackageJson = {}) {
+  const range = pkg.peerDependencies?.['sanity']
+  const read =
+    (range === undefined ? undefined : readSanityRange(range)) ??
+    readSanityRange(studioTargets[studioTargetOf(pkg)].peerDependencies.sanity)!
+  const majors = [...(read.v6 ? [6] : []), ...(read.allowsV7 ? [7] : [])]
+  return majors
+    .map((major) => {
+      const origin = `https://are-we-v${major}-yet.sanity.dev`
+      return `[![Sanity Studio v${major} support](${origin}/package/${packageName}/badge.svg)](${origin}/package/${packageName})`
+    })
+    .join('\n')
 }
 
 export function installationSnippet(packageName: string) {

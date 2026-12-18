@@ -1,5 +1,8 @@
 # Sanity Asset Source Plugin: Unsplash
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-asset-source-unsplash/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-asset-source-unsplash)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-asset-source-unsplash/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-asset-source-unsplash)
+
 ## What is it?
 
 Search for photos on Unsplash and add them to your project right inside Sanity Studio.

@@ -1,5 +1,8 @@
 # @sanity/rich-date-input
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/rich-date-input/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/rich-date-input)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/rich-date-input/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/rich-date-input)
+
 A timezone-aware datetime type and input component for Sanity Studio.
 
 ![Rich Date Input demo](https://raw.githubusercontent.com/sanity-io/rich-date-input/main/assets/plugin.gif)

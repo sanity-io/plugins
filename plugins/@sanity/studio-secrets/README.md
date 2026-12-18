@@ -1,5 +1,8 @@
 # @sanity/studio-secrets
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/studio-secrets/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/studio-secrets)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/studio-secrets/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/studio-secrets)
+
 React hooks and UI for reading and managing secrets in a Sanity Studio. This is a good pattern for keeping configuration secret. Instead of using environment variables which would be bundled with the Studio source (it is an SPA), we store secret information in a document in the dataset. This document will not be readable to externals even in a public dataset. With custom access controls you can also specify which users can read the configuration in your Studio.
 
 ## Caveat

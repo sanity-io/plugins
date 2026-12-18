@@ -1,5 +1,8 @@
 # @sanity/orderable-document-list
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/orderable-document-list/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/orderable-document-list)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/orderable-document-list/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/orderable-document-list)
+
 # What is it?
 
 Drag-and-drop Document Ordering without leaving the Editing surface.

@@ -1,5 +1,8 @@
 # Scheduled Publishing plugin for Sanity.io
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/scheduled-publishing/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/scheduled-publishing)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/scheduled-publishing/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/scheduled-publishing)
+
 ## What is it?
 
 Schedule your content for future publication and organise upcoming releases – no custom tasks or serverless functions required!

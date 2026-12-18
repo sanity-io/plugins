@@ -1,5 +1,8 @@
 # sanity-plugin-hotspot-array
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-hotspot-array/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-hotspot-array)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-hotspot-array/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-hotspot-array)
+
 ## What is it?
 
 A configurable Custom Input for Arrays that will add and update items by clicking on an Image

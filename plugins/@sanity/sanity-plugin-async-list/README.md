@@ -1,5 +1,8 @@
 # sanity-plugin-async-list
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/sanity-plugin-async-list/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/sanity-plugin-async-list)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/sanity-plugin-async-list/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/sanity-plugin-async-list)
+
 This plugin fetches data from an external API and returns that data as options in a selectable list of strings in your Sanity Studio.
 
 ![screenshot of async-list plugin creating a field](https://raw.githubusercontent.com/sanity-io/sanity-plugin-async-list/87b958a76fb2c81cbe798679520004ed01708e17/assets/async-list-screenshot.png 'async-list in action')

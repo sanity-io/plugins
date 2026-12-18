@@ -1,5 +1,8 @@
 # @sanity/sfcc
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/sfcc/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/sfcc)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/sfcc/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/sfcc)
+
 Sanity plugin for Salesforce Commerce Cloud (SFCC) integration. Provides schema building blocks, desk structure, document actions, and UI components for managing SFCC-synced product and category data alongside editorial content in Sanity Studio.
 
 ## What it does

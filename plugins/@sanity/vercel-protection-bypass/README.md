@@ -2,6 +2,8 @@
 
 [![npm stat](https://img.shields.io/npm/dm/@sanity/vercel-protection-bypass.svg?style=flat-square)](https://npm-stat.com/charts.html?package=@sanity/vercel-protection-bypass)
 [![npm version](https://img.shields.io/npm/v/@sanity/vercel-protection-bypass.svg?style=flat-square)](https://www.npmjs.com/package/@sanity/vercel-protection-bypass)
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/vercel-protection-bypass/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/vercel-protection-bypass)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/vercel-protection-bypass/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/vercel-protection-bypass)
 
 > [!IMPORTANT]  
 > This plugin requires React 19.2 or later.

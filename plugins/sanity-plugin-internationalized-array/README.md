@@ -1,5 +1,8 @@
 # sanity-plugin-internationalized-array
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-internationalized-array/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-internationalized-array)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-internationalized-array/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-internationalized-array)
+
 A plugin to register array fields with a custom input component to store field values in multiple languages, queryable by using a dedicated `language` field.
 
 ![Screenshot of an internationalized input](./img/internationalized-array.png)

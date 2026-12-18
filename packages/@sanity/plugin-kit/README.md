@@ -260,6 +260,11 @@ ones, and `verify-package` checks them (`react`, `react-dom` and `styled-compone
 plugin declares them, and as peers, not dependencies). Turn the check off with
 `"sanityPlugin": {"verifyPackage": {"peerDependencies": false}}`.
 
+The README that `init` and `inject` write opens with a badge for each Studio major the `sanity`
+peer allows, v6 then v7. Each one links to the plugin's page on that major's report, such as
+[are-we-v7-yet.sanity.dev](https://are-we-v7-yet.sanity.dev), and says whether its latest release
+passes there.
+
 For `v6-v7`, `^6.27.0` is the default, not a requirement: `verify-package` accepts any `sanity`
 range that allows Studio v7 and Studio v6 from some 6.x floor, as low as 6.0.0. The floor a plugin
 needs depends on what it imports. Studio v7 moved many exports to new paths, and Studio v6 exports

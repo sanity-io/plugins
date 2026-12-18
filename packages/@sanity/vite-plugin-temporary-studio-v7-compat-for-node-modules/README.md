@@ -1,5 +1,7 @@
 # @sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules
 
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules)
+
 A short-lived, temporary fix: it lets a studio that works on Sanity Studio v6 upgrade to v7 and use
 it while the authors of the plugins it installs add support for v7.
 

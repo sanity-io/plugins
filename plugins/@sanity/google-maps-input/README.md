@@ -1,5 +1,8 @@
 # @sanity/google-maps-input
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/google-maps-input/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/google-maps-input)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/google-maps-input/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/google-maps-input)
+
 ## What is it?
 
 Plugin for [Sanity Studio](https://www.sanity.io) providing input handlers for geo-related input types using Google Maps.

@@ -41,6 +41,10 @@ test('plugin-kit init --force in empty directory', {timeout: 120_000}, async () 
 
       await fileContains('LICENSE', 'MIT')
       await fileContains('README.md', `# ${pluginTestName}`)
+      await fileContains(
+        'README.md',
+        `[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/${pluginTestName}/badge.svg)](https://are-we-v6-yet.sanity.dev/package/${pluginTestName})\n[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/${pluginTestName}/badge.svg)](https://are-we-v7-yet.sanity.dev/package/${pluginTestName})`,
+      )
       await fileContains('.gitignore', 'dist')
       await fileContains('oxlint.config.ts', `export {default} from '@sanity/plugin-kit/oxlint'`)
       await fileContains('oxfmt.config.ts', `export {default} from '@sanity/plugin-kit/oxfmt'`)

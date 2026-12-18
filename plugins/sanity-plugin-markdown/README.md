@@ -1,5 +1,8 @@
 # sanity-plugin-markdown
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-markdown/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-markdown)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-markdown/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-markdown)
+
 ## What is it?
 
 A Markdown editor with preview for Sanity Studio.
