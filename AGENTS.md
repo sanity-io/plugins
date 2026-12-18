@@ -228,6 +228,8 @@ The CI pipeline runs on every PR:
 | **test**           | `pnpm test` - All tests pass (runs after build + lint)                                                 |
 | **storybook-test** | `pnpm test:browser` - Every story renders in headless Chromium                                         |
 
+Long PR reports from workflows (pkg.pr.new previews, npm diff links, AI literacy evals) go through `./.github/actions/pr-artifact`, ported from sanity-io/sanity: it publishes the Markdown file as a [pull request artifact](https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/), mirrors it to the run summary, and keeps a short sticky comment with the report's first heading, first line, `> ⚠️` quotes and a link, or the full report when publishing fails. Use it for new reports instead of posting the whole report as a comment. The job needs `pull-requests: write` and a checkout.
+
 Note on **knip**: in-file usage keeps an exported type "used" (`ignoreExportsUsedInFile`), so removing a type assertion or annotation that was the last reference to an exported type will make knip start flagging that export. Run `pnpm knip` after refactors that remove type references.
 
 ### Lint Specifics
