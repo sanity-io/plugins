@@ -403,12 +403,12 @@ If no valid changesets are found, no packages are published.
 
 #### How to use the preview
 
-After the workflow runs, it posts (or updates) a PR comment titled **"Preview this PR with pkg.pr.new"** that includes install commands for each published package (for both `pnpm` and `npm`).
+After the workflow runs, it publishes a **pkg.pr.new preview** report to the PR's **Artifacts** tab, with install commands for each published package (for both `pnpm` and `npm`), and posts (or updates) a short PR comment titled **"Preview this PR with pkg.pr.new"** that links to it. PR artifacts are a GitHub feature preview: turn on **Pull Request Artifacts** under your avatar → **Feature preview**, or read the same report on the workflow run's summary page.
 
 Use the provided command in another project to test the preview package version, for example:
 
 ```bash
-pnpm install <pkg.pr.new url from the PR comment>
+pnpm install <pkg.pr.new url from the report>
 ```
 
 ### Creating a Changeset
