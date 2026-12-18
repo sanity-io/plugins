@@ -1,5 +1,8 @@
 # sanity-plugin-latex-input
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-latex-input/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-latex-input)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-latex-input/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-latex-input)
+
 ## What is it?
 
 sanity-plugin-latex-input adds support for `latex` schema type, so it can be used in Portable Text Editor (PTE) in Sanity Studio.

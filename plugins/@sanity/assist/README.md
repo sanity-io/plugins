@@ -1,5 +1,8 @@
 # @sanity/assist
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/assist/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/assist)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/assist/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/assist)
+
 ## Table of contents
 
 - [Table of contents](#table-of-contents)

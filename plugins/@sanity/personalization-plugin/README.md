@@ -1,5 +1,8 @@
 # @sanity/personalization-plugin
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/personalization-plugin/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/personalization-plugin)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/personalization-plugin/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/personalization-plugin)
+
 ## Previously known as @sanity/personalisation-plugin
 
 This plugin allows users to add a/b/n testing experiments to individual fields and page-level experiments.

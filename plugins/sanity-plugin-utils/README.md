@@ -1,5 +1,8 @@
 # sanity-plugin-utils
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-utils/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-utils)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-utils/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-utils)
+
 Handy hooks and clever components for Sanity Studio.
 
 ## Installation

@@ -1,5 +1,8 @@
 # Naive HTML serialization from Sanity documents
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-naive-html-serializer/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-naive-html-serializer)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-naive-html-serializer/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-naive-html-serializer)
+
 ## Table of Contents
 
 - [What this package solves](#what-this-package-solves)

@@ -1,5 +1,8 @@
 # @sanity/document-internationalization
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/document-internationalization/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/document-internationalization)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/document-internationalization/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/document-internationalization)
+
 - [@sanity/document-internationalization](#sanitydocument-internationalization)
   - [What this plugin solves](#what-this-plugin-solves)
     - [Many projects use both](#many-projects-use-both)

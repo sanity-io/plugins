@@ -1,5 +1,8 @@
 # Sanity + Bynder = 🌁
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-bynder-input/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-bynder-input)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-bynder-input/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-bynder-input)
+
 ![bynder demo](https://user-images.githubusercontent.com/38528/120554854-1ee5c580-c3af-11eb-9b05-0b35c6810497.gif)
 
 This plugin adds your familiar Bynder user interface in the Sanity Studio, letting you pick any asset you are managing on Bynder and still serve it from Bynder in your frontends.

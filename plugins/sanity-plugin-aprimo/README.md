@@ -1,5 +1,8 @@
 # Aprimo asset selector for Sanity
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-aprimo/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-aprimo)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-aprimo/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-aprimo)
+
 ![aprimo gif](https://user-images.githubusercontent.com/3969996/136493868-9908e13d-e97e-4275-87e6-7a3ca3019d5b.gif)
 
 This plugin allows you to open the Aprimo DAM asset selector from your studio and save those chosen assets and renditions in your Sanity documents. Because CORS isn't possible with Aprimo, we have removed the ability to use assets that are not public renditions. We may restore this functionality in the future, once CORS requests are allowed or we have sufficient guidance on using a proxy server.

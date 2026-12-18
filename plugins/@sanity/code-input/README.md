@@ -1,5 +1,8 @@
 # @sanity/code-input
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/code-input/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/code-input)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/code-input/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/code-input)
+
 ## What is it?
 
 Code input for [Sanity](https://sanity.io/).

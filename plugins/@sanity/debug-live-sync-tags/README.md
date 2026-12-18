@@ -1,5 +1,8 @@
 # @sanity/debug-live-sync-tags
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/debug-live-sync-tags/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/debug-live-sync-tags)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/debug-live-sync-tags/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/debug-live-sync-tags)
+
 ## Installation
 
 ```bash

@@ -1,5 +1,7 @@
 # @sanity/themer
 
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/themer/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/themer)
+
 Generate [Sanity Studio](https://www.sanity.io/studio) themes from a handful of colors.
 
 **Pick your starting point:**

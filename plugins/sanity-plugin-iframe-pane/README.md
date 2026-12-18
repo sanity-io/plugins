@@ -1,5 +1,8 @@
 # sanity-plugin-iframe-pane
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-iframe-pane/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-iframe-pane)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-iframe-pane/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-iframe-pane)
+
 Display any URL in a View Pane, along with helpful buttons to Copy the URL or open it in a new tab.
 
 Accepts either a string or an async function to resolve a URL based on the current document.

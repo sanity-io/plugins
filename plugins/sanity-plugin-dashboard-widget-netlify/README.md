@@ -1,5 +1,8 @@
 # Sanity Dashboard Widget: Netlify
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-dashboard-widget-netlify/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-dashboard-widget-netlify)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-dashboard-widget-netlify/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-dashboard-widget-netlify)
+
 Sanity Studio Dashboard Widget for triggering Netlify builds.
 
 ## Install

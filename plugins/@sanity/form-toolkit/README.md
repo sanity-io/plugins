@@ -1,5 +1,8 @@
 # @sanity/form-toolkit
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/form-toolkit/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/form-toolkit)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/form-toolkit/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/form-toolkit)
+
 Plugin for integrating 3rd party form services or building your own forms with Sanity.
 
 ## Installation

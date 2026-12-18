@@ -1,5 +1,8 @@
 # Cross Dataset Duplicator
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/cross-dataset-duplicator/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/cross-dataset-duplicator)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/cross-dataset-duplicator/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/cross-dataset-duplicator)
+
 Sanity Studio Tool and Document Action for empowering content editors to migrate Documents and Assets between Sanity Datasets and Projects from inside the Studio.
 
 > [!IMPORTANT]

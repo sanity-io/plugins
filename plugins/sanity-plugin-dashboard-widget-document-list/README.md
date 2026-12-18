@@ -1,5 +1,8 @@
 # sanity-plugin-dashboard-widget-document-list
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-dashboard-widget-document-list/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-dashboard-widget-document-list)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-dashboard-widget-document-list/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-dashboard-widget-document-list)
+
 ## What is it?
 
 Dashboard widget for the Sanity Content Studio which displays a list of documents.

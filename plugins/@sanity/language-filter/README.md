@@ -1,5 +1,8 @@
 # @sanity/language-filter
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/language-filter/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/language-filter)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/language-filter/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/language-filter)
+
 > For the v2 version, please refer to the [v2 version](https://github.com/sanity-io/sanity/tree/next/packages/%40sanity/language-filter).
 
 # Field-level translation filter Plugin for Sanity.io

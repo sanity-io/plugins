@@ -4,6 +4,9 @@
   <p><img src="assets/screengrab.gif" width="540" alt="Screengrab of the Graph tool" /></p>
 </div>
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-graph-view/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-graph-view)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-graph-view/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-graph-view)
+
 Wonder how a visualization of your dataset will look? How many authors do you have? How many items have they worked on? And are currently working on! Edits and changes are shown in real-time!
 
 **Explore your data with this plugin, seek out strange corners and data types, boldly go where you could not before!**

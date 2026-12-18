@@ -1,5 +1,8 @@
 # Mux Video Input Sanity Plugin
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-mux-input/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-mux-input)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-mux-input/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-mux-input)
+
 This plugin lets you use [Mux](https://www.mux.com) video assets in your Sanity studio.
 
 The Mux plugin for Sanity allows you to easily upload and preview videos.

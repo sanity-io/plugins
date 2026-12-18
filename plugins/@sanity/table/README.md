@@ -1,5 +1,8 @@
 # Sanity Table Plugin
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/table/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/table)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/table/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/table)
+
 This is a (triple) fork of the Sanity Plugin Table, now maintained by Sanity.io.
 
 ![example](https://user-images.githubusercontent.com/8467307/48703530-e369be00-ebeb-11e8-8299-14812461aee8.gif)

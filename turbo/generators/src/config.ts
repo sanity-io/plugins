@@ -263,6 +263,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
   plop.setHelper('peerCatalog', (studioSupport: StudioSupport) =>
     studioSupport === 'v7' ? 'catalog:peer-next-major' : 'catalog:peer',
   )
+  plop.setHelper('supportsStudioV6', (studioSupport: StudioSupport) => studioSupport !== 'v7')
 
   // Register custom action for git subtree add
   plop.setActionType('gitSubtreeAdd', (answers, _config, plop) => {
