@@ -1,4 +1,4 @@
-import type {ReferenceOptions, SchemaType} from 'sanity'
+import type {SchemaType} from 'sanity'
 
 import type {AssistOptions} from '../schemas/typeDefExtensions'
 import {isType} from './typeUtils'
@@ -42,9 +42,7 @@ function isUnsupportedType(type: SchemaType) {
     type.name === 'sanity.imageCrop' ||
     type.name === 'sanity.imageHotspot' ||
     isType(type, 'globalDocumentReference') ||
-    (isType(type, 'reference') &&
-      // oxlint-disable-next-line no-unsafe-type-assertion
-      !(type?.options as ReferenceOptions)?.aiAssist?.embeddingsIndex) ||
+    isType(type, 'reference') ||
     isType(type, 'crossDatasetReference') ||
     isType(type, 'file')
   )
