@@ -10,7 +10,7 @@
     "build": "sanity build -y",
     "dev": "sanity dev --no-auto-updates",
     "perf-kit": "perf-kit",
-    "perf-kit:build": "ENABLE_PERF_KIT=true sanity build -y && perf-kit target dist",
+    "perf-kit:build": "ENABLE_PERF_KIT=true sanity build -y && perf-kit target .",
     "typegen": "sanity schema extract --force --enforce-required-fields --workspace home && sanity typegen generate"
   },
   "dependencies": {

@@ -389,7 +389,7 @@ How it works:
 [`@rolldown/perf-kit`](https://rolldown.rs/in-depth/perf-kit) (a `dev/test-studio` devDependency) reads the Rolldown build report and ranks what each import keeps in the test studio's initial load. Run from the repo root:
 
 ```bash
-pnpm perf-kit:build             # sanity build with sourcemaps + the build report, then remembers dist/ as the target
+pnpm perf-kit:build             # sanity build with sourcemaps + the build report, then sets dev/test-studio as the target
 pnpm perf-kit graph             # modules ranked by the bytes that deferring their import removes from the initial load
 pnpm perf-kit what-if <module>  # the exact modules and bytes a deferral frees; several modules are priced as one plan
 pnpm perf-kit cut <module>      # the fewest imports to make dynamic when several paths reach a module
