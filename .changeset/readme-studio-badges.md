@@ -49,7 +49,6 @@
 '@sanity/themer': patch
 'sanity-translations-tab': patch
 '@sanity/vercel-protection-bypass': patch
-'@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules': patch
 ---
 
 Add README badges that show whether the package supports each Sanity Studio major its `sanity` peer range allows
