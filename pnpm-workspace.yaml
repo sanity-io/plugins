@@ -95,7 +95,7 @@ catalog:
   video.js: ^7.21.7
   vite: ^8.4.2
   vitest: ^5.0.5
-  xstate: ^5.33.3
+  xstate: ^5.33.5
 
 catalogs:
   # SIX SEVEN ¯\_(ツ)_/¯

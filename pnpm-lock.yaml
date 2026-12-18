@@ -439,7 +439,7 @@ snapshots:
 					"version": "5.1.2",
 				},
 				"xstate": {
-					"specifier": "^5.33.3",
+					"specifier": "^5.33.5",
 					"version": "5.33.5",
 				},
 			},
