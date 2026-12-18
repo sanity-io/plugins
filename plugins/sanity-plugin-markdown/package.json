@@ -1,12 +1,13 @@
 {
   "name": "sanity-plugin-markdown",
-  "version": "9.0.18",
+  "version": "10.0.2",
   "description": "Markdown fields in Sanity Studio. Supports Github flavored Markdown and image uploads.",
   "keywords": [
     "github flavored markdown",
     "markdown",
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "studio"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-plugin-markdown#readme",
@@ -24,6 +25,10 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/next.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -59,12 +64,12 @@
     "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "easymde": "^2.18",
+    "easymde": "catalog:peer",
     "react": "catalog:peer",
     "sanity": "catalog:peer",
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

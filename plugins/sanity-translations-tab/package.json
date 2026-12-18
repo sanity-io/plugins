@@ -1,10 +1,11 @@
 {
   "name": "sanity-translations-tab",
-  "version": "6.1.26",
+  "version": "7.0.3",
   "description": "This is the base module for implementing common translation vendor tasks from a Studio, such as sending content to be translated in some specific languages, importing content back etc. Not useful on its own, but vendor-specific plugins will use this for its chrome.",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-translations-tab#readme",
   "bugs": {
@@ -21,6 +22,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -63,6 +67,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

@@ -1,10 +1,11 @@
 {
   "name": "sanity-plugin-workflow",
-  "version": "3.0.52",
+  "version": "4.0.3",
   "description": "A demonstration of a custom content publishing workflow using Sanity.",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-plugin-workflow#readme",
   "bugs": {
@@ -21,6 +22,10 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/bundle.css",
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -48,13 +53,15 @@
   },
   "scripts": {
     "build": "tsdown",
+    "prebuild": "pnpm --filter @repo/css-modules-kit run generate:workflow",
     "prepack": "turbo run build"
   },
   "dependencies": {
     "@hello-pangea/dnd": "catalog:",
+    "@sanity/client": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
-    "@tanstack/react-virtual": "^3.14.13",
+    "@tanstack/react-virtual": "catalog:",
     "lexorank": "catalog:",
     "motion": "catalog:",
     "sanity-plugin-utils": "workspace:^"
@@ -62,10 +69,10 @@
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
-    "@sanity/vanilla-extract-vite-plugin": "catalog:",
+    "@tsdown/css": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
-    "@vanilla-extract/css": "catalog:",
+    "lightningcss": "catalog:",
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
     "sanity": "catalog:",
@@ -77,6 +84,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

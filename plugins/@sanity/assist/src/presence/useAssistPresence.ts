@@ -1,5 +1,6 @@
+import {isKeySegment} from '@sanity/types'
 import {useMemo} from 'react'
-import {type FormNodePresence, isKeySegment, type Path, stringToPath} from 'sanity'
+import {type FormNodePresence, type Path, stringToPath} from 'sanity'
 
 import {useAssistDocumentContext} from '../assistDocument/AssistDocumentContext'
 import {maxHistoryVisibilityMs, pluginTitle} from '../constants'
@@ -19,7 +20,6 @@ export function useAssistPresence(path: Path, showFocusWithin?: boolean): FormNo
       ?.filter(
         (p) =>
           p.started &&
-          // oxlint-disable-next-line react/purity
           new Date().getTime() - new Date(p.started).getTime() < maxHistoryVisibilityMs,
       )
       .filter((presence) => {

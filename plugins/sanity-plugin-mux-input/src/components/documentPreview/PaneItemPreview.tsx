@@ -1,20 +1,22 @@
 // Adapted from:
 // https://github.com/sanity-io/sanity/blob/current/packages/sanity/src/structure/components/paneItem/PaneItemPreview.tsx
 import {Inline} from '@sanity/ui'
-import {isNumber, isString} from 'lodash'
 import {isValidElement, useMemo} from 'react'
 import {useObservable} from 'react-rx'
-import type {SanityDocument, SchemaType} from 'sanity'
+import type {
+  DocumentPresence,
+  SanityDocument,
+  SchemaType,
+  DocumentPreviewStore,
+  GeneralPreviewLayoutKey,
+} from 'sanity'
+import {isRecord} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
-  type DocumentPresence,
-  DocumentPreviewPresence,
-  type DocumentPreviewStore,
-  type GeneralPreviewLayoutKey,
   getPreviewStateObservable,
   getPreviewValueWithFallback,
-  isRecord,
   SanityDefaultPreview,
-} from 'sanity'
+  DocumentPreviewPresence,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {DraftStatus} from './DraftStatus'
 import {PublishedStatus} from './PublishedStatus'
@@ -38,8 +40,8 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
   const {icon, layout, presence, schemaType, value} = props
   const title =
     (isRecord(value['title']) && isValidElement(value['title'])) ||
-    isString(value['title']) ||
-    isNumber(value['title'])
+    typeof value['title'] === 'string' ||
+    typeof value['title'] === 'number'
       ? value['title']
       : null
 

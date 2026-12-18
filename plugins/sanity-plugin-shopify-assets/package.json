@@ -1,12 +1,13 @@
 {
   "name": "sanity-plugin-shopify-assets",
-  "version": "2.1.0",
+  "version": "3.0.2",
   "description": "Choose assets from your Shopify store in your Sanity Studio",
   "keywords": [
     "assets",
     "images",
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "shopify",
     "source"
   ],
@@ -25,6 +26,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -43,7 +47,6 @@
   "dependencies": {
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
-    "axios": "^1.19.0",
     "pretty-bytes": "^6.1.1",
     "pretty-ms": "^8.0.0",
     "react-infinite-scroll-component": "^6.1.1",
@@ -71,6 +74,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

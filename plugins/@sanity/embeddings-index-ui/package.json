@@ -1,10 +1,11 @@
 {
   "name": "@sanity/embeddings-index-ui",
-  "version": "4.0.22",
+  "version": "5.0.2",
   "description": "Various Sanity Studio plugins for integrating with the embeddings index API",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/embeddings-index-ui#readme",
   "bugs": {
@@ -21,6 +22,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -61,6 +65,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

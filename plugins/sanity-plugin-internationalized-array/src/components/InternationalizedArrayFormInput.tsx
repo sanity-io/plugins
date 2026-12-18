@@ -1,8 +1,11 @@
 import {Stack} from '@sanity/ui'
+import {lazy, Suspense} from 'react'
 import type {ObjectInputProps} from 'sanity'
 
 import type {PluginConfig} from '../types'
-import DocumentAddButtons from './DocumentAddButtons'
+
+// Reaches Studio document-pane internals, which stay out of what a studio loads up front.
+const DocumentAddButtons = lazy(() => import('./DocumentAddButtons'))
 
 /**
  * An input component for the root object of an internationalized array.
@@ -16,7 +19,9 @@ export function InternationalizedArrayFormInput(
   if (showDocumentButtons) {
     return (
       <Stack gap={5}>
-        <DocumentAddButtons />
+        <Suspense fallback={null}>
+          <DocumentAddButtons />
+        </Suspense>
         {props.renderDefault(props)}
       </Stack>
     )

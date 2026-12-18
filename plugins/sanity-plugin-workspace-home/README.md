@@ -1,5 +1,8 @@
 # sanity-plugin-workspace-home
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-workspace-home/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-workspace-home)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-workspace-home/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-workspace-home)
+
 This plugin adds a "Home" Tool to your Studio with a listing of all available workspaces. Useful as the first page of your Studio to quickly navigate to the workspace of your choice.
 
 ![plugin inside sanity studio showing workspaces](https://user-images.githubusercontent.com/9684022/227136123-ec1908dd-fc60-4832-9079-6f5ed5892923.png)

@@ -1,15 +1,12 @@
-{{#if hasVanillaExtract}}
-import {vanillaExtractPlugin} from '@sanity/vanilla-extract-vite-plugin'
-{{/if}}
 import {defineConfig} from 'vitest/config'
 
 export default defineConfig({
-{{#if hasVanillaExtract}}
-  plugins: [vanillaExtractPlugin()],
-{{/if}}
   test: {
-{{#if hasVanillaExtract}}
-    setupFiles: ['@vanilla-extract/css/disableRuntimeStyles'],
+{{#if hasCssModules}}
+    // Vitest's stand-in for an unprocessed CSS module is a default export only, so the
+    // `import * as styles` the components use would read `undefined`. Let Vite compile the
+    // modules instead; they then export every class name like the build does.
+    css: {include: [/\.module\.css$/]},
 {{/if}}
     server: {
       deps: {

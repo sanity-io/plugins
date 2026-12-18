@@ -1,12 +1,13 @@
 {
   "name": "sanity-plugin-dashboard-widget-netlify",
-  "version": "3.0.22",
+  "version": "4.0.2",
   "description": "Sanity Studio Dashboard Widget for triggering Netlify builds",
   "keywords": [
     "dashboard",
     "netlify",
     "plugin",
     "sanity",
+    "sanity-studio-plugin",
     "widget"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-plugin-dashboard-widget-netlify#readme",
@@ -24,6 +25,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -63,6 +67,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

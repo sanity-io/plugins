@@ -20,8 +20,8 @@ import type {PickerItemsContext} from './types'
  *
  * Together with openBlockOnInsert.ts, this module is one of exactly two
  * importers of `sanity/_singletons` — an internal subpath with no stability
- * guarantee (the context exists since sanity 5.6.0, which the peer range
- * pins). The dependency stays quarantined here so it can be swapped for a
+ * guarantee (every Studio version in the peer range provides the context).
+ * The dependency stays quarantined here so it can be swapped for a
  * public API (an exported `usePortableTextMemberSchemaTypes`, or a
  * `schemaType` on `PortableTextPluginsProps`) in one place.
  */

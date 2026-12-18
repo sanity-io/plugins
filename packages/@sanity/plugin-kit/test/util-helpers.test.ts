@@ -2,6 +2,38 @@ import {describe, expect, test} from 'vitest'
 
 import {githubUrlToObject} from '../src/util/github-url'
 import {outdent} from '../src/util/outdent'
+import {studioBadges} from '../src/util/readme'
+
+const v6Badge = (name: string) =>
+  `[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/${name}/badge.svg)](https://are-we-v6-yet.sanity.dev/package/${name})`
+const v7Badge = (name: string) =>
+  `[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/${name}/badge.svg)](https://are-we-v7-yet.sanity.dev/package/${name})`
+
+describe('studioBadges', () => {
+  test('a v6 and v7 range gets a v6 badge, then a v7 badge', () => {
+    expect(
+      studioBadges('@sanity/code-input', {peerDependencies: {sanity: '^6.27.0 || ^7.0.0-0'}}),
+    ).toBe(`${v6Badge('@sanity/code-input')}\n${v7Badge('@sanity/code-input')}`)
+  })
+
+  test('a range with one major gets only its badge', () => {
+    expect(studioBadges('sanity-plugin-x', {peerDependencies: {sanity: '^7.0.0-0'}})).toBe(
+      v7Badge('sanity-plugin-x'),
+    )
+    expect(studioBadges('sanity-plugin-x', {peerDependencies: {sanity: '^6.0.0'}})).toBe(
+      v6Badge('sanity-plugin-x'),
+    )
+  })
+
+  test('a range it does not read falls back to the studio target', () => {
+    expect(studioBadges('sanity-plugin-x', {peerDependencies: {sanity: 'catalog:peer'}})).toBe(
+      `${v6Badge('sanity-plugin-x')}\n${v7Badge('sanity-plugin-x')}`,
+    )
+    expect(studioBadges('sanity-plugin-x', {sanityPlugin: {studio: 'v7'}})).toBe(
+      v7Badge('sanity-plugin-x'),
+    )
+  })
+})
 
 describe('githubUrlToObject', () => {
   test('parses https github URLs', () => {

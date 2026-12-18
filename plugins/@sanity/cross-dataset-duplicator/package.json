@@ -1,10 +1,11 @@
 {
   "name": "@sanity/cross-dataset-duplicator",
-  "version": "2.1.9",
+  "version": "3.0.3",
   "description": "Empower content editors to migrate Documents and Assets between Sanity Projects and Datasets from inside Sanity Studio",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/cross-dataset-duplicator#readme",
   "bugs": {
@@ -21,6 +22,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -64,6 +68,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

@@ -11,8 +11,7 @@ import {
   ViewTransition,
   useMemo,
 } from 'react'
-import {type NavbarProps} from 'sanity'
-import type {NavbarAction} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import type {NavbarAction, NavbarProps} from 'sanity'
 
 import {NAVBAR_SELECTOR} from '#constants'
 import {

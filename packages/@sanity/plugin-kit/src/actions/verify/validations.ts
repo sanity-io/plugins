@@ -5,7 +5,21 @@ import type {ParsedCommandLine} from '@typescript/typescript6'
 import validateNpmPackageName from 'validate-npm-package-name'
 
 import {deprecatedDevDeps} from '../../configs/banned-packages'
-import {minPkgUtilsMajor, requiredNodeEngine} from '../../constants'
+import {
+  defaultStudioTarget,
+  isStudioTarget,
+  minPkgUtilsMajor,
+  sanityPackages,
+  studioTargetOf,
+  studioTargets,
+} from '../../constants'
+import {
+  compareVersions,
+  formatVersion,
+  rangeFloor,
+  readSanityRange,
+  sanityPackageRange,
+} from '../../sanity-peer-range'
 import {fileExists, readFile, readJsonFile} from '../../util/files'
 import {outdent} from '../../util/outdent'
 import type {PackageJson} from './types'
@@ -22,20 +36,129 @@ function filesWithSuffixes(fileBases: string[], suffixes: string[]): string[] {
 }
 
 export function validateNodeEngine(packageJson: PackageJson) {
-  if (packageJson.engines?.node !== requiredNodeEngine) {
+  const target = studioTargetOf(packageJson)
+  const {node} = studioTargets[target]
+  const forTarget = ` for the "${target}" Studio target`
+  if (packageJson.engines?.node !== node) {
     return [
       outdent`
-        Expected package.json to contain engines.node: "${requiredNodeEngine}" to match @sanity/pkg-utils,
+        Expected package.json to contain engines.node: "${node}"${forTarget},
         but it was: ${packageJson.engines?.node}
 
         Please add the following to package.json:
 
         "engines": {
-          "node": "${requiredNodeEngine}"
+          "node": "${node}"
         }`.trimStart(),
     ]
   }
   return []
+}
+
+const SANITY_V6_FLOOR_NOTE = outdent`
+  The "v6-v7" target accepts any Studio v6 floor in the "sanity" range. The plugin-kit/studio-v7-exports
+  lint rule checks it against the imports the plugin uses: an import of a name that Studio v6 only
+  exports from a later version is reported with the version the range needs.
+`
+
+/**
+ * The peer dependencies of `sanity` and `sanity` itself must be peers with the ranges of the
+ * plugin's Studio target (`sanityPlugin.studio`, `"v6-v7"` by default), so the plugin shares the
+ * studio's copy and declares the versions that Studio major supports.
+ */
+export function validatePeerDependencies(packageJson: PackageJson): string[] {
+  const studio = packageJson.sanityPlugin?.studio
+  if (studio !== undefined && !isStudioTarget(studio)) {
+    return [
+      outdent`
+        package.json "sanityPlugin.studio" must be one of ${Object.keys(studioTargets)
+          .map((key) => `"${key}"`)
+          .join(', ')}, but it was: ${JSON.stringify(studio)}
+      `.trimStart(),
+    ]
+  }
+
+  const target = studioTargetOf(packageJson)
+  const expected = studioTargets[target].peerDependencies
+  const errors: string[] = []
+  let sanityRangeError = false
+  for (const [name, range] of Object.entries(expected)) {
+    if (packageJson.dependencies?.[name]) {
+      errors.push(
+        `- "${name}" is in "dependencies". Move it to "peerDependencies": "${range}", so the plugin uses the studio's copy.`,
+      )
+      continue
+    }
+    const actual = packageJson.peerDependencies?.[name]
+    if (actual === undefined && name !== 'sanity') continue
+    if (name === 'sanity' && target === 'v6-v7' && actual !== undefined) {
+      const read = readSanityRange(actual)
+      if (!read?.v6 || !read.allowsV7 || read.allowsOlderThanV6) {
+        errors.push(
+          `- "peerDependencies"."sanity" must allow Studio v7 and Studio v6 from any 6.x floor, and nothing older (such as the default "${range}"), but it was: ${actual}`,
+        )
+        sanityRangeError = true
+      }
+      continue
+    }
+    if (actual !== range) {
+      errors.push(`- "peerDependencies"."${name}" must be "${range}", but it was: ${actual}`)
+    }
+  }
+  if (!errors.length) return []
+
+  return [
+    outdent`
+      package.json peer dependencies do not match the "${target}" Studio target${
+        studio === undefined
+          ? ` (the default; set "sanityPlugin": {"studio": "v7"} for Studio v7 only)`
+          : ''
+      }:
+      ${errors.join('\n')}${sanityRangeError ? `\n\n${SANITY_V6_FLOOR_NOTE}` : ''}
+    `.trimStart(),
+  ]
+}
+
+/**
+ * The `sanityPackages` (`@sanity/types`, `groq`, …) must range from the floor of the `sanity` peer
+ * range, or of the target's default when the plugin declares none: the v6 floor for a plugin that
+ * supports Studio v6 and v7, the v7 floor for a Studio v7 only plugin. A range that starts lower or
+ * higher makes a Studio on that floor install another copy for the plugin.
+ */
+export function validateSanityPackages(packageJson: PackageJson): string[] {
+  const sanityRange =
+    packageJson.peerDependencies?.sanity ??
+    studioTargets[studioTargetOf(packageJson)].peerDependencies.sanity
+  const floor = rangeFloor(sanityRange)
+  if (!floor) return []
+
+  const errors: string[] = []
+  const names = new Set<string>()
+  for (const field of ['dependencies', 'devDependencies', 'peerDependencies'] as const) {
+    for (const name of sanityPackages) {
+      const range = packageJson[field]?.[name]
+      const rangeStart = range === undefined ? undefined : rangeFloor(range)
+      if (rangeStart && compareVersions(rangeStart, floor) !== 0) {
+        errors.push(`- "${field}"."${name}" is ${range}, from ${formatVersion(rangeStart)}`)
+        names.add(name)
+      }
+    }
+  }
+  if (!errors.length) return []
+
+  const expected = sanityPackageRange(sanityRange)
+  return [
+    outdent`
+      package.json ranges sanity packages from another floor than the "sanity" peer (${sanityRange}, from ${formatVersion(floor)}):
+      ${errors.join('\n')}
+
+      sanity publishes these packages with every release, at its own version. Range them from the same
+      floor as the "sanity" peer, so a Studio on that floor shares its copy instead of installing
+      another one for the plugin:
+
+      ${[...names].map((name) => `"${name}": "${expected}"`).join(',\n')}
+    `.trimStart(),
+  ]
 }
 
 export function validateScripts(packageJson: PackageJson): string[] {
@@ -184,15 +307,32 @@ function findRequireConditions(node: unknown, pathSegments: string[]): string[] 
   return found
 }
 
+/**
+ * The locations of the `.cjs` files a package.json `exports` field points at, other than through a
+ * `require` condition, which `findRequireConditions` reports.
+ */
+function findCjsTargets(node: unknown, pathSegments: string[]): string[] {
+  if (typeof node === 'string') {
+    return node.endsWith('.cjs') ? [formatExportsPath(pathSegments)] : []
+  }
+  if (!node || typeof node !== 'object') {
+    return []
+  }
+  return Object.entries(node).flatMap(([key, value]) =>
+    key === 'require' ? [] : findCjsTargets(value, [...pathSegments, key]),
+  )
+}
+
 function formatExportsPath(segments: string[]): string {
   return `exports${segments.map((segment) => `[${JSON.stringify(segment)}]`).join('')}`
 }
 
 /**
- * Bans CommonJS interop in package.json. The plugin baseline is Sanity Studio v5 or later, which is
- * pure ESM, so there is no reason to publish a parallel CJS build anymore. This flags:
+ * Bans CommonJS interop in package.json. Sanity Studio is pure ESM, so there is no reason to publish
+ * a parallel CJS build anymore. This flags:
  *
  * - `require` export conditions
+ * - `.cjs` export targets
  * - the top-level `main` field
  * - the top-level `module` field
  */
@@ -212,20 +352,24 @@ export function validateEsmOnly(packageJson: PackageJson): string[] {
     offenders.push(`- a "require" export condition at ${conditionPath}`)
   }
 
+  for (const targetPath of findCjsTargets(packageJson.exports, [])) {
+    offenders.push(`- a .cjs file at ${targetPath}`)
+  }
+
   if (!offenders.length) {
     return []
   }
 
   return [
     outdent`
-      package.json ships CommonJS (CJS) output, but Sanity plugins target Sanity Studio v5+, which is pure ESM.
+      package.json ships CommonJS (CJS) output, but Sanity plugins target Sanity Studio, which is pure ESM.
 
       Remove the following so the package stays ESM-only:
       ${offenders.join('\n')}
 
       Supporting CJS is not worth it:
       - It can have unintended side-effects.
-      - The Node.js versions plugin-kit supports (${requiredNodeEngine}) fully support require(esm), so a
+      - The Node.js versions plugin-kit supports (${studioTargets[defaultStudioTarget].node}) fully support require(esm), so a
         consumer that still uses require() loads the ESM build directly — which is far more predictable.
       - Publishing a single format guarantees two copies of the plugin's code (ESM + CJS) can't both end up
         in the module tree, bloating bundles and slowing down builds.

@@ -1,6 +1,6 @@
 import type {AutocompleteProps} from '@sanity/ui/autocomplete'
 import type {AllHTMLAttributes, ClassAttributes, Ref} from 'react'
-import type {SanityClient, SourceClientOptions} from 'sanity'
+import type {SanityClient, Workspace} from 'sanity'
 
 interface HTMLProps<T> extends AllHTMLAttributes<T>, ClassAttributes<T> {}
 
@@ -85,7 +85,7 @@ export interface AsyncListPluginConfig<Option extends AsyncListOption = AsyncLis
   /**
    * Config for client passed to `loader`
    */
-  clientOptions?: SourceClientOptions
+  clientOptions?: Parameters<Workspace['getClient']>[0]
   /**
    * Defaults to 'seed', but 'search' will re-run the loader while passing the `query` user's type into the input
    */

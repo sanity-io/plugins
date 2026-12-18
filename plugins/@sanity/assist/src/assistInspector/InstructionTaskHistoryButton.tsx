@@ -17,7 +17,7 @@ import {
 } from '@sanity/ui'
 import {Popover} from '@sanity/ui/popover'
 import {type Ref, useCallback, useMemo, useState} from 'react'
-import {StatusButton, type StatusButtonProps, typed, useClient} from 'sanity'
+import {StatusButton, type StatusButtonProps, useClient, typed} from 'sanity'
 import {keyframes, styled} from 'styled-components'
 
 import {TimeAgo} from '../components/TimeAgo'
@@ -104,7 +104,6 @@ export function InstructionTaskHistoryButton(props: InstructionTaskHistoryButton
         ?.filter(
           (task) =>
             task.started &&
-            // oxlint-disable-next-line react/purity
             new Date().getTime() - new Date(task.started).getTime() < maxHistoryVisibilityMs,
         )
         // oxlint-disable-next-line no-map-spread

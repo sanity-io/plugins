@@ -1,0 +1,50 @@
+import {Text, Flex, Box} from '@sanity/ui'
+import {Tooltip as UITooltip, type TooltipProps as UITooltipProps} from '@sanity/ui/tooltip'
+import {type RefAttributes} from 'react'
+
+import {TOOLTIP_DELAY_PROPS} from './constants'
+
+export type TooltipProps = Omit<UITooltipProps, 'arrow' | 'padding' | 'shadow'>
+
+const TOOLTIP_SHARED_PROPS: UITooltipProps = {
+  animate: true,
+  arrow: false,
+  boundaryElement: null,
+  delay: TOOLTIP_DELAY_PROPS,
+  fallbackPlacements: ['bottom-start', 'bottom-end', 'top-start', 'top-end'],
+  placement: 'bottom',
+  portal: true,
+}
+
+/**
+ * Customized Sanity UI <Tooltip> with limited layout options, as Studio renders it.
+ *
+ * In just about all cases, its strongly recommended that you pass a string to the `content` prop.
+ */
+export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
+  const {ref, content, ...rest} = props
+
+  if (typeof content === 'string') {
+    return (
+      <UITooltip
+        {...TOOLTIP_SHARED_PROPS}
+        content={
+          <Flex align="center">
+            {content && (
+              <Box flex={1} padding={1}>
+                <Text size={1} as="div">
+                  {content}
+                </Text>
+              </Box>
+            )}
+          </Flex>
+        }
+        padding={1}
+        ref={ref}
+        {...rest}
+      />
+    )
+  }
+
+  return <UITooltip {...TOOLTIP_SHARED_PROPS} content={content} ref={ref} {...rest} />
+}

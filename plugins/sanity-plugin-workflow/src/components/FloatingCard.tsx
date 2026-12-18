@@ -2,10 +2,10 @@ import {Card, Grid} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import type {ComponentProps, PropsWithChildren} from 'react'
 
-import {floatingCard} from './FloatingCard.css'
+import * as styles from './FloatingCard.module.css'
 
 function StyledFloatingCard(props: ComponentProps<typeof Card>) {
-  return <Card {...props} className={floatingCard} />
+  return <Card {...props} className={styles.floatingCard} />
 }
 
 export default function FloatingCard({children}: PropsWithChildren) {

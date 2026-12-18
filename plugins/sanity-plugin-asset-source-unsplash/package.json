@@ -1,12 +1,13 @@
 {
   "name": "sanity-plugin-asset-source-unsplash",
-  "version": "7.0.30",
+  "version": "8.0.2",
   "description": "Use images from Unsplash.com in your Sanity Studio",
   "keywords": [
     "assets",
     "images",
     "plugin",
     "sanity",
+    "sanity-studio-plugin",
     "source",
     "unsplash"
   ],
@@ -25,6 +26,10 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/UnsplashPhotoGallery-869227ae.js",
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -43,13 +48,11 @@
   "dependencies": {
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
-    "lodash-es": "catalog:",
     "react-photo-album": "catalog:"
   },
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
-    "@types/lodash-es": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "oxc-transform-react": "catalog:",
@@ -64,6 +67,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

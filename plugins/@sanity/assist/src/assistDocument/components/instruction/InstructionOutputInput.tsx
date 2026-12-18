@@ -10,8 +10,8 @@ import {
   type ObjectSchemaType,
   PatchEvent,
   setIfMissing,
-  typed,
   unset,
+  typed,
 } from 'sanity'
 
 import {isAssistSupported} from '../../../helpers/assistSupported'

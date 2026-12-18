@@ -9,13 +9,11 @@ import {Tooltip} from '@sanity/ui/tooltip'
 import {isValidElement} from 'react'
 import {defineArrayMember, defineField, defineType, type ObjectSchemaType} from 'sanity'
 
-import {AssistDocumentForm} from '../assistDocument/components/AssistDocumentForm'
 import {FieldRefPreview} from '../assistDocument/components/FieldRefPreview'
 import {HiddenFieldTitle} from '../assistDocument/components/generic/HiddenFieldTitle'
 import {IconInput} from '../assistDocument/components/instruction/appearance/IconInput'
 import {InstructionVisibility} from '../assistDocument/components/instruction/appearance/InstructionVisibility'
 import {FieldRefPathInput} from '../assistDocument/components/instruction/FieldRefInput'
-import {InstructionInput} from '../assistDocument/components/instruction/InstructionInput'
 import {InstructionOutputField} from '../assistDocument/components/instruction/InstructionOutputField'
 import {InstructionOutputInput} from '../assistDocument/components/instruction/InstructionOutputInput'
 import {PromptInput} from '../assistDocument/components/instruction/PromptInput'
@@ -23,6 +21,7 @@ import {InstructionsArrayField} from '../assistDocument/components/InstructionsA
 import {InstructionsArrayInput} from '../assistDocument/components/InstructionsArrayInput'
 import {createFieldRefCache} from '../assistLayout/fieldRefCache'
 import {getInstructionTitle} from '../helpers/misc'
+import {AssistDocumentForm, InstructionInput} from '../lazyComponents'
 import {
   assistDocumentIdPrefix,
   assistDocumentTypeName,

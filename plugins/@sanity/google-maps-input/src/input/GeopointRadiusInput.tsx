@@ -3,7 +3,8 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {Box, Button, Dialog, Grid, Stack, TextInput, Label} from '@sanity/ui'
 import {APIProvider} from '@vis.gl/react-google-maps'
 import {useCallback, useEffect, useId, useRef, useState} from 'react'
-import {type ObjectInputProps, set, setIfMissing, unset, ChangeIndicator, type Path} from 'sanity'
+import {type ObjectInputProps, set, setIfMissing, unset, type Path} from 'sanity'
+import {ChangeIndicator} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {MapApiGate} from '../map/MapApiGate'
 import {getGeopointRadiusStaticMapUrl} from '../map/staticMapUrl'
@@ -13,7 +14,7 @@ import {MissingApiKeyCard} from './ApiKeyMessages'
 import {GeopointRadiusSelect} from './GeopointRadiusSelect'
 import {StaticMapPreview} from './StaticMapPreview'
 
-import {dialogInnerContainer} from './GeopointInput.css'
+import * as styles from './GeopointInput.module.css'
 
 const EMPTY_PATH: Path = []
 
@@ -173,7 +174,7 @@ export function GeopointRadiusInput(props: GeopointRadiusInputProps) {
           ref={dialogRef}
           width={1}
         >
-          <div className={dialogInnerContainer}>
+          <div className={styles.dialogInnerContainer}>
             <APIProvider apiKey={config.apiKey}>
               <MapApiGate>
                 <GeopointRadiusSelect

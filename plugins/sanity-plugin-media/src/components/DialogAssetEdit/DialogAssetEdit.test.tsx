@@ -78,9 +78,7 @@ vi.mock('sanity', async (importOriginal) => {
   const actual = await importOriginal<typeof import('sanity')>()
   return {
     ...actual,
-    WithReferringDocuments: ({children}: {children: (args: unknown) => unknown}) =>
-      children({isLoading: false, referringDocuments: []}),
-    useDocumentStore: () => ({}),
+    useReferringDocuments: () => ({isLoading: false, referringDocuments: []}),
   }
 })
 
@@ -154,6 +152,26 @@ describe('DialogAssetEdit', () => {
     await waitFor(() => {
       expect(save).not.toBeDisabled()
     })
+  })
+
+  it('shows an error indicator and keeps Save disabled when the filename is cleared', async () => {
+    const user = userEvent.setup()
+    renderAssetDialog({
+      id: 'dlg-1',
+      type: 'assetEdit',
+      assetId: 'a1',
+    })
+
+    await user.clear(inputByName(/asset details/i, screen, 'originalFilename'))
+
+    await waitFor(() => {
+      expect(
+        getDialogRoot(/asset details/i, screen).querySelector('[data-sanity-icon="error-outline"]'),
+      ).toBeTruthy()
+    })
+    expect(
+      withinDialog(/asset details/i, screen).getByRole('button', {name: /save and close/i}),
+    ).toBeDisabled()
   })
 
   it('dispatches asset update when a field changes and the form is submitted', async () => {

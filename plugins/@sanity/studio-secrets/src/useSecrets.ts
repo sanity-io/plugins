@@ -1,9 +1,31 @@
 import {useCallback, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
-import {map} from 'rxjs'
+import {map, type Observable} from 'rxjs'
 import {useClient, useDocumentPreviewStore} from 'sanity'
 
 const type = 'pluginSecrets'
+
+type ObserveDocument = (id: string) => Observable<Record<string, unknown> | undefined>
+
+// Studio v7 exposes `observeDocument` and deprecates `unstable_observeDocument`,
+// while Studio v6.27 only exposes `unstable_observeDocument`.
+interface CompatDocumentPreviewStore {
+  observeDocument?: ObserveDocument
+  unstable_observeDocument?: ObserveDocument
+}
+
+function observeDocument(
+  store: CompatDocumentPreviewStore,
+  id: string,
+): Observable<Record<string, unknown> | undefined> {
+  if (typeof store.observeDocument === 'function') {
+    return store.observeDocument(id)
+  }
+  if (typeof store.unstable_observeDocument === 'function') {
+    return store.unstable_observeDocument(id)
+  }
+  throw new Error('DocumentPreviewStore does not expose observeDocument')
+}
 
 export interface Secrets<T> {
   loading: boolean
@@ -22,11 +44,11 @@ export function useSecrets<T>(namespace: string): Secrets<T> {
 
   const secrets$ = useMemo(
     () =>
-      documentPreviewStore.unstable_observeDocument(id).pipe(
+      observeDocument(documentPreviewStore, id).pipe(
         map((doc) => ({
           loading: false,
           // oxlint-disable-next-line no-unsafe-type-assertion
-          secrets: (doc as Record<string, unknown> | undefined)?.['secrets'] as T | undefined,
+          secrets: doc?.['secrets'] as T | undefined,
         })),
       ),
     [id, documentPreviewStore],

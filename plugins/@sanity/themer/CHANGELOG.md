@@ -1,5 +1,66 @@
 # @sanity/themer
 
+## 2.0.2
+
+### Patch Changes
+
+- [#2576](https://github.com/sanity-io/plugins/pull/2576) [`266daa0`](https://github.com/sanity-io/plugins/commit/266daa04b14eb796b48fd232e4ba1986d036297a) Thanks [@stipsan](https://github.com/stipsan)! - Add `sanity-studio-plugin` to the package.json `keywords`, so npm searches for `keywords:sanity-studio-plugin` find this package
+
+## 2.0.1
+
+### Patch Changes
+
+- [#2523](https://github.com/sanity-io/plugins/pull/2523) [`ab1ed97`](https://github.com/sanity-io/plugins/commit/ab1ed97338afa0f26221c37e46b6540118e6db8e) Thanks [@stipsan](https://github.com/stipsan)! - Declare `sideEffects` in `package.json`. Only stylesheets and the files that import them are marked as having side effects, so bundlers can tree-shake everything else.
+
+- [#2498](https://github.com/sanity-io/plugins/pull/2498) [`4fdf2af`](https://github.com/sanity-io/plugins/commit/4fdf2af46e0723ce492f1f40b09634ef08393ed5) Thanks [@stipsan](https://github.com/stipsan)! - Import `@sanity/ui/styles.css` at both entries (`@sanity/themer` and `@sanity/themer/tool`), so the plugin no longer relies on the studio loading the stylesheet of `@sanity/ui`
+
+## 2.0.0
+
+### Major Changes
+
+- [#2478](https://github.com/sanity-io/plugins/pull/2478) [`31ba90c`](https://github.com/sanity-io/plugins/commit/31ba90cfbcf096fdbb87f19cc7742a0fa4152e34) Thanks [@stipsan](https://github.com/stipsan)! - Remove the deprecated `@sanity/themer/legacy` subpath. `@sanity/themer` no longer depends on `@sanity/themer-legacy`, whose `sanity` peer range stops at v6, so it installs next to Studio v7 without peer warnings.
+  
+  The subpath re-exported `@sanity/themer-legacy` unchanged. To keep the legacy generator and its colors, install `@sanity/themer-legacy` and import from it instead:
+  
+  ```diff
+  -import {buildThemeFromUrl} from '@sanity/themer/legacy'
+  +import {buildThemeFromUrl} from '@sanity/themer-legacy'
+  ```
+  
+  To move to the current generator, use `buildTheme` from `@sanity/themer` or the `@sanity/themer/tool` Studio tool.
+
+## 1.0.0
+
+### Major Changes
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - The theming tool now requires Studio v7 (`sanity` peer `^7.0.0-0`).
+
+## 0.11.1
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
+- [#2349](https://github.com/sanity-io/plugins/pull/2349) [`eb5ef40`](https://github.com/sanity-io/plugins/commit/eb5ef40d8c872ad3c3532df448fb72aec90ac67f) Thanks [@stipsan](https://github.com/stipsan)! - Closing the themer, or leaving the theme list, stops a theme generation that is still running.
+
+## 0.11.0
+
+### Minor Changes
+
+- [#2347](https://github.com/sanity-io/plugins/pull/2347) [`44fbd3f`](https://github.com/sanity-io/plugins/commit/44fbd3fdf519450bec4eed487f58423c792312b1) Thanks [@stipsan](https://github.com/stipsan)! - The themer tool can generate a theme from a description with Sanity Agent Actions. The generated theme is added to the list and applied, and can be undone or edited.
+
+## 0.10.7
+
+### Patch Changes
+
+- [#2300](https://github.com/sanity-io/plugins/pull/2300) [`b1781a5`](https://github.com/sanity-io/plugins/commit/b1781a5d667e860cae7cb5dc74d43632545f322e) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - fix(deps): update dependency xstate to ^5.33.3
+
+- [#2306](https://github.com/sanity-io/plugins/pull/2306) [`fb78bd7`](https://github.com/sanity-io/plugins/commit/fb78bd7d6ee504af2275cedd7fac32ea106b0fbc) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - fix(deps): update dependency motion to ^14.10.1
+
+- [#2299](https://github.com/sanity-io/plugins/pull/2299) [`afd1a60`](https://github.com/sanity-io/plugins/commit/afd1a601c29b14b3323e39e38a4640f1725cb543) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Update tsdown and @tsdown/css to ^0.23.5
+
 ## 0.10.6
 
 ### Patch Changes

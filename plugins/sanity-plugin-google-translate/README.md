@@ -1,5 +1,8 @@
 # sanity-plugin-google-translate
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-google-translate/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-google-translate)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-google-translate/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-google-translate)
+
 This plugin lets you connect Sanity fields to Google Cloud Translate API, giving you instant machine translations for 108 languages and counting! Enable it for all of them! ...or just the ones you need.
 
 ## Installation

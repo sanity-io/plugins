@@ -1,0 +1,61 @@
+.root {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--color-input-hue-radius);
+  box-shadow: var(--color-input-hue-shadow);
+}
+
+.gradientHorizontal {
+  background: linear-gradient(
+    to right,
+    #f00 0%,
+    #ff0 17%,
+    #0f0 33%,
+    #0ff 50%,
+    #00f 67%,
+    #f0f 83%,
+    #f00 100%
+  );
+  padding: 0 2px;
+  position: relative;
+  height: 100%;
+  border-radius: var(--color-input-hue-radius);
+}
+
+.gradientVertical {
+  background: linear-gradient(
+    to top,
+    #f00 0%,
+    #ff0 17%,
+    #0f0 33%,
+    #0ff 50%,
+    #00f 67%,
+    #f0f 83%,
+    #f00 100%
+  );
+  padding: 0 2px;
+  position: relative;
+  height: 100%;
+  border-radius: var(--color-input-hue-radius);
+}
+
+.pointerHorizontal {
+  position: absolute;
+  left: var(--color-input-hue-pointer-left);
+}
+
+.pointerVertical {
+  position: absolute;
+  left: 0px;
+  top: var(--color-input-hue-pointer-top);
+}
+
+.pointerKnob {
+  margin-top: 1px;
+  width: 4px;
+  border-radius: 1px;
+  height: 8px;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+  background: #fff;
+  transform: translateX(-2px);
+}

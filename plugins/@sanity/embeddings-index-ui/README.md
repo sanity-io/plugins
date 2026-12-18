@@ -1,5 +1,8 @@
 # Sanity Embeddings Index UI
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/embeddings-index-ui/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/embeddings-index-ui)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/embeddings-index-ui/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/embeddings-index-ui)
+
 > ⚠️ **Deprecation Notice**
 >
 > The Embeddings Index API is deprecated and will be sunset in a future release. We recommend migrating to the new **Embeddings** feature, now natively available within Sanity datasets.

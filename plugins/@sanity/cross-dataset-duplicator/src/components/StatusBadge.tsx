@@ -1,6 +1,5 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Box, Text, Badge} from '@sanity/ui'
-import type {BadgeTone} from '@sanity/ui'
+import {Box, Text, Badge, type BadgeTone} from '@sanity/ui'
 import {Tooltip} from '@sanity/ui/tooltip'
 
 type StatusTones = {

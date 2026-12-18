@@ -5,14 +5,13 @@ import {fromString as pathFromString} from '@sanity/util/paths'
 import {uuid} from '@sanity/uuid'
 import {useCallback, useState, type MouseEvent} from 'react'
 import {filter, firstValueFrom} from 'rxjs'
+import {useDocumentStore} from 'sanity'
 import {
-  useDocumentOperation,
   useDocumentPairPermissions,
-  useDocumentStore,
-  useTranslation,
-} from 'sanity'
-import {structureLocaleNamespace} from 'sanity/structure'
-import {usePaneRouter} from 'sanity/structure'
+  useDocumentOperation,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
+import {structureLocaleNamespace, usePaneRouter} from 'sanity/structure'
 
 interface DuplicateDocumentProps {
   id: string

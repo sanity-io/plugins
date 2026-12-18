@@ -1,3 +1,6 @@
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-studio-smartling/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-studio-smartling)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-studio-smartling/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-studio-smartling)
+
 ## Installation
 
 ```sh

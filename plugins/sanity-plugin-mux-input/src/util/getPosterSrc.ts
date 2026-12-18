@@ -1,8 +1,7 @@
 import type {SanityClient} from 'sanity'
 
 import {createUrlParamsObject} from './createUrlParamsObject'
-import type {MuxThumbnailUrl, ThumbnailOptions} from './types'
-import {type AssetThumbnailOptions} from './types'
+import {type MuxThumbnailUrl, type ThumbnailOptions, type AssetThumbnailOptions} from './types'
 
 export interface PosterSrcOptions extends ThumbnailOptions {
   asset: AssetThumbnailOptions['asset']

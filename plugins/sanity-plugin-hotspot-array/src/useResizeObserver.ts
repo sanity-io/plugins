@@ -96,6 +96,7 @@ export function useResizeObserver<T extends Element>(
     // likely, contains null during render stage, but already populated with element during
     // effect stage.
 
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- re-subscribes when `target.current` (`tgt`) changes, not when the ref object does
     const _tgt = target && 'current' in target ? target.current : target
 
     if (!ro || !_tgt) return undefined
@@ -120,7 +121,6 @@ export function useResizeObserver<T extends Element>(
       subscribed = false
       ro.unsubscribe(_tgt, handler)
     }
-    // oxlint-disable-next-line react/rule-suppression
     // oxlint-disable-next-line react/exhaustive-deps -- callback is kept current via cb.current
   }, [tgt, ro])
 }

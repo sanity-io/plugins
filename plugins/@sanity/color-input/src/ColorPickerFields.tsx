@@ -1,6 +1,5 @@
 import {Box, Flex, useTheme_v2} from '@sanity/ui'
-import {assignInlineVars} from '@vanilla-extract/dynamic'
-import {useCallback} from 'react'
+import {useCallback, type CSSProperties} from 'react'
 
 import {
   type Color,
@@ -11,14 +10,15 @@ import {
   type RGBColor,
 } from './react-color'
 
-import {
-  inputBgVar,
-  inputBorderVar,
-  inputFgVar,
-  inputFontSizeVar,
-  labelFgVar,
-  labelFontSizeVar,
-} from './react-color/EditableInput.css'
+/** The custom properties `react-color/EditableInput.module.css` reads */
+interface FieldsStyle extends CSSProperties {
+  '--color-input-field-border': string
+  '--color-input-field-fg': string
+  '--color-input-field-bg': string
+  '--color-input-field-font-size'?: string | undefined
+  '--color-input-field-label-font-size'?: string | undefined
+  '--color-input-field-label-fg': string
+}
 
 interface ColorPickerFieldsProps {
   rgb?: RGBColor
@@ -79,17 +79,18 @@ export const ColorPickerFields = ({
     [onChange, hsl, rgb],
   )
 
+  const style: FieldsStyle = {
+    '--color-input-field-border': inputEnabled.border,
+    '--color-input-field-fg': inputEnabled.fg,
+    '--color-input-field-bg': inputEnabled.bg,
+    '--color-input-field-font-size': textFontSize === undefined ? undefined : `${textFontSize}px`,
+    '--color-input-field-label-font-size':
+      labelFontSize === undefined ? undefined : `${labelFontSize}px`,
+    '--color-input-field-label-fg': color.fg,
+  }
+
   return (
-    <Flex
-      style={assignInlineVars({
-        [inputBorderVar]: inputEnabled.border,
-        [inputFgVar]: inputEnabled.fg,
-        [inputBgVar]: inputEnabled.bg,
-        [inputFontSizeVar]: textFontSize === undefined ? undefined : `${textFontSize}px`,
-        [labelFontSizeVar]: labelFontSize === undefined ? undefined : `${labelFontSize}px`,
-        [labelFgVar]: color.fg,
-      })}
-    >
+    <Flex style={style}>
       <Box flex={2} marginRight={1}>
         <EditableInput label="hex" value={hex?.replace('#', '')} onChange={handleChange} />
       </Box>

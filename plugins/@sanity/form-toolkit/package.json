@@ -1,10 +1,11 @@
 {
   "name": "@sanity/form-toolkit",
-  "version": "3.0.23",
+  "version": "4.0.3",
   "description": "Tool kit for integrating forms with a Sanity Studio",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/form-toolkit#readme",
   "bugs": {
@@ -21,6 +22,10 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/hubspot/index.js",
+    "./dist/mailchimp/index.js"
+  ],
   "exports": {
     "./form-renderer": "./src/form-renderer/index.ts",
     "./form-schema": "./src/form-schema/index.ts",
@@ -46,10 +51,9 @@
   "dependencies": {
     "@formium/client": "^0.1.4",
     "@mailchimp/mailchimp_marketing": "^3.0.80",
+    "@sanity/icons": "catalog:",
     "@sanity/sanity-plugin-async-list": "workspace:^",
-    "@sanity/ui": "catalog:",
-    "h3": "^1.15.11",
-    "react-icons": "catalog:"
+    "@sanity/ui": "catalog:"
   },
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
@@ -72,6 +76,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

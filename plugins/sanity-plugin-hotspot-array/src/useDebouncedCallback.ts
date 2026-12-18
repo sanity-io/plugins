@@ -58,7 +58,6 @@ export function useDebouncedCallback<Fn extends (...args: any[]) => any>(
 
   useEffect(() => {
     cb.current = callback
-    // oxlint-disable-next-line react/rule-suppression
     // oxlint-disable-next-line react/exhaustive-deps -- deps are provided by the caller via the `deps` argument
   }, deps)
 
@@ -81,6 +80,7 @@ export function useDebouncedCallback<Fn extends (...args: any[]) => any>(
         clearTimeout(timeout.current)
       }
 
+      // oxlint-disable-next-line react/todo -- React Compiler can't lower `this`; forwarding it is the point of the wrapper
       lastCall.current = {args, this: this}
 
       // Plan regular execution
@@ -98,7 +98,6 @@ export function useDebouncedCallback<Fn extends (...args: any[]) => any>(
     })
 
     return wrapped
-    // oxlint-disable-next-line react/rule-suppression
-    // oxlint-disable-next-line react/exhaustive-deps -- deps are provided by the caller via the `deps` argument
+    // oxlint-disable-next-line react/exhaustive-deps, react/use-memo -- deps are provided by the caller via the `deps` argument
   }, [delay, maxWait, ...deps])
 }

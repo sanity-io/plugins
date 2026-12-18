@@ -41,6 +41,10 @@ test('plugin-kit init --force in empty directory', {timeout: 120_000}, async () 
 
       await fileContains('LICENSE', 'MIT')
       await fileContains('README.md', `# ${pluginTestName}`)
+      await fileContains(
+        'README.md',
+        `[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/${pluginTestName}/badge.svg)](https://are-we-v6-yet.sanity.dev/package/${pluginTestName})\n[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/${pluginTestName}/badge.svg)](https://are-we-v7-yet.sanity.dev/package/${pluginTestName})`,
+      )
       await fileContains('.gitignore', 'dist')
       await fileContains('oxlint.config.ts', `export {default} from '@sanity/plugin-kit/oxlint'`)
       await fileContains('oxfmt.config.ts', `export {default} from '@sanity/plugin-kit/oxfmt'`)
@@ -56,6 +60,7 @@ test('plugin-kit init --force in empty directory', {timeout: 120_000}, async () 
         name: pluginTestName,
         version: '1.0.0',
         description: '',
+        keywords: ['sanity', 'sanity-plugin', 'sanity-studio-plugin'],
         // author: 'Omitted from validation',
         license: 'MIT',
         type: 'module',
@@ -80,7 +85,7 @@ test('plugin-kit init --force in empty directory', {timeout: 120_000}, async () 
           url: 'https://github.com/sanity-io/sanity',
         },
         engines: {
-          node: '>=20.19 <22 || >=22.12',
+          node: '>=22.12',
         },
         bugs: {
           url: 'https://github.com/sanity-io/sanity/issues',

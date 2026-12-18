@@ -1,7 +1,7 @@
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
 import {definePlugin, type Tool} from 'sanity'
 
-import {EmbeddingsIndexTool} from './EmbeddingsIndexTool'
+import {EmbeddingsIndexTool} from '../lazyComponents'
 
 const embeddingsIndexTool: Tool = {
   name: 'embeddings-index',

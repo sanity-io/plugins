@@ -11,9 +11,10 @@
   },
   "dependencies": {
     "@sanity/document-internationalization": "workspace:*",
+    "@sanity/hierarchical-document-list": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sanity": "catalog:",
+    "sanity": "catalog:next",
     "sanity-plugin-internationalized-array": "workspace:*",
     "sanity-plugin-media": "workspace:*",
     "styled-components": "catalog:"

@@ -1,0 +1,10 @@
+{
+  "name": "sanity-plugin-studio-v7",
+  "type": "module",
+  "peerDependencies": {
+    "sanity": "^7.0.0-0"
+  },
+  "sanityPlugin": {
+    "studio": "v7"
+  }
+}

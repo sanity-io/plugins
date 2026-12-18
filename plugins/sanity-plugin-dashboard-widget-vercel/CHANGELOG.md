@@ -1,5 +1,58 @@
 # sanity-plugin-dashboard-widget-vercel
 
+## 5.0.2
+
+### Patch Changes
+
+- [#2576](https://github.com/sanity-io/plugins/pull/2576) [`266daa0`](https://github.com/sanity-io/plugins/commit/266daa04b14eb796b48fd232e4ba1986d036297a) Thanks [@stipsan](https://github.com/stipsan)! - Add `sanity-studio-plugin` to the package.json `keywords`, so npm searches for `keywords:sanity-studio-plugin` find this package
+
+- [#2338](https://github.com/sanity-io/plugins/pull/2338) [`b61fff9`](https://github.com/sanity-io/plugins/commit/b61fff94e7db7c9cbd42df5817a5d03ff311e9b8) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `object-hash` dependency. Deployment queries are now keyed by the deployment target's fields directly, and the Vercel token is no longer part of the query key.
+
+## 5.0.1
+
+### Patch Changes
+
+- [#2523](https://github.com/sanity-io/plugins/pull/2523) [`ab1ed97`](https://github.com/sanity-io/plugins/commit/ab1ed97338afa0f26221c37e46b6540118e6db8e) Thanks [@stipsan](https://github.com/stipsan)! - Declare `sideEffects` in `package.json`. Only stylesheets and the files that import them are marked as having side effects, so bundlers can tree-shake everything else.
+
+## 5.0.0
+
+### Major Changes
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`).
+
+### Patch Changes
+
+- Updated dependencies [[`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6)]:
+  - @sanity/dashboard@7.0.0
+
+## 4.0.36
+
+### Patch Changes
+
+- [#2339](https://github.com/sanity-io/plugins/pull/2339) [`15d7f5b`](https://github.com/sanity-io/plugins/commit/15d7f5b33a0695ec929106117395f80c394e5010) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `use-deep-compare-effect` dependency. The deployments list now compares the deployment target's fields with regular effects.
+
+## 4.0.35
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
+## 4.0.34
+
+### Patch Changes
+
+- [#2343](https://github.com/sanity-io/plugins/pull/2343) [`409238d`](https://github.com/sanity-io/plugins/commit/409238d548b3e4a12a04ef7fceb2be0b4fd26499) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `react-time-ago` dependency. The deployment age now uses Sanity Studio's `useRelativeTime`, so it follows the Studio's locale and reads like other relative times in the Studio (for example "5 min" instead of "5m").
+
+## 4.0.33
+
+### Patch Changes
+
+- [#2300](https://github.com/sanity-io/plugins/pull/2300) [`b1781a5`](https://github.com/sanity-io/plugins/commit/b1781a5d667e860cae7cb5dc74d43632545f322e) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - fix(deps): update dependency xstate to ^5.33.3
+
+- [#2299](https://github.com/sanity-io/plugins/pull/2299) [`afd1a60`](https://github.com/sanity-io/plugins/commit/afd1a601c29b14b3323e39e38a4640f1725cb543) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Update tsdown and @tsdown/css to ^0.23.5
+
 ## 4.0.32
 
 ### Patch Changes

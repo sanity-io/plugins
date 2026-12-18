@@ -1,12 +1,13 @@
 {
   "name": "@sanity/block-insert-picker",
-  "version": "1.0.14",
+  "version": "2.0.2",
   "description": "Slash-command block-insert picker and markdown input rules for Portable Text fields in Sanity Studio",
   "keywords": [
     "block-insert",
     "portable-text",
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "slash-commands"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/block-insert-picker#readme",
@@ -24,6 +25,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -40,12 +44,12 @@
     "prepack": "turbo run build"
   },
   "dependencies": {
-    "@portabletext/plugin-input-rule": "^6.0.21",
+    "@portabletext/plugin-input-rule": "^7.0.32",
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:"
   },
   "devDependencies": {
-    "@portabletext/editor": "^7.12.3",
+    "@portabletext/editor": "^8.3.0",
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
     "@testing-library/react": "catalog:",
@@ -61,12 +65,12 @@
     "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "@portabletext/editor": "^7.10.7",
+    "@portabletext/editor": "catalog:peer",
     "react": "catalog:peer",
-    "sanity": "^5.6 || ^6.0.0-0",
+    "sanity": "catalog:peer",
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

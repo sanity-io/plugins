@@ -1,5 +1,8 @@
 # @sanity/color-input
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/color-input/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/color-input)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/color-input/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/color-input)
+
 ## What is it?
 
 Color input plugin for [Sanity](https://sanity.io/) that stores selected colors in hex, hsl, hsv and rgb format.

@@ -12,11 +12,10 @@ import {
   useGetFormValue,
   useSchema,
 } from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {LANGUAGE_FIELD_NAME} from '../constants'
-import type {DocumentsToTranslate} from '../utils/getDocumentsToTranslate'
-import {getDocumentsToTranslate} from '../utils/getDocumentsToTranslate'
+import {type DocumentsToTranslate, getDocumentsToTranslate} from '../utils/getDocumentsToTranslate'
 import AddButtons from './AddButtons'
 import {useInternationalizedArrayContext} from './InternationalizedArrayContext'
 

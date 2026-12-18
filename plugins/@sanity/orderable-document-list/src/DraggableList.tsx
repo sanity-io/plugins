@@ -4,6 +4,7 @@ import {
   Droppable,
   type DropResult,
   type DraggableLocation,
+  type DraggableStyle,
 } from '@hello-pangea/dnd'
 import {Box, Card} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
@@ -37,7 +38,7 @@ export interface DraggableListProps {
 }
 
 const getItemStyle = (
-  draggableStyle: CSSProperties | undefined,
+  draggableStyle: DraggableStyle | undefined,
   itemIsUpdating: boolean,
 ): CSSProperties => ({
   userSelect: 'none',

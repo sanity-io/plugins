@@ -11,7 +11,7 @@ vi.mock('../components/InternationalizedArray', () => ({
 
 import arrayFactory from './array'
 
-type ValidationResult = true | string | {message: string; paths: unknown[]}
+type ValidationResult = true | string | {message: string; path: unknown[]}[]
 type ValidationFn = (value: unknown, context: unknown) => Promise<ValidationResult>
 
 /**
@@ -101,11 +101,12 @@ describe('array schema factory', () => {
     test('returns error for single item without a language identifier', async () => {
       // Simulates an item that has not yet been assigned a language.
       const item: Record<string, unknown> = {_key: '123'}
-      expect(await validate([item], context)).toEqual({
-        message:
-          'Language is required for each array item. Run the migration to update your data from the old format.',
-        paths: [[{_key: '123'}], [{_key: '123'}, 'value']],
-      })
+      const message =
+        'Language is required for each array item. Run the migration to update your data from the old format.'
+      expect(await validate([item], context)).toEqual([
+        {message, path: [{_key: '123'}]},
+        {message, path: [{_key: '123'}, 'value']},
+      ])
     })
 
     test('returns error message when value count exceeds language count (singular)', async () => {
@@ -122,23 +123,25 @@ describe('array schema factory', () => {
       expect(result).toBe('Cannot be more than 2 items')
     })
 
-    test('returns error with paths for invalid language keys', async () => {
+    test('returns error with path for invalid language keys', async () => {
       // 'xx' is not a registered language
       const value = [createValue('en'), createValue('xx')]
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const result = (await validate(value, context)) as {message: string; paths: unknown[]}
-      expect(result.message).toBe(
+      const result = (await validate(value, context)) as {message: string; path: unknown[]}[]
+      expect(result).toHaveLength(1)
+      expect(result[0]!.message).toBe(
         'Array item keys must be valid languages registered to the field type',
       )
-      expect(result.paths).toHaveLength(1)
+      expect(result[0]!.path).toEqual([{_key: value[1]!._key}])
     })
 
-    test('returns error with paths for duplicate language keys', async () => {
+    test('returns error with path for duplicate language keys', async () => {
       const value = [createValue('en'), createValue('en')]
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      const result = (await validate(value, context)) as {message: string; paths: unknown[]}
-      expect(result.message).toBe('There can only be one field per language')
-      expect(result.paths).toHaveLength(1)
+      const result = (await validate(value, context)) as {message: string; path: unknown[]}[]
+      expect(result).toHaveLength(1)
+      expect(result[0]!.message).toBe('There can only be one field per language')
+      expect(result[0]!.path).toEqual([{_key: value[1]!._key}])
     })
 
     test('returns true for valid unique language keys', async () => {

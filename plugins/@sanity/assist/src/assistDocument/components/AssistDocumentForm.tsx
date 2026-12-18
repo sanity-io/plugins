@@ -2,12 +2,9 @@ import {Card, Stack, Text} from '@sanity/ui'
 import {useContext, useEffect, useMemo, useRef} from 'react'
 import {
   type FieldError,
-  FormCallbacksProvider,
   type FormCallbacksValue,
-  FormInput,
   insert,
   type KeyedSegment,
-  MemberFieldError,
   type ObjectInputProps,
   type ObjectSchemaType,
   PatchEvent,
@@ -16,10 +13,15 @@ import {
   set,
   setIfMissing,
   stringToPath,
-  typed,
-  useFormCallbacks,
   useSchema,
+  typed,
 } from 'sanity'
+import {
+  FormCallbacksProvider,
+  FormInput,
+  MemberFieldError,
+  useFormCallbacks,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useAiPaneRouter} from '../../assistInspector/helpers'
 import {useAiAssistanceConfig} from '../../assistLayout/AiAssistanceConfigContext'
@@ -111,11 +113,11 @@ function AssistDocumentFormEditable(props: ObjectInputProps) {
       onPathOpen: (path) => {
         if (!instruction && path.length === 4 && path[2] === 'instructions') {
           setParams(
+            // oxlint-disable-next-line no-unsafe-type-assertion
             typed<AssistInspectorRouteParams>({
               ...params,
               // oxlint-disable-next-line no-unsafe-type-assertion
               [instructionParam]: (path[3] as KeyedSegment)?._key,
-              // oxlint-disable-next-line no-unsafe-type-assertion
             }) as Record<keyof AssistInspectorRouteParams, string | undefined>,
           )
         } else {

@@ -1,10 +1,11 @@
 {
   "name": "@sanity/document-internationalization",
-  "version": "6.2.46",
+  "version": "7.0.4",
   "description": "Create unique translations of a document based on its language, joined by a shared reference document.",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/document-internationalization#readme",
   "bugs": {
@@ -21,6 +22,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -37,6 +41,7 @@
     "prepack": "turbo run build"
   },
   "dependencies": {
+    "@sanity/client": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/mutator": "catalog:",
     "@sanity/ui": "catalog:",
@@ -53,6 +58,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "groq-js": "catalog:",
     "jsdom": "catalog:",
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
@@ -69,6 +75,6 @@
     "sanity-plugin-internationalized-array": "workspace:^"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

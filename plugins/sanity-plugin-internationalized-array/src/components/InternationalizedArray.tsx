@@ -2,19 +2,18 @@ import {AddIcon} from '@sanity/icons/Add'
 import {useLanguageFilterStudioContext} from '@sanity/language-filter'
 import {Button, Card, Stack, Text} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
-import type React from 'react'
-import {useCallback, useContext, useEffect, useMemo} from 'react'
+import {type ReactElement, useCallback, useContext, useEffect, useMemo} from 'react'
 import {
   type ArrayOfObjectsInputProps,
   ArrayOfObjectsItem,
-  MemberItemError,
   set,
   setIfMissing,
   useFormValue,
   useGetFormValue,
 } from 'sanity'
+import {MemberItemError} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {EventsContext} from 'sanity/_singletons'
-import {useDocumentPane} from 'sanity/structure'
 
 import {LANGUAGE_FIELD_NAME} from '../constants'
 import type {InternationalizedArrayItem} from '../types'
@@ -78,9 +77,7 @@ function isPristineDocument(
  * - **Empty state**: Displays a "no translations" message when the field has
  *   no entries and the add buttons are not visible.
  */
-export default function InternationalizedArray(
-  props: ArrayOfObjectsInputProps,
-): React.ReactElement {
+export default function InternationalizedArray(props: ArrayOfObjectsInputProps): ReactElement {
   const {members, value: _value, schemaType, onChange, readOnly: documentReadOnly} = props
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   const value = _value as InternationalizedArrayItem[]

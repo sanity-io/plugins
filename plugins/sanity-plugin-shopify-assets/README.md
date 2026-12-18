@@ -1,5 +1,8 @@
 # sanity-plugin-shopify-assets
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-shopify-assets/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-shopify-assets)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-shopify-assets/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-shopify-assets)
+
 Select assets from your Shopify store in the context of your Sanity Studio. This plugin allows you to serve assets from the Shopify CDN in your frontends.
 
 ## Installation

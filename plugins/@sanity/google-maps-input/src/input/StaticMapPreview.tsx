@@ -3,7 +3,7 @@ import {useState} from 'react'
 
 import {InvalidApiKeyCard} from './ApiKeyMessages'
 
-import {staticMapContainer, staticMapImage} from './StaticMapPreview.css'
+import * as styles from './StaticMapPreview.module.css'
 
 interface StaticMapPreviewProps {
   url: string
@@ -26,12 +26,12 @@ export function StaticMapPreview({url, onClick, onDoubleClick}: StaticMapPreview
   return (
     // oxlint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
     <div
-      className={staticMapContainer}
+      className={styles.staticMapContainer}
       onClick={onClick}
       onDoubleClick={onDoubleClick}
       onErrorCapture={() => setFailed(true)}
     >
-      <StaticMap className={staticMapImage} url={url} />
+      <StaticMap className={styles.staticMapImage} url={url} />
     </div>
   )
 }

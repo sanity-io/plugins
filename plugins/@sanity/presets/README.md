@@ -1,5 +1,8 @@
 # @sanity/presets
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/presets/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/presets)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/presets/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/presets)
+
 ## Overview
 
 `@sanity/presets` provides ready-made helpers for creating schema types for common content patterns in Sanity Studio. Instead of modelling pages, links, images, and metadata from scratch, call a `define<Type>` function and get a working schema type with sensible defaults.

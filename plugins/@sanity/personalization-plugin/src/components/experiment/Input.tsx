@@ -1,15 +1,15 @@
+import {getPublishedId} from '@sanity/client/csm'
 import {Card, Text} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useMemo} from 'react'
 import {
   type FormPatch,
-  getPublishedId,
   type PatchEvent,
   set,
   type StringInputProps,
   unset,
-  useDocumentOperation,
   useFormValue,
 } from 'sanity'
+import {useDocumentOperation} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import type {ExperimentType} from '../..'
 import {Select} from '../Select'

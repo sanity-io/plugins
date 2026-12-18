@@ -16,8 +16,8 @@ import {
   assetsListenerUpdateQueueEpic,
   assetsTagsAddEpic,
   assetsTagsRemoveEpic,
+  initialState as assetsInitialState,
 } from './index'
-import {initialState as assetsInitialState} from './index'
 
 const sampleAsset = {
   _id: 'a1',

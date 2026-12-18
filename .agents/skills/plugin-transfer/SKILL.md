@@ -44,8 +44,8 @@ Keep the substance that is still accurate: intro/description, screenshots, ackno
 
 1. Keep the original plugin `README.md` in the new plugin workspace, but clean it up (see [Clean Up the Transferred README](#clean-up-the-transferred-readme)).
 2. Restore `LICENSE` from the original repository when it credits authors beyond Sanity.io alone (the copy-plugin generator deletes it during cleanup). If kept, update the copyright year(s) to the current year.
-3. Add and verify the generated test-studio example under `dev/test-studio/src/<plugin-example>/index.tsx`.
-4. Confirm the plugin is wired in `dev/test-studio/sanity.config.ts`.
+3. Answer the generator's Studio-support prompt from the original plugin's `sanity` peer range: **Studio v7 and v6** if it supports v6, otherwise **Studio v7 only**.
+4. Add and verify the generated test-studio example under `dev/test-studio/src/<plugin-example>/index.tsx`, and confirm the plugin is wired in `dev/test-studio/sanity.config.ts`. For a plugin that supports Studio v6, check the same in `dev/test-studio-legacy`.
 5. Do **not** update `.github/CODEOWNERS` during transfer unless explicitly requested.
 6. Add a changeset with a **major** bump for the transferred plugin (see [Changesets](#changesets)).
 7. Update the root `README.md` plugins table with the transferred plugin.
@@ -103,7 +103,7 @@ To keep the plugin on the shared `sanity` variant, declare these in the plugin `
 
 Verify alignment by checking that the plugin importer's `sanity` version string in `pnpm-lock.yaml` matches other plugins (e.g. `plugins/@sanity/sfcc`).
 
-> **Do not migrate styling during a transfer.** When the plugin already uses `styled-components`, leave it in place for the initial port — the goal is a faithful, low-risk move. `styled-components` is still migrated to vanilla-extract (the styling target for every plugin), but in a **separate follow-up PR**, done with care to preserve visual fidelity and avoid regressions. The `styled-components: catalog:` alignment above applies until then. For the follow-up, use the `migrate-styled-components-to-vanilla-extract` skill; the `sanity-plugin-best-practices` styling reference (`Migrating off styled-components`) covers the patterns.
+> **Do not migrate styling during a transfer.** When the plugin already uses `styled-components`, leave it in place for the initial port — the goal is a faithful, low-risk move. `styled-components` is still migrated to CSS Modules (the styling target for every plugin), but in a **separate follow-up PR**, done with care to preserve visual fidelity and avoid regressions. The `styled-components: catalog:` alignment above applies until then. For the follow-up, use the `migrate-styled-components-to-css-modules` skill; the `sanity-plugin-best-practices` styling reference (`Migrating off styled-components`) covers the patterns.
 
 ### Tests
 
@@ -157,7 +157,7 @@ This major release includes several breaking changes as part of the migration to
 - **React Compiler enabled**: ...
 - **ESM-only**: CommonJS support has been removed. The package now ships only ESM
 - **React 19.2+ required**: ...
-- **Sanity Studio v5+ required**: ...
+- **Sanity Studio 6.27+ required**: ...
 - **Node.js 20.19+ required**: ...
 ```
 
@@ -165,7 +165,7 @@ Include additional bullets only when they apply to the plugin—for example:
 
 - **styled-components 6.1+ required** (UI plugins that use styled-components)
 - **react-dom 19.2+ required** (when newly added as a peer dependency)
-- **Dropped Sanity v3/v4 support** (when the previous peer range allowed older Studio versions)
+- **Dropped Sanity v3/v4/v5 support** (when the previous peer range allowed older Studio versions)
 
 Example for `sanity-naive-html-serializer`:
 
@@ -185,7 +185,7 @@ This major release includes several breaking changes as part of the migration to
 - **ESM-only**: CommonJS support has been removed. The package now ships only ESM
 - **React 19.2+ required**: Minimum React version is now 19.2 (previously ^18.3 || ^19)
 - **react-dom 19.2+ required**: `react-dom` is now a required peer dependency
-- **Sanity Studio v5+ required**: Minimum Sanity version is now v5 (Sanity v3 and v4 are no longer supported)
+- **Sanity Studio 6.27+ required**: Minimum Sanity version is now 6.27 (Sanity v3, v4 and v5 are no longer supported)
 - **Node.js 20.19+ required**: Minimum Node.js version is now 20.19 (previously >=18)
 ```
 
@@ -220,7 +220,7 @@ Example for `sanity-naive-html-serializer`:
 
 ## Anything Else To Consider
 
-- **Do not migrate styling during the transfer.** Keep an existing `styled-components` plugin on `styled-components` for the initial port; defer any vanilla-extract migration to a follow-up PR using the `migrate-styled-components-to-vanilla-extract` skill (see [the styling note above](#duplicate-sanity-peer-variants-break-type-aware-lint)).
+- **Do not migrate styling during the transfer.** Keep an existing `styled-components` plugin on `styled-components` for the initial port; defer any CSS Modules migration to a follow-up PR using the `migrate-styled-components-to-css-modules` skill (see [the styling note above](#duplicate-sanity-peer-variants-break-type-aware-lint)).
 - Review copied dependencies and peer dependencies carefully.
 - Run the [Before Submitting a PR](#before-submitting-a-pr) verification suite—not just `pnpm build` and `pnpm dev`.
 - Use `pnpm dev` to manually verify the test-studio example after the automated checks pass.

@@ -1,6 +1,6 @@
 {
   "name": "@sanity/google-maps-input",
-  "version": "6.1.17",
+  "version": "7.0.2",
   "description": "Sanity plugin providing input handlers for geo-related input types using Google Maps",
   "keywords": [
     "cms",
@@ -9,7 +9,8 @@
     "headless",
     "realtime",
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/google-maps-input#readme",
   "bugs": {
@@ -26,6 +27,10 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/bundle.css",
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -53,6 +58,7 @@
   },
   "scripts": {
     "build": "tsdown",
+    "prebuild": "pnpm --filter @repo/css-modules-kit run generate:google-maps-input",
     "prepack": "turbo run build"
   },
   "dependencies": {
@@ -63,11 +69,11 @@
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
-    "@sanity/vanilla-extract-vite-plugin": "catalog:",
+    "@tsdown/css": "catalog:",
     "@types/google.maps": "^3.65.5",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vanilla-extract/css": "catalog:",
+    "lightningcss": "catalog:",
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
@@ -81,6 +87,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

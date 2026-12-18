@@ -2,8 +2,8 @@ import {SparklesIcon} from '@sanity/icons/Sparkles'
 import {type DocumentInspector, typed} from 'sanity'
 
 import {pluginTitle} from '../constants'
+import {AssistInspectorWrapper} from '../lazyComponents'
 import {type AssistInspectorRouteParams, fieldPathParam, instructionParam} from '../types'
-import {AssistInspectorWrapper} from './AssistInspector'
 import {aiInspectorId} from './constants'
 
 export const assistInspector: DocumentInspector = {
@@ -17,11 +17,11 @@ export const assistInspector: DocumentInspector = {
   component: AssistInspectorWrapper,
   onClose({params}) {
     return {
+      // oxlint-disable-next-line no-unsafe-type-assertion
       params: typed<AssistInspectorRouteParams>({
         ...params,
         [fieldPathParam]: undefined,
         [instructionParam]: undefined,
-        // oxlint-disable-next-line no-unsafe-type-assertion
       }) as typeof params,
     }
   },

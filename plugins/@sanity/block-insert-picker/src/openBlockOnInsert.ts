@@ -1,5 +1,5 @@
-import {useCallback, useContext, useEffect, useRef} from 'react'
-import {useFormCallbacks} from 'sanity'
+import {useContext, useEffect, useState} from 'react'
+import {useFormCallbacks} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {PortableTextMemberItemsContext} from 'sanity/_singletons'
 
 /**
@@ -18,25 +18,20 @@ import {PortableTextMemberItemsContext} from 'sanity/_singletons'
 export function useOpenBlockOnInsert(): (blockKey: string) => void {
   const memberItems = useContext(PortableTextMemberItemsContext)
   const {onPathOpen, onSetPathCollapsed} = useFormCallbacks()
-  const pendingKeyRef = useRef<null | string>(null)
+  const [pendingKey, setPendingKey] = useState<null | string>(null)
 
   useEffect(() => {
-    const key = pendingKeyRef.current
-    if (!key) return
-    const item = memberItems.find((m) => m.member.key === key)
+    if (!pendingKey) return
+    const item = memberItems.find((m) => m.member.key === pendingKey)
     if (item) {
       onPathOpen(item.member.item.path)
       onSetPathCollapsed(item.member.item.path, false)
-      pendingKeyRef.current = null
+      // oxlint-disable-next-line react/set-state-in-effect
+      setPendingKey(null)
     }
-  }, [memberItems, onPathOpen, onSetPathCollapsed])
+  }, [memberItems, onPathOpen, onSetPathCollapsed, pendingKey])
 
   // Stable identity: callers hold this in effect dependency arrays, so it must
-  // keep a constant reference — an unstable return would re-run (and re-register
-  // behaviors in) every effect that lists it, on every render. The empty-dep
-  // `useCallback` states that contract explicitly rather than relying on the
-  // React Compiler to infer it.
-  return useCallback((blockKey: string) => {
-    pendingKeyRef.current = blockKey
-  }, [])
+  // keep a constant reference, which a state setter guarantees.
+  return setPendingKey
 }

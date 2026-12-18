@@ -1,6 +1,6 @@
 {
   "name": "@sanity/color-input",
-  "version": "6.1.8",
+  "version": "7.0.2",
   "description": "Color input",
   "keywords": [
     "cms",
@@ -9,7 +9,8 @@
     "headless",
     "realtime",
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/%40sanity/color-input#readme",
   "bugs": {
@@ -26,6 +27,10 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/bundle.css",
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -53,24 +58,24 @@
   },
   "scripts": {
     "build": "tsdown",
+    "prebuild": "pnpm --filter @repo/css-modules-kit run generate:color-input",
     "prepack": "turbo run build"
   },
   "dependencies": {
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
-    "@vanilla-extract/dynamic": "catalog:",
     "lodash-es": "catalog:",
     "tinycolor2": "^1.6.0"
   },
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
-    "@sanity/vanilla-extract-vite-plugin": "catalog:",
+    "@tsdown/css": "catalog:",
     "@types/lodash-es": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/tinycolor2": "^1.4.6",
-    "@vanilla-extract/css": "catalog:",
+    "lightningcss": "catalog:",
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
     "sanity": "catalog:",
@@ -81,6 +86,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

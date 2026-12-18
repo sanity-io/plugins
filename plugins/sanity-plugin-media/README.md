@@ -1,12 +1,11 @@
-# Sanity Media (for Sanity Studio v3)
-
-> This plugin is for **Sanity Studio v3**.  
-> The Sanity Studio v2 version of this plugin is no longer maintained, but still accessible on the [v2 branch](https://github.com/sanity-io/sanity-plugin-media/tree/studio-v2).
+# Sanity Media
 
 ## What is it?
 
 ![npm-v](https://img.shields.io/npm/v/sanity-plugin-media?style=flat-square)
 ![npm-dw](https://img.shields.io/npm/dw/sanity-plugin-media?style=flat-square)
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-media/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-media)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-media/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-media)
 
 A convenient way to browse, manage and refine your [Sanity](https://www.sanity.io/) assets.
 
@@ -47,7 +46,7 @@ _Individual asset view_
 - Built with the same [UI components Sanity uses](https://www.sanity.io/ui) under the hood
 - Fully responsive and mobile friendly
 
-## Install (Sanity Studio v3)
+## Install
 
 In your Sanity project folder:
 

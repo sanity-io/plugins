@@ -1,0 +1,7 @@
+{
+  "name": "sanity-plugin-floor-catalog",
+  "type": "module",
+  "peerDependencies": {
+    "sanity": "catalog:peer"
+  }
+}

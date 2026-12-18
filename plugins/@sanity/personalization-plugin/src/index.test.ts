@@ -16,6 +16,9 @@ test('package exports', {timeout: 30_000}, async () => {
         "fieldLevelPersonalization": "function",
         "flattenSchemaType": "function",
       },
+      "./confidence": {
+        "fieldLevelExperiments": "function",
+      },
       "./growthbook": {
         "fieldLevelExperiments": "function",
       },

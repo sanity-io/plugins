@@ -1,5 +1,8 @@
 # Sanity Workflow Demo Plugin Example
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-workflow/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-workflow)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-workflow/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-workflow)
+
 With Sanity Studio you can [customize your content tools to support arbitrary workflows like assignment and content pipelines](https://www.sanity.io/docs/custom-workflows).
 
 This plugin is distributed as an **example implementation** of customization APIs in the Sanity Studio and is not considered to be a feature-complete implementation of what workflow management requires in production. It is meant as a starting point intended to be forked and customized to the needs of your organization and content creators, or simply as an illustration of what is possible in Sanity Studio.

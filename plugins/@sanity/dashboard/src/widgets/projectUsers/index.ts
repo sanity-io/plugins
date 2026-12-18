@@ -1,5 +1,5 @@
 import {type LayoutConfig, type DashboardWidget} from '../../types'
-import {ProjectUsers} from './ProjectUsers'
+import {ProjectUsers} from './lazyComponents'
 
 export function projectUsersWidget(config?: {layout?: LayoutConfig}): DashboardWidget {
   return {

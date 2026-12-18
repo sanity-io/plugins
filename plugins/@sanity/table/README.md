@@ -1,5 +1,8 @@
 # Sanity Table Plugin
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/table/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/table)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/table/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/table)
+
 > ⚠️ **Deprecation Notice**
 >
 > `@sanity/table` is deprecated and no longer maintained. **No new features or fixes will be made to this package.**

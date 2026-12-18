@@ -2,6 +2,8 @@
 
 [![npm stat](https://img.shields.io/npm/dm/@sanity/debug-preview-url-secret-plugin.svg?style=flat-square)](https://npm-stat.com/charts.html?package=@sanity/debug-preview-url-secret-plugin)
 [![npm version](https://img.shields.io/npm/v/@sanity/debug-preview-url-secret-plugin.svg?style=flat-square)](https://www.npmjs.com/package/@sanity/debug-preview-url-secret-plugin)
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/debug-preview-url-secret-plugin/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/debug-preview-url-secret-plugin)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/debug-preview-url-secret-plugin/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/debug-preview-url-secret-plugin)
 
 ```sh
 npm install @sanity/debug-preview-url-secret-plugin

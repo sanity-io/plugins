@@ -1,10 +1,11 @@
 {
   "name": "@sanity/personalization-plugin",
-  "version": "3.1.11",
+  "version": "4.1.0",
   "description": "Plugin to help with personalization, a/b testing when using Sanity",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/personalization-plugin#readme",
   "bugs": {
@@ -21,9 +22,16 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/confidence/index.js",
+    "./dist/growthbook/index.js",
+    "./dist/index.js",
+    "./dist/launchDarkly/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./confidence": "./src/confidence/index.ts",
     "./growthbook": "./src/growthbook/index.ts",
     "./launchDarkly": "./src/launchDarkly/index.ts",
     "./package.json": "./package.json"
@@ -31,6 +39,7 @@
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
+      "./confidence": "./dist/confidence/index.js",
       "./growthbook": "./dist/growthbook/index.js",
       "./launchDarkly": "./dist/launchDarkly/index.js",
       "./package.json": "./package.json"
@@ -41,12 +50,12 @@
     "prepack": "turbo run build"
   },
   "dependencies": {
+    "@sanity/client": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/studio-secrets": "workspace:^",
     "@sanity/ui": "catalog:",
     "@sanity/uuid": "catalog:",
     "dequal": "catalog:",
-    "react-icons": "catalog:",
     "suspend-react": "catalog:"
   },
   "devDependencies": {
@@ -66,6 +75,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

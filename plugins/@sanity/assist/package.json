@@ -1,11 +1,12 @@
 {
   "name": "@sanity/assist",
-  "version": "6.2.6",
+  "version": "7.0.3",
   "description": "You create the instructions; Sanity AI Assist does the rest.",
   "keywords": [
     "ai",
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/assist#readme",
   "bugs": {
@@ -22,6 +23,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -42,7 +46,9 @@
     "@sanity/client": "catalog:",
     "@sanity/color": "catalog:",
     "@sanity/icons": "catalog:",
+    "@sanity/id-utils": "^2.0.0",
     "@sanity/mutator": "catalog:",
+    "@sanity/types": "catalog:",
     "@sanity/ui": "catalog:",
     "date-fns": "catalog:",
     "dequal": "catalog:",
@@ -74,6 +80,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

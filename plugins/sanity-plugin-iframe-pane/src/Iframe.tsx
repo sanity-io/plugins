@@ -4,8 +4,8 @@ import {definePreviewUrl} from '@sanity/preview-url-secret/define-preview-url'
 import {Box, Card, Container, Flex, Spinner, Stack, Text, usePrefersReducedMotion} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
 import {AnimatePresence, motion, MotionConfig} from 'motion/react'
-import type {HTMLAttributeReferrerPolicy} from 'react'
 import {
+  type HTMLAttributeReferrerPolicy,
   memo,
   Suspense,
   useCallback,
@@ -15,13 +15,8 @@ import {
   useState,
   useTransition,
 } from 'react'
-import {
-  type SanityDocument,
-  useActiveWorkspace,
-  useClient,
-  useCurrentUser,
-  usePerspective,
-} from 'sanity'
+import {type SanityDocument, useClient, useCurrentUser, usePerspective} from 'sanity'
+import {useActiveWorkspace} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {suspend} from 'suspend-react'
 
 import {DEFAULT_SIZE, sizes, Toolbar} from './Toolbar'
@@ -321,6 +316,7 @@ function Frame(props: FrameProps & {ref?: React.Ref<HTMLIFrameElement>}) {
     setReloading,
     ref: iframe,
   } = props
+  const prefersReducedMotion = usePrefersReducedMotion()
 
   function handleIframeLoad() {
     setLoading(false)
@@ -358,6 +354,7 @@ function Frame(props: FrameProps & {ref?: React.Ref<HTMLIFrameElement>}) {
           src={url.toString()}
           initial={['background', iframeSize]}
           variants={iframeVariants}
+          custom={prefersReducedMotion}
           animate={[
             loading ? 'background' : 'active',
             reloading ? 'reloading' : 'idle',
@@ -397,10 +394,14 @@ const iframeVariants = {
   reloading: {
     scale: [1, 1, 1, 0.98],
   },
-  active: {
-    opacity: [0, 0, 1],
+  // Not keyframes: motion replays keyframes whenever any label in `animate` changes,
+  // which would fade the preview out every time `reloading` toggles.
+  active: (prefersReducedMotion: boolean) => ({
+    opacity: 1,
     scale: 1,
-  },
+    // Wait for the spinner to fade out before fading in
+    transition: prefersReducedMotion ? {duration: 0} : {opacity: {delay: 0.4, duration: 0.4}},
+  }),
 }
 
 function Loading({iframeSize}: {iframeSize: IframeSizeKey}) {

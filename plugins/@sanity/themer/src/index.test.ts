@@ -17,14 +17,6 @@ test('package exports', {timeout: 30_000}, async () => {
         "presets": "object",
       },
       "./bundle.css": {},
-      "./legacy": {
-        "buildThemeFromUrl": "function",
-        "createTheme": "function",
-        "hues": "object",
-        "parseHuesFromUrl": "function",
-        "presets": "object",
-        "theme": "object",
-      },
       "./tool": {
         "themerTool": "function",
       },

@@ -1,9 +1,10 @@
 {
   "name": "@sanity/debug-preview-url-secret-plugin",
-  "version": "2.0.22",
+  "version": "3.0.2",
   "keywords": [
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "studio"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/%40sanity/debug-preview-url-secret-plugin#readme",
@@ -21,6 +22,7 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": false,
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -54,6 +56,6 @@
     "sanity": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

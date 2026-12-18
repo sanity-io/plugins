@@ -11,6 +11,6 @@ export {
   DuplicateWithTranslationsAction,
 } from './actions/DuplicateWithTranslationsAction'
 export {useDocumentInternationalizationContext} from './components/DocumentInternationalizationContext'
-export {DocumentInternationalizationMenu} from './components/DocumentInternationalizationMenu'
+export {DocumentInternationalizationMenu} from './components/lazyComponents'
 export {documentInternationalization} from './plugin'
 export * from './types'

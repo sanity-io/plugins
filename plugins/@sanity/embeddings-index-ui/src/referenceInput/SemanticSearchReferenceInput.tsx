@@ -10,7 +10,7 @@ import {
   setIfMissing,
   unset,
 } from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {type QueryResult} from '../api/embeddingsApi'
 import {FeatureDisabledNotice, FeatureError, useIsFeatureEnabledContext} from '../api/isEnabled'
@@ -115,8 +115,7 @@ function SemanticSearchInput(props: ObjectInputProps & {indexConfig: EmbeddingsI
       autocompleteRef.current?.focus()
     }
     // intentional empty deps — focus once on mount when replacing an existing reference
-    // oxlint-disable-next-line react/rule-suppression
-    // oxlint-disable-next-line react/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps, react/exhaustive-effect-dependencies
   }, [])
 
   const handleFocus = useCallback(() => onPathFocus(['_ref']), [onPathFocus])

@@ -1,5 +1,4 @@
-import type {StringInputProps} from 'sanity'
-import {useFormValue} from 'sanity'
+import {type StringInputProps, useFormValue} from 'sanity'
 
 import type {FormField} from '../../form-renderer/components/types'
 import {validationTypesByFieldType} from '../schema-types/form-field'

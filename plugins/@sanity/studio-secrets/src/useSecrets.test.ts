@@ -22,8 +22,11 @@ const mockClient = {
 // The Studio hands out one store instance for the lifetime of the workspace. The mock must be
 // just as stable: `useSecrets` memoizes its observable on the store, and react-rx re-subscribes
 // whenever that identity changes.
-const mockDocumentPreviewStore = {
-  unstable_observeDocument: mockObserveDocument,
+let mockDocumentPreviewStore: {
+  observeDocument?: typeof mockObserveDocument
+  unstable_observeDocument?: typeof mockObserveDocument
+} = {
+  observeDocument: mockObserveDocument,
 }
 
 vi.mock('sanity', () => ({
@@ -32,6 +35,9 @@ vi.mock('sanity', () => ({
 }))
 
 beforeEach(() => {
+  mockDocumentPreviewStore = {
+    observeDocument: mockObserveDocument,
+  }
   mockSet.mockReturnValue({toJSON: () => ({})})
   mockPatch.mockReturnValue({set: mockSet})
   mockTransactionPatch.mockReturnValue({commit: mockCommit})
@@ -212,13 +218,29 @@ describe('useSecrets', () => {
     mockDocumentDeferred()
     mockObserveDocument.mockClear()
 
-    // Two hooks with the same namespace both call unstable_observeDocument
+    // Two hooks with the same namespace both call observeDocument
     // with the same ID — the store handles dedup internally via memoization
     renderHook(() => useSecrets('dedup-ns'))
     renderHook(() => useSecrets('dedup-ns'))
 
     expect(mockObserveDocument).toHaveBeenCalledTimes(2)
     expect(mockObserveDocument).toHaveBeenCalledWith('secrets.dedup-ns')
+  })
+
+  test('falls back to unstable_observeDocument when observeDocument is unavailable', () => {
+    const legacyObserveDocument = vi
+      .fn()
+      .mockReturnValue(
+        new BehaviorSubject({_id: 'secrets.legacy-ns', secrets: {apiKey: 'legacy'}}).asObservable(),
+      )
+    mockDocumentPreviewStore = {
+      unstable_observeDocument: legacyObserveDocument,
+    }
+
+    const {result} = renderHook(() => useSecrets<Record<string, string>>('legacy-ns'))
+
+    expect(legacyObserveDocument).toHaveBeenCalledWith('secrets.legacy-ns')
+    expect(result.current).toMatchObject({loading: false, secrets: {apiKey: 'legacy'}})
   })
 
   test('both subscribers receive document updates', async () => {

@@ -1,11 +1,6 @@
 import {useCallback} from 'react'
-import {
-  type FieldMember,
-  type InputProps,
-  MemberField,
-  type MemberFieldProps,
-  type PrimitiveInputElementProps,
-} from 'sanity'
+import type {FieldMember, InputProps, MemberFieldProps, PrimitiveInputElementProps} from 'sanity'
+import {MemberField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {LanguageInput} from './LanguageInput'
 import type {CodeInputLanguage} from './types'

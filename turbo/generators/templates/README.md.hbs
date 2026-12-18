@@ -1,5 +1,10 @@
 # {{ name }}
 
+{{#if (supportsStudioV6 studioSupport)}}
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/{{ name }}/badge.svg)](https://are-we-v6-yet.sanity.dev/package/{{ name }})
+{{/if}}
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/{{ name }}/badge.svg)](https://are-we-v7-yet.sanity.dev/package/{{ name }})
+
 {{ description }}
 
 ## Installation

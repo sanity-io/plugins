@@ -23,6 +23,14 @@ export type Summarize = {
   tags?: Array<string>
 }
 
+export type AnalyzeStructure = {
+  jobId?: string
+  completedAt?: number
+  title?: string
+  summary?: string
+  tags?: Array<string>
+}
+
 export type Moderate = {
   jobId?: string
   completedAt?: number
@@ -63,6 +71,81 @@ export type CtaLink = {
   reference?: CorePresetsTestReference
   url?: string
   openInNewTab?: boolean
+}
+
+export type SanityReleaseMetadata = {
+  _type: 'sanity.releaseMetadata'
+  title?: string
+  description?: string
+  releaseType: 'asap' | 'scheduled' | 'undecided'
+  intendedPublishAt?: string
+  cardinality?: 'many' | 'one'
+}
+
+export type SystemRelease = {
+  _id: string
+  _type: 'system.release'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  state?:
+    | 'active'
+    | 'archiving'
+    | 'unarchiving'
+    | 'archived'
+    | 'published'
+    | 'publishing'
+    | 'scheduled'
+    | 'scheduling'
+  error?: {
+    message?: string
+  }
+  publishAt?: string
+  publishedAt?: string
+  metadata?: SanityReleaseMetadata
+  finalDocumentStates?: Array<{
+    id?: string
+    _key: string
+  }>
+  userId?: string
+}
+
+export type SanityVariantMetadata = {
+  _type: 'sanity.variantMetadata'
+  title: string
+  description?: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal'
+    listItem?: never
+    markDefs?: null
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
+  type?: string
+}
+
+export type SystemVariant = {
+  _id: string
+  _type: 'system.variant'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  conditions?: Array<{
+    name?: string
+    value?: string
+    _type: 'condition'
+    _key: string
+  }>
+  priority?: number
+  metadata?: SanityVariantMetadata
 }
 
 export type SanityVercelProtectionBypass = {
@@ -185,6 +268,76 @@ export type UtilsDemoDocument = {
   _updatedAt: string
   _rev: string
   title?: string
+}
+
+export type NaiveHtmlSerializerPage = {
+  _id: string
+  _type: 'naiveHtmlSerializerPage'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  title?: string
+  hero?: NaiveHtmlVideoCarousel
+  modules?: Array<
+    {
+      _key: string
+    } & NaiveHtmlVideoCarousel
+  >
+  body?: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
+    listItem?: 'bullet' | 'number'
+    markDefs?: Array<{
+      href?: string
+      _type: 'link'
+      _key: string
+    }>
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
+  heroes?: NaiveHtmlHeroSlides
+  quotes?: NaiveHtmlQuoteSlides
+  settings?: {
+    title?: string
+    theme?: string
+  }
+  rows?: Array<{
+    label?: string
+    token?: string
+    _key: string
+  }>
+}
+
+export type NaiveHtmlQuoteSlides = Array<{
+  quote?: string
+  author?: string
+  _type: 'slide'
+  _key: string
+}>
+
+export type NaiveHtmlHeroSlides = Array<{
+  title?: string
+  videoUrl?: string
+  _type: 'slide'
+  _key: string
+}>
+
+export type NaiveHtmlVideoCarousel = {
+  _type: 'naiveHtmlVideoCarousel'
+  heading?: string
+  slides?: Array<{
+    title?: string
+    videoUrl?: string
+    _type: 'slide'
+    _key: string
+  }>
+  margin?: 'spacious' | 'moderate' | 'tight'
 }
 
 export type NaiveHtmlSerializerArticle = {
@@ -1700,6 +1853,7 @@ export type MuxVideoAsset = {
 export type MuxRobotsOutputs = {
   _type: 'mux.robotsOutputs'
   summarize?: Summarize
+  analyzeStructure?: AnalyzeStructure
   moderate?: Moderate
 }
 
@@ -1742,6 +1896,7 @@ export type MuxRobotsPendingCreate = {
   workflow?: string
   directiveId?: string
   requestedAt?: number
+  apiVersion?: string
 }
 
 export type MuxRobotsDirectiveRun = {
@@ -1958,6 +2113,7 @@ export type SanityImageAsset = {
 
 export type AllSanitySchemaTypes =
   | Summarize
+  | AnalyzeStructure
   | Moderate
   | MaxScores
   | Options
@@ -1965,6 +2121,10 @@ export type AllSanitySchemaTypes =
   | CorePresetsTestReference
   | Link
   | CtaLink
+  | SanityReleaseMetadata
+  | SystemRelease
+  | SanityVariantMetadata
+  | SystemVariant
   | SanityVercelProtectionBypass
   | SanityPreviewUrlSecret
   | DocumentListDemo
@@ -1978,6 +2138,10 @@ export type AllSanitySchemaTypes =
   | IframeExample
   | Slug
   | UtilsDemoDocument
+  | NaiveHtmlSerializerPage
+  | NaiveHtmlQuoteSlides
+  | NaiveHtmlHeroSlides
+  | NaiveHtmlVideoCarousel
   | NaiveHtmlSerializerArticle
   | Blockquote
   | RichTextMinimal

@@ -27,6 +27,7 @@ Check the [FAQ](#faq) fro more on these.
 - [Formatting with oxfmt](#formatting-with-oxfmt)
 - [Linting with oxlint](#linting-with-oxlint)
 - [Linting CSS with stylelint](#linting-css-with-stylelint)
+- [Supporting Studio v6 and v7](#supporting-studio-v6-and-v7)
 - [Verify plugin package](#verify-plugin-package)
 - [Inject config into existing package](#inject-config-into-existing-package)
 - [Testing a plugin in Sanity Studio](#testing-a-plugin-in-sanity-studio)
@@ -39,7 +40,7 @@ Check the [FAQ](#faq) fro more on these.
 > npm install --save-dev @sanity/plugin-kit
 
 Running the plugin-kit CLI requires Node.js 24 or newer. Plugins scaffolded by plugin-kit are not
-affected by this requirement: they declare the wider Node.js range shared with `@sanity/pkg-utils`.
+affected by this requirement: they declare Node.js `>=22.12`.
 
 ### Install build tool
 
@@ -235,6 +236,103 @@ no GitHub Actions formatter either; to get annotations in CI, register a
 [problem matcher](https://github.com/actions/toolkit/blob/main/docs/problem-matchers.md) for its
 default output, like the one in this repository's `.github/problem-matchers/stylelint.json`.
 
+## Supporting Studio v6 and v7
+
+`verify-package` checks a plugin against the Studio majors it supports, set with
+`sanityPlugin.studio` in its package.json. Without it, the target is `"v6-v7"`; set `"v7"` for a
+plugin that supports Studio v7 only:
+
+```json
+{
+  "sanityPlugin": {
+    "studio": "v7"
+  }
+}
+```
+
+| `studio` | `sanity` peer                            | `react`, `react-dom` peers | `styled-components` peer | `engines.node` |
+| -------- | ---------------------------------------- | -------------------------- | ------------------------ | -------------- |
+| `v6-v7`  | `^6.27.0 \|\| ^7.0.0-0`, or any v6 floor | `^19.2.2`                  | `^6.1.15`                | `>=22.12`      |
+| `v7`     | `^7.0.0-0`                               | `^19.3.1`                  | `^6.7.0`                 | `>=24.11`      |
+
+These are the ranges `sanity` itself declares on each major. `init` and `inject` write the `v6-v7`
+ones, and `verify-package` checks them (`react`, `react-dom` and `styled-components` only when the
+plugin declares them, and as peers, not dependencies). Turn the check off with
+`"sanityPlugin": {"verifyPackage": {"peerDependencies": false}}`.
+
+The README that `init` and `inject` write opens with a badge for each Studio major the `sanity`
+peer allows, v6 then v7. Each one links to the plugin's page on that major's report, such as
+[are-we-v7-yet.sanity.dev](https://are-we-v7-yet.sanity.dev), and says whether its latest release
+passes there.
+
+For `v6-v7`, `^6.27.0` is the default, not a requirement: `verify-package` accepts any `sanity`
+range that allows Studio v7 and Studio v6 from some 6.x floor, as low as 6.0.0. The floor a plugin
+needs depends on what it imports. Studio v7 moved many exports to new paths, and Studio v6 exports
+each of them from that path from a given version, from 6.0.0 up to the next planned release. The
+internals entries likewise gained their names release by release. `plugin-kit/studio-v7-exports`
+compares that version with the v6 floor of the plugin's own `sanity` peer range, so the required
+floor is the highest version among the moved and internals imports the plugin uses. A plugin that
+uses none of them can stay on `^6.0.0 || ^7.0.0-0`. A range the rule cannot read, such as
+`catalog:`, counts as the default.
+
+The packages sanity publishes with every release, at its version (`@sanity/access-ui`,
+`@sanity/diff`, `@sanity/mutator`, `@sanity/schema`, `@sanity/types`, `@sanity/util`,
+`@sanity/validation`, `@sanity/vision` and `groq`), range from the same floor as the `sanity` peer,
+so a Studio on that floor shares its copy instead of installing another one for the plugin: the v6
+floor for `v6-v7` (`^6.27.0 || ^7.0.0` with the default peer), the v7 floor for `v7` (`^7.0.0`),
+never an older major. `init` and `inject` write those ranges for the ones a plugin lists, and
+`verify-package` checks them in `dependencies`, `devDependencies` and `peerDependencies`. Turn the
+check off with `"sanityPlugin": {"verifyPackage": {"sanityPackages": false}}`.
+
+The shared oxlint config holds the import rules. `plugin-kit/sanity-ui-dependency`,
+`plugin-kit/sanity-ui-styles` and `plugin-kit/sanity-studio-plugin-keyword` are on; turn one off
+with `'plugin-kit/sanity-ui-styles': 'off'` in the `rules` of `oxlint.config.ts`.
+`plugin-kit/studio-v7-exports` is experimental and off until a plugin turns it on with
+`'plugin-kit/studio-v7-exports': 'error'`:
+
+> **Experimental:** try it early by turning it on. Its results are not authoritative yet: it is
+> built on sanity releases that are not stable (6.28.0 and v7), so it can be slightly wrong, and a
+> finding is a prompt to look, not a verdict. Its behaviour may change once 6.28.0 is published and
+> once v7 is stable.
+
+- `plugin-kit/studio-v7-exports` (experimental, off by default) flags imports of `sanity` exports that Studio v7 moves, removes,
+  or makes `@internal`.
+  - A moved import is rewritten by `--fix` to its new path, keeping the local name when v7 renames
+    it, when the plugin's v6 floor exports it there. For the `v7` target it always is.
+  - When the new path needs a later v6 than the floor, the import is reported without a fix, with
+    the version it needs, and whether that version is only planned: raise the v6 part of the
+    `sanity` range to it, or keep the import, with a disable comment, until the plugin can.
+  - An import that is already on the new path, or on an internals entry, is reported when the floor
+    is below the version that path needs. An internals name that no v6 release exports is reported
+    too.
+  - A move to another package, such as `@sanity/types`, is always rewritten, since its version does
+    not depend on `sanity`; the message says to add that package to the plugin's dependencies.
+  - An import from `…/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`
+    or `…/structure` belongs in code that is loaded lazily: load the component that uses it with
+    React `lazy()`, and import hooks inside that component as usual.
+  - Names that are new in v7 on a public entry are not covered, so with `v6-v7` such an import is
+    not flagged.
+- `plugin-kit/sanity-ui-dependency` requires `@sanity/ui`, or the npm alias it is imported through
+  (such as `"ui5": "npm:@sanity/ui@^5"`), in `dependencies` (not `devDependencies` or
+  `peerDependencies`) when a published package imports it.
+- `plugin-kit/sanity-ui-styles` requires each entrypoint in the package.json `exports` that uses
+  `@sanity/ui` to import the stylesheet of the major the plugin depends on: `@sanity/ui/styles.css`
+  for v4 and v5, which ship their static styles as a plain stylesheet that is not injected at
+  runtime (through an alias, `ui5/styles.css`). An entrypoint uses it when it imports it, itself or
+  through the package's own modules, statically or with `import()`; type-only imports do not count,
+  so entrypoints that never render it, such as migrations, are left alone. v3 and older ship no
+  stylesheet. `--fix` adds the import.
+- `plugin-kit/sanity-studio-plugin-keyword` requires `sanity-studio-plugin` in the package.json
+  `keywords` of a published (not `private`) package, so `keywords:sanity-studio-plugin` searches on
+  npm find it. oxlint only lints source files, so it reports at each entrypoint in the package.json
+  `exports`. `init` and `inject` add the keyword.
+
+The data behind `plugin-kit/studio-v7-exports` is the `lib/export-changes.json` that `sanity`
+ships from 7.0.0 on: every v6 export that v7 moves, removes or makes `@internal`, and the first v6
+release that exports each one at its new path. The rule reads it from the `sanity` the linted
+package resolves, and only reports once that `sanity` ships the file: with Studio v6 installed, it
+reports nothing. It never fetches anything.
+
 ## Verify plugin package
 
 Verify that the plugin package is configured correctly by running:
@@ -245,9 +343,10 @@ Verify that the plugin package is configured correctly by running:
 
 - Check package.json for:
   - recommended script commands
-  - ESM-only configuration (bans CJS `main`/`module` fields and `require` export conditions)
+  - ESM-only configuration (bans CJS `main`/`module` fields, `require` export conditions and `.cjs` export targets)
   - @sanity/pkg-utils devDependency (and required major version)
-  - recommended `engines.node`
+  - `engines.node` and the peer dependency ranges of the plugin's [Studio target](#supporting-studio-v6-and-v7)
+  - `@sanity/types`, `groq` and the other packages sanity publishes with every release ranged from the floor of the `sanity` peer
   - no publishing of `src` via the `files` array
 - Check for redundant legacy tooling config (for example Babel) and deprecated build tools
 - Check that the plugin is formatted with oxfmt using the shared `@sanity/plugin-kit/oxfmt` preset (and that no legacy prettier config remains)
@@ -508,6 +607,8 @@ Provide a sanityPlugin config in package.json (defaults shown):
       "scripts": true,
       "pkg-utils": true,
       "nodeEngine": true,
+      "peerDependencies": true,
+      "sanityPackages": true,
       "srcIndex": true,
       "bannedFiles": true,
       "oxfmt": true,
@@ -517,8 +618,10 @@ Provide a sanityPlugin config in package.json (defaults shown):
 }
 ```
 
+`studio` is `"v6-v7"` unless set to `"v7"`; see [Studio target](#supporting-studio-v6-and-v7).
+
 Set `esmOnly` to `false` to allow CommonJS interop (a `require` export condition, or top-level
-`main`/`module` fields). This is discouraged: plugins target Sanity Studio v5+, which is pure ESM, and
+`main`/`module` fields). This is discouraged: plugins target Sanity Studio, which is pure ESM, and
 shipping a parallel CJS build can have unintended side-effects. The supported Node.js versions handle
 `require(esm)`, so a single published format keeps two copies of the plugin's code out of the module
 tree, avoiding bundle bloat and slower builds.

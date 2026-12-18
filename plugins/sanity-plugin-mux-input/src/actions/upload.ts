@@ -1,5 +1,5 @@
 import {uuid as generateUuid} from '@sanity/uuid'
-import {concat, defer, from, type Observable, of, throwError} from 'rxjs'
+import {concat, defer, from, lastValueFrom, type Observable, of, throwError} from 'rxjs'
 import {catchError, mergeMap, switchMap} from 'rxjs/operators'
 import type {SanityClient} from 'sanity'
 
@@ -46,6 +46,14 @@ function cancelUpload(client: SanityClient, uuid: string) {
     method: 'DELETE',
     query: PLUGIN_VERSION_QUERY,
   })
+}
+
+/**
+ * Drops an unfinished upload: the proxy cancels it in Mux and deletes its document. When the
+ * proxy can't, only the document is deleted, and Mux lets the upload time out.
+ */
+export function discardUpload(client: SanityClient, uuid: string): Promise<unknown> {
+  return lastValueFrom(cancelUpload(client, uuid)).catch(() => client.delete(uuid))
 }
 
 export function uploadUrl({
@@ -168,9 +176,9 @@ export function uploadFile({
                       if (event.type !== 'success') {
                         return of(event)
                       }
-                      return from(updateAssetDocumentFromUpload(client, uuid, watermark)).pipe(
-                        mergeMap((doc) => of({...event, asset: doc})),
-                      )
+                      return from(
+                        updateAssetDocumentFromUpload(client, uuid, watermark, file.name),
+                      ).pipe(mergeMap((doc) => of({...event, asset: doc})))
                     }),
                     catchError((err) => {
                       // Delete asset document
@@ -211,7 +219,7 @@ function getUpload(client: SanityClient, assetId: string) {
   })
 }
 
-function pollUpload(client: SanityClient, uuid: string): Promise<UploadResponse> {
+export function pollUpload(client: SanityClient, uuid: string): Promise<UploadResponse> {
   const maxTries = 10
   let pollInterval: number
   let tries = 0
@@ -222,6 +230,8 @@ function pollUpload(client: SanityClient, uuid: string): Promise<UploadResponse>
       try {
         upload = await getUpload(client, uuid)
       } catch (err) {
+        // A cancelled upload or a deleted document fails every time, so stop asking.
+        clearInterval(pollInterval)
         reject(err)
         return
       }
@@ -243,6 +253,7 @@ async function updateAssetDocumentFromUpload(
   client: SanityClient,
   uuid: string,
   _watermark?: WatermarkConfig,
+  filename?: string,
 ) {
   let upload: UploadResponse
   let asset: {data: MuxAsset}
@@ -264,23 +275,29 @@ async function updateAssetDocumentFromUpload(
     playbackId: asset.data.playback_ids[0]?.id,
     uploadId: upload.data.id,
   }
-  await uploadedAssetTransaction(client, uuid, fields).commit({returnDocuments: false})
+  await uploadedAssetTransaction(client, uuid, fields, filename).commit({returnDocuments: false})
   return {_id: uuid, _type: 'mux.videoAsset', ...fields}
 }
 
 /**
  * Writes what a finished upload produced onto its asset document. A patch, not a replace, so
- * fields written since the upload was created (`filename`, Robots data) are kept.
+ * fields written since the upload was created (`filename`, Robots data) are kept. The uploaded
+ * file's name only fills `filename` when nothing has been written there yet; without it the
+ * video is listed under a slice of its Mux asset ID.
  */
 export function uploadedAssetTransaction(
   client: Pick<SanityClient, 'transaction'>,
   uuid: string,
   fields: Record<string, unknown>,
+  filename?: string,
 ) {
   return client
     .transaction()
     .createIfNotExists({_id: uuid, _type: 'mux.videoAsset'})
-    .patch(uuid, (patch) => patch.set(fields))
+    .patch(uuid, (patch) => {
+      const withFields = patch.set(fields)
+      return filename ? withFields.setIfMissing({filename}) : withFields
+    })
 }
 
 function testFile(file: File) {

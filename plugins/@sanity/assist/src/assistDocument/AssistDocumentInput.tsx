@@ -1,7 +1,7 @@
 import {useLayer} from '@sanity/ui'
 import {useMemo} from 'react'
 import type {InputProps, ObjectInputProps, ObjectSchemaType} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {ConnectFromRegion} from '../_lib/connector'
 import {assistFormId} from '../_lib/form/constants'
@@ -33,6 +33,7 @@ function AssistDocumentInput({documentId, ...props}: ObjectInputProps & {documen
     if (props.schemaType.name !== assistDocumentTypeName) {
       return props.schemaType
     }
+    // oxlint-disable-next-line no-unsafe-type-assertion
     return {
       ...props.schemaType,
       type: {
@@ -40,7 +41,6 @@ function AssistDocumentInput({documentId, ...props}: ObjectInputProps & {documen
         // compatibility with i18nArrays plugin that requires this to be document
         name: 'document',
       },
-      // oxlint-disable-next-line no-unsafe-type-assertion
     } as ObjectSchemaType
   }, [props.schemaType])
 

@@ -1,13 +1,13 @@
 import {black, COLOR_HUES, gray, white, hues} from '@sanity/color'
 import {useTheme} from '@sanity/ui'
+import {rgba} from '@sanity/ui/theme'
 import BezierEasing from 'bezier-easing'
 import {dequal} from 'dequal/lite'
-import {rgba} from 'polished'
 import {useEffect, useState} from 'react'
 import ForceGraph2D from 'react-force-graph-2d'
-import {useClient, useUserColorManager, type SanityClient, type SanityDocument} from 'sanity'
+import {useClient, type SanityClient, type SanityDocument} from 'sanity'
+import {useUserColorManager} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useRouter} from 'sanity/router'
-import {v4 as uuidv4} from 'uuid'
 
 import {GraphRoot, GraphWrapper, HoverNode, Legend, LegendBadge, LegendRow} from './GraphViewStyle'
 import {sortBy, loadImage, sizeOf, truncate} from './utils'
@@ -143,7 +143,7 @@ class GraphData {
     let session = this.sessions.find((s) => s.user.id === user.id && s.doc?._id === docNode.doc._id)
     if (!session) {
       session = new Session()
-      session.id = uuidv4()
+      session.id = crypto.randomUUID()
       session.user = user
       session.startTime = Date.now()
       session.doc = docNode.doc
@@ -365,6 +365,7 @@ export default function GraphView({
 
                   if (image) {
                     ctx.save()
+                    // oxlint-disable-next-line react/todo
                     try {
                       const dur = 700
                       const f = softEasing(

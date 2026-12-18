@@ -1,0 +1,15 @@
+{
+  "$schema": "https://turborepo.org/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // Workspace plugins export ./src for monorepo consumption, so sanity build
+    // does not need their dist/. Use transit (not ^build) so Turbo still
+    // invalidates this cache when dependency source changes.
+    // VERCEL_ENV gates React production profiling — it must be declared so turbo invalidates
+    // the cache when Vercel and non-Vercel builds differ.
+    "build": {
+      "dependsOn": ["transit"],
+      "env": ["VERCEL_ENV"],
+    },
+  },
+}

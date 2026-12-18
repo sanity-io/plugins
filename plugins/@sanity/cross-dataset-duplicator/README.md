@@ -1,5 +1,8 @@
 # Cross Dataset Duplicator
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/cross-dataset-duplicator/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/cross-dataset-duplicator)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/cross-dataset-duplicator/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/cross-dataset-duplicator)
+
 Sanity Studio Tool and Document Action for empowering content editors to migrate Documents and Assets between Sanity Datasets and Projects from inside the Studio.
 
 > [!IMPORTANT]
@@ -31,13 +34,13 @@ This plugin is designed as a convenience for Authors to make small, infrequent c
 
 The **Duplicate** Tool allows you to migrate Documents that are returned from any GROQ query.
 
-![Cross Dataset Duplicator Tool in Sanity Studio v3](./img/cdd-tool.png)
+![Cross Dataset Duplicator Tool in Sanity Studio](./img/cdd-tool.png)
 
 ## Document Action
 
 The **Duplicate to...** Document Action allows you to migrate an individual Document.
 
-![Cross Dataset Duplicator Action in Sanity Studio v3](./img/cdd-action.png)
+![Cross Dataset Duplicator Action in Sanity Studio](./img/cdd-action.png)
 
 ## Required Setup
 

@@ -1,8 +1,13 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {Box, Button, Card, Flex, Inline, Stack, Text} from '@sanity/ui'
-import {assignInlineVars} from '@vanilla-extract/dynamic'
-import {startTransition, useOptimistic, useRef, type ComponentProps} from 'react'
+import {
+  startTransition,
+  useOptimistic,
+  useRef,
+  type ComponentProps,
+  type CSSProperties,
+} from 'react'
 import {type ObjectInputProps, set, setIfMissing, unset} from 'sanity'
 
 import {ColorList} from './ColorList'
@@ -19,31 +24,27 @@ import {
 } from './react-color'
 import type {ColorSchemaType, ColorValue} from './types'
 
-import {
-  alphaCard,
-  colorBox,
-  fieldsBox,
-  previewBackgroundVar,
-  previewCard,
-  readOnlyContainer,
-  root,
-  saturationCard,
-  sliderCard,
-  widthVar,
-} from './ColorInput.css'
+import * as styles from './ColorInput.module.css'
+
+interface ColorBoxStyle extends CSSProperties {
+  '--color-input-preview-bg': string
+}
+
+interface RootStyle extends CSSProperties {
+  '--color-input-width': string
+}
 
 function ColorBox({backgroundColor}: {backgroundColor: string}) {
-  return (
-    <Box className={colorBox} style={assignInlineVars({[previewBackgroundVar]: backgroundColor})} />
-  )
+  const style: ColorBoxStyle = {'--color-input-preview-bg': backgroundColor}
+  return <Box className={styles.colorBox} style={style} />
 }
 
 function ReadOnlyContainer(props: ComponentProps<typeof Flex>) {
-  return <Flex {...props} className={readOnlyContainer} />
+  return <Flex {...props} className={styles.readOnlyContainer} />
 }
 
 function FieldsBox(props: ComponentProps<typeof Box>) {
-  return <Box {...props} className={fieldsBox} />
+  return <Box {...props} className={styles.fieldsBox} />
 }
 
 interface ColorPickerProps {
@@ -90,29 +91,31 @@ const ColorPicker = (props: ColorPickerProps) => {
     return null
   }
 
+  const rootStyle: RootStyle | undefined = width ? {'--color-input-width': width} : undefined
+
   return (
-    <div className={root} style={width ? assignInlineVars({[widthVar]: width}) : undefined}>
+    <div className={styles.root} style={rootStyle}>
       <Card padding={1} border radius={1}>
         <Stack gap={2}>
           {!readOnly && (
             <>
-              <Card overflow="hidden" className={saturationCard}>
+              <Card overflow="hidden" className={styles.saturationCard}>
                 <Saturation onChange={onChange} hsl={hsl} hsv={hsv} />
               </Card>
 
-              <Card shadow={1} radius={3} overflow="hidden" className={sliderCard}>
+              <Card shadow={1} radius={3} overflow="hidden" className={styles.sliderCard}>
                 <Hue hsl={hsl} onChange={!readOnly && onChange} />
               </Card>
 
               {!disableAlpha && (
-                <Card shadow={1} radius={3} overflow="hidden" className={alphaCard}>
+                <Card shadow={1} radius={3} overflow="hidden" className={styles.alphaCard}>
                   <Alpha rgb={rgb} hsl={hsl} onChange={onChange} />
                 </Card>
               )}
             </>
           )}
           <Flex>
-            <Card flex={1} radius={2} overflow="hidden" className={previewCard}>
+            <Card flex={1} radius={2} overflow="hidden" className={styles.previewCard}>
               <Checkboard size={8} white="transparent" grey="rgba(0,0,0,.08)" />
               <ColorBox backgroundColor={`rgba(${rgb?.r},${rgb?.g},${rgb?.b},${rgb?.a})`} />
 

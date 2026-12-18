@@ -1,10 +1,30 @@
 import {CodeBlockIcon} from '@sanity/icons/CodeBlock'
+import {Card, Flex, Spinner} from '@sanity/ui'
+import {lazy, Suspense} from 'react'
 import {defineType, type ObjectDefinition} from 'sanity'
 
-import {CodeInput} from './CodeInput'
+import type {CodeInputProps} from './CodeInput'
 import {getMedia} from './getMedia'
 import {PreviewCode} from './PreviewCode'
 import type {CodeOptions} from './types'
+
+const CodeInputImplementation = lazy(() => import('./CodeInput.lazy'))
+
+function CodeInput(props: CodeInputProps) {
+  return (
+    <Suspense
+      fallback={
+        <Card border padding={4} radius={2}>
+          <Flex justify="center">
+            <Spinner muted />
+          </Flex>
+        </Card>
+      }
+    >
+      <CodeInputImplementation {...props} />
+    </Suspense>
+  )
+}
 
 /**
  * @public

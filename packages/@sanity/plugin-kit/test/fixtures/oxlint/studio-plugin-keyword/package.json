@@ -1,0 +1,12 @@
+{
+  "name": "sanity-plugin-studio-plugin-keyword",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "sanity-studio-plugin"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

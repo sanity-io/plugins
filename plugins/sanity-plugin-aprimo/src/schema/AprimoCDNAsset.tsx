@@ -1,5 +1,5 @@
-import {AprimoDiff} from '../components/AprimoDiff'
 import {AprimoWidget} from '../components/AprimoWidget'
+import {AprimoDiff} from '../components/lazyComponents'
 
 export const AprimoCDNAssetSchema = {
   type: 'object',

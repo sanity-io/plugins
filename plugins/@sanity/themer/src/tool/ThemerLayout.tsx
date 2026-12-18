@@ -3,8 +3,7 @@ import type {ThemeColorSchemeKey} from '@sanity/ui/theme'
 import {useActorRef} from '@xstate/react'
 import {Activity, lazy, startTransition, useEffect, useState, ViewTransition} from 'react'
 
-import type {PluginConfig} from '#types'
-import type {ThemerProps} from '#types'
+import {type PluginConfig, type ThemerProps} from '#types'
 
 import {addThemerTransitionType} from './addThemerTransitionType'
 import {themerMachine} from './machine'

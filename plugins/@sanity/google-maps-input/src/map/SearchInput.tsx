@@ -2,7 +2,7 @@ import {useMap, useMapsLibrary} from '@vis.gl/react-google-maps'
 
 import type {LatLng} from '../types'
 
-import {searchInput} from './SearchInput.css'
+import * as styles from './SearchInput.module.css'
 
 interface Props {
   onSelect: (location: LatLng) => void
@@ -23,7 +23,7 @@ export function SearchInput({onSelect}: Props) {
 
   return (
     <gmp-place-autocomplete
-      className={searchInput}
+      className={styles.searchInput}
       ongmp-select={async ({placePrediction}: google.maps.places.PlacePredictionSelectEvent) => {
         const place = placePrediction.toPlace()
         await place.fetchFields({fields: ['location']})

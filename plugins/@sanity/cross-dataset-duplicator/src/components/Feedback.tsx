@@ -1,5 +1,4 @@
-import {Card, Text} from '@sanity/ui'
-import type {BadgeTone} from '@sanity/ui'
+import {Card, Text, type BadgeTone} from '@sanity/ui'
 import type {ReactNode} from 'react'
 
 type FeedbackProps = {

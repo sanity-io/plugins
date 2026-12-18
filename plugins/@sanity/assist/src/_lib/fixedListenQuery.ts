@@ -2,7 +2,7 @@ import type {SanityClient} from '@sanity/client'
 import {defer, delay, merge, Observable, of, partition, switchMap, throwError} from 'rxjs'
 import {exhaustMapToWithTrailing} from 'rxjs-exhaustmap-with-trailing'
 import {filter, mergeMap, share, take} from 'rxjs/operators'
-import type {MutationEvent, ReconnectEvent, WelcomeEvent} from 'sanity'
+import type {ReconnectEvent, WelcomeEvent, MutationEvent} from 'sanity'
 
 /** @internal */
 export type ListenQueryParams = Record<string, string | number | boolean | string[]>
@@ -35,16 +35,15 @@ const listen = (
   params: ListenQueryParams,
   options: ListenQueryOptions,
 ) =>
-  defer(
-    () =>
-      // getVersionedClient(options.apiVersion)
-      client.listen(query, params, {
-        events: ['welcome', 'mutation', 'reconnect'],
-        includeResult: false,
-        visibility: 'query',
-        tag: options.tag,
-      }),
-    // oxlint-disable-next-line no-unsafe-type-assertion
+  // oxlint-disable-next-line no-unsafe-type-assertion
+  defer(() =>
+    // getVersionedClient(options.apiVersion)
+    client.listen(query, params, {
+      events: ['welcome', 'mutation', 'reconnect'],
+      includeResult: false,
+      visibility: 'query',
+      tag: options.tag,
+    }),
   ) as Observable<ReconnectEvent | WelcomeEvent | MutationEvent>
 
 function isWelcomeEvent(

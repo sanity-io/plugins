@@ -5,8 +5,8 @@ import {
   BaseDocumentMerger,
   defaultStopTypes,
   customSerializers,
+  type SerializedDocument,
 } from 'sanity-naive-html-serializer'
-import type {SerializedDocument} from 'sanity-naive-html-serializer'
 
 import {DummyAdapter} from './adapter'
 import TranslationsTab from './components/TranslationsTab'

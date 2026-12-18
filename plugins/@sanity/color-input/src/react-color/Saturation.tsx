@@ -5,9 +5,8 @@
  * {@link https://github.com/casesandberg/react-color/blob/v2.19.3/src/components/common/Saturation.js | react-color's Saturation}
  * (MIT, Copyright (c) 2015 Case Sandberg). See the plugin LICENSE.
  */
-import {assignInlineVars} from '@vanilla-extract/dynamic'
 import throttle from 'lodash-es/throttle'
-import {useEffect, useMemo, useRef, type ReactElement} from 'react'
+import {useEffect, useMemo, useRef, type CSSProperties, type ReactElement} from 'react'
 
 import * as saturation from './helpers/saturation'
 import {useDrag} from './helpers/useDrag'
@@ -19,18 +18,15 @@ import type {
   SaturationColorResult,
 } from './types'
 
-import {
-  black,
-  hueBackgroundVar,
-  pointer,
-  pointerKnob,
-  pointerLeftVar,
-  pointerTopVar,
-  radiusVar,
-  root,
-  shadowVar,
-  white,
-} from './Saturation.css'
+import * as styles from './Saturation.module.css'
+
+interface SaturationStyle extends CSSProperties {
+  '--color-input-saturation-hue': string
+  '--color-input-saturation-radius'?: string | undefined
+  '--color-input-saturation-shadow'?: string | undefined
+  '--color-input-saturation-pointer-top': string
+  '--color-input-saturation-pointer-left': string
+}
 
 type ThrottledChange = ReturnType<
   typeof throttle<
@@ -94,24 +90,26 @@ export function Saturation({hsl, hsv, radius, shadow, onChange}: SaturationProps
     },
   })
 
+  const style: SaturationStyle = {
+    '--color-input-saturation-hue': `hsl(${hsl.h},100%, 50%)`,
+    '--color-input-saturation-radius': radius,
+    '--color-input-saturation-shadow': shadow,
+    '--color-input-saturation-pointer-top': `${-(hsv.v * 100) + 100}%`,
+    '--color-input-saturation-pointer-left': `${hsv.s * 100}%`,
+  }
+
   return (
     <div
-      className={root}
-      style={assignInlineVars({
-        [hueBackgroundVar]: `hsl(${hsl.h},100%, 50%)`,
-        [radiusVar]: radius,
-        [shadowVar]: shadow,
-        [pointerTopVar]: `${-(hsv.v * 100) + 100}%`,
-        [pointerLeftVar]: `${hsv.s * 100}%`,
-      })}
+      className={styles.root}
+      style={style}
       ref={containerRef}
       onTouchMove={handleChange}
       onTouchStart={handleChange}
     >
-      <div className={white}>
-        <div className={black} />
-        <div className={pointer}>
-          <div className={pointerKnob} />
+      <div className={styles.white}>
+        <div className={styles.black} />
+        <div className={styles.pointer}>
+          <div className={styles.pointerKnob} />
         </div>
       </div>
     </div>

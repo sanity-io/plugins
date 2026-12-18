@@ -1,7 +1,7 @@
 import {defineField, defineType} from 'sanity'
 
-import AssetDiff from '../components/AssetDiff'
 import AssetPreview from '../components/AssetPreview'
+import {AssetDiff} from '../components/lazyComponents'
 import ShopifyAssetInput from '../components/ShopifyAssetInput'
 import type {PluginConfig} from '../types'
 

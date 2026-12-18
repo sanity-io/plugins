@@ -10,7 +10,8 @@ This monorepo is the home for Sanity Studio plugins maintained by Sanity staff a
 ├── packages/          # Shared packages and utilities
 │   └── @repo/          # Internal monorepo utilities (not published)
 └── dev/
-    └── test-studio    # Local Sanity Studio for testing plugins
+    ├── test-studio         # Local Sanity Studio for testing plugins
+    └── test-studio-legacy  # Copy of test-studio on the oldest `sanity` v6 that plugins support
 ```
 
 ### Plugins ([`./plugins`](./plugins))
@@ -99,6 +100,7 @@ Sessions can be compared in the DevTools UI to diff bundle changes between build
 | [`@sanity/presets`](./plugins/@sanity/presets)                                                           | Experimental preset patterns for Sanity Studio                      |
 | [`@sanity/rich-date-input`](./plugins/@sanity/rich-date-input)                                           | Timezone-aware datetime input for Sanity Studio                     |
 | [`@sanity/sanity-plugin-async-list`](./plugins/@sanity/sanity-plugin-async-list)                         | Autocomplete string input with options loaded from an external API  |
+| [`@sanity/scheduled-publishing`](./plugins/@sanity/scheduled-publishing)                                 | Schedule documents for future publishing                            |
 | [`@sanity/sfcc`](./plugins/@sanity/sfcc)                                                                 | Salesforce Commerce Cloud integration with synced product data      |
 | [`@sanity/studio-secrets`](./plugins/@sanity/studio-secrets)                                             | Manage Studio secrets at runtime                                    |
 | [`@sanity/table`](./plugins/@sanity/table)                                                               | Table schema type and input for Sanity Studio (deprecated)          |
@@ -132,9 +134,10 @@ Sessions can be compared in the DevTools UI to diff bundle changes between build
 
 ## Tooling Packages
 
-| Package                                               | Description                                             |
-| ----------------------------------------------------- | ------------------------------------------------------- |
-| [`@sanity/plugin-kit`](./packages/@sanity/plugin-kit) | CLI toolkit for developing and verifying Sanity plugins |
+| Package                                                                                                                                         | Description                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [`@sanity/plugin-kit`](./packages/@sanity/plugin-kit)                                                                                           | CLI toolkit for developing and verifying Sanity plugins                                           |
+| [`@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules`](./packages/@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules) | Temporary fix that lets a v6 studio run on v7 before its plugins support v7, in node_modules only |
 
 ## Contributing
 

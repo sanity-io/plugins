@@ -1,5 +1,89 @@
 # sanity-plugin-mux-input
 
+## 6.0.3
+
+### Patch Changes
+
+- [#2576](https://github.com/sanity-io/plugins/pull/2576) [`266daa0`](https://github.com/sanity-io/plugins/commit/266daa04b14eb796b48fd232e4ba1986d036297a) Thanks [@stipsan](https://github.com/stipsan)! - Add `sanity-studio-plugin` to the package.json `keywords`, so npm searches for `keywords:sanity-studio-plugin` find this package
+
+## 6.0.2
+
+### Patch Changes
+
+- [#2546](https://github.com/sanity-io/plugins/pull/2546) [`b0fab89`](https://github.com/sanity-io/plugins/commit/b0fab8925467d440ed345ed917bf00bb62969951) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - fix(typegen): 🤖 ✨
+
+- [#2332](https://github.com/sanity-io/plugins/pull/2332) [`9d8b29f`](https://github.com/sanity-io/plugins/commit/9d8b29f44e9dad4c8f5a48b09810e8c7a81c9f4d) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `use-device-pixel-ratio` dependency. The thumbnail dialog reads `devicePixelRatio` directly, rounded down and capped at 2 as before.
+
+## 6.0.1
+
+### Patch Changes
+
+- [#2523](https://github.com/sanity-io/plugins/pull/2523) [`ab1ed97`](https://github.com/sanity-io/plugins/commit/ab1ed97338afa0f26221c37e46b6540118e6db8e) Thanks [@stipsan](https://github.com/stipsan)! - Declare `sideEffects` in `package.json`. Only stylesheets and the files that import them are marked as having side effects, so bundlers can tree-shake everything else.
+
+## 6.0.0
+
+### Major Changes
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`).
+
+### Patch Changes
+
+- [#2327](https://github.com/sanity-io/plugins/pull/2327) [`afbf4d7`](https://github.com/sanity-io/plugins/commit/afbf4d74654a4b424bfacbca06e9ecc5a05f8e49) Thanks [@spuppo-mux](https://github.com/spuppo-mux)! - The video and audio cards in the Videos tool now play with compact controls (play/pause, the current time, which switches to the remaining time on click, a thin timeline that shows video chapters, with a hover preview of the thumbnail, chapter title and time, and mute with a volume slider on hover) so the controls no longer cover most of the preview or crowd the timeline. Playback errors show over the card until dismissed. The asset details dialog and the input field keep the full player. The play button shown over thumbnails before playback now uses the Video.js icon and control styling. Audio cards keep the same height as video cards and show the audio file icon in the middle of the card, and clicking an audio card plays or pauses it like a video card.
+
+## 5.4.3
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The Mux video input and the Videos tool now load on demand with their own loading states, so the Studio internals they use are no longer loaded with the plugin config. Document ID helpers now come from `@sanity/client/csm`, which is now a dependency instead of a dev dependency.
+
+## 5.4.2
+
+### Patch Changes
+
+- [#2329](https://github.com/sanity-io/plugins/pull/2329) [`7196cfd`](https://github.com/sanity-io/plugins/commit/7196cfd77c865559eba3f5a64882b727b51f6844) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `type-fest` dependency. It was only used for the `PartialDeep` type of `VideoAssetDocument['data']`, which is now defined locally.
+
+## 5.4.1
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
+## 5.4.0
+
+### Minor Changes
+
+- [#2322](https://github.com/sanity-io/plugins/pull/2322) [`39e599a`](https://github.com/sanity-io/plugins/commit/39e599a4bd3d99df3783d0c1e58c14bf02ff0032) Thanks [@R-Delfino95](https://github.com/R-Delfino95)! - Run Mux Robots on the v1 API. New jobs and directive runs use v1, and jobs and directive runs Robots v0 created, before the upgrade or from v0 directives attached to uploads, are still read on v0, so their outputs keep reaching the video document. **Analyze structure** replaces **Find scenes**, which v1 doesn't have: one run returns a title, summary, tags, chapters, scenes and key moments, also on audio-only videos, and **Apply summary** uses the newest of it and Summarize. **Translate captions** and **Translate audio** can name the new track, and **Translate audio** can also add the dub's subtitles. **Captions to read** lists the video's own caption languages, since v1 reads only an exact language match. **Moderate** also moderates what is said in the captions by default, as Robots v1 does, and can be limited to the sampled frames. **Edit captions** replaces the original track and keeps its name by default, or keeps the original under a new name for the edited track. Key moment lengths are set in seconds. Jobs Mux deleted after 30 days are marked as such, and their output shows what the video document kept. Directives made with Robots v0 can't be run from the Studio, and the Robots panel and upload dialog say which configured ones to replace with a v1 copy. Requires the Mux proxy with Robots v1 routes. Upgrade every Studio that uses the same dataset: older versions can't read the v1 jobs this one starts, and drop the stored Analyze structure result when they store a newer Summarize or Moderate result.
+
+### Patch Changes
+
+- [#2322](https://github.com/sanity-io/plugins/pull/2322) [`2801b4b`](https://github.com/sanity-io/plugins/commit/2801b4b47c0bf2536688a4897e8dcec702c97143) Thanks [@R-Delfino95](https://github.com/R-Delfino95)! - Fix the video player flooding the network with requests, and stalling, when a new caption or audio track becomes ready while it is open
+
+- [#2322](https://github.com/sanity-io/plugins/pull/2322) [`bd29ac5`](https://github.com/sanity-io/plugins/commit/bd29ac5645c360fa8a1412978525eeb59c4786c6) Thanks [@R-Delfino95](https://github.com/R-Delfino95)! - Cancelling an upload also cancels it in Mux, and an upload whose status can't be read stops checking it
+
+## 5.3.1
+
+### Patch Changes
+
+- [#2318](https://github.com/sanity-io/plugins/pull/2318) [`95b1ef7`](https://github.com/sanity-io/plugins/commit/95b1ef79e5b1118ea00913cdefa53a77377109e5) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Fix importing the plugin under Node ESM (for example a Studio embedded in Next.js, or Node scripts that load `sanity.config.ts`), which crashed with "Named export 'compact' not found". The plugin no longer depends on `lodash`, and imports `use-error-boundary` in a way that works for its CommonJS build.
+
+## 5.3.0
+
+### Minor Changes
+
+- [#2307](https://github.com/sanity-io/plugins/pull/2307) [`1588a80`](https://github.com/sanity-io/plugins/commit/1588a80e9905ed91acafc1583ff12f5bae5325c0) Thanks [@javierarams](https://github.com/javierarams)! - Play videos in the Studio with Video.js instead of Mux Player. The player keeps signed and DRM playback, the poster, storyboard previews on the time slider, audio-only assets, the `hlsConfig` option and Mux Data monitoring. Signed assets now sign storyboards with their own `s` token, as Mux requires.
+
+### Patch Changes
+
+- [#2299](https://github.com/sanity-io/plugins/pull/2299) [`afd1a60`](https://github.com/sanity-io/plugins/commit/afd1a601c29b14b3323e39e38a4640f1725cb543) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Update tsdown and @tsdown/css to ^0.23.5
+
+## 5.2.2
+
+### Patch Changes
+
+- [#2266](https://github.com/sanity-io/plugins/pull/2266) [`d248f51`](https://github.com/sanity-io/plugins/commit/d248f5156643931e418a6fd87f0ac5df94b6d539) Thanks [@eeeurico](https://github.com/eeeurico)! - Keep the uploaded file's name as the video's `filename`, so new uploads are no longer listed under a slice of their Mux asset ID
+
 ## 5.2.1
 
 ### Patch Changes

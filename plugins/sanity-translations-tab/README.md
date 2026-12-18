@@ -1,5 +1,8 @@
 # sanity-translations-tab
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-translations-tab/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-translations-tab)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-translations-tab/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-translations-tab)
+
 This is the base module for implementing common translation vendor tasks from a Studio, such as sending content to be translated in some specific languages, importing content back etc. Not useful on its own, but vendor-specific plugins will use this for its chrome.
 
 ## Installation

@@ -11,8 +11,7 @@ import {addTextTrackFromUrl, deleteTextTrack, getAsset} from '../actions/assets'
 import {useClient} from '../hooks/useClient'
 import {addKeysToMuxData} from '../util/addKeysToMuxData'
 import {generateJwt} from '../util/generateJwt'
-import {getPlaybackId} from '../util/getPlaybackPolicy'
-import {getPlaybackPolicy} from '../util/getPlaybackPolicy'
+import {getPlaybackId, getPlaybackPolicy} from '../util/getPlaybackPolicy'
 import {downloadVttFile, extractErrorMessage, pollTrackStatus} from '../util/textTracks'
 import type {MuxTextTrack, VideoAssetDocument} from '../util/types'
 
@@ -297,9 +296,7 @@ export default function EditCaptionDialog({asset, track, onUpdate, onClose}: Pro
 
       if (urlChanged) {
         if (!selectedFile && vttUrl.trim()) {
-          try {
-            void new URL(vttUrl.trim())
-          } catch {
+          if (!URL.canParse(vttUrl.trim())) {
             toast.push({
               title: 'Invalid URL',
               status: 'error',

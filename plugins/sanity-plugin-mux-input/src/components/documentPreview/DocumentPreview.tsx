@@ -2,8 +2,17 @@
 
 import {DocumentIcon} from '@sanity/icons/Document'
 import {useMemo} from 'react'
-import type {CollatedHit, SanityDocument, SchemaType} from 'sanity'
-import {PreviewCard, useDocumentPresence, useDocumentPreviewStore, useSchema} from 'sanity'
+import {
+  type CollatedHit,
+  type SanityDocument,
+  type SchemaType,
+  useDocumentPreviewStore,
+  useSchema,
+} from 'sanity'
+import {
+  PreviewCard,
+  useDocumentPresence,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {IntentLink} from 'sanity/router'
 
 import {MissingSchemaType} from './MissingSchemaType'

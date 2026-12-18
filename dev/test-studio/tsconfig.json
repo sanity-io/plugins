@@ -1,5 +1,16 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "@tsconfig/vite-react/tsconfig.json",
-  "include": ["src/**/*", "migrations/**/*.ts", "sanity.cli.ts", "sanity.config.ts"]
+  "include": ["src/**/*", "migrations/**/*.ts", "sanity.cli.ts", "sanity.config.ts"],
+  "compilerOptions": {
+    // Resolves `./X.module.css` to the `X.module.css.d.ts` css-modules-kit writes under the
+    // gitignored `generated/` (`pnpm css:types`; also run by `pnpm install` and `pnpm lint`)
+    "rootDirs": [".", "generated"]
+  },
+  "cmkOptions": {
+    "enabled": true,
+    "container": true,
+    // Named exports only, no default, unlike the ambient `*.module.css` typings of `vite/client`
+    "namedExports": true
+  }
 }

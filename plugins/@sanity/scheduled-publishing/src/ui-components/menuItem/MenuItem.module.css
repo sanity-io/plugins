@@ -1,0 +1,11 @@
+/* Using px value here to make title/subtitles align with icon. Text sets `margin: 0` on itself,
+   which the doubled class outranks */
+.subtitleText.subtitleText {
+  margin-top: 2px;
+}
+
+.previewWrapper {
+  height: 25px;
+  width: 25px;
+  overflow: hidden;
+}

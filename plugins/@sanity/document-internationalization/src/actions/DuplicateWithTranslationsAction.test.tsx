@@ -31,22 +31,42 @@ vi.mock('sanity', async (importOriginal) => {
     ...actual,
     useClient: vi.fn(() => mockClient),
     useCurrentUser: vi.fn(() => ({id: 'user-1', name: 'Test User'})),
-    useDocumentOperation: vi.fn(() => ({
-      duplicate: {
-        disabled: mockDuplicateDisabled(),
-        execute: mockDuplicateExecute,
-      },
-    })),
-    useDocumentPairPermissions: vi.fn(() => [mockPermissions(), mockPermissionsLoading()]),
     useDocumentStore: vi.fn(() => ({
       pair: {
         editOperations: mockEditOperations,
         operationEvents: mockOperationEvents,
       },
     })),
+  }
+})
+
+vi.mock('sanity/i18n', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('sanity/i18n')>()
+  return {
+    ...actual,
     useTranslation: vi.fn(() => ({t: (key: string) => key})),
   }
 })
+
+vi.mock(
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy',
+  async (importOriginal) => {
+    const actual =
+      await importOriginal<
+        typeof import('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy')
+      >()
+    return {
+      ...actual,
+      useDocumentPairPermissions: vi.fn(() => [mockPermissions(), mockPermissionsLoading()]),
+      useDocumentOperation: vi.fn(() => ({
+        duplicate: {
+          disabled: mockDuplicateDisabled(),
+          execute: mockDuplicateExecute,
+        },
+      })),
+    }
+  },
+)
 
 vi.mock('sanity/router', () => ({
   useRouter: vi.fn(() => ({navigateIntent: mockNavigateIntent})),

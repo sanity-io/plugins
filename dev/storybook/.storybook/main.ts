@@ -1,4 +1,3 @@
-import {vanillaExtractPlugin} from '@sanity/vanilla-extract-vite-plugin'
 import type {StorybookConfig} from '@storybook/react-vite'
 import viteReact from '@vitejs/plugin-react'
 import {mergeConfig} from 'vite'
@@ -22,9 +21,6 @@ const config: StorybookConfig = {
         // `compiler` runs the React Compiler natively via `oxc-transform-react`
         // (the Rust port) in the same pass as TypeScript/JSX — no babel
         viteReact({compiler: {target: '19'}}),
-        // Workspace plugins resolve to their TypeScript source (dev `exports`),
-        // so their vanilla-extract `.css.ts` modules must be compiled here
-        vanillaExtractPlugin(),
       ],
     })
   },

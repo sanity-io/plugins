@@ -1,5 +1,8 @@
 # sanity-plugin-documents-pane
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-documents-pane/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-documents-pane)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-documents-pane/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-documents-pane)
+
 Displays the results of a GROQ query in a View Pane. With the ability to use field values in the current document as query parameters.
 
 ![Incoming References](https://user-images.githubusercontent.com/9684022/121202594-52bc6180-c86d-11eb-897d-f418047b3d22.png)

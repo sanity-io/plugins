@@ -1,5 +1,8 @@
 # @sanity/dashboard
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/dashboard/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/dashboard)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/dashboard/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/dashboard)
+
 ## What is it?
 
 Dashboard is a Sanity Content Studio Tool which renders any widgets configured for it.

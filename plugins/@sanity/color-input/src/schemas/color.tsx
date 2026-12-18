@@ -1,10 +1,15 @@
-import {assignInlineVars} from '@vanilla-extract/dynamic'
+import type {CSSProperties} from 'react'
 import {defineType, type ObjectDefinition} from 'sanity'
 
 import {ColorInput} from '../LazyColorInput'
 import {type ColorOptions} from '../types'
 
-import {backgroundColorVar, colorPreview, opacityVar} from './colorPreview.css'
+import * as styles from './colorPreview.module.css'
+
+interface ColorPreviewStyle extends CSSProperties {
+  '--color-input-color-preview-bg': string
+  '--color-input-color-preview-opacity': string
+}
 
 const round = (val: number = 1) => Math.round(val * 100)
 
@@ -26,15 +31,11 @@ declare module 'sanity' {
 }
 
 function ColorPreviewMedia({hex, alpha}: {hex?: string; alpha?: number}) {
-  return (
-    <div
-      className={colorPreview}
-      style={assignInlineVars({
-        [backgroundColorVar]: hex ?? '#000',
-        [opacityVar]: String(alpha ?? 1),
-      })}
-    />
-  )
+  const style: ColorPreviewStyle = {
+    '--color-input-color-preview-bg': hex ?? '#000',
+    '--color-input-color-preview-opacity': String(alpha ?? 1),
+  }
+  return <div className={styles.colorPreview} style={style} />
 }
 
 export const color = defineType({

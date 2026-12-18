@@ -2,8 +2,7 @@ import type {SanityClient} from '@sanity/client'
 
 import {getAsset} from '../actions/assets'
 import {generateJwt} from './generateJwt'
-import {getPlaybackId} from './getPlaybackPolicy'
-import {getPlaybackPolicy} from './getPlaybackPolicy'
+import {getPlaybackId, getPlaybackPolicy} from './getPlaybackPolicy'
 import {isCaptionTrack} from './tracks'
 import type {MuxTextTrack, VideoAssetDocument} from './types'
 

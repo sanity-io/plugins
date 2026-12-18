@@ -1,9 +1,10 @@
 import {createRequire} from 'node:module'
 
-import {vanillaExtractPlugin} from '@sanity/vanilla-extract-vite-plugin'
 import {DevTools} from '@vitejs/devtools'
 import {defineCliConfig} from 'sanity/cli'
 import {mergeConfig, type UserConfig} from 'vite'
+
+import {nextStudioAliases} from './nextStudioAliases'
 
 const require = createRequire(import.meta.url)
 
@@ -36,18 +37,21 @@ export default defineCliConfig({
   unstable_bundledDev: true,
   vite(viteConfig, {command}): UserConfig {
     let nextConfig = mergeConfig(viteConfig, {
-      plugins: [vanillaExtractPlugin(), ...(isViteDevToolsEnabled ? [DevTools()] : [])],
-      // `@sanity/themer` resolves to its source here, so its `*.module.css` files are compiled by
-      // Vite rather than by the plugin's build (`@tsdown/css`, Lightning CSS). Compiling them with
+      plugins: isViteDevToolsEnabled ? [DevTools()] : [],
+      // Workspace plugins resolve to their source here, so their `*.module.css` files are compiled
+      // by Vite rather than by the plugins' builds (`@tsdown/css`, Lightning CSS). Compiling them with
       // Lightning CSS here too keeps the two alike: it scopes `view-transition-class`es,
       // `container-name`s and `@keyframes` along with the classes, where PostCSS modules would
-      // leave the first two global, and with the pattern of the plugin's `tsdown.config.ts`
+      // leave the first two global, and with the pattern of the plugins' `tsdown.config.ts`
       // (`generateScopedName`, hashing each stylesheet's content) the studio renders the very names
-      // the build ships. The CLI's own `lightningcss.exclude` (`Features.LightDark`) survives the merge.
+      // the builds ship. The CLI's own `lightningcss.exclude` (`Features.LightDark`) survives the merge.
       css: {
         transformer: 'lightningcss',
         lightningcss: {cssModules: {pattern: '[content-hash]_[local]'}},
       },
+      // An alias rather than a `resolveId` plugin: the dep optimizer applies aliases but not
+      // plugins, and serving one copy optimized and another raw breaks on CJS dependencies.
+      resolve: {alias: nextStudioAliases},
       // `devtools: {}` makes `sanity build` emit a Rolldown build session that the DevTools dock can inspect
       build: isViteDevToolsEnabled ? {rolldownOptions: {devtools: {}}} : {},
       // Schema extraction loads the studio config through Vite SSR. Keep a few CJS/browser-only

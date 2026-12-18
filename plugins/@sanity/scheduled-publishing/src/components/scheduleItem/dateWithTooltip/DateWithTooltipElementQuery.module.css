@@ -1,0 +1,30 @@
+/* The element query's breakpoint (none, 1 or 2) picks which of the three date formats shows */
+.root :global(.date-small) {
+  display: inline;
+}
+
+.root :global(.date-medium),
+.root :global(.date-large) {
+  display: none;
+}
+
+.root[data-eq-min~='1'] :global(.date-small) {
+  display: none;
+}
+
+.root[data-eq-min~='1'] :global(.date-medium) {
+  display: inline;
+}
+
+.root[data-eq-min~='1'] :global(.date-large) {
+  display: none;
+}
+
+.root[data-eq-min~='2'] :global(.date-small),
+.root[data-eq-min~='2'] :global(.date-medium) {
+  display: none;
+}
+
+.root[data-eq-min~='2'] :global(.date-large) {
+  display: inline;
+}

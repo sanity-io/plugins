@@ -1,0 +1,19 @@
+.imageVertical,
+.imageHorizontal {
+  object-fit: cover;
+  width: 100%;
+  height: 180px;
+}
+
+/* `@sanity/ui`'s second media breakpoint in the default Studio theme, where a horizontal panel
+   switches from stacked to side by side (its `flexDirection` is `['column', 'column', 'row']`) */
+@media screen and (min-width: 600px) {
+  .imageHorizontal {
+    width: 50%;
+    height: auto;
+  }
+}
+
+.descriptionRoot {
+  margin: auto 0;
+}

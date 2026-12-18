@@ -2,8 +2,8 @@ import {
   baseDocumentLevelConfig,
   baseFieldLevelConfig,
   legacyDocumentLevelConfig as baseLegacyDocumentLevelConfig,
+  type TranslationsTabConfigOptions,
 } from 'sanity-translations-tab'
-import type {TranslationsTabConfigOptions} from 'sanity-translations-tab'
 
 import {SmartlingAdapter} from './adapter'
 

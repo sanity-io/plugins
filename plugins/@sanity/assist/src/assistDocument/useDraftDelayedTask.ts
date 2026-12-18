@@ -14,12 +14,19 @@ export interface DraftDelayedTaskArgs<T> {
    * optimistically in the Studio.
    */
   isSyncing?: boolean
+  /**
+   * The document id the task writes to. A queued task is dropped when it
+   * changes (another variant or release is selected), so it never runs
+   * against a document the pane no longer shows.
+   */
+  writeTargetId?: string
   task: (args: T) => void
 }
 
 interface DocumentSignals {
   isDocAssistable: boolean
   isSyncing: boolean
+  writeTargetId: string | undefined
 }
 
 type Phase = 'materializing' | 'awaiting-sync'
@@ -28,6 +35,7 @@ interface QueuedTask<T> {
   args: T
   phase: Phase
   attempts: number
+  writeTargetId: string | undefined
 }
 
 /**
@@ -43,10 +51,10 @@ const MAX_MATERIALIZATION_ATTEMPTS = 2
  */
 function advance<T>(
   queued: QueuedTask<T> | null,
-  {isDocAssistable, isSyncing}: DocumentSignals,
+  {isDocAssistable, isSyncing, writeTargetId}: DocumentSignals,
   {documentOnChange, task}: Pick<DraftDelayedTaskArgs<T>, 'documentOnChange' | 'task'>,
 ): QueuedTask<T> | null {
-  if (!queued) {
+  if (!queued || queued.writeTargetId !== writeTargetId) {
     return null
   }
 
@@ -90,7 +98,7 @@ function advance<T>(
  * reacts to the two document signals; nothing it does can re-trigger it.
  */
 export function useDraftDelayedTask<T>(args: DraftDelayedTaskArgs<T>) {
-  const {documentOnChange, isDocAssistable, isSyncing = false, task} = args
+  const {documentOnChange, isDocAssistable, isSyncing = false, writeTargetId, task} = args
   const queuedRef = useRef<QueuedTask<T> | null>(null)
 
   const advanceQueue = useEffectEvent((signals: DocumentSignals) => {
@@ -98,8 +106,8 @@ export function useDraftDelayedTask<T>(args: DraftDelayedTaskArgs<T>) {
   })
 
   useEffect(() => {
-    advanceQueue({isDocAssistable, isSyncing})
-  }, [isDocAssistable, isSyncing])
+    advanceQueue({isDocAssistable, isSyncing, writeTargetId})
+  }, [isDocAssistable, isSyncing, writeTargetId])
 
   return useCallback(
     (taskArgs: T) => {
@@ -108,11 +116,11 @@ export function useDraftDelayedTask<T>(args: DraftDelayedTaskArgs<T>) {
         return
       }
       queuedRef.current = advance(
-        {args: taskArgs, phase: 'awaiting-sync', attempts: 0},
-        {isDocAssistable, isSyncing},
+        {args: taskArgs, phase: 'awaiting-sync', attempts: 0, writeTargetId},
+        {isDocAssistable, isSyncing, writeTargetId},
         {documentOnChange, task},
       )
     },
-    [isDocAssistable, isSyncing, documentOnChange, task],
+    [isDocAssistable, isSyncing, writeTargetId, documentOnChange, task],
   )
 }

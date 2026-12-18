@@ -1,7 +1,7 @@
 {
   "name": "sanity-plugin-media",
-  "version": "6.6.0",
-  "description": "This version of `sanity-plugin-media` is for Sanity Studio V3.",
+  "version": "7.1.2",
+  "description": "A convenient way to browse, manage and refine your Sanity assets",
   "keywords": [
     "asset",
     "browser",
@@ -10,7 +10,8 @@
     "headless",
     "realtime",
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/sanity-plugin-media#readme",
   "bugs": {
@@ -27,6 +28,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -43,7 +47,7 @@
     "prepack": "turbo run build"
   },
   "dependencies": {
-    "@hookform/resolvers": "catalog:",
+    "@hookform/resolvers": "catalog:media",
     "@reduxjs/toolkit": "^2.12.0",
     "@sanity/client": "catalog:",
     "@sanity/color": "catalog:",
@@ -57,17 +61,15 @@
     "groq": "catalog:",
     "is-hotkey-esm": "^1.0.0",
     "nanoid": "catalog:",
-    "pluralize": "^8.0.0",
     "react-dropzone": "^11.7.1",
     "react-file-icon": "^1.6.0",
     "react-hook-form": "catalog:",
     "react-redux": "^9.3.0",
     "react-select": "^5.10.2",
     "react-virtuoso": "^4.18.11",
-    "redux": "^5.0.1",
     "redux-observable": "3.0.0-rc.2",
     "rxjs": "catalog:",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
@@ -75,7 +77,6 @@
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@testing-library/user-event": "^14.6.6",
-    "@types/pluralize": "^0.0.33",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@types/react-file-icon": "^1.0.5",
@@ -94,6 +95,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }

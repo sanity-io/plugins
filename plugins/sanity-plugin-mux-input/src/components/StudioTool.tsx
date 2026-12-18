@@ -1,14 +1,26 @@
+import {Flex, Spinner} from '@sanity/ui'
+import {lazy, Suspense} from 'react'
 import type {Tool} from 'sanity'
 
 import {MuxApiHostProvider} from '../context/MuxApiHostContext'
 import type {PluginConfig} from '../util/types'
 import ToolIcon from './icons/ToolIcon'
-import VideosBrowser from './VideosBrowser'
+
+// Reaches Studio form internals, which stay out of what a studio loads up front.
+const VideosBrowser = lazy(() => import('./VideosBrowser'))
 
 const StudioTool: React.FC<PluginConfig> = (config) => {
   return (
     <MuxApiHostProvider muxApiHost={config.muxApiHost}>
-      <VideosBrowser config={config} />
+      <Suspense
+        fallback={
+          <Flex align="center" justify="center" height="fill">
+            <Spinner muted />
+          </Flex>
+        }
+      >
+        <VideosBrowser config={config} />
+      </Suspense>
     </MuxApiHostProvider>
   )
 }

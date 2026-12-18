@@ -14,8 +14,8 @@ import {
   setIfMissing,
   useClient,
   useFormValue,
-  useResolveInitialValueForType,
 } from 'sanity'
+import {useResolveInitialValueForType} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import Feedback from './Feedback'
 import {type ImageHotspotOptions} from './plugin'

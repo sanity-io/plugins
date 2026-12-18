@@ -1,0 +1,47 @@
+.root {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--color-input-alpha-radius);
+}
+
+.checkboardLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--color-input-alpha-radius);
+}
+
+.gradientLayer {
+  position: absolute;
+  inset: 0;
+  background: var(--color-input-alpha-gradient);
+  box-shadow: var(--color-input-alpha-shadow);
+  border-radius: var(--color-input-alpha-radius);
+}
+
+.container {
+  position: relative;
+  height: 100%;
+  margin: 0 3px;
+}
+
+.pointerHorizontal {
+  position: absolute;
+  left: var(--color-input-alpha-pointer-left);
+}
+
+.pointerVertical {
+  position: absolute;
+  left: 0;
+  top: var(--color-input-alpha-pointer-top);
+}
+
+.pointerKnob {
+  width: 4px;
+  border-radius: 1px;
+  height: 8px;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+  background: #fff;
+  margin-top: 1px;
+  transform: translateX(-2px);
+}

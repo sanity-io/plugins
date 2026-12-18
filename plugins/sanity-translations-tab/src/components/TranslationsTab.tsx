@@ -2,8 +2,7 @@ import {ThemeProvider, Stack, Text, Layer, Box, Card, Flex, Spinner} from '@sani
 import {ToastProvider} from '@sanity/ui/toast'
 import {randomKey} from '@sanity/util/content'
 import {useMemo} from 'react'
-import type {SanityDocument} from 'sanity'
-import {useSchema} from 'sanity'
+import {type SanityDocument, useSchema} from 'sanity'
 
 import {useClient} from '../hooks/useClient'
 import {useSecrets} from '../hooks/useSecrets'

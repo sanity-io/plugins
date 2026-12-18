@@ -1,6 +1,7 @@
 import {useEffect} from 'react'
-import {PatchEvent, unset, useUnstableObserveDocument} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {PatchEvent, unset} from 'sanity'
+import {useUnstableObserveDocument} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import type {TranslationReference} from '../../types'
 

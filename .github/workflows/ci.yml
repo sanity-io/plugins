@@ -24,6 +24,32 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Build
         run: pnpm turbo run build --filter='!./dev/*'
+      - name: Check that package entries only reach lazy-only Studio internals lazily
+        run: pnpm check:lazy-internals
+
+  studio-build:
+    name: Build ${{ matrix.studio }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - studio: test-studio
+          # Studio v5 bundles itself with Rollup when auto-updates are off, which peaks
+          # around 3.5 GB and overruns Node's default heap
+          - studio: test-studio-legacy
+            node-options: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # Workspace plugins export their src/, so the studios build without building the plugins first
+      - name: Build
+        run: pnpm run build --no-auto-updates
+        working-directory: dev/${{ matrix.studio }}
+        env:
+          NODE_OPTIONS: ${{ matrix.node-options }}
 
   lint:
     runs-on: ubuntu-latest
@@ -102,7 +128,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: blob-report-${{ github.run_id }}-${{ matrix.shardIndex }}
-          path: '.vitest-reports/*'
+          path: '.vitest/blob/*'
           include-hidden-files: true
           retention-days: 1
 
@@ -135,10 +161,10 @@ jobs:
       - name: Download coverage reports
         uses: actions/download-artifact@v8
         with:
-          path: .vitest-reports
+          path: .vitest/blob
           pattern: blob-report-${{ github.run_id }}-*
           merge-multiple: true
       - name: Merge coverage reports
         run: pnpm vitest run --merge-reports --coverage
       - name: Report coverage
-        uses: davelosert/vitest-coverage-report-action@8f86cfb56ed6d5613ea8cdc5259f207fbfd51ece # v2.13.1
+        uses: davelosert/vitest-coverage-report-action@74c2d9210b4fc44c84d8213f61d7ec99837b7aa0 # v2.13.2

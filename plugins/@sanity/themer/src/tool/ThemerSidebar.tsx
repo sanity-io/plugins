@@ -3,12 +3,15 @@ import {SplitVerticalIcon} from '@sanity/icons/SplitVertical'
 import {Box, Card, Flex, Text} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {dequal} from 'dequal/lite'
-import {Activity, startTransition} from 'react'
+import {Activity, startTransition, useEffect, useRef, useState} from 'react'
+import {useClient} from 'sanity'
 
 import type {ThemerView} from '#context'
 import type {ThemerProps} from '#types'
 
 import {addThemerTransitionType} from './addThemerTransitionType'
+import {AnimatedSparklesIcon} from './AnimatedSparklesIcon'
+import {AGENT_API_VERSION, canGenerateThemes} from './generateTheme'
 import type {ThemerSnapshot} from './machine'
 import {RemovedThemes} from './RemovedThemes'
 import {ThemeEditor} from './ThemeEditor'
@@ -43,6 +46,33 @@ export function ThemerSidebar({
 }: Pick<ThemerProps, 'actorRef' | 'dispatch' | 'navbarHeight' | 'split'>) {
   const view = useSelector(actorRef, selectView, sameView)
   const isTooSmallForSplitScreen = useIsTooSmallForSplitScreen()
+  const client = useClient({apiVersion: AGENT_API_VERSION})
+  // Studios whose client predates Agent Actions have nothing to generate with
+  const canGenerate = canGenerateThemes(client)
+  const [generatorOpen, setGeneratorOpen] = useState(false)
+  const requestRef = useRef<AbortController | null>(null)
+  const sessionRef = useRef<AbortController | null>(null)
+  const closeGenerator = () => {
+    requestRef.current?.abort()
+    setGeneratorOpen(false)
+  }
+  const inList = view.name === 'list'
+
+  // One session for as long as the list is on screen. Closing the bar aborts
+  // the request itself. Leaving the list, or closing the themer, ends the
+  // session: the themer only hides this sidebar, and that tears the effect
+  // down, so the cleanup aborts the session — and the request linked to it —
+  // before a result can apply a theme with no bar left to undo it.
+  useEffect(() => {
+    const session = new AbortController()
+
+    sessionRef.current = session
+    if (!inList) session.abort()
+
+    return () => {
+      session.abort()
+    }
+  }, [inList])
 
   const {themes, removed, active} = useSelector(
     actorRef,
@@ -71,6 +101,19 @@ export function ThemerSidebar({
             {/* Packed without gaps, so the title still fits next to them at the
                 narrowest sidebar width */}
             <Flex>
+              {canGenerate && view.name === 'list' && (
+                <TooltipButton
+                  aria-pressed={generatorOpen}
+                  data-testid="themer-generate"
+                  icon={AnimatedSparklesIcon}
+                  mode="bleed"
+                  onClick={() => (generatorOpen ? closeGenerator() : setGeneratorOpen(true))}
+                  padding={2}
+                  selected={generatorOpen}
+                  tone="primary"
+                  tooltip="Generate a theme from a description, with AI credits"
+                />
+              )}
               {!isTooSmallForSplitScreen && (
                 <TooltipButton
                   aria-pressed={split}
@@ -111,7 +154,17 @@ export function ThemerSidebar({
         </Card>
 
         <Activity key="list" mode={view.name === 'list' ? 'visible' : 'hidden'}>
-          <ThemeList actorRef={actorRef} active={active} removed={removed} themes={themes} />
+          <ThemeList
+            actorRef={actorRef}
+            active={active}
+            generator={
+              canGenerate && generatorOpen
+                ? {client, onClose: closeGenerator, requestRef, sessionRef}
+                : null
+            }
+            removed={removed}
+            themes={themes}
+          />
         </Activity>
         {view.name === 'edit' && (
           <ThemeEditor

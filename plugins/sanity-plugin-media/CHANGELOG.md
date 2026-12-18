@@ -1,5 +1,83 @@
 # sanity-plugin-media
 
+## 7.1.2
+
+### Patch Changes
+
+- [#2576](https://github.com/sanity-io/plugins/pull/2576) [`266daa0`](https://github.com/sanity-io/plugins/commit/266daa04b14eb796b48fd232e4ba1986d036297a) Thanks [@stipsan](https://github.com/stipsan)! - Add `sanity-studio-plugin` to the package.json `keywords`, so npm searches for `keywords:sanity-studio-plugin` find this package
+
+## 7.1.1
+
+### Patch Changes
+
+- [#2553](https://github.com/sanity-io/plugins/pull/2553) [`35c3255`](https://github.com/sanity-io/plugins/commit/35c3255d41b7b1e030856964139ab4a56d7cdd00) Thanks [@stipsan](https://github.com/stipsan)! - Accept Studio v7's `groq` alongside v6 (`^6.28.0 || ^7.0.0`), so a v7 Studio no longer installs a v6 copy of it for the plugin
+
+## 7.1.0
+
+### Minor Changes
+
+- [#2223](https://github.com/sanity-io/plugins/pull/2223) [`09dc2ef`](https://github.com/sanity-io/plugins/commit/09dc2efa098792238ad6f71cf5007685a2b23f90) Thanks [@trostum](https://github.com/trostum)! - Add search, tag and folder filters to the "Choose a replacement image" dialog, and ask for confirmation before replacing. The dialog runs its own search across all images, independent of the browser's current search and filters, and the confirmation step shows the current and replacement image side by side with the number of documents that will be updated.
+
+### Patch Changes
+
+- [#2523](https://github.com/sanity-io/plugins/pull/2523) [`ab1ed97`](https://github.com/sanity-io/plugins/commit/ab1ed97338afa0f26221c37e46b6540118e6db8e) Thanks [@stipsan](https://github.com/stipsan)! - Declare `sideEffects` in `package.json`. Only stylesheets and the files that import them are marked as having side effects, so bundlers can tree-shake everything else.
+
+## 7.0.0
+
+### Major Changes
+
+- [#2424](https://github.com/sanity-io/plugins/pull/2424) [`750beb0`](https://github.com/sanity-io/plugins/commit/750beb0f51a19cb8d48d2e7a419aeade758232f6) Thanks [@stipsan](https://github.com/stipsan)! - Drops Studio v5, raises the Studio v6 requirement to `^6.27.0`, and adds Studio v7 support (`sanity` peer `^6.27.0 || ^7.0.0-0`).
+
+## 6.6.7
+
+### Patch Changes
+
+- [#2412](https://github.com/sanity-io/plugins/pull/2412) [`eb06617`](https://github.com/sanity-io/plugins/commit/eb0661721b7740217e4bd7ea8d38a650ff1d398d) Thanks [@stipsan](https://github.com/stipsan)! - The referring documents list in the asset dialog now loads on demand with its own loading state, so the Studio preview internals it uses are no longer loaded with the plugin. Document ID helpers now come from `@sanity/client/csm`.
+
+## 6.6.6
+
+### Patch Changes
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/client to ^8.17.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/icons to ^5.4.0
+
+- [#2353](https://github.com/sanity-io/plugins/pull/2353) [`0df373a`](https://github.com/sanity-io/plugins/commit/0df373a0282640aae374440eeab0d2391183ae3e) Thanks [@stipsan](https://github.com/stipsan)! - fix(deps): update dependency @sanity/ui to ^4.4.14
+
+## 6.6.5
+
+### Patch Changes
+
+- [#2337](https://github.com/sanity-io/plugins/pull/2337) [`140dbd5`](https://github.com/sanity-io/plugins/commit/140dbd57ef5e3b0f1de8c435bf97a44a8315509e) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the `pluralize` dependency. The plugin only pluralizes "asset", "file" and "image", which a small local helper now handles.
+
+- [#2352](https://github.com/sanity-io/plugins/pull/2352) [`f6f9e04`](https://github.com/sanity-io/plugins/commit/f6f9e0420f9a1d7e83f1c7805afb5bef7883cc12) Thanks [@stipsan](https://github.com/stipsan)! - Replace the `WithReferringDocuments` component, which is removed in the next major version of `sanity`, with the `useReferringDocuments` hook.
+
+## 6.6.4
+
+### Patch Changes
+
+- [#2328](https://github.com/sanity-io/plugins/pull/2328) [`503d566`](https://github.com/sanity-io/plugins/commit/503d566e55675d5acac0083604875ab0629f5115) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Remove the direct `redux` dependency. The only use was a type import, which now comes from `@reduxjs/toolkit`.
+
+## 6.6.3
+
+### Patch Changes
+
+- [#2299](https://github.com/sanity-io/plugins/pull/2299) [`afd1a60`](https://github.com/sanity-io/plugins/commit/afd1a601c29b14b3323e39e38a4640f1725cb543) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Update tsdown and @tsdown/css to ^0.23.5
+
+## 6.6.2
+
+### Patch Changes
+
+- [#2296](https://github.com/sanity-io/plugins/pull/2296) [`aa0cc5d`](https://github.com/sanity-io/plugins/commit/aa0cc5de119e54f4b485582cf87073edbedce1f7) Thanks [@tillschweneker](https://github.com/tillschweneker)! - Open a referring document from the asset's References tab by its published id and type, so the structure tool resolves it to its place in the desk structure even when the document has a draft
+
+## 6.6.1
+
+### Patch Changes
+
+- [#2061](https://github.com/sanity-io/plugins/pull/2061) [`078ac51`](https://github.com/sanity-io/plugins/commit/078ac519789b6a95f15cc62e66a7296d5a17fe25) Thanks [@pedrobonamin](https://github.com/pedrobonamin)! - Search alt text, title, description, and credit line when those fields are stored per locale
+
+- [#2276](https://github.com/sanity-io/plugins/pull/2276) [`e5b5459`](https://github.com/sanity-io/plugins/commit/e5b54597e16d1e14e1724d417c1b49fea57812b0) Thanks [@coreyward](https://github.com/coreyward)! - Update dependencies `zod` to ^4.6.7 and `@hookform/resolvers` to ^6.0.2
+
 ## 6.6.0
 
 ### Minor Changes

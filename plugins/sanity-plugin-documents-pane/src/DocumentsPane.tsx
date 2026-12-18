@@ -1,11 +1,15 @@
-import {Stack} from '@sanity/ui'
+import {Flex, Spinner, Stack} from '@sanity/ui'
+import {lazy, Suspense} from 'react'
 import {Feedback} from 'sanity-plugin-utils'
 
 import Debug from './Debug'
-import Documents from './Documents'
 import resolveInitialValueTemplates from './resolveInitialValueTemplates'
 import resolveParams from './resolveParams'
 import type {DocumentsPaneProps} from './types'
+
+// Reaches Studio preview and document-store internals, which stay out of what a studio loads up
+// front.
+const Documents = lazy(() => import('./Documents'))
 
 export default function DocumentsPane(props: DocumentsPaneProps) {
   const {document} = props
@@ -51,13 +55,21 @@ export default function DocumentsPane(props: DocumentsPaneProps) {
   }
 
   return (
-    <Documents
-      query={query}
-      params={paramValues}
-      options={options}
-      debug={debug}
-      initialValueTemplates={initialValueTemplates}
-      duplicate={duplicate}
-    />
+    <Suspense
+      fallback={
+        <Flex align="center" justify="center" padding={4}>
+          <Spinner muted />
+        </Flex>
+      }
+    >
+      <Documents
+        query={query}
+        params={paramValues}
+        options={options}
+        debug={debug}
+        initialValueTemplates={initialValueTemplates}
+        duplicate={duplicate}
+      />
+    </Suspense>
   )
 }

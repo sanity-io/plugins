@@ -1,11 +1,11 @@
 import {Flex, Heading} from '@sanity/ui'
-{{#if hasVanillaExtract}}
+{{#if hasCssModules}}
 
-import {layout} from './Tool.css'
+import * as styles from './Tool.module.css'
 
 function Layout({children}: {children: React.ReactNode}) {
   return (
-    <Flex align="center" className={layout} direction="column" height="fill" justify="center">
+    <Flex align="center" className={styles.layout} direction="column" height="fill" justify="center">
       {children}
     </Flex>
   )

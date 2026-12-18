@@ -1,7 +1,6 @@
 import {configureStore, type EnhancedStore, type UnknownAction} from '@reduxjs/toolkit'
 import type {SanityClient} from '@sanity/client'
-import type {Epic} from 'redux-observable'
-import {createEpicMiddleware} from 'redux-observable'
+import {type Epic, createEpicMiddleware} from 'redux-observable'
 
 import {rootReducer} from '../../modules'
 import type {RootReducerState} from '../../modules/types'

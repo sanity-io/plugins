@@ -1,0 +1,15 @@
+{
+  "name": "sanity-plugin-ui-v4",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./schema": "./src/schema.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@sanity/ui": "^4.4.14"
+  }
+}

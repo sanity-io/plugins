@@ -4,21 +4,19 @@ import {PlayIcon} from '@sanity/icons/Play'
 import {RetryIcon} from '@sanity/icons/Retry'
 import {Box, Button, Card, Flex, Spinner, Stack, Text} from '@sanity/ui'
 import {type PropsWithChildren, useCallback, useMemo, useRef, useState} from 'react'
+import type {DocumentInspectorProps} from 'sanity'
+import {PerspectiveProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
-  type DocumentInspectorProps,
-  PerspectiveProvider,
   PresenceOverlay,
   VirtualizerScrollInstanceProvider,
-} from 'sanity'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {
-  DocumentInspectorHeader,
-  type DocumentPaneNode,
-  DocumentPaneProvider,
-  PaneRouterContext,
-  type PaneRouterContextValue,
   useDocumentPane,
-  usePaneRouter,
-} from 'sanity/structure'
+  DocumentInspectorHeader,
+  DocumentPaneProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
+import {PaneRouterContext} from 'sanity/_singletons'
+import {type DocumentPaneNode, type PaneRouterContextValue, usePaneRouter} from 'sanity/structure'
 import {styled} from 'styled-components'
 
 import {DocumentForm} from '../_lib/form'
@@ -226,6 +224,7 @@ function AssistInspector(props: DocumentInspectorProps) {
     documentOnChange,
     isDocAssistable: documentIsAssistable,
     isSyncing: documentIsSyncing,
+    writeTargetId: assistableDocumentId,
   })
 
   const typePath = useTypePath(docValue, pathKey ?? '')
@@ -276,6 +275,7 @@ function AssistInspector(props: DocumentInspectorProps) {
       instruction &&
       pathKey &&
       typePath &&
+      assistableDocumentId &&
       requestRunInstruction({
         documentId: assistableDocumentId,
         path: pathKey,
@@ -376,7 +376,7 @@ function AssistInspector(props: DocumentInspectorProps) {
             <Stack flex={1}>
               <Button
                 mode="ghost"
-                disabled={isEmptyPrompt || instructionLoading}
+                disabled={isEmptyPrompt || instructionLoading || !assistableDocumentId}
                 fontSize={1}
                 icon={instructionLoading ? <Spinner style={{marginTop: 3}} /> : PlayIcon}
                 onClick={runCurrentInstruction}

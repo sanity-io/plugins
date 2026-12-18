@@ -1,5 +1,8 @@
 # @sanity/block-insert-picker
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/block-insert-picker/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/block-insert-picker)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/block-insert-picker/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/block-insert-picker)
+
 Slash-command block-insert picker and markdown input rules for Portable Text fields in Sanity Studio.
 
 Type `/` at the start of a line (or press `Cmd`/`Ctrl` + `/` anywhere) to open a caret-anchored menu of every object block the field's schema allows — searchable by title, trigger, and alias keywords, grouped into sections, keyboard-first. Selecting an item resolves the member type's initial value, inserts the block as a single undo step, and opens it for editing. Optional markdown input rules give the heaviest block types an even faster path, for example ` ```ts ` + space straight into a code block.
@@ -9,8 +12,6 @@ Type `/` at the start of a line (or press `Cmd`/`Ctrl` + `/` anywhere) to open a
 ```sh
 npm install @sanity/block-insert-picker
 ```
-
-Requires `sanity` v5.6 or later.
 
 ## Usage
 

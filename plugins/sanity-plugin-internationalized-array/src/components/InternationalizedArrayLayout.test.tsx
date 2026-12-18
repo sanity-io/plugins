@@ -1,5 +1,6 @@
 /* oxlint-disable typescript-eslint/no-unsafe-type-assertion */
-import {cleanup, render, screen} from '@testing-library/react'
+import {act, cleanup, render, screen} from '@testing-library/react'
+import {Suspense} from 'react'
 import type {DocumentLayoutProps} from 'sanity'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
@@ -19,14 +20,8 @@ vi.mock('sanity', async (importOriginal) => {
   }
 })
 
-vi.mock('./InternationalizedArrayContext', () => ({
-  InternationalizedArrayProvider: ({
-    children,
-    documentType,
-  }: {
-    children: React.ReactNode
-    documentType: string
-  }) => (
+vi.mock('./InternationalizedArrayProvider', () => ({
+  default: ({children, documentType}: {children: React.ReactNode; documentType: string}) => (
     <div data-testid="i18n-provider" data-document-type={documentType}>
       {children}
     </div>
@@ -57,7 +52,7 @@ describe('InternationalizedArrayLayout', () => {
     vi.restoreAllMocks()
   })
 
-  test('wraps with provider when schema has internationalized array fields', () => {
+  test('wraps with provider when schema has internationalized array fields', async () => {
     mockUseSchema.mockReturnValue({
       get: () => ({
         name: 'i18nPost',
@@ -71,7 +66,14 @@ describe('InternationalizedArrayLayout', () => {
       }),
     })
 
-    render(<InternationalizedArrayLayout {...createProps('i18nPost')} />)
+    // The document pane renders document layouts inside a Suspense boundary
+    await act(async () => {
+      render(
+        <Suspense>
+          <InternationalizedArrayLayout {...createProps('i18nPost')} />
+        </Suspense>,
+      )
+    })
 
     expect(screen.getByTestId('i18n-provider')).toHaveAttribute('data-document-type', 'i18nPost')
     expect(screen.getByTestId('default-layout')).toBeInTheDocument()

@@ -7,12 +7,9 @@ import validateNpmPackageName from 'validate-npm-package-name'
 import type {InjectOptions, PackageData} from '../actions/inject'
 import type {PackageJson, SanityPlugin} from '../actions/verify/types'
 import {expectedScripts} from '../actions/verify/validations'
-import {
-  forcedDevPackageVersions,
-  forcedPackageVersions,
-  forcedPeerPackageVersions,
-} from '../configs/forced-package-versions'
-import {cliName, requiredNodeEngine} from '../constants'
+import {forcedDevPackageVersions, forcedPackageVersions} from '../configs/forced-package-versions'
+import {cliName, sanityPackages, studioTargetOf, studioTargets} from '../constants'
+import {sanityPackageRange} from '../sanity-peer-range'
 import {writeJsonFile} from '../util/files'
 import {githubUrlToObject} from '../util/github-url'
 import log from '../util/log'
@@ -139,6 +136,10 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
   } = options
   const {flags} = options
   const prev = prevPkg || {}
+  const studioTarget = studioTargets[studioTargetOf(prev)]
+  const sanityPackageVersions = Object.fromEntries(
+    sanityPackages.map((name) => [name, sanityPackageRange(studioTarget.peerDependencies.sanity)]),
+  )
 
   const useOxfmt = flags.oxfmt !== false
   const useOxlint = flags.oxlint !== false
@@ -169,7 +170,7 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
       ...(addDeps || {}),
       ...(await resolveLatestVersions(defaultDependencies)),
     },
-    forcedPackageVersions,
+    {...forcedPackageVersions, ...sanityPackageVersions},
   )
   const devDependencies = forceDependencyVersions(
     {
@@ -177,7 +178,7 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
       ...(prev.devDependencies || {}),
       ...(await resolveLatestVersions([...newDevDependencies, ...defaultDevDependencies])),
     },
-    forcedDevPackageVersions,
+    {...forcedDevPackageVersions, ...sanityPackageVersions},
   )
   const peerDependencies = forceDependencyVersions(
     {
@@ -185,7 +186,7 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
       ...(addPeers || {}),
       ...(await resolveLatestVersions(defaultPeerDependencies)),
     },
-    forcedPeerPackageVersions,
+    {...studioTarget.peerDependencies, ...sanityPackageVersions},
   )
 
   const source = flags.typescript ? './src/index.ts' : './src/index.js'
@@ -214,7 +215,10 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
     name: pluginName,
     version: prev.version ?? '1.0.0',
     description: description || '',
-    keywords: prev.keywords ?? ['sanity', 'sanity-plugin'],
+    // `plugin-kit/sanity-studio-plugin-keyword`, on in the shared oxlint config, requires it
+    keywords: [
+      ...new Set([...(prev.keywords ?? ['sanity', 'sanity-plugin']), 'sanity-studio-plugin']),
+    ],
     ...urlsFromOrigin(gitOrigin),
     ...repoFromOrigin(gitOrigin),
     license: license ? license.id : 'UNLICENSED',
@@ -235,7 +239,7 @@ export async function writePackageJson(data: PackageData, options: InjectOptions
     devDependencies: sortKeys(devDependencies),
     peerDependencies: sortKeys(peerDependencies),
     engines: {
-      node: requiredNodeEngine,
+      node: studioTarget.node,
     },
     ...(sanityPlugin ? {sanityPlugin} : {}),
   }

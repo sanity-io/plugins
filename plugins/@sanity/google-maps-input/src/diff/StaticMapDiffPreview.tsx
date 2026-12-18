@@ -6,7 +6,7 @@ import {getGeopointRadiusStaticMapUrl, getGeopointStaticMapUrl} from '../map/sta
 import type {Geopoint, GeopointRadius} from '../types'
 import {GoogleMapsInputContext} from './GeoConfigContext'
 
-import {mapDiffImage, mapDiffPlaceholder} from './StaticMapDiffPreview.css'
+import * as styles from './StaticMapDiffPreview.module.css'
 
 type MapValue = Geopoint | GeopointRadius
 
@@ -29,7 +29,7 @@ export function StaticMapDiffPreview({value}: {value?: MapValue}) {
 
   if (failed) {
     return (
-      <div className={mapDiffPlaceholder}>
+      <div className={styles.mapDiffPlaceholder}>
         <Flex align="center" gap={2} justify="center" padding={3}>
           <Text muted size={1}>
             <ImageIcon />
@@ -48,7 +48,7 @@ export function StaticMapDiffPreview({value}: {value?: MapValue}) {
 
   return (
     <img
-      className={mapDiffImage}
+      className={styles.mapDiffImage}
       alt=""
       src={url}
       onError={() => setFailed(true)}

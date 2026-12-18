@@ -1,0 +1,4 @@
+/* `.panel.panel` outranks the width @sanity/ui's Container sets on itself */
+.panel.panel {
+  width: auto;
+}

@@ -1,9 +1,12 @@
 import {AddIcon} from '@sanity/icons/Add'
-import type {FC} from 'react'
+import {Flex, Spinner} from '@sanity/ui'
+import {type FC, lazy, Suspense} from 'react'
 
-import TreeDeskStructure from './TreeDeskStructure'
 import type {TreeDeskStructureProps} from './types'
 import throwError from './utils/throwError'
+
+// Reaches Studio document-store internals, which stay out of what a studio loads up front.
+const TreeDeskStructure = lazy(() => import('./TreeDeskStructure'))
 
 export interface TreeProps extends TreeDeskStructureProps {
   /**
@@ -40,7 +43,17 @@ const structureTreeValidator = (props: TreeProps): FC => {
     throwError('invalidReferenceTo', `(documentId "${documentId}")`)
   }
 
-  return (structureProps) => <TreeDeskStructure {...structureProps} options={props} />
+  return (structureProps) => (
+    <Suspense
+      fallback={
+        <Flex padding={5} align="center" justify="center" height="fill">
+          <Spinner width={4} muted />
+        </Flex>
+      }
+    >
+      <TreeDeskStructure {...structureProps} options={props} />
+    </Suspense>
+  )
 }
 
 export default function createStructureHierarchy(props: TreeProps) {

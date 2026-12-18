@@ -1,5 +1,8 @@
 # @sanity/personalization-plugin
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/personalization-plugin/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/personalization-plugin)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/personalization-plugin/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/personalization-plugin)
+
 ## Previously known as @sanity/personalisation-plugin
 
 This plugin allows users to add a/b/n testing experiments to individual fields and page-level experiments.
@@ -52,6 +55,8 @@ Once configured you can query the values using the ids of the experiment and var
 > For Specific information about the Growthbook FieldLevel export see its [readme](./growthbook.md)
 >
 > For Specific information about the LaunchDarkly FieldLevel export see its [readme](./launchdarkly.md)
+>
+> For Specific information about the Confidence FieldLevel export see its [readme](./confidence.md)
 
 ## Installation
 
@@ -158,12 +163,12 @@ fields: [
 When editors open a document with this field, they can:
 
 1. Enter a **default value** (shown to users not in an experiment)
-2. Click the <img src="./beaker.svg" alt="beaker icon" width="28"> **beaker icon** ("Add experiment") to assign an experiment
+2. Click the <img src="./tiers.svg" alt="tiers icon" width="28"> **tiers icon** ("Add experiment") to assign an experiment
 3. Enter **variant-specific values** for each variant in the experiment
 
-![Field-level experiment — click the beaker icon to add an experiment](./field-experiment.png)
+![Field-level experiment — click the tiers icon to add an experiment](./field-experiment.png)
 
-> 💡 **Tip:** Look for the <img src="./beaker.svg" alt="beaker icon" width="28"> beaker icon in the field toolbar — clicking it opens the experiment picker where you can assign an experiment and enter variant-specific values.
+> 💡 **Tip:** Look for the <img src="./tiers.svg" alt="tiers icon" width="28"> tiers icon in the field toolbar — clicking it opens the experiment picker where you can assign an experiment and enter variant-specific values.
 
 ## Loading Experiments
 
@@ -275,9 +280,9 @@ Note that the `name` key in the field definition is used to name the generated f
 
 You can use this plugin to A/B test entire pages by experimenting on reference fields. This is useful when you want to show completely different page content to different user segments.
 
-![Page-level experiment — click the beaker icon to add an experiment](./page-experiment.png)
+![Page-level experiment — click the tiers icon to add an experiment](./page-experiment.png)
 
-> 💡 **Tip:** Just like field-level experiments, click the <img src="./beaker.svg" alt="beaker icon" width="28"> beaker icon on the reference field to assign an experiment and configure variant-specific pages.
+> 💡 **Tip:** Just like field-level experiments, click the <img src="./tiers.svg" alt="tiers icon" width="28"> tiers icon on the reference field to assign an experiment and configure variant-specific pages.
 
 ### Step 1: Configure the Plugin with a Reference Field
 
@@ -601,7 +606,7 @@ export default async function Page() {
 
 ### Third-Party Integration
 
-For advanced use cases, you can integrate with experimentation platforms like GrowthBook, LaunchDarkly, or Amplitude. These platforms handle variant assignment and provide analytics. See the [GrowthBook](./growthbook.md) and [LaunchDarkly](./launchdarkly.md) integration guides for details.
+For advanced use cases, you can integrate with experimentation platforms like GrowthBook, LaunchDarkly, Confidence, or Amplitude. These platforms handle variant assignment and provide analytics. See the [GrowthBook](./growthbook.md), [LaunchDarkly](./launchdarkly.md) and [Confidence](./confidence.md) integration guides for details.
 
 ## Split testing (URL-based)
 

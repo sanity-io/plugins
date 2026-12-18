@@ -47,6 +47,7 @@ import {personalizationExample} from '#personalization'
 import {presetsWorkspace} from '#presets'
 import {richDateInputExample} from '#rich-date-input'
 import {sanityNaiveHtmlSerializerExample} from '#sanity-naive-html-serializer'
+import {scheduledPublishingExample} from '#scheduled-publishing'
 import {scriptRunnerTool} from '#script-runner'
 import {sfccExample} from '#sfcc'
 import {shopifyAssetsExample} from '#shopify-assets'
@@ -63,9 +64,6 @@ import {workflowExample} from '#workflow'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'plugins'
-// Keeps recently used tools mounted behind React's `<Activity>` when switching tools, so plugin
-// tools get exercised with their effects torn down while hidden and re-created on reveal.
-const beta = {reactActivityMode: {enabled: true}} satisfies WorkspaceOptions['beta']
 
 function createWorkspace(
   config: Omit<WorkspaceOptions, 'projectId' | 'dataset' | 'basePath'>,
@@ -73,7 +71,6 @@ function createWorkspace(
   return {
     projectId,
     dataset,
-    beta,
     ...config,
     basePath: `/${config.name}`,
   }
@@ -89,7 +86,7 @@ export default defineConfig([
     name: 'home',
     title: 'Home',
     icon: HomeIcon,
-    beta: {...beta, variants: {enabled: true}},
+    beta: {variants: {enabled: true}},
     plugins: [
       // Order matters for the top navigation: Workspaces Home, Structure, then
       // the most-used plugin tools first.
@@ -141,10 +138,9 @@ export default defineConfig([
       scriptRunnerTool(),
       debugSecrets(),
       vercelProtectionBypassTool(),
-      visionTool({
-        beta: {redesign: {enabled: true}},
-      }),
+      visionTool(),
       themerExample(),
+      // add new plugins here
     ],
   }),
   // Re-registers `internationalizedArray` with async languages loaded from
@@ -175,6 +171,15 @@ export default defineConfig([
     title: 'sfcc: Salesforce Commerce Cloud',
     plugins: [sfccExample(), themerTool()],
   }),
+  // On Studio v6 releases without sanity#16704 the built-in scheduled publishing would show next
+  // to the plugin, so it gets a workspace of its own instead of joining Home.
+  createWorkspace({
+    name: 'scheduled-publishing',
+    title: 'scheduled-publishing: Scheduled Publishing',
+    plugins: [structureTool(), scheduledPublishingExample(), themerTool()],
+    // Scheduled Drafts replaces the plugin's Schedule action on drafts while it is on
+    scheduledDrafts: {enabled: false},
+  }),
   // Defines `product`/`article`; `product` collides with the sfcc workspace.
   createWorkspace({
     name: 'workflow',
@@ -186,7 +191,6 @@ export default defineConfig([
   {
     projectId,
     dataset: 'test',
-    beta,
     name: 'cross-dataset-duplicator-target',
     title: 'cross-dataset-duplicator: Target',
     basePath: '/cross-dataset-duplicator-target',

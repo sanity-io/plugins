@@ -3,7 +3,7 @@ import {useState, useEffect} from 'react'
 import {type SanityDocument, useClient} from 'sanity'
 
 import type {DuplicatorProps} from './Duplicator'
-import Duplicator from './Duplicator'
+import {Duplicator} from './lazyComponents'
 
 export default function DuplicatorWrapper(props: DuplicatorProps) {
   const {docs, token, pluginConfig, onDuplicated} = props

@@ -1,5 +1,8 @@
 # Vercel Dashboard Widget (for Sanity)
 
+[![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-dashboard-widget-vercel/badge.svg)](https://are-we-v6-yet.sanity.dev/package/sanity-plugin-dashboard-widget-vercel)
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-dashboard-widget-vercel/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-dashboard-widget-vercel)
+
 View your recent [Vercel](https://vercel.com/) deployments and manually trigger builds directly from your [Sanity](https://www.sanity.io/) dashboard.
 
 ![image](https://user-images.githubusercontent.com/209129/112195398-d0bf8380-8c01-11eb-8857-60c37ae50326.jpg)

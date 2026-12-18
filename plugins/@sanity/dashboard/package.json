@@ -1,6 +1,6 @@
 {
   "name": "@sanity/dashboard",
-  "version": "6.0.22",
+  "version": "7.0.2",
   "description": "Tool for rendering dashboard widgets",
   "keywords": [
     "cms",
@@ -10,6 +10,7 @@
     "realtime",
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "sanity-tool"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/dashboard#readme",
@@ -27,6 +28,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -67,6 +71,6 @@
     "styled-components": "catalog:peer"
   },
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   }
 }
