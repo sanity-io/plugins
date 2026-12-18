@@ -66,6 +66,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/video.js": "catalog:",
+    "jsdom": "catalog:",
     "lightningcss": "catalog:",
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
