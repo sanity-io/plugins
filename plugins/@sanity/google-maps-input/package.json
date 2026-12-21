@@ -58,7 +58,6 @@
   },
   "scripts": {
     "build": "tsdown",
-    "prebuild": "pnpm --filter @repo/css-modules-kit run generate:google-maps-input",
     "prepack": "turbo run build"
   },
   "dependencies": {

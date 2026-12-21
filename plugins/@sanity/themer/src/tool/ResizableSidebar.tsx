@@ -131,6 +131,7 @@ export default function ResizableSidebar({
           onPointerUp={handlePointerUp}
           // oxlint-disable-next-line prefer-tag-over-role -- a window splitter is a focusable, draggable separator, which an hr is not
           role="separator"
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a focusable window splitter requires tabIndex={0} per WAI-ARIA
           tabIndex={0}
         />
         <Box height="fill" overflow="hidden">
