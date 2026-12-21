@@ -173,6 +173,7 @@ export default defineConfig({
     lightningcss: {exclude: Features.LightDark},
   },
   experimental: {hoistCssImportsToEntry: true},
+  dts: {tsgo: {runExternalCode: true}},
 }) satisfies Promise<UserConfig | UserConfig[]>
 ```
 
@@ -196,23 +197,24 @@ hand-edit there. After the first build the export block looks like:
 }
 ```
 
-## Step 4: Generate typings for the modules
+## Step 4: Configure TypeScript content mapping for the modules
 
-css-modules-kit writes a gitignored `X.module.css.d.ts` for every module under the workspace's
-`generated/` directory, so a misspelled class fails `pnpm lint` with `TS2551`.
+`css-modules-content-mapper` (installed at the monorepo root) types `*.module.css` files natively
+with no generated `.d.ts` files on disk, so a misspelled class fails `pnpm lint` with `TS2551`.
 
-1. In `packages/@repo/css-modules-kit/package.json`, add a
-   `"generate:<name>": "cmk --clean --project ../../../plugins/<workspace>"` script and chain it
-   into `generate`.
-2. In the workspace's `package.json`, add
-   `"prebuild": "pnpm --filter @repo/css-modules-kit run generate:<name>"`. Keep it to the
-   workspace's own script: `cmk --clean` wipes the output directory, so builds running in parallel
-   must not regenerate each other's typings.
-3. In the workspace's `tsconfig.json`, copy themer's setup: add `"src/**/*.module.css"` to
-   `include`, `"rootDirs": [".", "generated"]` to `compilerOptions`, and
-   `"cmkOptions": {"enabled": true, "container": true, "namedExports": true}`.
+In the workspace's `tsconfig.json`, add:
 
-Run `pnpm css:types` to generate them.
+```jsonc
+"contentMappers": [
+  {
+    "package": "css-modules-content-mapper",
+    "extensions": [".module.css"]
+  }
+]
+```
+
+And ensure `tsdown.config.ts` sets `dts: {tsgo: {runExternalCode: true}}` (shown in Step 3) so
+declaration emit runs the content mapper.
 
 ## Step 5: Update dependencies
 
@@ -301,8 +303,8 @@ Migrate styling from styled-components to CSS Modules, published as the `./bundl
       imports; component layer preserved where call sites need it
 - [ ] Custom properties namespaced per workspace and component; inline styles typed through
       `CSSProperties` interfaces
-- [ ] `tsdown.config.ts`: `styledComponents` removed, themer's `css` option added
-- [ ] css-modules-kit script, `prebuild`, and tsconfig `rootDirs`/`cmkOptions` added
+- [ ] `tsdown.config.ts`: `styledComponents` removed, themer's `css` option and `dts: {tsgo: {runExternalCode: true}}` added
+- [ ] `tsconfig.json`: `contentMappers` configured with `css-modules-content-mapper` and `extensions: [".module.css"]`
 - [ ] `package.json`: `@tsdown/css` and `lightningcss` devDeps added; `styled-components` peer
       removed; `sanity` / `@sanity/ui` peer variants verified aligned in `pnpm-lock.yaml`
 - [ ] `vitest.config.ts` sets `css: {include: [/\.module\.css$/]}`

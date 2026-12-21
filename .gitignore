@@ -172,6 +172,3 @@ __screenshots__
 
 # @rolldown/perf-kit state (`pnpm perf-kit`)
 .perf-kit
-
-# CSS module typings css-modules-kit writes (`pnpm css:types`)
-**/generated/**/*.module.css.d.ts

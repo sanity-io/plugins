@@ -30,4 +30,5 @@ export default defineConfig({
   // Moves CSS imports Rolldown leaves in content-hashed chunks into the entries, so only the
   // entries are side-effectful
   experimental: {hoistCssImportsToEntry: true},
+  dts: {tsgo: {runExternalCode: true}},
 }) satisfies Promise<UserConfig | UserConfig[]>

@@ -54,7 +54,6 @@
   },
   "scripts": {
     "build": "tsdown",
-    "prebuild": "pnpm --filter @repo/css-modules-kit run generate:scheduled-publishing",
     "prepack": "turbo run build"
   },
   "dependencies": {
