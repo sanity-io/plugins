@@ -649,6 +649,11 @@ export type BynderTest = {
   Title?: string
   image1?: BynderAsset
   image2?: BynderAsset
+  gallery?: Array<
+    {
+      _key: string
+    } & BynderAsset
+  >
 }
 
 export type BynderAsset = {
