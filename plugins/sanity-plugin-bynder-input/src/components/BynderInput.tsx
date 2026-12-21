@@ -4,6 +4,7 @@ import {useState, lazy, useTransition} from 'react'
 import {type ObjectInputProps, PatchEvent, set, unset} from 'sanity'
 
 import type {BynderAssetOptions, BynderAssetValue} from '../schema/bynder.asset'
+import {mergeCompactViewOptions, resolveBynderAssetValue} from '../utils/asset'
 
 import './BynderInput.css'
 
@@ -26,45 +27,6 @@ export interface BynderInputProps extends ObjectInputProps<BynderAssetValue> {
   pluginConfig: BynderConfig
 }
 
-const getPreviewUrl = (asset: Record<string, any>, addInfo: Record<string, any>) => {
-  switch (asset['type']) {
-    case 'VIDEO':
-      return asset['previewUrls'][0]
-    default:
-      return addInfo['selectedFile'] ? addInfo['selectedFile']?.url : asset['webImage'].url
-  }
-}
-
-const getVideoUrl = (asset: Record<string, any>) => {
-  if (asset['type'] === 'VIDEO') {
-    // if original asset is available (public videos only) use that if not fall back to the preview url
-    return asset['files']?.original?.url ?? asset['previewUrls'][0]
-  }
-  return null
-}
-
-const getAspectRatio = (dimensions: {width: number; height: number}): number =>
-  dimensions.height / dimensions.width
-
-const getVideoAspectRatio = (previewImageUrl: string) =>
-  new Promise((resolve, reject) => {
-    const img = new Image()
-
-    // oxlint-disable-next-line prefer-add-event-listener
-    img.onload = () => {
-      resolve(
-        getAspectRatio({
-          width: img.width,
-          height: img.height,
-        }),
-      )
-    }
-    // oxlint-disable-next-line prefer-add-event-listener
-    img.onerror = (err) => reject(err)
-
-    img.src = previewImageUrl
-  })
-
 export function BynderInput(props: BynderInputProps): React.JSX.Element {
   const {value, readOnly, schemaType, pluginConfig, onChange} = props
   const [isOpen, setIsOpen] = useState(false)
@@ -72,79 +34,31 @@ export function BynderInput(props: BynderInputProps): React.JSX.Element {
   // Merge field-level options with global plugin config
   // oxlint-disable-next-line no-unsafe-type-assertion
   const fieldOptions = schemaType.options as BynderAssetOptions | undefined
-  const compactViewOptions = {
-    ...pluginConfig.compactViewOptions,
-    ...(fieldOptions?.assetTypes && {
-      // oxlint-disable-next-line no-unsafe-type-assertion
-      assetTypes: fieldOptions.assetTypes.map((t) => t.toUpperCase()) as (
-        | 'IMAGE'
-        | 'VIDEO'
-        | 'AUDIO'
-      )[],
-    }),
-    ...(fieldOptions?.assetFilter && {assetFilter: fieldOptions.assetFilter}),
-  }
+  const compactViewOptions = mergeCompactViewOptions(pluginConfig, fieldOptions)
 
   const removeValue = () => {
     onChange(PatchEvent.from([unset()]))
   }
 
   const onSuccess = (assets: unknown[], addInfo: AdditionalInfo) => {
-    // oxlint-disable-next-line no-unsafe-type-assertion
-    const asset = assets[0] as Record<string, any>
-    const webImage = asset['files']?.['webImage']
-
-    const aspectRatio = webImage
-      ? getAspectRatio({
-          width: webImage.width,
-          height: webImage.height,
-        })
-      : undefined
+    const asset = assets[0]
+    if (!asset) {
+      setIsOpen(false)
+      return
+    }
 
     const persistRawFields = fieldOptions?.persistRawFields ?? pluginConfig.persistRawFields ?? true
 
-    const mediaData = {
-      // When `persistRawFields` is true (the default), spread the full raw Bynder
-      // asset payload first; explicit fields below then override with the
-      // canonical, computed, or mapped values declared in the schema.
-      ...(persistRawFields ? asset : {}),
-
-      _key: value?._key,
-      _type: schemaType.name,
-
-      id: asset['id'],
-      name: asset['name'],
-      databaseId: asset['databaseId'],
-      type: asset['type'],
-      description: asset['description'],
-
-      previewUrl: getPreviewUrl(asset, addInfo),
-      previewImg: webImage?.url,
-      datUrl: asset['files']?.['transformBaseUrl']?.url,
-      videoUrl: getVideoUrl(asset),
-      aspectRatio,
-      selectedUrl: addInfo.selectedFile?.url,
-      width: webImage?.width,
-      height: webImage?.height,
-    }
-
-    if (asset['type'] === 'VIDEO') {
-      getVideoAspectRatio(webImage?.url ?? '')
-        // oxlint-disable-next-line always-return
-        .then((ratio) => {
-          onChange(PatchEvent.from([set({...mediaData, aspectRatio: ratio})]))
-          setIsOpen(false)
-        })
-        .catch((err) => {
-          // video aspect ratio couldn't be set, but should still set the rest of the data
-          console.error('Error setting video aspect ratio:', err)
-          onChange(PatchEvent.from([set(mediaData)]))
-          setIsOpen(false)
-        })
-    } else {
+    const applyAsset = async () => {
+      const mediaData = await resolveBynderAssetValue(asset, addInfo, {
+        schemaTypeName: schemaType.name,
+        key: value?._key,
+        persistRawFields,
+      })
       onChange(PatchEvent.from([set(mediaData)]))
       setIsOpen(false)
     }
+    void applyAsset()
   }
 
   let preview

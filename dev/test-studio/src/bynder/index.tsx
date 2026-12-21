@@ -1,4 +1,4 @@
-import {definePlugin, defineType, defineField} from 'sanity'
+import {defineArrayMember, defineField, definePlugin, defineType} from 'sanity'
 import {bynderInputPlugin} from 'sanity-plugin-bynder-input'
 
 const bynderTest = defineType({
@@ -24,6 +24,19 @@ const bynderTest = defineType({
       options: {
         assetTypes: ['video', 'audio'],
       },
+    }),
+    defineField({
+      type: 'array',
+      name: 'gallery',
+      title: 'Gallery',
+      of: [
+        defineArrayMember({
+          type: 'bynder.asset',
+          options: {
+            assetTypes: ['image'],
+          },
+        }),
+      ],
     }),
   ],
 })

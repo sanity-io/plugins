@@ -1,7 +1,21 @@
-import {definePlugin, type Plugin, isObjectInputProps, type SchemaType} from 'sanity'
+import type {ComponentType} from 'react'
+import {
+  type ArrayInputFunctionsProps,
+  type ArraySchemaType,
+  ArrayOfObjectsFunctions,
+  definePlugin,
+  isArrayOfObjectsInputProps,
+  isObjectInputProps,
+  type ObjectItem,
+  type Plugin,
+} from 'sanity'
 
+import {BynderArrayFunctions} from './components/BynderArrayFunctions'
 import {BynderInput, type BynderConfig} from './components/BynderInput'
 import {bynderAssetSchema, type BynderAssetValue} from './schema/bynder.asset'
+import {isType} from './utils/asset'
+
+type ArrayFunctions = ComponentType<ArrayInputFunctionsProps<ObjectItem, ArraySchemaType>>
 
 export const bynderInputPlugin: Plugin<Partial<BynderConfig>> = definePlugin(
   (config: Partial<BynderConfig>) => {
@@ -15,6 +29,19 @@ export const bynderInputPlugin: Plugin<Partial<BynderConfig>> = definePlugin(
         ...config?.compactViewOptions,
       },
       persistRawFields: config?.persistRawFields,
+    }
+
+    const wrappedArrayFunctions = new WeakMap<ArrayFunctions, ArrayFunctions>()
+    function withBynderArrayFunctions(Functions: ArrayFunctions): ArrayFunctions {
+      const cached = wrappedArrayFunctions.get(Functions)
+      if (cached) {
+        return cached
+      }
+      const Wrapped: ArrayFunctions = (props) => (
+        <BynderArrayFunctions {...props} Functions={Functions} pluginConfig={reqConfig} />
+      )
+      wrappedArrayFunctions.set(Functions, Wrapped)
+      return Wrapped
     }
 
     return {
@@ -36,6 +63,17 @@ export const bynderInputPlugin: Plugin<Partial<BynderConfig>> = definePlugin(
                 />
               )
             }
+            if (
+              isArrayOfObjectsInputProps(props) &&
+              props.schemaType.of.some((t) => isType(t, bynderAssetSchema.name))
+            ) {
+              return props.renderDefault({
+                ...props,
+                arrayFunctions: withBynderArrayFunctions(
+                  props.arrayFunctions ?? ArrayOfObjectsFunctions,
+                ),
+              })
+            }
             return props.renderDefault(props)
           },
         },
@@ -43,13 +81,3 @@ export const bynderInputPlugin: Plugin<Partial<BynderConfig>> = definePlugin(
     }
   },
 )
-
-function isType(schemaType: SchemaType, name: string): boolean {
-  if (schemaType.name === name) {
-    return true
-  }
-  if (schemaType.type) {
-    return isType(schemaType.type, name)
-  }
-  return false
-}
