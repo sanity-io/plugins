@@ -565,7 +565,7 @@ snapshots:
 			},
 			"devDependencies": {
 				"@tsconfig/vite-react": {
-					"specifier": "^8.1.1",
+					"specifier": "^8.1.2",
 					"version": "8.1.2",
 				},
 				"@types/react": "catalog:",
@@ -726,7 +726,7 @@ snapshots:
 			},
 			"devDependencies": {
 				"@tsconfig/vite-react": {
-					"specifier": "^8.1.1",
+					"specifier": "^8.1.2",
 					"version": "8.1.2",
 				},
 				"@types/node": {
@@ -817,7 +817,7 @@ snapshots:
 			},
 			"devDependencies": {
 				"@tsconfig/vite-react": {
-					"specifier": "^8.1.1",
+					"specifier": "^8.1.2",
 					"version": "8.1.2",
 				},
 				"@types/node": {

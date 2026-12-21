@@ -77,7 +77,7 @@
     "ui5": "npm:@sanity/ui@5.0.0-alpha.31"
   },
   "devDependencies": {
-    "@tsconfig/vite-react": "^8.1.1",
+    "@tsconfig/vite-react": "^8.1.2",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
