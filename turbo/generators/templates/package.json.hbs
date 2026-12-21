@@ -42,9 +42,6 @@
   ],
   "scripts": {
     "build": "tsdown",
-{{#if hasCssModules}}
-    "prebuild": "pnpm --filter @repo/css-modules-kit run generate:{{ cssTypesName name }}",
-{{/if}}
     "prepack": "turbo run build"
   },
 {{#if dependencies}}
