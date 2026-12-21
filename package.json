@@ -52,7 +52,7 @@
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.2.0",
     "@vitest/coverage-v8": "catalog:",
     "eslint-plugin-storybook": "^10.6.10",
     "knip": "^6.33.0",
