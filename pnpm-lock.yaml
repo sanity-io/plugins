@@ -385,7 +385,7 @@ snapshots:
 					"version": "19.3.1",
 				},
 				"react-photo-album": {
-					"specifier": "^3.6.0",
+					"specifier": "^3.6.2",
 					"version": "3.6.2",
 				},
 				"react-rx": {
