@@ -9,6 +9,7 @@ import type {PluginConfig} from './types'
 /**
  * Plugin: Cross Dataset Duplicator
  * @public
+ * @deprecated This plugin stores an API token in the dataset. See the README for how to migrate.
  */
 export const crossDatasetDuplicator = definePlugin<Partial<PluginConfig> | void>((config = {}) => {
   const pluginConfig = {...DEFAULT_CONFIG, ...config}

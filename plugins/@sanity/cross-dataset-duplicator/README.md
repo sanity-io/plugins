@@ -3,10 +3,54 @@
 [![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/cross-dataset-duplicator/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/cross-dataset-duplicator)
 [![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/cross-dataset-duplicator/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/cross-dataset-duplicator)
 
+> [!CAUTION]
+> **This package is deprecated.** Don't use it in new projects, and migrate existing projects away from it.
+>
+> The plugin stores a Sanity API token in a document in your dataset, `secrets.CrossDatasetDuplicator`. Anyone who can read that document can use the token with all of its permissions, even if their own access is more limited. That includes read-only project members, read-only API tokens, and anyone with an export or a copy of the dataset.
+>
+> If you have used this plugin, [revoke the stored token and migrate](#migrating-from-this-plugin). Uninstalling the plugin does not remove the token.
+
 Sanity Studio Tool and Document Action for empowering content editors to migrate Documents and Assets between Sanity Datasets and Projects from inside the Studio.
 
-> [!IMPORTANT]
-> You may not need this plugin. It was developed long before Sanity had fully-featured [live preview, visual editing](https://www.sanity.io/docs/visual-editing/introduction-to-visual-editing), [perspectives](https://www.sanity.io/docs/content-lake/perspectives) and [content releases](https://www.sanity.io/docs/user-guides/content-releases) which are more seamless ways to stage and preview content before publishing into production. It is recommended you investigate these features first before using this plugin.
+## Migrating from this plugin
+
+### 1. Revoke and delete the stored token
+
+1. Delete the API token under **API > Tokens** in [Manage](https://www.sanity.io/manage). Do this first: deleting the document does not invalidate the token, which can live on in document history, exports and dataset copies. If anything else uses the same token, create a new one for it afterwards.
+2. Delete the `secrets.CrossDatasetDuplicator` document from every dataset you used the plugin in, and from any dataset copied or imported from one of those:
+
+   ```sh
+   npx sanity@latest documents delete secrets.CrossDatasetDuplicator --dataset production
+   ```
+
+3. Remove `crossDatasetDuplicator()` and any other imports from this package from your Studio, uninstall the package and redeploy. Until then the plugin asks for a new token when it is opened. Don't enter one.
+
+### 2. Choose a replacement
+
+None of these store a token in your content. Run the CLI commands from your Studio folder.
+
+**Copy a whole dataset within a project.** Use [Cloud Clone](https://www.sanity.io/docs/content-lake/how-to-use-cloud-clone-for-datasets), available on the Enterprise plan:
+
+```sh
+npx sanity@latest dataset copy production staging
+```
+
+**Copy a whole dataset between projects, or without Cloud Clone.** Export it, then import the file. Both commands use your own CLI login:
+
+```sh
+npx sanity@latest dataset export production production.tar.gz
+npx sanity@latest dataset import production.tar.gz staging --project <target-project-id>
+```
+
+Add `--missing` to the import to skip documents that already exist, or `--replace` to overwrite them.
+
+**Copy selected documents.** Write a script with [`@sanity/client`](https://www.sanity.io/docs/apis-and-sdks/js-client-getting-started) and run it outside the Studio. Locally, `npx sanity exec script.ts --with-user-token` uses your own CLI login. In CI or on a server, read a token from an environment variable.
+
+**Copy documents automatically when they change.** Use a [Sanity Function](https://www.sanity.io/docs/functions/functions-introduction), and keep any token it needs in a [function environment variable](https://www.sanity.io/docs/functions/function-env-vars).
+
+**Stage or preview content before publishing.** You may not need a second dataset. Look at [visual editing](https://www.sanity.io/docs/visual-editing/introduction-to-visual-editing), [perspectives](https://www.sanity.io/docs/content-lake/perspectives) and [content releases](https://www.sanity.io/docs/user-guides/content-releases).
+
+Give each token only the permissions it needs, and never put one in a `SANITY_STUDIO_` environment variable. Those are bundled into the Studio's JavaScript, where anyone who can load the Studio can read them.
 
 ## Installation
 
@@ -155,7 +199,7 @@ const DuplicatorAction = ({published, onComplete}: DocumentActionProps) => {
 
 To Duplicate the original files of Assets, an API Token with Viewer permissions is required. You will be prompted for this the first time you attempt to use either the Tool or Document Action on any Dataset.
 
-This plugin uses [Sanity Secrets](https://github.com/sanity-io/sanity-studio-secrets/) to store the token in the Dataset itself.
+This plugin uses [Sanity Secrets](https://github.com/sanity-io/sanity-studio-secrets/) to store the token in the Dataset itself, which is why it is deprecated.
 
 You can [create API tokens in Manage](https://sanity.io/manage)
 

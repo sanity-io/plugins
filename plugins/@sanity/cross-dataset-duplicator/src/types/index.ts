@@ -9,6 +9,7 @@ type PreDefinedQuery = {
  * A single allowed migration target.
  * If `projectId` is omitted, the target is only allowed within the source project.
  * @public
+ * @deprecated This plugin stores an API token in the dataset. See the README for how to migrate.
  */
 export type MigrationTarget = {
   projectId?: string
@@ -18,6 +19,7 @@ export type MigrationTarget = {
 /**
  * Restricts which Datasets (and Projects) a given source Dataset may migrate to.
  * @public
+ * @deprecated This plugin stores an API token in the dataset. See the README for how to migrate.
  */
 export type MigrationFilter = {
   sourceDataset: string
@@ -27,6 +29,7 @@ export type MigrationFilter = {
 /**
  * Plugin configuration
  * @public
+ * @deprecated This plugin stores an API token in the dataset. See the README for how to migrate.
  */
 export interface PluginConfig {
   apiVersion?: string
@@ -41,6 +44,7 @@ export interface PluginConfig {
 /**
  * Cross Dataset Duplicator document action props
  * @public
+ * @deprecated This plugin stores an API token in the dataset. See the README for how to migrate.
  */
 export type CrossDatasetDuplicatorActionProps = {
   docs: SanityDocument[]
