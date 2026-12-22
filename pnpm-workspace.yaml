@@ -93,7 +93,7 @@ catalog:
   typescript: 7.1.2
   valibot: ^1.6.0
   validate-npm-package-name: ^8.0.0
-  video.js: ^7.21.7
+  video.js: ^8.24.2
   vite: ^8.4.5
   vitest: ^5.1.2
   xstate: ^5.33.5
