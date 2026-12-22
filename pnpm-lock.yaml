@@ -385,7 +385,7 @@ snapshots:
 					"version": "19.3.1",
 				},
 				"react-photo-album": {
-					"specifier": "^3.6.0",
+					"specifier": "^3.6.2",
 					"version": "3.6.2",
 				},
 				"react-rx": {
@@ -2649,8 +2649,8 @@ snapshots:
 					"version": "6.1.1",
 				},
 				"react-photo-album": {
-					"specifier": "^2.4.1",
-					"version": "2.4.1",
+					"specifier": "^3.6.2",
+					"version": "3.6.2",
 				},
 				"rxjs": "catalog:",
 				"video.js": "catalog:",
@@ -30548,17 +30548,6 @@ snapshots:
 			},
 			"dependencies": {
 				"jerrypick": "1.1.2",
-			},
-		},
-
-		"react-photo-album@2.4.1": {
-			"integrity": "sha512-dzqP5QbYAugA0uZTl3qsVldckzDXYDkDOvA8CpACl51hSEfhJmCfwhbnI4WBHnETQHv48nnNQ1jhrulst8njLA==",
-			"engines": {"node": ">=12"},
-			"peerDependencies": {
-				"react": {
-					"specifier": ">=16.8.0",
-					"version": "19.3.1",
-				},
 			},
 		},
 
