@@ -205,8 +205,8 @@ snapshots:
 					"version": "6.0.11",
 				},
 				"@portabletext/to-html": {
-					"specifier": "^5.0.3",
-					"version": "5.0.3",
+					"specifier": "^6.0.0",
+					"version": "6.0.0",
 				},
 				"@portabletext/types": {
 					"specifier": "^4.0.3",
@@ -14297,15 +14297,6 @@ snapshots:
 		"@portabletext/schema@3.1.2": {
 			"integrity": "sha512-JCb5fyfp5vsUCmn5RiNYCQcjnAHraajhrqooK0qDPNt73fst07IQaLZTjFzm2PvHSh8J2mss+Vo1azJdbMJzuA==",
 			"engines": {"node": ">=22.12"},
-		},
-
-		"@portabletext/to-html@5.0.3": {
-			"integrity": "sha512-62xml8ywsBjsNHfaQsMEZbj5VvJhWcGq5e4PCZpyb5yWl5zxukBRKal42201t5nu2Vt+JEMj9ezKU776C0elrQ==",
-			"engines": {"node": ">=20.19 <22 || >=22.12"},
-			"dependencies": {
-				"@portabletext/toolkit": "5.0.2",
-				"@portabletext/types": "4.0.3",
-			},
 		},
 
 		"@portabletext/to-html@6.0.0": {
