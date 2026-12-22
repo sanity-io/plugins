@@ -113,6 +113,14 @@ export default defineConfig({
       },
     },
     {
+      // The whole package is deprecated, so it can't avoid its own deprecated API
+      files: [
+        'plugins/@sanity/cross-dataset-duplicator/src/**/*.{ts,tsx}',
+        'dev/test-studio/src/cross-dataset-duplicator/**/*.tsx',
+      ],
+      rules: {'typescript/no-deprecated': 'off'},
+    },
+    {
       files: ['plugins/sanity-naive-html-serializer/src/**/*.ts'],
       rules: {
         'no-unsafe-type-assertion': 'off',

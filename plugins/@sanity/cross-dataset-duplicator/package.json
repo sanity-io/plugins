@@ -1,7 +1,7 @@
 {
   "name": "@sanity/cross-dataset-duplicator",
   "version": "3.0.3",
-  "description": "Empower content editors to migrate Documents and Assets between Sanity Projects and Datasets from inside Sanity Studio",
+  "description": "[DEPRECATED] Empower content editors to migrate Documents and Assets between Sanity Projects and Datasets from inside Sanity Studio",
   "keywords": [
     "sanity",
     "sanity-plugin",

@@ -11,6 +11,7 @@ type ConfigProviderProps = LayoutProps & {pluginConfig: Required<PluginConfig>}
 /**
  * Plugin config context hook from the Cross Dataset Duplicator plugin
  * @public
+ * @deprecated This plugin stores an API token in the dataset. See the README for how to migrate.
  */
 export function useCrossDatasetDuplicatorConfig() {
   const pluginConfig = useContext(CrossDatasetDuplicatorContext)

@@ -7,6 +7,7 @@ import {CrossDatasetDuplicatorAction} from '../components/CrossDatasetDuplicator
 /**
  * Document action from the Cross Dataset Duplicator plugin
  * @public
+ * @deprecated This plugin stores an API token in the dataset. See the README for how to migrate.
  */
 export const DuplicateToAction = (props: DocumentActionProps) => {
   const {draft, published} = props
