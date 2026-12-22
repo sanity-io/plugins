@@ -12,7 +12,7 @@
     "test": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "^1.66.1",
     "@sanity/client": "catalog:",
     "@types/node": "catalog:",
     "tsx": "catalog:",
