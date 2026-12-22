@@ -1,5 +1,11 @@
 # @sanity/plugin-kit
 
+## 12.3.0
+
+### Minor Changes
+
+- [#2594](https://github.com/sanity-io/plugins/pull/2594) [`af8bd8f`](https://github.com/sanity-io/plugins/commit/af8bd8f074050f0c5e50b311211b291dad6cd739) Thanks [@stipsan](https://github.com/stipsan)! - The README that `init` and `inject` write now opens with a badge for each Sanity Studio major the plugin's `sanity` peer range allows, v6 then v7, which links to the plugin's page on that major's report (such as https://are-we-v7-yet.sanity.dev) and shows whether its latest release supports it.
+
 ## 12.2.0
 
 ### Minor Changes

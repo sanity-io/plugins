@@ -1,5 +1,15 @@
 # sanity-plugin-bynder-input
 
+## 6.1.0
+
+### Minor Changes
+
+- [#2593](https://github.com/sanity-io/plugins/pull/2593) [`194772d`](https://github.com/sanity-io/plugins/commit/194772df09f0b299a74d21800acb06d845b8eef3) Thanks [@stipsan](https://github.com/stipsan)! - Add multi-select Bynder asset insertion for array fields containing `bynder.asset` items via Compact View's `MultiSelect` mode.
+
+### Patch Changes
+
+- [#2594](https://github.com/sanity-io/plugins/pull/2594) [`af8bd8f`](https://github.com/sanity-io/plugins/commit/af8bd8f074050f0c5e50b311211b291dad6cd739) Thanks [@stipsan](https://github.com/stipsan)! - Add README badges that show whether the package supports each Sanity Studio major its `sanity` peer range allows
+
 ## 6.0.2
 
 ### Patch Changes
