@@ -91,7 +91,7 @@ catalog:
   tsrs: 7.1.0
   tsx: ^4.23.16
   typescript: 7.1.2
-  valibot: ^1.5.0
+  valibot: ^1.6.0
   validate-npm-package-name: ^8.0.0
   video.js: ^7.21.7
   vite: ^8.4.5
