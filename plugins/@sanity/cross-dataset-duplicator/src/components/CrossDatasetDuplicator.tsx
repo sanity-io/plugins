@@ -15,7 +15,8 @@ const secretConfigKeys = [
     key: 'bearerToken',
     title:
       'An API token with Viewer permissions is required to duplicate the original files of assets, and will be used for all Duplications. Create one at sanity.io/manage',
-    description: '',
+    description:
+      'This plugin is deprecated. It saves the token in a document in this dataset, and anyone who can read that document can use the token. Migrate to an alternative instead of adding one.',
   },
 ]
 
