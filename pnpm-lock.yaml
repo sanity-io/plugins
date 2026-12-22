@@ -2474,7 +2474,7 @@ snapshots:
 			"dependencies": {
 				"@hookform/resolvers": "catalog:media",
 				"@reduxjs/toolkit": {
-					"specifier": "^2.12.0",
+					"specifier": "^2.16.0",
 					"version": "2.16.0",
 				},
 				"@sanity/client": "catalog:",
