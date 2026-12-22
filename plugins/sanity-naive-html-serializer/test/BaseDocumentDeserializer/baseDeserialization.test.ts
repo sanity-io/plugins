@@ -15,6 +15,8 @@ import customStyles from '../__fixtures__/customStyles.json'
 import {
   annotationAndInlineBlocks,
   documentLevelArticle,
+  findByClass,
+  getHTMLNode,
   inlineDocumentLevelArticle,
   inlineSchema,
   schema,
@@ -24,6 +26,7 @@ import {
   addedCustomDeserializers,
   addedCustomSerializers,
   getDeserialized,
+  getSerialized,
 } from '../helpers'
 
 const fixturesDir = join(dirname(fileURLToPath(import.meta.url)), '../__fixtures__')
@@ -293,6 +296,53 @@ test('Deserialized list items should preserve level, style and tag', () => {
   expect(deserializedListItem.children[0].text).toEqual(origListItem.children[0].text)
   expect(deserializedNestedListItem.children[0].text).toEqual(origNestedListItem.children[0].text)
 })
+
+test.each(['bullet', 'number'])(
+  'Deeply nested %s list items keep their level, style and text without a parent item',
+  (listItem) => {
+    const listBlock = (key: string, level: number, style: string) => ({
+      _type: 'block',
+      _key: key,
+      style,
+      level,
+      listItem,
+      markDefs: [],
+      children: [{_type: 'span', _key: `${key}-span`, marks: [], text: `Item ${key}`}],
+    })
+    const content = [
+      listBlock('a', 3, 'normal'),
+      listBlock('b', 1, 'normal'),
+      listBlock('c', 3, 'h2'),
+      listBlock('d', 2, 'normal'),
+    ]
+    const document = {...documentLevelArticle, content}
+
+    const contentNode = findByClass(
+      getHTMLNode(getSerialized(document, 'document')).body.children[0]!.children,
+      'content',
+    )
+    expect(contentNode?.querySelectorAll('li')).toHaveLength(content.length)
+
+    const deserialized = getDeserialized(document, 'document')
+    expect(
+      deserialized.content.map((block: any) => ({
+        _key: block._key,
+        level: block.level,
+        listItem: block.listItem,
+        style: block.style,
+        text: block.children[0].text,
+      })),
+    ).toEqual(
+      content.map((block) => ({
+        _key: block._key,
+        level: block.level,
+        listItem,
+        style: block.style,
+        text: block.children[0]!.text,
+      })),
+    )
+  },
+)
 
 /*
  * MESSY INPUT
