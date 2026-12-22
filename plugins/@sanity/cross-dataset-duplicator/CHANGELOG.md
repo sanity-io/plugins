@@ -1,5 +1,17 @@
 # @sanity/cross-dataset-duplicator
 
+## 3.1.0
+
+### Minor Changes
+
+- [#2608](https://github.com/sanity-io/plugins/pull/2608) [`162e175`](https://github.com/sanity-io/plugins/commit/162e175123e9fd1223c3c52dff19c71187641aab) Thanks [@stipsan](https://github.com/stipsan)! - Deprecate the plugin, because it stores a Sanity API token in a dataset document that anyone with read access to that document can use. The plugin keeps working, but now shows a deprecation notice in the Studio. Revoke the stored token, delete the `secrets.CrossDatasetDuplicator` document and [migrate to an alternative](https://github.com/sanity-io/plugins/blob/main/plugins/@sanity/cross-dataset-duplicator/README.md#migrating-from-this-plugin).
+
+### Patch Changes
+
+- [#2594](https://github.com/sanity-io/plugins/pull/2594) [`af8bd8f`](https://github.com/sanity-io/plugins/commit/af8bd8f074050f0c5e50b311211b291dad6cd739) Thanks [@stipsan](https://github.com/stipsan)! - Add README badges that show whether the package supports each Sanity Studio major its `sanity` peer range allows
+- Updated dependencies [[`af8bd8f`](https://github.com/sanity-io/plugins/commit/af8bd8f074050f0c5e50b311211b291dad6cd739)]:
+  - @sanity/studio-secrets@5.0.3
+
 ## 3.0.3
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # sanity-plugin-media
 
+## 7.1.3
+
+### Patch Changes
+
+- [#2616](https://github.com/sanity-io/plugins/pull/2616) [`96ed066`](https://github.com/sanity-io/plugins/commit/96ed0667a2449cf91369ea522abc92f2fb866e3d) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - fix(deps): update dependency @reduxjs/toolkit to ^2.16.0
+
+- [#2594](https://github.com/sanity-io/plugins/pull/2594) [`af8bd8f`](https://github.com/sanity-io/plugins/commit/af8bd8f074050f0c5e50b311211b291dad6cd739) Thanks [@stipsan](https://github.com/stipsan)! - Add README badges that show whether the package supports each Sanity Studio major its `sanity` peer range allows
+
 ## 7.1.2
 
 ### Patch Changes
