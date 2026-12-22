@@ -294,11 +294,8 @@ trustPolicyExclude:
   - '@vercel/container@11.0.1'
   - '@vercel/detect-agent@1.2.5'
   - '@vercel/elysia@11.0.1'
-  - '@vercel/error-utils@2.2.1'
-  - '@vercel/error-utils@2.2.2'
   - '@vercel/express@11.0.1'
   - '@vercel/fastify@11.0.1'
-  - '@vercel/frameworks@3.35.2'
   - '@vercel/gatsby-plugin-vercel-analytics@1.0.12'
   - '@vercel/gatsby-plugin-vercel-builder@2.2.62'
   - '@vercel/go@14.0.1'
@@ -326,3 +323,7 @@ trustPolicyExclude:
   - semver@6.3.1
   - undici@5.29.0
   - vercel@60.1.3
+  # Published without the provenance evidence earlier releases carry (@sanity/cli deps);
+  # unversioned on purpose so future Renovate bumps don't break
+  - '@vercel/error-utils'
+  - '@vercel/frameworks'
