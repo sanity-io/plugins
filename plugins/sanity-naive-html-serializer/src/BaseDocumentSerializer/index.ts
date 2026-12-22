@@ -1,4 +1,9 @@
-import {type PortableTextTypeComponent, toHTML} from '@portabletext/to-html'
+import {
+  type HtmlPortableTextList,
+  type PortableTextTypeComponent,
+  toHTML,
+} from '@portabletext/to-html'
+import type {PortableTextListItemBlock} from '@portabletext/types'
 import type {SanityDocument, TypedObject, Schema} from 'sanity'
 
 import {defaultStopTypes, customSerializers} from '../BaseSerializationConfig'
@@ -18,6 +23,32 @@ const PORTABLE_TEXT_TYPES = new Set(['block', 'span'])
 
 function isPortableTextType(typeName: unknown): typeName is string {
   return typeof typeName === 'string' && PORTABLE_TEXT_TYPES.has(typeName)
+}
+
+function isListItemBlock(block: TypedObject): block is TypedObject & PortableTextListItemBlock {
+  return (
+    'listItem' in block &&
+    typeof block.listItem === 'string' &&
+    'children' in block &&
+    Array.isArray(block.children)
+  )
+}
+
+/*
+ * Blocks are serialized one at a time, so a nested list item has no ancestors to
+ * nest under and `toHTML` would fill the missing levels with empty list items.
+ * Import reads one list item per block, so give it a list at the item's own level.
+ */
+function wrapNestedListItem(block: TypedObject): TypedObject | HtmlPortableTextList {
+  if (!isListItemBlock(block) || typeof block.level !== 'number' || block.level <= 1) return block
+  return {
+    _type: '@list',
+    _key: `${block._key || '0'}-parent`,
+    mode: 'html',
+    level: block.level,
+    listItem: block.listItem,
+    children: [block],
+  }
 }
 
 /*
@@ -160,10 +191,7 @@ export const BaseDocumentSerializer: SerializerClosure = (schemas: Schema) => {
     // Portable Text is serialized whole. Custom block fields stay on the value;
     // the block components render `children`, and filtering first would remove them.
     if (isPortableTextType(obj._type)) {
-      if (serializers.types && Object.keys(serializers.types).includes(obj._type)) {
-        return toHTML([obj], {components: serializers})
-      }
-      return toHTML(obj, {components: serializers})
+      return toHTML(wrapNestedListItem(obj), {components: serializers})
     }
 
     // Honor `localize: false` and stop types before a custom serializer sees the
