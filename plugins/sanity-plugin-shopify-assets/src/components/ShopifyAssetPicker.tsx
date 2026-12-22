@@ -2,7 +2,14 @@ import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {Card, Dialog, Flex, Inline, Spinner, Stack, Text, TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useEffect, useMemo, useState} from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
-import {PhotoAlbum} from 'react-photo-album'
+
+import 'react-photo-album/rows.css'
+import {
+  type Photo,
+  type RenderPhotoContext,
+  type RenderPhotoProps,
+  RowsPhotoAlbum,
+} from 'react-photo-album'
 import {BehaviorSubject, type Subscription} from 'rxjs'
 import {type ObjectInputProps, PatchEvent, set, useClient, useDataset, useProjectId} from 'sanity'
 
@@ -15,6 +22,10 @@ import {Search} from './ShopifyAssetInput.styled'
 const RESULTS_PER_PAGE = 42
 const PHOTO_SPACING = 2
 const PHOTO_PADDING = 1
+
+interface ShopifyPhoto extends Photo {
+  data: ShopifyFile
+}
 
 export interface AssetPickerProps extends ObjectInputProps<Asset> {
   shopifyDomain: string
@@ -108,17 +119,9 @@ export default function ShopifyAssetPicker(props: AssetPickerProps) {
   )
 
   const renderFile = useCallback(
-    (fileProps: any) => {
-      const {photo, layout} = fileProps
-      return (
-        <File
-          onClick={handleSelect}
-          data={photo.data}
-          width={layout.width}
-          height={layout.height}
-        />
-      )
-    },
+    (_props: RenderPhotoProps, {photo, width, height}: RenderPhotoContext<ShopifyPhoto>) => (
+      <File onClick={handleSelect} data={photo.data} width={width} height={height} />
+    ),
     [handleSelect],
   )
 
@@ -188,8 +191,7 @@ export default function ShopifyAssetPicker(props: AssetPickerProps) {
               }
             >
               {searchResults && (
-                <PhotoAlbum
-                  layout="rows"
+                <RowsPhotoAlbum<ShopifyPhoto>
                   spacing={PHOTO_SPACING}
                   padding={PHOTO_PADDING}
                   targetRowHeight={handleWidth}
@@ -200,9 +202,9 @@ export default function ShopifyAssetPicker(props: AssetPickerProps) {
                     key: file.id,
                     data: file,
                   }))}
-                  renderPhoto={renderFile}
+                  render={{photo: renderFile}}
                   componentsProps={{
-                    containerProps: {style: {marginBottom: `${PHOTO_SPACING}px`}},
+                    container: {style: {marginBottom: `${PHOTO_SPACING}px`}},
                   }}
                 />
               )}
