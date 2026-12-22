@@ -301,7 +301,7 @@ snapshots:
 					"version": "1.10.2",
 				},
 				"@vitest/coverage-v8": {
-					"specifier": "^5.0.5",
+					"specifier": "^5.1.2",
 					"version": "5.1.2",
 				},
 				"@xstate/react": {
@@ -439,7 +439,7 @@ snapshots:
 					"version": "8.4.5",
 				},
 				"vitest": {
-					"specifier": "^5.0.5",
+					"specifier": "^5.1.2",
 					"version": "5.1.2",
 				},
 				"xstate": {
@@ -614,7 +614,7 @@ snapshots:
 					"version": "6.4.0",
 				},
 				"@vitest/browser-playwright": {
-					"specifier": "^5.0.5",
+					"specifier": "^5.1.2",
 					"version": "5.1.2",
 				},
 				"oxc-transform-react": "catalog:",
