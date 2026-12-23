@@ -1,7 +1,7 @@
 {
   "name": "@sanity/table",
   "version": "4.0.3",
-  "description": "Table schema type and input component for Sanity Studio",
+  "description": "[DEPRECATED] Table schema type and input component for Sanity Studio",
   "keywords": [
     "sanity",
     "sanity-plugin",

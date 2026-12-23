@@ -3,13 +3,12 @@
 [![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/table/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/table)
 [![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/table/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/table)
 
-> ⚠️ **Deprecation Notice**
+> [!CAUTION]
+> **This package is deprecated.** Don't use it in new projects, and migrate existing projects away from it.
 >
-> `@sanity/table` is deprecated and no longer maintained. **No new features or fixes will be made to this package.**
+> The Portable Text Editor in Sanity Studio v6.6.0 and later has built-in table editing. See [how to add tables to Sanity Studio](https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2).
 >
-> Sanity Studio now has built-in table editing in the Portable Text Editor (Studio v6.6.0 and later). See [Table editing in the Portable Text Editor docs](https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2) for how to add tables to Sanity Studio.
->
-> The built-in tables store rich text in each cell, while this plugin stores plain strings, so existing `@sanity/table` content needs to be migrated to the new shape before editors can use it with the built-in table editor.
+> The built-in tables store rich text in each cell, while this plugin stores plain strings. Existing `@sanity/table` content needs to be migrated to the new shape before it can be edited with the built-in table editing.
 
 This is a (triple) fork of the Sanity Plugin Table, now maintained by Sanity.io.
 

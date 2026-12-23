@@ -1,5 +1,5 @@
 ---
-'@sanity/table': patch
+'@sanity/table': minor
 ---
 
-Deprecate `@sanity/table`. The plugin is no longer maintained. Sanity Studio v6.6.0 and later has built-in table editing in the Portable Text Editor; see https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2 for how to add tables to Sanity Studio.
+Deprecate the plugin, because the Portable Text Editor in Sanity Studio v6.6.0 and later has built-in table editing. The plugin keeps working. The built-in tables store rich text in each cell instead of plain strings, so existing content needs to be migrated. See [how to add tables to Sanity Studio](https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2).
