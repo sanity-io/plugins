@@ -817,6 +817,39 @@ describe('serializeSchema', () => {
     ])
   })
 
+  test('should not serialize reference fields, even with the deprecated embeddingsIndex option', () => {
+    const legacyOptions = {aiAssist: {embeddingsIndex: 'article-index'}}
+    const schema = Schema.compile({
+      name: 'test',
+      types: [
+        {
+          type: 'document',
+          name: 'article',
+          fields: [
+            {type: 'string', name: 'title'},
+            {type: 'reference', name: 'related', to: [{type: 'article'}], options: legacyOptions},
+            {
+              type: 'array',
+              name: 'relatedList',
+              of: [{type: 'reference', to: [{type: 'article'}], options: legacyOptions}],
+            },
+          ],
+        },
+      ],
+    })
+
+    const serializedTypes = serializeSchema(schema, {leanFormat: true})
+
+    expect(serializedTypes).toEqual([
+      {
+        fields: [{name: 'title', title: 'Title', type: 'string'}],
+        name: 'article',
+        title: 'Article',
+        type: 'document',
+      },
+    ])
+  })
+
   test('should overlay fieldset readOnly onto child fields', () => {
     const schema = Schema.compile({
       name: 'test',
