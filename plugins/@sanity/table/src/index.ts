@@ -7,10 +7,20 @@ export type {TableProps, TableRow, TableValue} from './components/TableComponent
 
 export {TableComponent, TablePreview}
 
+/**
+ * Plugin configuration for `table`
+ * @public
+ * @deprecated Use the built-in table editing in the Portable Text Editor instead. See https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2
+ */
 export interface TableConfig {
   rowType?: string
 }
 
+/**
+ * Plugin that adds the `table` schema type
+ * @public
+ * @deprecated Use the built-in table editing in the Portable Text Editor instead. See https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2
+ */
 export const table = definePlugin<TableConfig | void>((config) => {
   const tableRowSchema = defineType({
     title: 'Table Row',

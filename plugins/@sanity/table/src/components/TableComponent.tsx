@@ -10,13 +10,28 @@ import {TableMenu} from './TableMenu'
 const deepClone: <T>(data: T) => T =
   globalThis.structuredClone ?? ((data) => JSON.parse(JSON.stringify(data)))
 
+/**
+ * Value of a `table` field
+ * @public
+ * @deprecated Use the built-in table editing in the Portable Text Editor instead. See https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2
+ */
 export interface TableValue {
   _type?: 'table'
   rows?: TableRow[]
 }
 
+/**
+ * Input props for a `table` field
+ * @public
+ * @deprecated Use the built-in table editing in the Portable Text Editor instead. See https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2
+ */
 export type TableProps = ObjectInputProps<TableValue>
 
+/**
+ * A row in a `table` value
+ * @public
+ * @deprecated Use the built-in table editing in the Portable Text Editor instead. See https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2
+ */
 export type TableRow = {
   _type: string
   _key: string
@@ -26,6 +41,11 @@ export type TableRow = {
 // TODO refactor deepClone stuff to use proper patches
 // TODO use callback all the things
 
+/**
+ * Input component for the `table` schema type
+ * @public
+ * @deprecated Use the built-in table editing in the Portable Text Editor instead. See https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2
+ */
 export const TableComponent = (props: TableProps & {rowType?: string}) => {
   const {id, rowType = 'tableRow', value, onChange} = props
   const [dialog, setDialog] = useState<{

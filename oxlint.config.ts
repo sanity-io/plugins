@@ -133,6 +133,11 @@ export default defineConfig({
       rules: {'typescript/no-deprecated': 'off'},
     },
     {
+      // `@sanity/table` is deprecated, and these still depend on it
+      files: ['plugins/@sanity/table/src/**/*.{ts,tsx}', 'dev/test-studio/src/table/**/*.tsx'],
+      rules: {'typescript/no-deprecated': 'off'},
+    },
+    {
       files: ['plugins/sanity-naive-html-serializer/src/**/*.ts'],
       rules: {
         'no-unsafe-type-assertion': 'off',

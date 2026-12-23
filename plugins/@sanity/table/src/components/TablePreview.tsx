@@ -26,6 +26,11 @@ const Table = ({rows}: {rows: TableRow[]}) => {
   )
 }
 
+/**
+ * Preview component for the `table` schema type
+ * @public
+ * @deprecated Use the built-in table editing in the Portable Text Editor instead. See https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2
+ */
 export const TablePreview = (props: TablePreviewProps) => {
   const {schemaType, rows = [], title} = props
   const previewTitle = schemaType?.title ?? (typeof title === 'string' ? title : 'Title missing')

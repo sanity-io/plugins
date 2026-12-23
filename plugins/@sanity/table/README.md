@@ -3,6 +3,13 @@
 [![Sanity Studio v6 support](https://are-we-v6-yet.sanity.dev/package/@sanity/table/badge.svg)](https://are-we-v6-yet.sanity.dev/package/@sanity/table)
 [![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/@sanity/table/badge.svg)](https://are-we-v7-yet.sanity.dev/package/@sanity/table)
 
+> [!CAUTION]
+> **This package is deprecated.** Don't use it in new projects, and migrate existing projects away from it.
+>
+> The Portable Text Editor in Sanity Studio v6.6.0 and later has built-in table editing. See [how to add tables to Sanity Studio](https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2).
+>
+> The built-in tables store rich text in each cell, while this plugin stores plain strings. Existing `@sanity/table` content needs to be migrated to the new shape before it can be edited with the built-in table editing.
+
 This is a (triple) fork of the Sanity Plugin Table, now maintained by Sanity.io.
 
 ![example](https://user-images.githubusercontent.com/8467307/48703530-e369be00-ebeb-11e8-8299-14812461aee8.gif)
