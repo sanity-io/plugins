@@ -36,9 +36,6 @@ export default defineConfig({
     'packages/@sanity/plugin-kit/test/fixtures/**',
     // AILF reference solutions - graded artefacts, not part of the plugins build
     'plugins/**/.ailf/tasks/**/*.reference.ts',
-    // The CSS module typings css-modules-kit writes (`pnpm css:types`): gitignored, `@ts-nocheck`ed
-    // declarations the type checker still reads through `rootDirs`
-    '**/generated/**/*.module.css.d.ts',
     // Runs sanity 6.27.0. The monorepo typechecks Studio v7 only, with no tsconfig
     // paths to give this studio its own `sanity`, so the v6/v7 mix is not part of `pnpm lint`.
     'dev/test-studio-legacy/**',
@@ -114,6 +111,26 @@ export default defineConfig({
           },
         ],
       },
+    },
+    {
+      // The whole package is deprecated, so it can't avoid its own deprecated API
+      files: [
+        'plugins/@sanity/cross-dataset-duplicator/src/**/*.{ts,tsx}',
+        'dev/test-studio/src/cross-dataset-duplicator/**/*.tsx',
+      ],
+      rules: {'typescript/no-deprecated': 'off'},
+    },
+    {
+      // `@sanity/studio-secrets` is deprecated, and these still depend on it
+      files: [
+        'plugins/@sanity/studio-secrets/src/**/*.{ts,tsx}',
+        'plugins/@sanity/personalization-plugin/src/**/Secrets.tsx',
+        'plugins/@sanity/sanity-plugin-async-list/src/components/async-list.tsx',
+        'plugins/sanity-plugin-cloudinary/src/components/{AssetDiff,AssetListFunctions,AssetPreview,CloudinaryInput,CloudinaryReferenceInput,SecretsConfigView}.tsx',
+        'plugins/sanity-plugin-cloudinary/src/components/asset-source/CloudinaryAssetSource.tsx',
+        'dev/test-studio/src/studio-secrets/**/*.tsx',
+      ],
+      rules: {'typescript/no-deprecated': 'off'},
     },
     {
       files: ['plugins/sanity-naive-html-serializer/src/**/*.ts'],

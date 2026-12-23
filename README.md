@@ -85,7 +85,7 @@ Sessions can be compared in the DevTools UI to diff bundle changes between build
 | [`@sanity/block-insert-picker`](./plugins/@sanity/block-insert-picker)                                   | Slash-command block insert picker for Portable Text editors         |
 | [`@sanity/code-input`](./plugins/@sanity/code-input)                                                     | Code editor input powered by CodeMirror                             |
 | [`@sanity/color-input`](./plugins/@sanity/color-input)                                                   | Color picker input for Sanity Studio                                |
-| [`@sanity/cross-dataset-duplicator`](./plugins/@sanity/cross-dataset-duplicator)                         | Migrate documents and assets between datasets from inside Studio    |
+| [`@sanity/cross-dataset-duplicator`](./plugins/@sanity/cross-dataset-duplicator)                         | Migrate documents and assets between datasets (deprecated)          |
 | [`@sanity/dashboard`](./plugins/@sanity/dashboard)                                                       | Tool for rendering dashboard widgets                                |
 | [`@sanity/debug-live-sync-tags`](./plugins/@sanity/debug-live-sync-tags)                                 | Debug tool for inspecting live sync tags                            |
 | [`@sanity/debug-preview-url-secret-plugin`](./plugins/@sanity/debug-preview-url-secret-plugin)           | Debug tool for preview URL secrets and their status                 |
@@ -102,7 +102,7 @@ Sessions can be compared in the DevTools UI to diff bundle changes between build
 | [`@sanity/sanity-plugin-async-list`](./plugins/@sanity/sanity-plugin-async-list)                         | Autocomplete string input with options loaded from an external API  |
 | [`@sanity/scheduled-publishing`](./plugins/@sanity/scheduled-publishing)                                 | Schedule documents for future publishing                            |
 | [`@sanity/sfcc`](./plugins/@sanity/sfcc)                                                                 | Salesforce Commerce Cloud integration with synced product data      |
-| [`@sanity/studio-secrets`](./plugins/@sanity/studio-secrets)                                             | Manage Studio secrets at runtime                                    |
+| [`@sanity/studio-secrets`](./plugins/@sanity/studio-secrets)                                             | Manage Studio secrets at runtime (deprecated)                       |
 | [`@sanity/table`](./plugins/@sanity/table)                                                               | Table schema type and input for Sanity Studio (deprecated)          |
 | [`@sanity/themer`](./plugins/@sanity/themer)                                                             | Generate Studio themes from a few colors, with a themer Studio tool |
 | [`@sanity/vercel-protection-bypass`](./plugins/@sanity/vercel-protection-bypass)                         | Setup tool for Vercel Deployment Protection in previews             |

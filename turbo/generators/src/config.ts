@@ -180,40 +180,6 @@ const skipWithoutCssModules = (data: {hasCssModules?: boolean}) =>
   data.hasCssModules ? undefined : 'no styling selected; skipping CSS Modules setup'
 
 /**
- * The plugin's `@repo/css-modules-kit` script name, e.g. `workflow` for `sanity-plugin-workflow`
- * and `themer` for `@sanity/themer`
- */
-function cssTypesName(name: string): string {
-  return name.replace(/^@sanity\//, '').replace(/^sanity-plugin-/, '')
-}
-
-/**
- * Registers the plugin with `@repo/css-modules-kit`, whose `generate` script writes the typings of
- * every CSS module in the monorepo; the plugin's `prebuild` runs its own script
- */
-function cssTypesActions(): PlopTypes.ActionType[] {
-  const path = '{{ turbo.paths.root }}/packages/@repo/css-modules-kit/package.json'
-  return [
-    {
-      type: 'append',
-      path,
-      pattern: /"generate": "(?<insertion>)/,
-      template: 'pnpm run generate:{{ cssTypesName name }} && ',
-      separator: '',
-      skip: skipWithoutCssModules,
-    },
-    {
-      type: 'append',
-      path,
-      pattern: /"generate": "[^"]*",(?<insertion>)/,
-      template:
-        '    "generate:{{ cssTypesName name }}": "cmk --clean --project ../../../plugins/{{ name }}",',
-      skip: skipWithoutCssModules,
-    },
-  ]
-}
-
-/**
  * Registers the plugin's example in a test studio: its dependency, example file, import and entry
  * in the Home workspace. `dev/test-studio-legacy` runs the oldest Studio v6 that `catalog:peer` allows,
  * so it only gets plugins that support v6.
@@ -258,7 +224,6 @@ function testStudioActions(studio: 'test-studio' | 'test-studio-legacy'): PlopTy
 export default function generator(plop: PlopTypes.NodePlopAPI): void {
   // Register a helper to output JSON (useful for arrays like keywords)
   plop.setHelper('json', (value) => JSON.stringify(value))
-  plop.setHelper('cssTypesName', cssTypesName)
   // A v7-only plugin can't use `catalog:peer`, which also accepts v6
   plop.setHelper('peerCatalog', (studioSupport: StudioSupport) =>
     studioSupport === 'v7' ? 'catalog:peer-next-major' : 'catalog:peer',
@@ -524,7 +489,6 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
         path: '{{ turbo.paths.root }}/plugins/{{ name }}/tsconfig.json',
         templateFile: 'templates/tsconfig.json.hbs',
       },
-      ...cssTypesActions(),
       ...testStudioActions('test-studio'),
       ...testStudioActions('test-studio-legacy'),
       // Add workspace to knip.jsonc

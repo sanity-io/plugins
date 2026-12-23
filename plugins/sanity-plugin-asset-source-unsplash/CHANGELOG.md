@@ -1,5 +1,13 @@
 # sanity-plugin-asset-source-unsplash
 
+## 8.0.3
+
+### Patch Changes
+
+- [#2594](https://github.com/sanity-io/plugins/pull/2594) [`af8bd8f`](https://github.com/sanity-io/plugins/commit/af8bd8f074050f0c5e50b311211b291dad6cd739) Thanks [@stipsan](https://github.com/stipsan)! - Add README badges that show whether the package supports each Sanity Studio major its `sanity` peer range allows
+
+- [#2622](https://github.com/sanity-io/plugins/pull/2622) [`bbf082d`](https://github.com/sanity-io/plugins/commit/bbf082df1b17128519f5fab6d874eaee57fa755d) Thanks [@stipsan](https://github.com/stipsan)! - Update dependency `react-photo-album` to `^3.6.2`
+
 ## 8.0.2
 
 ### Patch Changes

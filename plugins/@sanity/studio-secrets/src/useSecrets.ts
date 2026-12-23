@@ -27,6 +27,11 @@ function observeDocument(
   throw new Error('DocumentPreviewStore does not expose observeDocument')
 }
 
+/**
+ * Return value of `useSecrets`
+ * @public
+ * @deprecated This package stores secrets in the dataset. Use a Sanity Function with environment variables instead. See the README for how to migrate.
+ */
 export interface Secrets<T> {
   loading: boolean
   secrets?: T
@@ -35,6 +40,11 @@ export interface Secrets<T> {
 
 const INITIAL_STATE = {loading: true, secrets: undefined}
 
+/**
+ * Reads and stores the secrets in a namespace
+ * @public
+ * @deprecated This package stores secrets in the dataset. Use a Sanity Function with environment variables instead. See the README for how to migrate.
+ */
 export function useSecrets<T>(namespace: string): Secrets<T> {
   const [saving, setSaving] = useState(false)
 

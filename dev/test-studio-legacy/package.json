@@ -70,7 +70,7 @@
     "styled-components": "catalog:legacy"
   },
   "devDependencies": {
-    "@tsconfig/vite-react": "^8.1.1",
+    "@tsconfig/vite-react": "^8.1.2",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

@@ -189,6 +189,7 @@ export default defineConfig({
     lightningcss: {exclude: Features.LightDark},
   },
   experimental: {hoistCssImportsToEntry: true},
+  dts: {tsgo: {runExternalCode: true}},
 }) satisfies Promise<UserConfig | UserConfig[]>
 ```
 
@@ -201,11 +202,7 @@ loads two releases' stylesheets can't style elements with the wrong release's ru
 `"lightningcss": "catalog:"` under `devDependencies` — both are build-time only, never runtime
 `dependencies`.
 
-**3. Generate typings.** Add a `generate:<name>` script (`cmk --clean --project <path>`) to
-`packages/@repo/css-modules-kit/package.json` and chain it into `generate`; give the plugin a
-`"prebuild": "pnpm --filter @repo/css-modules-kit run generate:<name>"`; and copy themer's
-`tsconfig.json` (`src/**/*.module.css` in `include`, `rootDirs: [".", "generated"]`, and
-`cmkOptions`). `pnpm css:types` then writes a gitignored `X.module.css.d.ts` under `generated/`.
+**3. Configure CSS Module typing.** Add `"contentMappers": [{"package": "css-modules-content-mapper", "extensions": [".module.css"]}]` to the plugin's `tsconfig.json` and `dts: {tsgo: {runExternalCode: true}}` to `tsdown.config.ts`. TypeScript 7.1 then types `*.module.css` imports natively with no generated `.d.ts` files on disk.
 
 **4. Let Vitest compile the modules.** The package-exports test resolves this workspace package's
 own `exports` map — whose `.` entry points at `./src/index.ts` — so it imports the real modules.

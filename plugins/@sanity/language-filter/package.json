@@ -1,6 +1,6 @@
 {
   "name": "@sanity/language-filter",
-  "version": "6.0.2",
+  "version": "6.0.3",
   "description": "A Sanity plugin that supports filtering localized fields by language",
   "keywords": [
     "sanity",

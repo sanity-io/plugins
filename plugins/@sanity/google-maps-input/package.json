@@ -1,6 +1,6 @@
 {
   "name": "@sanity/google-maps-input",
-  "version": "7.0.2",
+  "version": "7.0.3",
   "description": "Sanity plugin providing input handlers for geo-related input types using Google Maps",
   "keywords": [
     "cms",
@@ -58,7 +58,6 @@
   },
   "scripts": {
     "build": "tsdown",
-    "prebuild": "pnpm --filter @repo/css-modules-kit run generate:google-maps-input",
     "prepack": "turbo run build"
   },
   "dependencies": {
