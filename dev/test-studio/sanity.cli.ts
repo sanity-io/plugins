@@ -17,6 +17,10 @@ const schemaExtractionExternals = ['lexorank', 'm3u8-parser', 'video.js', 'yup']
 // the DevTools dock in a running `sanity dev` server without restarting it.
 // Usage: `pnpm devtools:test-studio` from the repo root (see AGENTS.md).
 const isViteDevToolsEnabled = process.env.ENABLE_VITE_DEVTOOLS === 'true'
+// Makes `sanity build` emit sourcemaps and the Rolldown build report
+// (`node_modules/.rolldown/report/dist`) that `@rolldown/perf-kit` reads.
+// Usage: `pnpm perf-kit:build` from the repo root (see AGENTS.md).
+const isPerfKitEnabled = process.env.ENABLE_PERF_KIT === 'true'
 // Enable React production profiling on Vercel preview and production deployments
 // (`VERCEL_ENV=development` is left alone).
 const reactProductionProfiling =
@@ -78,6 +82,12 @@ export default defineCliConfig({
             },
           },
         },
+      } satisfies UserConfig)
+    }
+
+    if (isPerfKitEnabled && command === 'build') {
+      nextConfig = mergeConfig(nextConfig, {
+        build: {sourcemap: true, rolldownOptions: {devtools: {mode: 'report'}}},
       } satisfies UserConfig)
     }
 

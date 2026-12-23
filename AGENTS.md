@@ -386,6 +386,26 @@ How it works:
 - The flag is declared in `dev/test-studio/turbo.jsonc` so turbo-cached builds are invalidated when it changes (and so turbo's strict env mode passes it through to `pnpm dev`)
 - Enabling devtools makes `sanity build` noticeably slower; that's why it's opt-in via the env flag
 
+### Initial-load bundle analysis with `@rolldown/perf-kit`
+
+[`@rolldown/perf-kit`](https://rolldown.rs/in-depth/perf-kit) (a `dev/test-studio` devDependency) reads the Rolldown build report and ranks what each import keeps in the test studio's initial load. Run from the repo root:
+
+```bash
+pnpm perf-kit:build             # sanity build with sourcemaps + the build report, then sets dev/test-studio as the target
+pnpm perf-kit graph             # modules ranked by the bytes that deferring their import removes from the initial load
+pnpm perf-kit what-if <module>  # the exact modules and bytes a deferral frees; several modules are priced as one plan
+pnpm perf-kit cut <module>      # the fewest imports to make dynamic when several paths reach a module
+pnpm perf-kit why <module>      # its direct importers and one chain from the entry
+pnpm perf-kit help              # every command, and the path of perf-kit's own AGENTS.md (the manual for agents)
+```
+
+- `perf-kit:build` sets `ENABLE_PERF_KIT=true`, which makes `dev/test-studio/sanity.cli.ts` add `build.sourcemap` and `build.rolldownOptions.devtools: {mode: 'report'}`. Other builds get neither. The flag is declared in `dev/test-studio/turbo.jsonc` like `ENABLE_VITE_DEVTOOLS`.
+- `<module>` is an id as `graph` prints it: workspace plugin files by absolute path, packages like `katex/dist/katex.mjs`.
+- The build keeps auto-updates on, like a deployed studio, so `sanity`, `@sanity/vision`, `react`, `react-dom` and `styled-components` load from the import map and the graph shows what the config and plugins add on top of the Studio.
+- To compare two builds, copy `dev/test-studio/node_modules/.rolldown/report/dist/module-graph.json` aside, rebuild, then run `pnpm perf-kit graph-diff --against <copy>`.
+- Sizes are rendered bytes before minification. They are leads, not measurements. perf-kit's browser commands (`scan`, `coverage`) need Chrome and a signed-in studio, so they are not wired up here.
+- perf-kit keeps its state in `dev/test-studio/.perf-kit/`, which is gitignored.
+
 ### React production profiling
 
 `dev/test-studio/sanity.cli.ts` enables React production profiling on Vercel preview and production deployments (`VERCEL_ENV === "preview" || VERCEL_ENV === "production"`). During `sanity build`, it aliases `react-dom/client` → `react-dom/profiling`, emits production source maps, and disables identifier mangling so React DevTools can profile and show readable component names. While that profiling path is active it also sets `deployment.autoUpdates: false`, because auto-updates vendor builds hardcode `react-dom-client.production.js` and would bypass the profiling alias.
