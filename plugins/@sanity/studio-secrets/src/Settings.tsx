@@ -11,12 +11,22 @@ import {
 
 import {useSecrets} from './useSecrets'
 
+/**
+ * A secret that can be edited in `SettingsView`
+ * @public
+ * @deprecated This package stores secrets in the dataset. Use a Sanity Function with environment variables instead. See the README for how to migrate.
+ */
 export type SettingsKey = {
   key: string
   title: string
   description?: string
 }
 
+/**
+ * Props for `SettingsView`
+ * @public
+ * @deprecated This package stores secrets in the dataset. Use a Sanity Function with environment variables instead. See the README for how to migrate.
+ */
 export type SettingsViewProps = {
   title: string
   namespace: string
@@ -24,6 +34,11 @@ export type SettingsViewProps = {
   onClose: () => void
 }
 
+/**
+ * Dialog for editing the secrets in a namespace
+ * @public
+ * @deprecated This package stores secrets in the dataset. Use a Sanity Function with environment variables instead. See the README for how to migrate.
+ */
 export const SettingsView = ({
   namespace,
   keys,

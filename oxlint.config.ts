@@ -121,6 +121,18 @@ export default defineConfig({
       rules: {'typescript/no-deprecated': 'off'},
     },
     {
+      // `@sanity/studio-secrets` is deprecated, and these still depend on it
+      files: [
+        'plugins/@sanity/studio-secrets/src/**/*.{ts,tsx}',
+        'plugins/@sanity/personalization-plugin/src/**/Secrets.tsx',
+        'plugins/@sanity/sanity-plugin-async-list/src/components/async-list.tsx',
+        'plugins/sanity-plugin-cloudinary/src/components/{AssetDiff,AssetListFunctions,AssetPreview,CloudinaryInput,CloudinaryReferenceInput,SecretsConfigView}.tsx',
+        'plugins/sanity-plugin-cloudinary/src/components/asset-source/CloudinaryAssetSource.tsx',
+        'dev/test-studio/src/studio-secrets/**/*.tsx',
+      ],
+      rules: {'typescript/no-deprecated': 'off'},
+    },
+    {
       files: ['plugins/sanity-naive-html-serializer/src/**/*.ts'],
       rules: {
         'no-unsafe-type-assertion': 'off',
