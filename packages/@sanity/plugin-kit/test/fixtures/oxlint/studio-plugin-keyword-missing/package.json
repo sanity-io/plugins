@@ -1,8 +1,7 @@
 {
   "name": "sanity-plugin-studio-plugin-keyword-missing",
   "keywords": [
-    "sanity",
-    "sanity-plugin"
+    "sanity"
   ],
   "type": "module",
   "exports": {

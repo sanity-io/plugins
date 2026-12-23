@@ -9,7 +9,6 @@
     "headless",
     "realtime",
     "sanity",
-    "sanity-plugin",
     "sanity-studio-plugin",
     "sanity-tool"
   ],
