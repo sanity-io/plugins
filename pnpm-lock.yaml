@@ -417,8 +417,8 @@ snapshots:
 					"version": "2.5.1",
 				},
 				"tsdown": {
-					"specifier": "^0.23.11",
-					"version": "0.23.11",
+					"specifier": "^0.23.12",
+					"version": "0.23.12",
 				},
 				"tsrs": "7.1.0",
 				"typescript": "7.1.2",
@@ -16258,6 +16258,7 @@ snapshots:
 				},
 				"@tsdown/css": {
 					"specifier": "*",
+					"version": "0.23.12",
 					"optional": true,
 				},
 				"@types/node": {
@@ -16322,7 +16323,7 @@ snapshots:
 				"publint": "0.3.25",
 				"rxjs": "7.8.2",
 				"treeify": "1.1.0",
-				"tsdown": "0.23.11",
+				"tsdown": "0.23.12",
 				"tsx": "4.23.16",
 				"zod": "4.6.7",
 				"zod-validation-error": "5.0.1",
@@ -16760,6 +16761,10 @@ snapshots:
 			"peerDependencies": {
 				"@babel/core": {
 					"specifier": "*",
+					"version": "7.29.21",
+					"with": {
+						"supports-color": "5.5.0",
+					},
 					"optional": true,
 				},
 				"@rolldown/plugin-babel": {
@@ -16773,6 +16778,7 @@ snapshots:
 				},
 				"@tsdown/css": {
 					"specifier": "*",
+					"version": "0.23.12",
 					"optional": true,
 				},
 				"@types/node": {
@@ -16790,7 +16796,7 @@ snapshots:
 				},
 				"tsdown": {
 					"specifier": "^0.23.0",
-					"version": "0.23.11",
+					"version": "0.23.12",
 				},
 				"typescript": {
 					"specifier": "6.x || 7.x",
@@ -16815,31 +16821,6 @@ snapshots:
 				"publint": "0.3.25",
 				"rolldown": "1.5.1",
 			},
-			"snapshots": [
-				{
-					"peerDependencies": {
-						"@babel/core": {
-							"version": "7.29.21",
-							"with": {
-								"supports-color": "8.1.1",
-							},
-						},
-						"@tsdown/css": {
-							"version": "0.23.12",
-						},
-					},
-				},
-				{
-					"peerDependencies": {
-						"@babel/core": {
-							"version": "7.29.21",
-							"with": {
-								"supports-color": "5.5.0",
-							},
-						},
-					},
-				},
-			],
 		},
 
 		"@sanity/types@6.27.0": {
@@ -18632,7 +18613,7 @@ snapshots:
 				},
 				"tsdown": {
 					"specifier": "0.23.12",
-					"version": "0.23.11",
+					"version": "0.23.12",
 				},
 				"tsx": {
 					"version": "4.23.16",
@@ -31260,7 +31241,7 @@ snapshots:
 				},
 				"rolldown": {
 					"specifier": "^1.5.0",
-					"version": "1.5.1",
+					"version": "1.6.0",
 				},
 				"tsrs": {
 					"specifier": "~7.1.0",
@@ -33522,8 +33503,8 @@ snapshots:
 			},
 		},
 
-		"tsdown@0.23.11": {
-			"integrity": "sha512-xxQ5u3Lnn0l32cQ34RvQOeY6TBpkTnNkYWaSE72tM8GsiO9I2qILBqanHJauJpTe9H5jzcLfAED0HSVoifRDXw==",
+		"tsdown@0.23.12": {
+			"integrity": "sha512-WTzOcIIaQJtrJEgclNUz9pIzBrUZOtb5qjX+0cK+WibMETdwd5GybihvTJkWpqRwtRYB1E6vBs8jCCowKCMCIQ==",
 			"engines": {"node": "^22.18.0 || ^24.11.0 || >=26.0.0"},
 			"hasBin": true,
 			"peerDependencies": {
@@ -33532,12 +33513,12 @@ snapshots:
 					"optional": true,
 				},
 				"@tsdown/css": {
-					"specifier": "0.23.11",
+					"specifier": "0.23.12",
 					"version": "0.23.12",
 					"optional": true,
 				},
 				"@tsdown/exe": {
-					"specifier": "0.23.11",
+					"specifier": "0.23.12",
 					"optional": true,
 				},
 				"@vitejs/devtools": {
@@ -33581,7 +33562,7 @@ snapshots:
 				"import-without-cache": "0.4.1",
 				"obug": "3.0.0",
 				"picomatch": "4.0.7",
-				"rolldown": "1.5.1",
+				"rolldown": "1.6.0",
 				"rolldown-plugin-dts": "0.31.3",
 				"tinyexec": "1.5.1",
 				"tinyglobby": "0.2.17",
