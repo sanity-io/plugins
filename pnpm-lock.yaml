@@ -2063,7 +2063,7 @@ snapshots:
 			"name": "sanity-plugin-cloudinary",
 			"dependencies": {
 				"@cloudinary/url-gen": {
-					"specifier": "^1.22.0",
+					"specifier": "^1.22.1",
 					"version": "1.22.1",
 				},
 				"@sanity/client": "catalog:",
