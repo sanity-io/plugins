@@ -3,7 +3,6 @@ import {
   type ImageOptions,
   isArraySchemaType,
   type ObjectSchemaType,
-  type ReferenceOptions,
   type ReferenceSchemaType,
   type Schema,
   type SchemaType,
@@ -85,8 +84,6 @@ function getBaseFields(
   const schemaOptions: SerializedSchemaType['options'] = removeUndef({
     // oxlint-disable-next-line no-unsafe-type-assertion
     imagePromptField: (type.options as ImageOptions)?.aiAssist?.imageInstructionField,
-    // oxlint-disable-next-line no-unsafe-type-assertion
-    embeddingsIndex: (type.options as ReferenceOptions)?.aiAssist?.embeddingsIndex,
   })
   return removeUndef({
     options: Object.keys(schemaOptions).length ? schemaOptions : undefined,

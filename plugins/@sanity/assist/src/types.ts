@@ -63,7 +63,6 @@ export interface SerializedSchemaType {
   options?: {
     /** equivalent to options.aiAssist.imageDescriptionField - not renamed in the api for backwards compatibility */
     imagePromptField?: string
-    embeddingsIndex?: string
   }
 }
 

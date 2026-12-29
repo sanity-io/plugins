@@ -112,10 +112,7 @@ declare module 'sanity' {
       /** Set to true to disable assistance for this field or type */
       exclude?: boolean
 
-      /**
-       * When set, the reference field will allow instructions to be added to it.
-       * Should be the name of the embeddings-index where assist will look for contextually relevant documents
-       * */
+      /** @deprecated Ignored. The embeddings-index API is shut down on 31 March 2027. */
       embeddingsIndex?: string
     }
   }
