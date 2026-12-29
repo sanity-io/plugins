@@ -21,6 +21,14 @@ jobs:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
     steps:
+      - name: Validate deploy token
+        env:
+          SANITY_DEPLOY_TOKEN: ${{ secrets.SANITY_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$SANITY_DEPLOY_TOKEN" ]; then
+            echo "::error::SANITY_DEPLOY_TOKEN secret is not set. Create a token with the Deploy Studio role in Sanity project ppsg7ml5 and save it as a repository secret: gh secret set SANITY_DEPLOY_TOKEN -R sanity-io/plugins"
+            exit 1
+          fi
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - run: pnpm turbo build --filter=test-studio^...
