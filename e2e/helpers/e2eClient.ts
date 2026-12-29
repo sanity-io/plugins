@@ -14,7 +14,7 @@ export function createE2EClient(dataset: string): SanityClient {
   return createClient({
     projectId: requireEnv('SANITY_E2E_PROJECT_ID'),
     dataset: sanityIdify(dataset),
-    token: requireEnv('SANITY_E2E_SESSION_TOKEN'),
+    token: requireEnv('SANITY_E2E_WRITE_TOKEN'),
     apiVersion: '2026-07-23',
     useCdn: false,
   })

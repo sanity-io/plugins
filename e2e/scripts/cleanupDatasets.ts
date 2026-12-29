@@ -16,9 +16,9 @@ import {loadE2eEnvFiles} from '../helpers/env.js'
 loadE2eEnvFiles()
 
 const SANITY_E2E_PROJECT_ID = process.env.SANITY_E2E_PROJECT_ID?.trim()
-const SANITY_E2E_SESSION_TOKEN = process.env.SANITY_E2E_SESSION_TOKEN?.trim()
-if (!SANITY_E2E_PROJECT_ID || !SANITY_E2E_SESSION_TOKEN) {
-  throw new Error('SANITY_E2E_PROJECT_ID and SANITY_E2E_SESSION_TOKEN are required for cleanup')
+const SANITY_E2E_WRITE_TOKEN = process.env.SANITY_E2E_WRITE_TOKEN?.trim()
+if (!SANITY_E2E_PROJECT_ID || !SANITY_E2E_WRITE_TOKEN) {
+  throw new Error('SANITY_E2E_PROJECT_ID and SANITY_E2E_WRITE_TOKEN are required for cleanup')
 }
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN

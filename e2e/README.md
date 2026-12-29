@@ -42,7 +42,7 @@ E2E runs against the Sanity sandbox org project **plugins-e2e-testing** (`a1psl6
 
 | Variable / secret              | Purpose                                                                         |
 | ------------------------------ | ------------------------------------------------------------------------------- |
-| `SANITY_E2E_SESSION_TOKEN`     | Studio session/API token (secret; must be able to create datasets)              |
+| `SANITY_E2E_WRITE_TOKEN`       | Project API token (secret; must be able to create and delete datasets)          |
 | `SANITY_E2E_PROJECT_ID`        | Project id — must match the storage key suffix (variable: `a1psl692`)           |
 | `SANITY_E2E_DATASET`           | Default/fallback dataset (local). CI uses ephemeral per-browser names           |
 | `SANITY_E2E_DATASET_CHROMIUM`  | Chromium workspace dataset (set automatically in CI)                            |
@@ -56,13 +56,13 @@ E2E runs against the Sanity sandbox org project **plugins-e2e-testing** (`a1psl6
 
 In CI:
 
-- Secrets: `SANITY_E2E_SESSION_TOKEN`, `VERCEL_E2E_REPORT_*` (shared by the studio preview and report deploys)
+- Secrets: `SANITY_E2E_WRITE_TOKEN`, `VERCEL_E2E_REPORT_*` (shared by the studio preview and report deploys)
 - Variable: `SANITY_E2E_PROJECT_ID` (`a1psl692`)
 - Ephemeral datasets are created per run (see below)
 
 Copy [`e2e/.env.example`](./.env.example) to `e2e/.env.local` and fill in values, or export the vars in your shell.
 
-Get a Sanity token via `sanity login` then `sanity debug --secrets`, or create a project API token in [manage.sanity.io](https://www.sanity.io/manage) for **plugins-e2e-testing** (`a1psl692`). The token needs permission to create/delete datasets.
+Create a project API token in [manage.sanity.io](https://www.sanity.io/manage) for **plugins-e2e-testing** (`a1psl692`). The token needs permission to create/delete datasets. For local runs you can also use your own token from `sanity login` and `sanity debug --secrets`, but don't use that one in CI: it is a login session and expires.
 
 **Do not use `SANITY_DEPLOY_TOKEN`.** That secret is for `sanity deploy` only and will fail auth preflight / studio login.
 
@@ -165,7 +165,7 @@ On pull requests, CI posts an **E2E Tests** status comment with pass/fail/flaky/
 ## Troubleshooting auth
 
 1. **Missing secret/vars** — Config and CI fail fast if required env/secrets are unset. See the error pointing at this README.
-2. **Deploy token used by mistake** — Auth preflight calls `GET /users/me`. A 401/403 usually means the wrong token kind; use a session/API token, not `SANITY_DEPLOY_TOKEN`.
+2. **Deploy token used by mistake** — Auth preflight calls `GET /users/me`. A 401/403 usually means the wrong token kind; use a project API token, not `SANITY_DEPLOY_TOKEN`.
 3. **Project id mismatch** — Storage key is `__studio_auth_token_${SANITY_E2E_PROJECT_ID}`. If the studio uses a different project id, auth will look signed out.
 4. **CORS** — Local origin must be allowed on the Sanity project.
 5. **Login screen still visible** — Token invalid or storageState origin ≠ `SANITY_E2E_BASE_URL`.

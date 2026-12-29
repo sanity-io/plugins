@@ -47,14 +47,14 @@ jobs:
 
       - name: Validate e2e secrets and vars
         env:
-          SANITY_E2E_SESSION_TOKEN: ${{ secrets.SANITY_E2E_SESSION_TOKEN }}
+          SANITY_E2E_WRITE_TOKEN: ${{ secrets.SANITY_E2E_WRITE_TOKEN }}
           VERCEL_E2E_REPORT_TOKEN: ${{ secrets.VERCEL_E2E_REPORT_TOKEN }}
           VERCEL_E2E_REPORT_ORG_ID: ${{ secrets.VERCEL_E2E_REPORT_ORG_ID }}
           VERCEL_E2E_REPORT_PROJECT_ID: ${{ secrets.VERCEL_E2E_REPORT_PROJECT_ID }}
         run: |
           missing=0
-          if [ -z "$SANITY_E2E_SESSION_TOKEN" ]; then
-            echo "::error::SANITY_E2E_SESSION_TOKEN secret is not set. Add a studio session/API token (not SANITY_DEPLOY_TOKEN). See e2e/README.md"
+          if [ -z "$SANITY_E2E_WRITE_TOKEN" ]; then
+            echo "::error::SANITY_E2E_WRITE_TOKEN secret is not set. Add an API token for Sanity project a1psl692 that can create and delete datasets (not SANITY_DEPLOY_TOKEN). See e2e/README.md"
             missing=1
           fi
           if [ -z "$SANITY_E2E_PROJECT_ID" ]; then
@@ -71,7 +71,7 @@ jobs:
 
       - name: Create ephemeral datasets (chromium + firefox)
         env:
-          SANITY_E2E_SESSION_TOKEN: ${{ secrets.SANITY_E2E_SESSION_TOKEN }}
+          SANITY_E2E_WRITE_TOKEN: ${{ secrets.SANITY_E2E_WRITE_TOKEN }}
         run: |
           echo "Creating datasets on project ${SANITY_E2E_PROJECT_ID}: ${{ env.CHROMIUM_DATASET }} and ${{ env.FIREFOX_DATASET }}"
           SANITY_E2E_DATASET=${{ env.CHROMIUM_DATASET }} pnpm e2e:setup
@@ -222,7 +222,7 @@ jobs:
         id: playwright
         working-directory: e2e
         env:
-          SANITY_E2E_SESSION_TOKEN: ${{ secrets.SANITY_E2E_SESSION_TOKEN }}
+          SANITY_E2E_WRITE_TOKEN: ${{ secrets.SANITY_E2E_WRITE_TOKEN }}
           PWTEST_BLOB_REPORT_NAME: ${{ matrix.project }}
           SANITY_E2E_DATASET: ${{ matrix.project == 'chromium' && env.CHROMIUM_DATASET || env.FIREFOX_DATASET }}
           SANITY_E2E_DATASET_CHROMIUM: ${{ env.CHROMIUM_DATASET }}
