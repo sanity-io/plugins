@@ -1,5 +1,11 @@
 # @sanity/studio-secrets
 
+## 5.1.0
+
+### Minor Changes
+
+- [#2628](https://github.com/sanity-io/plugins/pull/2628) [`919c9eb`](https://github.com/sanity-io/plugins/commit/919c9ebc31115fdfa20a9fa6f71b26711e038b8d) Thanks [@kmelve](https://github.com/kmelve)! - Deprecate the package, because it stores secrets in a dataset document that anyone with read access to that document can read. The package keeps working. Move your secrets to a Sanity Function with environment variables, or to your own server, and rotate them. See [how to migrate](https://github.com/sanity-io/plugins/blob/main/plugins/@sanity/studio-secrets/README.md#migrating-from-this-package).
+
 ## 5.0.3
 
 ### Patch Changes
