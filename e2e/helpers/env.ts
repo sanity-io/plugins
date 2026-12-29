@@ -60,14 +60,14 @@ export type E2eEnv = {
 export function resolveE2eEnv(): E2eEnv {
   const errors: string[] = []
 
-  const sessionToken = process.env.SANITY_E2E_SESSION_TOKEN
+  const writeToken = process.env.SANITY_E2E_WRITE_TOKEN
   let token: string | undefined
 
-  if (!isInvalidSecret(sessionToken)) {
-    token = sessionToken!.trim()
+  if (!isInvalidSecret(writeToken)) {
+    token = writeToken!.trim()
   } else {
     errors.push(
-      'SANITY_E2E_SESSION_TOKEN — required studio session/API token (not SANITY_DEPLOY_TOKEN)',
+      'SANITY_E2E_WRITE_TOKEN — required Sanity API token that can create and delete datasets (not SANITY_DEPLOY_TOKEN)',
     )
   }
 

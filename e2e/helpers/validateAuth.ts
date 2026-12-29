@@ -1,7 +1,7 @@
 const USERS_ME_URL = 'https://api.sanity.io/v2021-06-07/users/me'
 
 /**
- * Preflight: verify the session token can call Sanity `/users/me`.
+ * Preflight: verify the token can call Sanity `/users/me`.
  * Catches missing, expired, or wrong-kind tokens (e.g. deploy-only tokens)
  * before Playwright starts the browser suite.
  */
@@ -25,7 +25,7 @@ export async function validateAuthToken(token: string): Promise<void> {
     throw new Error(
       [
         `[e2e] Auth preflight failed: token is missing, expired, or lacks access (HTTP ${response.status}).`,
-        'Use a studio session/API token (sanity debug --secrets, or manage.sanity.io).',
+        'Use a project API token from manage.sanity.io that can create and delete datasets.',
         'Do not use SANITY_DEPLOY_TOKEN — that is for CLI deploy only.',
         'See e2e/README.md (Troubleshooting auth).',
       ].join('\n'),
