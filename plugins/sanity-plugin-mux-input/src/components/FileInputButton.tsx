@@ -16,7 +16,7 @@ const Label = styled.label`
 `
 
 export interface FileInputButtonProps extends Omit<ButtonProps, 'onSelect'> {
-  onSelect: (files: FileList) => void
+  onSelect: (files: File[]) => void
   accept: string
 }
 export const FileInputButton = ({onSelect, accept, ...props}: FileInputButtonProps) => {
@@ -24,8 +24,10 @@ export const FileInputButton = ({onSelect, accept, ...props}: FileInputButtonPro
   const inputRef = useRef<HTMLInputElement>(null)
   const handleSelect = useCallback<React.ChangeEventHandler<HTMLInputElement>>(
     (event) => {
-      if (onSelect) {
-        onSelect(event.target.files!)
+      if (onSelect && event.target.files) {
+        // Copy the files: React resets the input to `value=""` after this event, and in Chrome and
+        // Safari that empties the live `FileList`.
+        onSelect(Array.from(event.target.files))
       }
     },
     [onSelect],
