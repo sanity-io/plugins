@@ -1,5 +1,12 @@
 # @sanity/personalization-plugin
 
+## 4.1.2
+
+### Patch Changes
+
+- Updated dependencies [[`919c9eb`](https://github.com/sanity-io/plugins/commit/919c9ebc31115fdfa20a9fa6f71b26711e038b8d)]:
+  - @sanity/studio-secrets@5.1.0
+
 ## 4.1.1
 
 ### Patch Changes

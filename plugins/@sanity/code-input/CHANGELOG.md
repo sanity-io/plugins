@@ -1,5 +1,11 @@
 # @sanity/code-input
 
+## 8.0.4
+
+### Patch Changes
+
+- [#2632](https://github.com/sanity-io/plugins/pull/2632) [`08f6d1a`](https://github.com/sanity-io/plugins/commit/08f6d1af2aab4c9850c5b6f0bc3106ad528a0f9a) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - fix(deps): update codemirror
+
 ## 8.0.3
 
 ### Patch Changes

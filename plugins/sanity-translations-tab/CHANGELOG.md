@@ -1,5 +1,13 @@
 # sanity-translations-tab
 
+## 7.0.5
+
+### Patch Changes
+
+- [#2615](https://github.com/sanity-io/plugins/pull/2615) [`8d36be5`](https://github.com/sanity-io/plugins/commit/8d36be5cdcb66b031c30dba2b508c383e23734bb) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - Update `@portabletext/to-html` to v6
+- Updated dependencies [[`8d36be5`](https://github.com/sanity-io/plugins/commit/8d36be5cdcb66b031c30dba2b508c383e23734bb)]:
+  - sanity-naive-html-serializer@6.0.5
+
 ## 7.0.4
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @sanity/table
 
+## 4.1.0
+
+### Minor Changes
+
+- [#2272](https://github.com/sanity-io/plugins/pull/2272) [`9c4defb`](https://github.com/sanity-io/plugins/commit/9c4defb330aa065c1cf65925ffb7b65e7d555598) Thanks [@claude](https://github.com/apps/claude)! - Deprecate the plugin, because the Portable Text Editor in Sanity Studio v6.6.0 and later has built-in table editing. The plugin keeps working. The built-in tables store rich text in each cell instead of plain strings, so existing content needs to be migrated. See [how to add tables to Sanity Studio](https://www.sanity.io/docs/studio/portable-text-editor-configuration#tblh2).
+
 ## 4.0.3
 
 ### Patch Changes

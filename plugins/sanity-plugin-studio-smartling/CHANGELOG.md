@@ -1,5 +1,12 @@
 # sanity-plugin-studio-smartling
 
+## 6.0.5
+
+### Patch Changes
+
+- Updated dependencies [[`8d36be5`](https://github.com/sanity-io/plugins/commit/8d36be5cdcb66b031c30dba2b508c383e23734bb)]:
+  - sanity-translations-tab@7.0.5
+
 ## 6.0.4
 
 ### Patch Changes

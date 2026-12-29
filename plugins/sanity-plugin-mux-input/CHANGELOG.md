@@ -1,5 +1,11 @@
 # sanity-plugin-mux-input
 
+## 6.0.5
+
+### Patch Changes
+
+- [#2638](https://github.com/sanity-io/plugins/pull/2638) [`a2bd4be`](https://github.com/sanity-io/plugins/commit/a2bd4be222bd6cb5df910de2a26d013500fff03c) Thanks [@R-Delfino95](https://github.com/R-Delfino95)! - Fix the field crashing with "Cannot read properties of undefined (reading 'name')" in Studio v7 when picking a file with the **Upload** button. It happened in Chrome and Safari, the first time the upload dialog opened after loading the page.
+
 ## 6.0.4
 
 ### Patch Changes
