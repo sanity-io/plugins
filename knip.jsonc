@@ -17,7 +17,6 @@
     "pnpm-workspace.yaml": ["catalog", "unlisted"],
   },
   "ignoreDependencies": [
-    "oxc-transform-react",
     // `stylelint.config.mjs` extends them through the `@sanity/plugin-kit/stylelint` preset, which
     // resolves them from plugin-kit's own dependencies so plugins need not install them
     "stylelint-config-css-modules",
@@ -85,8 +84,6 @@
     },
     "packages/@sanity/vite-plugin-temporary-studio-v7-compat-for-node-modules": {
       "project": ["src/**/*.ts"],
-      // The tests read the installed `sanity` through `require.resolve` and Vite, never an import
-      "ignoreDependencies": ["sanity"],
     },
     "plugins/@sanity/assist": {
       "project": ["src/**/*.{ts,tsx}"],
