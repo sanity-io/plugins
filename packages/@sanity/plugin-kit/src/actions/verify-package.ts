@@ -93,7 +93,7 @@ export async function verifyPackage({basePath, flags}: {basePath: string; flags:
         - Reference documentation: ${urls.refDocs}
 
         ${styleText(
-          'grey',
+          'gray',
           `To fail-fast on first detected issue run:\nnpx ${cliName} verify-package --single`,
         )}
       `.trimStart(),

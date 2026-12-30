@@ -57,7 +57,6 @@ const DialogForm: FC<Props> = (props: Props) => {
     handleSubmit,
     register,
   } = useForm<FormData>({
-    // @ts-expect-error - fix typings later
     defaultValues: {
       deployHook: deploymentTarget?.deployHook || '',
       deployLimit: deploymentTarget?.deployLimit || 5,
@@ -144,7 +143,6 @@ const DialogForm: FC<Props> = (props: Props) => {
               loading={formState.matches('creating') || formState.matches('updating')}
               disabled={!isDirty || !isValid}
               fontSize={1}
-              // @ts-expect-error - yup 0.32 schema types do not line up with @hookform/resolvers, fix typings later
               onClick={handleSubmit(onSubmit)}
               text={deploymentTarget ? 'Update and close' : 'Create'}
               tone="primary"
@@ -159,12 +157,7 @@ const DialogForm: FC<Props> = (props: Props) => {
       zOffset={Z_INDEX_DIALOG}
     >
       {/* We reverse direction to ensure that inline links dont autofocus before other form elements */}
-      <Box
-        as="form"
-        padding={4}
-        // @ts-expect-error - yup 0.32 schema types do not line up with @hookform/resolvers, fix typings later
-        onSubmit={handleSubmit(onSubmit)}
-      >
+      <Box as="form" padding={4} onSubmit={handleSubmit(onSubmit)}>
         {/* Hidden button to enable enter key submissions */}
         <button aria-label="Submit" style={{display: 'none'}} tabIndex={-1} type="submit" />
 
@@ -176,7 +169,6 @@ const DialogForm: FC<Props> = (props: Props) => {
             description="Name displayed in this plugin (e.g. production, staging)"
             error={errors?.name}
             label="Name"
-            // @ts-expect-error - fix typings later
             {...register('name')}
           />
 
@@ -184,7 +176,6 @@ const DialogForm: FC<Props> = (props: Props) => {
             disabled={formUpdating}
             error={errors?.token}
             label="Vercel Account Token"
-            // @ts-expect-error - fix typings later
             {...register('token')}
           />
 
@@ -192,7 +183,6 @@ const DialogForm: FC<Props> = (props: Props) => {
             disabled={formUpdating}
             error={errors?.projectId}
             label="Vercel Project ID"
-            // @ts-expect-error - fix typings later
             {...register('projectId')}
           />
 
@@ -201,7 +191,6 @@ const DialogForm: FC<Props> = (props: Props) => {
             disabled={formUpdating}
             error={errors?.teamId}
             label="Vercel Team ID (optional)"
-            // @ts-expect-error - fix typings later
             {...register('teamId')}
           />
 
@@ -210,7 +199,6 @@ const DialogForm: FC<Props> = (props: Props) => {
             disabled={formUpdating}
             error={errors?.deployHook}
             label="Vercel Deploy Hook (optional)"
-            // @ts-expect-error - fix typings later
             {...register('deployHook')}
           />
 
@@ -218,7 +206,6 @@ const DialogForm: FC<Props> = (props: Props) => {
             disabled={formUpdating}
             error={errors?.deployLimit}
             label="Number of deploys to display"
-            // @ts-expect-error - fix typings later
             {...register('deployLimit', {valueAsNumber: true})}
           />
         </Stack>

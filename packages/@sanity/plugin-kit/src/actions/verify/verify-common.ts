@@ -39,7 +39,7 @@ export type VerifyFlags = TypedFlags<typeof verifyFlags>
 
 function disableCheckText(checkKey: string) {
   return styleText(
-    'grey',
+    'gray',
     outdent`
               To skip this validation add the following to your package.json:
               "sanityPlugin": {

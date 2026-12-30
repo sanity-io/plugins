@@ -6,7 +6,7 @@ import {type ObjectInputProps, PatchEvent, unset} from 'sanity'
 import type {Asset} from '../types'
 import {resolveShopifyAssetConfig} from '../utils/resolveShopifyAssetConfig'
 import AssetPreview from './AssetPreview'
-import ShopifyAssetPicker from './ShopifyAssetPicker'
+import {ShopifyAssetPicker} from './lazyComponents'
 import ShopifyIcon from './ShopifyIcon'
 
 export default function ShopifyAssetInput(props: ObjectInputProps<Asset>) {

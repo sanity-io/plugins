@@ -1,9 +1,15 @@
 import {useEffect, useRef, useState} from 'react'
-import videojs, {type VideoJsPlayer, type VideoJsPlayerOptions} from 'video.js'
+import videojs from 'video.js'
 
-export default function VideoPlayer(props: VideoJsPlayerOptions): React.JSX.Element {
+interface VideoPlayerProps {
+  controls?: boolean
+  poster?: string
+  sources: {src: string; type?: string}[]
+}
+
+export default function VideoPlayer(props: VideoPlayerProps): React.JSX.Element {
   const videoNode = useRef<HTMLVideoElement>(null)
-  const [player, setPlayer] = useState<VideoJsPlayer>()
+  const [player, setPlayer] = useState<ReturnType<typeof videojs>>()
 
   useEffect(() => {
     if (videoNode.current) {
@@ -14,7 +20,7 @@ export default function VideoPlayer(props: VideoJsPlayerOptions): React.JSX.Elem
 
   return (
     <div>
-      <link href="https://vjs.zencdn.net/7.8.4/video-js.css" rel="stylesheet" />
+      <link href="https://vjs.zencdn.net/8.24.2/video-js.css" rel="stylesheet" />
       <div data-vjs-player style={{marginBottom: '16px'}}>
         {/* oxlint-disable-next-line media-has-caption */}
         <video className="video-js vjs-16-9 vjs-big-play-centered" ref={videoNode} />

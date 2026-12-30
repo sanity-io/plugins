@@ -1,5 +1,5 @@
 import {useEffect, useRef} from 'react'
-import videojs, {type VideoJsPlayer} from 'video.js'
+import videojs from 'video.js'
 
 type PlayerKind = 'player' | 'diff'
 
@@ -15,7 +15,7 @@ const className: Record<PlayerKind, string> = {
 
 const VideoPlayer = ({src, kind}: VideoProps) => {
   const videoContainer = useRef<HTMLDivElement>(null)
-  const player = useRef<VideoJsPlayer | undefined>(undefined)
+  const player = useRef<ReturnType<typeof videojs> | undefined>(undefined)
 
   // Create the player once, mounting an imperatively created <video> element so
   // that Video.js (not React) owns it. This avoids DOM ownership conflicts when
@@ -51,7 +51,7 @@ const VideoPlayer = ({src, kind}: VideoProps) => {
 
   return (
     <div>
-      <link href="https://vjs.zencdn.net/7.8.4/video-js.css" rel="stylesheet" />
+      <link href="https://vjs.zencdn.net/8.24.2/video-js.css" rel="stylesheet" />
       <div data-vjs-player>
         <div ref={videoContainer} />
       </div>

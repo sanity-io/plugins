@@ -14,7 +14,7 @@ import {
 } from '@sanity/ui'
 import {Tooltip} from '@sanity/ui/tooltip'
 import {formatRelative} from 'date-fns/formatRelative'
-import filesize from 'filesize'
+import {filesize} from 'filesize'
 import {
   type DragEvent,
   memo,

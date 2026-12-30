@@ -2,7 +2,9 @@ import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {Card, Dialog, Flex, Inline, Spinner, Stack, Text, TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useEffect, useMemo, useState} from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
-import {PhotoAlbum} from 'react-photo-album'
+
+import 'react-photo-album/rows.css'
+import {RowsPhotoAlbum} from 'react-photo-album'
 import {BehaviorSubject, type Subscription} from 'rxjs'
 import {type ObjectInputProps, PatchEvent, set, useClient, useDataset, useProjectId} from 'sanity'
 
@@ -107,21 +109,6 @@ export default function ShopifyAssetPicker(props: AssetPickerProps) {
     [onChange, onClose, schemaType.name, value?._key],
   )
 
-  const renderFile = useCallback(
-    (fileProps: any) => {
-      const {photo, layout} = fileProps
-      return (
-        <File
-          onClick={handleSelect}
-          data={photo.data}
-          width={layout.width}
-          height={layout.height}
-        />
-      )
-    },
-    [handleSelect],
-  )
-
   const handleWidth = useCallback((width: number) => {
     if (width < 300) return 150
     else if (width < 600) return 200
@@ -188,8 +175,7 @@ export default function ShopifyAssetPicker(props: AssetPickerProps) {
               }
             >
               {searchResults && (
-                <PhotoAlbum
-                  layout="rows"
+                <RowsPhotoAlbum
                   spacing={PHOTO_SPACING}
                   padding={PHOTO_PADDING}
                   targetRowHeight={handleWidth}
@@ -200,10 +186,17 @@ export default function ShopifyAssetPicker(props: AssetPickerProps) {
                     key: file.id,
                     data: file,
                   }))}
-                  renderPhoto={renderFile}
-                  componentsProps={{
-                    containerProps: {style: {marginBottom: `${PHOTO_SPACING}px`}},
+                  render={{
+                    photo: (_, {photo, width, height}) => (
+                      <File
+                        onClick={handleSelect}
+                        data={photo.data}
+                        width={width}
+                        height={height}
+                      />
+                    ),
                   }}
+                  componentsProps={{container: {style: {marginBottom: `${PHOTO_SPACING}px`}}}}
                 />
               )}
             </InfiniteScroll>

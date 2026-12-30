@@ -17,3 +17,14 @@ export function AssetDiff(props: ComponentProps<typeof AssetDiffImplementation>)
     </Suspense>
   )
 }
+
+// Imports react-photo-album's stylesheet, which plain Node ESM can't load from the entry.
+const ShopifyAssetPickerImplementation = lazy(() => import('./ShopifyAssetPicker'))
+
+export function ShopifyAssetPicker(props: ComponentProps<typeof ShopifyAssetPickerImplementation>) {
+  return (
+    <Suspense fallback={null}>
+      <ShopifyAssetPickerImplementation {...props} />
+    </Suspense>
+  )
+}
