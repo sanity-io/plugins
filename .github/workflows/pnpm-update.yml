@@ -1,0 +1,83 @@
+name: pnpm update
+
+on:
+  schedule:
+    - cron: '0 5 * * 1-5' # Weekdays at 05:00 UTC (06:00 Europe/Oslo in winter)
+  workflow_dispatch:
+    inputs:
+      allow-immature-versions:
+        description: >-
+          Accept required versions younger than the minimum release age. The update PR then adds
+          minimumReleaseAgeExclude entries that need human review, because the minimum release age
+          gate protects against supply-chain worm attacks.
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Update dependencies within their ranges
+    if: github.repository == 'sanity-io/plugins'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.ECOSPARK_CLIENT_ID }}
+          private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
+        env:
+          # Only an explicit 'true' is strict: when unset, pnpm accepts releases inside the
+          # minimumReleaseAge window and exempts them in minimumReleaseAgeExclude. A strict run fails
+          # instead, and the next scheduled run retries once the releases have matured.
+          PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true && 'false' || 'true' }}
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: chore/update-dependencies
+          # Not `latest`, which would rewrite the exact pins and dist-tags in the locked catalogs
+          update-deps: ranges
+          # Renovate bumps the `packageManager` pin
+          update-pnpm: false
+          changesets: true
+          # Keep the `chore` type: `fix` makes changesets-from-conventional-commits.yml add a second changeset
+          commit-message: 'chore(deps): update dependencies (pnpm update)'
+          pr-title: 'chore(deps): update dependencies (pnpm update)'
+          # Dedupe runs twice for the reason given in pnpm-if-needed.yml. Lint, build and typegen
+          # failures only warn, so that the pull request still opens and its CI shows what broke.
+          post-update: |
+            pnpm dedupe --config.ignore-scripts=true
+            pnpm dedupe --config.ignore-scripts=true
+            pnpm lint:fix || echo "::warning::pnpm lint:fix failed, see the lint job on the pull request"
+            { pnpm build --filter=test-studio^... && pnpm typegen; } || echo "::warning::Could not regenerate types, see the build job on the pull request"
+            pnpm format
+
+      # The action has no outputs, so find its pull request by branch. Forks can use the same branch
+      # name, so only accept a branch in this repository.
+      - name: Enable automerge on Pull Request
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: chore/update-dependencies
+        run: |
+          PR_NUMBER=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No open update pull request."
+            exit 0
+          fi
+          gh pr merge --squash --auto "$PR_NUMBER"
