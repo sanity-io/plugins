@@ -24,7 +24,7 @@ allowBuilds:
 catalog:
   '@date-fns/tz': ^1.5.0
   '@hello-pangea/dnd': ^18.0.1
-  '@hookform/resolvers': ^7.0.39
+  '@hookform/resolvers': ^4.1.3
   '@portabletext/block-tools': ^6.0.11
   '@portabletext/to-html': ^6.0.0
   '@portabletext/types': ^4.0.3
@@ -111,6 +111,11 @@ catalogs:
     react-dom: ^19.3.1
     sanity: ^7.0.0-0
     styled-components: ^6.7.0
+  # `sanity-plugin-media` validates its forms with zod v4, which `zodResolver`
+  # only supports from @hookform/resolvers 5.1. The default catalog stays on v4
+  # for `sanity-plugin-dashboard-widget-vercel`.
+  media:
+    '@hookform/resolvers': ^6.0.2
   # The oldest stable Studio that plugins allow in their peer dependency range, run by `dev/test-studio-legacy`
   # As well as the oldest supported peer deps
   legacy:

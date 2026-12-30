@@ -47,7 +47,7 @@
     "prepack": "turbo run build"
   },
   "dependencies": {
-    "@hookform/resolvers": "catalog:",
+    "@hookform/resolvers": "catalog:media",
     "@reduxjs/toolkit": "^2.17.0",
     "@sanity/client": "catalog:",
     "@sanity/color": "catalog:",
