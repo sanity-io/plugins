@@ -4,6 +4,15 @@ on:
   schedule:
     - cron: '0 5 * * 1-5' # Weekdays at 05:00 UTC (06:00 Europe/Oslo in winter)
   workflow_dispatch:
+    inputs:
+      allow-immature-versions:
+        description: >-
+          Accept required versions younger than the minimum release age. The update PR then adds
+          minimumReleaseAgeExclude entries that need human review, because the minimum release age
+          gate protects against supply-chain worm attacks.
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}
@@ -23,7 +32,7 @@ jobs:
       # Without this, pnpm accepts releases inside the minimumReleaseAge window when nothing older
       # matches, and exempts them by adding entries to minimumReleaseAgeExclude. Fail instead: the
       # next scheduled run retries once the releases have matured.
-      pnpm_config_minimum_release_age_strict: 'true'
+      PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: 'true'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,6 +45,10 @@ jobs:
           private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
+      # Overrides the job-level 'true' for the steps below. Skipped, and so still strict, otherwise.
+      - name: Allow immature versions
+        if: github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true
+        run: echo "PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT=false" >> "$GITHUB_ENV"
       - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
         with:
           token: ${{ steps.app-token.outputs.token }}
