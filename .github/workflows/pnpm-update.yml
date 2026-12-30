@@ -49,6 +49,7 @@ jobs:
           PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true && 'false' || 'true' }}
         with:
           token: ${{ steps.app-token.outputs.token }}
+          branch: chore/update-dependencies
           # Not `latest`, which would rewrite the exact pins and dist-tags in the locked catalogs
           update-deps: ranges
           # Renovate bumps the `packageManager` pin
@@ -65,3 +66,18 @@ jobs:
             pnpm lint:fix || echo "::warning::pnpm lint:fix failed, see the lint job on the pull request"
             { pnpm build --filter=test-studio^... && pnpm typegen; } || echo "::warning::Could not regenerate types, see the build job on the pull request"
             pnpm format
+
+      # The action has no outputs, so find its pull request by branch. Forks can use the same branch
+      # name, so only accept a branch in this repository.
+      - name: Enable automerge on Pull Request
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: chore/update-dependencies
+        run: |
+          PR_NUMBER=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No open update pull request."
+            exit 0
+          fi
+          gh pr merge --squash --auto "$PR_NUMBER"
