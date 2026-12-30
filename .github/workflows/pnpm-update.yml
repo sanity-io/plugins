@@ -29,10 +29,6 @@ jobs:
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
-      # Without this, pnpm accepts releases inside the minimumReleaseAge window when nothing older
-      # matches, and exempts them by adding entries to minimumReleaseAgeExclude. Fail instead: the
-      # next scheduled run retries once the releases have matured.
-      PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: 'true'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -45,11 +41,12 @@ jobs:
           private-key: ${{ secrets.ECOSPARK_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
-      # Overrides the job-level 'true' for the steps below. Skipped, and so still strict, otherwise.
-      - name: Allow immature versions
-        if: github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true
-        run: echo "PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT=false" >> "$GITHUB_ENV"
       - uses: pnpm/update@5bd0720faaf9d3a74c4f8363b069a602a532ac4b # v0.1.1
+        env:
+          # Only an explicit 'true' is strict: when unset, pnpm accepts releases inside the
+          # minimumReleaseAge window and exempts them in minimumReleaseAgeExclude. A strict run fails
+          # instead, and the next scheduled run retries once the releases have matured.
+          PNPM_CONFIG_MINIMUM_RELEASE_AGE_STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.allow-immature-versions == true && 'false' || 'true' }}
         with:
           token: ${{ steps.app-token.outputs.token }}
           # Not `latest`, which would rewrite the exact pins and dist-tags in the locked catalogs
