@@ -115,19 +115,18 @@ Every transferred plugin needs a **major** changeset. Compare the transferred pl
 
 ### Credit every contributor
 
-Because the transfer PR is opened by someone else (often the `🤖 bot`), the generated release would otherwise thank the wrong person. Add an `author:` directive so the changelog credits the people who actually built the plugin. [Multiple `author:` lines are supported](https://github.com/changesets/changesets/blob/c2db1dd5d2da6c6eb514d86bbe05cbb7227b067f/packages/changelog-github/src/index.test.ts#L229-L243), so list **everyone** who worked on the plugin being ported — not just the latest author — so they all get their thanks in the release notes.
+Because the transfer PR is opened by someone else (often the `🤖 bot`), the generated release would otherwise thank the wrong person. Set `author` in the changeset's `_` frontmatter metadata so the changelog credits the people who actually built the plugin. It takes a list, so include **everyone** who worked on the plugin being ported — not just the latest author — so they all get their thanks in the release notes.
 
-- Use the contributors' **GitHub usernames**, always with a leading `@` (e.g. `author: @stipsan`).
-- Put each `author:` line on its own line, before the summary text. The lines are stripped from the rendered changelog.
+- Use the contributors' **GitHub usernames**, without a leading `@` (e.g. `author: [stipsan]`).
+- Don't put `author:` lines in the summary: `@changesets/changelog-github` v2 no longer strips them, so they would become the changelog text.
 - Gather contributors from the original repo's commit history, `package.json` `author`/`contributors`, and the README acknowledgements.
 
 ```markdown
 ---
 'package-name': major
+_:
+  author: [stipsan, rexxars]
 ---
-
-author: @stipsan
-author: @rexxars
 
 Port PACKAGE-NAME to the Sanity plugins monorepo
 ```
@@ -140,15 +139,14 @@ See [AGENTS.md → Crediting Original Authors](../../../AGENTS.md) for the full 
 
 ### Format
 
-Use this format (add the `author:` lines from [Credit every contributor](#credit-every-contributor) above the summary):
+Use this format (with the `author` list from [Credit every contributor](#credit-every-contributor)):
 
 ```markdown
 ---
 'package-name': major
+_:
+  author: [stipsan, rexxars]
 ---
-
-author: @stipsan
-author: @rexxars
 
 Port PACKAGE-NAME to the Sanity plugins monorepo
 
@@ -172,10 +170,9 @@ Example for `sanity-naive-html-serializer`:
 ```markdown
 ---
 'sanity-naive-html-serializer': major
+_:
+  author: [stipsan, rexxars]
 ---
-
-author: @stipsan
-author: @rexxars
 
 Port sanity-naive-html-serializer to the Sanity plugins monorepo
 
