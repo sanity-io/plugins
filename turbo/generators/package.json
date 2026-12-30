@@ -8,11 +8,11 @@
   },
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
-    "@turbo/gen": "2.11.17",
-    "@types/hosted-git-info": "^3.0.5",
+    "@turbo/gen": "2.11.18",
+    "@types/hosted-git-info": "^10.1.0",
     "@types/node": "catalog:",
     "@types/validate-npm-package-name": "^4.0.2",
-    "hosted-git-info": "^9.0.3",
+    "hosted-git-info": "^10.1.1",
     "tsdown": "catalog:",
     "validate-npm-package-name": "catalog:"
   }

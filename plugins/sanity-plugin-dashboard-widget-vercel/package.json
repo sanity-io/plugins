@@ -49,11 +49,11 @@
     "@sanity/icons": "catalog:",
     "@sanity/ui": "catalog:",
     "@sanity/uuid": "catalog:",
-    "@tanstack/react-query": "^5.101.4",
+    "@tanstack/react-query": "^5.109.0",
     "@xstate/react": "catalog:",
     "react-hook-form": "catalog:",
     "xstate": "catalog:",
-    "yup": "^0.32.11"
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@sanity/dashboard": "workspace:*",
