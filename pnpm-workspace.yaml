@@ -247,6 +247,9 @@ minimumReleaseAgeExclude:
   - verkit
   - vite
   - vitest
+  - '@uiw/codemirror-extensions-basic-setup@4.25.20'
+  - '@uiw/react-codemirror@4.25.20'
+  - json-2-csv@5.8.1
 
 overrides:
   '@types/node': 'catalog:'
