@@ -9201,7 +9201,7 @@ snapshots:
 			"dependencies": {
 				"@eslint/object-schema": "3.0.5",
 				"debug": "4.4.3",
-				"minimatch": "11.0.30",
+				"minimatch": "11.0.31",
 			},
 		},
 
@@ -10863,7 +10863,7 @@ snapshots:
 				"@rushstack/terminal": "0.24.13",
 				"@rushstack/ts-command-line": "5.3.23",
 				"diff": "8.0.4",
-				"minimatch": "11.0.30",
+				"minimatch": "11.0.31",
 				"resolve": "1.22.14",
 				"semver": "7.7.4",
 				"source-map": "0.6.1",
@@ -19427,7 +19427,7 @@ snapshots:
 				"@typescript-eslint/types": "8.79.0",
 				"@typescript-eslint/visitor-keys": "8.79.0",
 				"debug": "4.4.3",
-				"minimatch": "11.0.30",
+				"minimatch": "11.0.31",
 				"semver": "7.8.6",
 				"tinyglobby": "0.2.17",
 				"ts-api-utils": "2.5.1",
@@ -24427,7 +24427,7 @@ snapshots:
 				"imurmurhash": "0.1.4",
 				"is-glob": "4.0.3",
 				"json-stable-stringify-without-jsonify": "1.0.1",
-				"minimatch": "11.0.30",
+				"minimatch": "11.0.31",
 				"natural-compare": "1.4.0",
 				"optionator": "0.9.4",
 			},
@@ -25617,7 +25617,7 @@ snapshots:
 			"engines": {"node": "18 || 20 || >=22"},
 			"optional": true,
 			"dependencies": {
-				"minimatch": "11.0.30",
+				"minimatch": "11.0.31",
 				"minipass": "7.1.3",
 				"path-scurry": "3.0.3",
 			},
@@ -28063,8 +28063,8 @@ snapshots:
 			},
 		},
 
-		"minimatch@11.0.30": {
-			"integrity": "sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==",
+		"minimatch@11.0.31": {
+			"integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
 			"engines": {"node": "20 || >=22"},
 			"dependencies": {
 				"@isaacs/nonrecursive-glob-match": "1.1.14",
@@ -28599,7 +28599,7 @@ snapshots:
 				"chokidar": "3.6.0",
 				"debug": "4.4.3",
 				"ignore-by-default": "1.0.1",
-				"minimatch": "11.0.30",
+				"minimatch": "11.0.31",
 				"pstree.remy": "1.1.8",
 				"semver": "7.8.6",
 				"simple-update-notifier": "2.0.0",
