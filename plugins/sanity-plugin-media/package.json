@@ -57,7 +57,7 @@
     "@tanem/react-nprogress": "^7.1.18",
     "copy-to-clipboard": "^4.0.2",
     "date-fns": "catalog:",
-    "filesize": "^11.0.42",
+    "filesize": "^11.0.44",
     "groq": "catalog:",
     "is-hotkey-esm": "^1.0.0",
     "nanoid": "catalog:",

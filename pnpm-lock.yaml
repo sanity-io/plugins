@@ -261,7 +261,7 @@ snapshots:
 					"version": "3.0.3",
 				},
 				"@tanstack/react-virtual": {
-					"specifier": "^3.15.5",
+					"specifier": "^3.15.6",
 					"version": "3.15.6",
 				},
 				"@testing-library/jest-dom": {
@@ -933,7 +933,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"tsdown": "catalog:",
@@ -995,7 +995,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1036,7 +1036,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1106,7 +1106,7 @@ snapshots:
 					"version": "4.25.18",
 				},
 				"@uiw/react-codemirror": {
-					"specifier": "^4.25.18",
+					"specifier": "^4.25.20",
 					"version": "4.25.20",
 				},
 			},
@@ -1129,7 +1129,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1170,7 +1170,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"tsdown": "catalog:",
@@ -1207,7 +1207,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1236,7 +1236,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1267,7 +1267,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1294,7 +1294,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1341,7 +1341,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"sanity-plugin-internationalized-array": "workspace:*",
@@ -1374,7 +1374,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1453,7 +1453,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1501,7 +1501,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1537,7 +1537,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1568,7 +1568,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1600,7 +1600,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"tsdown": "catalog:",
@@ -1671,7 +1671,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1701,7 +1701,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1756,7 +1756,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"tsdown": "catalog:",
@@ -1787,7 +1787,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1822,7 +1822,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1854,7 +1854,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1902,7 +1902,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1933,7 +1933,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -1982,7 +1982,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"tsdown": "catalog:",
@@ -2009,7 +2009,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2039,7 +2039,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2106,7 +2106,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2135,7 +2135,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"tsdown": "catalog:",
@@ -2161,7 +2161,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2203,7 +2203,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2246,7 +2246,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2272,7 +2272,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2310,7 +2310,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2349,7 +2349,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2387,7 +2387,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2429,7 +2429,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2458,7 +2458,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"tsdown": "catalog:",
@@ -2494,7 +2494,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2525,8 +2525,8 @@ snapshots:
 				},
 				"date-fns": "catalog:",
 				"filesize": {
-					"specifier": "^11.0.42",
-					"version": "11.0.42",
+					"specifier": "^11.0.44",
+					"version": "11.0.44",
 				},
 				"groq": "catalog:",
 				"is-hotkey-esm": {
@@ -2661,7 +2661,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2706,7 +2706,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2732,7 +2732,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2758,7 +2758,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2788,7 +2788,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2825,7 +2825,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2856,7 +2856,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -2890,7 +2890,7 @@ snapshots:
 					"version": "7.2.0-next.104",
 					"with": {
 						"immer": "11.2.26",
-						"supports-color": "8.1.1",
+						"supports-color": "11.0.0",
 					},
 				},
 				"styled-components": "catalog:",
@@ -15262,8 +15262,8 @@ snapshots:
 			"engines": {"node": ">=20.19 <22 || >=22.12"},
 		},
 
-		"@sanity-labs/groq-wasm@1.3.3": {
-			"integrity": "sha512-tabIvT9NTdDIPqdR8WdNVxsT0Q3VDdBh0fMDz0ntajXsUgPILxUyIhBfx+uJ5BYqsn4y2MXcACHKi61v9ZKFcQ==",
+		"@sanity-labs/groq-wasm@1.3.5": {
+			"integrity": "sha512-dZUUW1Dijej+OMWHlfJAbBH8qY6svC6HBOWWPYX4T/mFhmwlTieRW4bvzFXw6mBfWLLoiP3sx7jBqM1s+XflxA==",
 			"engines": {"node": ">=22.3.0"},
 		},
 
@@ -17627,7 +17627,7 @@ snapshots:
 				"@pierre/diffs": "1.7.3",
 				"@pierre/highlights": "0.7.0",
 				"@rexxars/react-json-inspector": "9.0.1",
-				"@sanity-labs/groq-wasm": "1.3.3",
+				"@sanity-labs/groq-wasm": "1.3.5",
 				"@sanity/client": "8.18.0",
 				"@sanity/diff-match-patch": "3.2.1",
 				"@sanity/icons": "5.4.1",
@@ -24919,8 +24919,8 @@ snapshots:
 			"integrity": "sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==",
 		},
 
-		"filesize@11.0.42": {
-			"integrity": "sha512-pCIelj203+aiMacwIKbtXlj2NFumXZFos6omAc8NpKv6jFKy9LtiiLSM45+pYfdDrxdr7SUP8I86wt8ocLUOLg==",
+		"filesize@11.0.44": {
+			"integrity": "sha512-duVD0tMZDkz9jOJFuE/BrfPbCxnCRmK/TBLwh1SkPz4IymroyH1ZMq6pAJ/PxSV8keeYfbCTVV9FvcBBfoKAdA==",
 			"engines": {"node": ">= 10.8.0"},
 		},
 
