@@ -69,7 +69,7 @@
     "@sanity/tsconfig": "catalog:",
     "@sanity/tsdown-config": "catalog:",
     "@tsdown/css": "catalog:",
-    "@types/google.maps": "^3.65.5",
+    "@types/google.maps": "^3.67.1",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "lightningcss": "catalog:",

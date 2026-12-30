@@ -48,12 +48,10 @@ export function getConditionalMembers(
     readOnly: !!docState.readOnly,
     conditional: isConditional(docState.schemaType),
   }
-  return (
-    [doc, ...extractConditionalPaths(docState, Math.min(maxDepth, ABSOLUTE_MAX_DEPTH))]
-      .filter((v) => v.conditional)
-      // oxlint-disable-next-line no-map-spread
-      .map(({conditional: _conditional, ...state}) => ({...state}))
-  )
+  return [doc, ...extractConditionalPaths(docState, Math.min(maxDepth, ABSOLUTE_MAX_DEPTH))]
+    .filter((v) => v.conditional)
+    // oxlint-disable-next-line no-map-spread
+    .map(({conditional: _conditional, ...state}) => ({...state}))
 }
 
 function isConditional(schemaType: SchemaType) {

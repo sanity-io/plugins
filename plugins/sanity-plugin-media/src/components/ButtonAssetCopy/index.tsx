@@ -22,7 +22,7 @@ const ButtonAssetCopy = ({disabled, url}: Props) => {
     }
 
     setPopoverVisible(true)
-    copy(url)
+    void copy(url)
 
     refPopoverTimeout.current = setTimeout(() => {
       setPopoverVisible(false)

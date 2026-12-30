@@ -123,6 +123,8 @@ function getRepositoryUrls(packageJson: NpmPackageJson): RepositoryUrls {
   if (!info) return {repositoryUrl: undefined, sourceUrl: undefined}
 
   const repositoryUrl = info.browse()
+  if (!repositoryUrl) return {repositoryUrl: undefined, sourceUrl: undefined}
+
   const directory = typeof repo === 'object' ? repo.directory : undefined
 
   // If there's a directory, construct a URL to that path in the repo

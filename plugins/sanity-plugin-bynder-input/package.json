@@ -55,7 +55,7 @@
     "prepack": "turbo run build"
   },
   "dependencies": {
-    "@bynder/compact-view": "^6.1.0",
+    "@bynder/compact-view": "^7.3.0",
     "@sanity/ui": "catalog:",
     "video.js": "catalog:"
   },
@@ -65,7 +65,6 @@
     "@tsdown/css": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
-    "@types/video.js": "catalog:",
     "jsdom": "catalog:",
     "lightningcss": "catalog:",
     "oxc-transform-react": "catalog:",

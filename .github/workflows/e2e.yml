@@ -141,16 +141,16 @@ jobs:
           COMMIT_AUTHOR_LOGIN: ${{ github.event.sender.login || github.actor }}
         run: |
           echo "DEPLOY_URL=$(pnpm vercel deploy --prebuilt --archive=tgz ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_E2E_REPORT_TOKEN }} \
-          -m githubDeployment="1" \
-          -m githubCommitAuthorName="$COMMIT_AUTHOR_NAME" \
-          -m githubCommitMessage="$COMMIT_MESSAGE" \
-          -m githubCommitOrg="${{ github.repository_owner }}" \
-          -m githubCommitRef="$COMMIT_REF" \
-          -m githubCommitRepo="${GITHUB_EVENT_REPOSITORY_NAME}" \
-          -m githubCommitSha="${{ github.sha }}" \
-          -m githubOrg="${{ github.repository_owner }}" \
-          -m githubRepo="${GITHUB_EVENT_REPOSITORY_NAME}" \
-          -m githubCommitAuthorLogin="$COMMIT_AUTHOR_LOGIN" | tail -n 1)" >> "$GITHUB_OUTPUT"
+          --meta githubDeployment="1" \
+          --meta githubCommitAuthorName="$COMMIT_AUTHOR_NAME" \
+          --meta githubCommitMessage="$COMMIT_MESSAGE" \
+          --meta githubCommitOrg="${{ github.repository_owner }}" \
+          --meta githubCommitRef="$COMMIT_REF" \
+          --meta githubCommitRepo="${GITHUB_EVENT_REPOSITORY_NAME}" \
+          --meta githubCommitSha="${{ github.sha }}" \
+          --meta githubOrg="${{ github.repository_owner }}" \
+          --meta githubRepo="${GITHUB_EVENT_REPOSITORY_NAME}" \
+          --meta githubCommitAuthorLogin="$COMMIT_AUTHOR_LOGIN" | tail -n 1)" >> "$GITHUB_OUTPUT"
 
       - name: Echo the preview URL
         run: |
@@ -357,10 +357,10 @@ jobs:
           echo "REPORT_URL=$(pnpm vercel deploy --prebuilt --archive=tgz \
             --token=${{ secrets.VERCEL_E2E_REPORT_TOKEN }} \
             --yes \
-            -m githubDeployment="1" \
-            -m githubCommitRef="$COMMIT_REF" \
-            -m githubCommitSha="${{ github.sha }}" \
-            -m githubRunId="${{ github.run_id }}" \
+            --meta githubDeployment="1" \
+            --meta githubCommitRef="$COMMIT_REF" \
+            --meta githubCommitSha="${{ github.sha }}" \
+            --meta githubRunId="${{ github.run_id }}" \
             | tail -n 1)" >> "$GITHUB_OUTPUT"
 
       - name: Build linked summary

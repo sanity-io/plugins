@@ -41,9 +41,9 @@
   "dependencies": {
     "@sanity/color": "catalog:",
     "@sanity/ui": "catalog:",
-    "bezier-easing": "^2.1.0",
+    "bezier-easing": "^3.2.0",
     "dequal": "catalog:",
-    "react-force-graph-2d": "^1.29.2"
+    "react-force-graph-2d": "^1.29.4"
   },
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",

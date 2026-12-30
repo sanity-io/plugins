@@ -100,35 +100,33 @@ function getObjectFieldRefs(
   if (depth >= maxDepth) {
     return []
   }
-  return (
-    schemaType.fields
-      .filter((f) => !f.name.startsWith('_'))
-      // oxlint-disable-next-line no-map-spread
-      .flatMap((field) => {
-        const path: Path = parent ? [...parent.path, field.name] : [field.name]
-        const title = field.type.title ?? field.name
-        const fieldRef: FieldRef = {
-          key: patchableKey(pathToString(path)),
-          path,
-          title: parent ? [parent.title, title].join(' / ') : title,
-          schemaType: field.type,
-          icon: getTypeIcon(field.type),
-        }
-        const fields =
-          field.type.jsonType === 'object'
-            ? getObjectFieldRefs(field.type, fieldRef, depth + 1, maxDepth)
-            : []
+  return schemaType.fields
+    .filter((f) => !f.name.startsWith('_'))
+    // oxlint-disable-next-line no-map-spread
+    .flatMap((field) => {
+      const path: Path = parent ? [...parent.path, field.name] : [field.name]
+      const title = field.type.title ?? field.name
+      const fieldRef: FieldRef = {
+        key: patchableKey(pathToString(path)),
+        path,
+        title: parent ? [parent.title, title].join(' / ') : title,
+        schemaType: field.type,
+        icon: getTypeIcon(field.type),
+      }
+      const fields =
+        field.type.jsonType === 'object'
+          ? getObjectFieldRefs(field.type, fieldRef, depth + 1, maxDepth)
+          : []
 
-        const syntheticFields =
-          field.type.jsonType === 'array'
-            ? getSyntheticFields(field.type, fieldRef, depth + 1, maxDepth)
-            : []
-        if (!isAssistSupported(field.type)) {
-          return [...fields, ...syntheticFields]
-        }
-        return [fieldRef, ...fields, ...syntheticFields]
-      })
-  )
+      const syntheticFields =
+        field.type.jsonType === 'array'
+          ? getSyntheticFields(field.type, fieldRef, depth + 1, maxDepth)
+          : []
+      if (!isAssistSupported(field.type)) {
+        return [...fields, ...syntheticFields]
+      }
+      return [fieldRef, ...fields, ...syntheticFields]
+    })
 }
 
 function getSyntheticFields(
@@ -141,33 +139,31 @@ function getSyntheticFields(
     return []
   }
 
-  return (
-    schemaType.of
-      .filter((itemType) => !isType(itemType, 'block'))
-      // oxlint-disable-next-line no-map-spread
-      .flatMap((itemType) => {
-        const segment = {_key: itemType.name}
-        const title = itemType.title ?? itemType.name
-        const path: Path = parent ? [...parent.path, segment] : [segment]
-        const fieldRef: FieldRef = {
-          key: patchableKey(pathToString(path)),
-          path,
-          title: parent ? [parent.title, title].join(' / ') : title,
-          schemaType: itemType,
-          icon: getTypeIcon(itemType),
-          synthetic: true,
-        }
-        const fields =
-          itemType.jsonType === 'object'
-            ? getObjectFieldRefs(itemType, fieldRef, depth + 1, maxDepth)
-            : []
+  return schemaType.of
+    .filter((itemType) => !isType(itemType, 'block'))
+    // oxlint-disable-next-line no-map-spread
+    .flatMap((itemType) => {
+      const segment = {_key: itemType.name}
+      const title = itemType.title ?? itemType.name
+      const path: Path = parent ? [...parent.path, segment] : [segment]
+      const fieldRef: FieldRef = {
+        key: patchableKey(pathToString(path)),
+        path,
+        title: parent ? [parent.title, title].join(' / ') : title,
+        schemaType: itemType,
+        icon: getTypeIcon(itemType),
+        synthetic: true,
+      }
+      const fields =
+        itemType.jsonType === 'object'
+          ? getObjectFieldRefs(itemType, fieldRef, depth + 1, maxDepth)
+          : []
 
-        if (!isAssistSupported(itemType)) {
-          return fields
-        }
-        return [fieldRef, ...fields]
-      })
-  )
+      if (!isAssistSupported(itemType)) {
+        return fields
+      }
+      return [fieldRef, ...fields]
+    })
 }
 
 export function getTypePath(doc: SanityDocumentLike, pathString: string) {

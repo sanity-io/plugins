@@ -41,7 +41,7 @@
     "prepack": "turbo run build"
   },
   "dependencies": {
-    "@cloudinary/url-gen": "^1.22.0",
+    "@cloudinary/url-gen": "^1.22.1",
     "@sanity/client": "catalog:",
     "@sanity/icons": "catalog:",
     "@sanity/studio-secrets": "workspace:^",
