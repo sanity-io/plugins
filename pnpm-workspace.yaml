@@ -34,7 +34,7 @@ catalog:
   '@sanity/icons': ^5.4.1
   '@sanity/image-url': ^2.2.0
   '@sanity/mutator': ^6.28.0 || ^7.0.0
-  '@sanity/pkg-utils': ^14.3.7
+  '@sanity/pkg-utils': ^14.3.8
   '@sanity/preview-url-secret': ^4.1.5
   '@sanity/schema': ^6.28.0 || ^7.0.0
   '@sanity/telemetry': '^1.1.0'
@@ -183,6 +183,9 @@ minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - '@changesets/cli'
   - '@devframes/*'
+  # 2026-12-30: API Extractor and its Rushstack dependencies are inside the release-age window
+  - '@microsoft/api-extractor-model@7.33.21'
+  - '@microsoft/api-extractor@7.61.3'
   - '@oxc-transform/*'
   - '@oxc-transform-react/*'
   - '@oxfmt/*'
@@ -192,6 +195,9 @@ minimumReleaseAgeExclude:
   - '@publint/*'
   - '@rollup/*'
   - '@rolldown/*'
+  - '@rushstack/node-core-library@5.26.1'
+  - '@rushstack/terminal@0.24.13'
+  - '@rushstack/ts-command-line@5.3.23'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@tanstack/react-virtual'
