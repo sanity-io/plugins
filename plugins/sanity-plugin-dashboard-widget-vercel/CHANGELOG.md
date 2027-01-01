@@ -1,5 +1,11 @@
 # sanity-plugin-dashboard-widget-vercel
 
+## 5.0.4
+
+### Patch Changes
+
+- [#2641](https://github.com/sanity-io/plugins/pull/2641) [`f32e7f4`](https://github.com/sanity-io/plugins/commit/f32e7f48a25bbcb1a47d1e160491900150f5ab17) Thanks [@stipsan](https://github.com/stipsan)! - Update `yup` to v1 and `@tanstack/react-query` to `^5.109.0`
+
 ## 5.0.3
 
 ### Patch Changes

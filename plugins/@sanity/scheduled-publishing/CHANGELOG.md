@@ -1,5 +1,13 @@
 # @sanity/scheduled-publishing
 
+## 2.0.6
+
+### Patch Changes
+
+- [#2656](https://github.com/sanity-io/plugins/pull/2656) [`4ee2274`](https://github.com/sanity-io/plugins/commit/4ee2274208c7539b6123a9fe36ac8e3bb7d2a72a) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - Update dependencies.
+
+- [#2641](https://github.com/sanity-io/plugins/pull/2641) [`f32e7f4`](https://github.com/sanity-io/plugins/commit/f32e7f48a25bbcb1a47d1e160491900150f5ab17) Thanks [@stipsan](https://github.com/stipsan)! - Update dependency `@tanstack/react-virtual` to `^3.15.5`
+
 ## 2.0.5
 
 ### Patch Changes

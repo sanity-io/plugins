@@ -1,5 +1,11 @@
 # sanity-plugin-shopify-assets
 
+## 3.0.4
+
+### Patch Changes
+
+- [#2641](https://github.com/sanity-io/plugins/pull/2641) [`f32e7f4`](https://github.com/sanity-io/plugins/commit/f32e7f48a25bbcb1a47d1e160491900150f5ab17) Thanks [@stipsan](https://github.com/stipsan)! - Update `video.js` to v8, `pretty-bytes` to v7, `pretty-ms` to v10 and `react-infinite-scroll-component` to v7
+
 ## 3.0.3
 
 ### Patch Changes
