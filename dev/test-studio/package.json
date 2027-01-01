@@ -9,6 +9,8 @@
   "scripts": {
     "build": "sanity build -y",
     "dev": "sanity dev --no-auto-updates",
+    "perf-kit": "perf-kit",
+    "perf-kit:build": "ENABLE_PERF_KIT=true sanity build -y && perf-kit target .",
     "typegen": "sanity schema extract --force --enforce-required-fields --workspace home && sanity typegen generate"
   },
   "dependencies": {
@@ -77,6 +79,7 @@
     "ui5": "npm:@sanity/ui@5.0.0-alpha.31"
   },
   "devDependencies": {
+    "@rolldown/perf-kit": "^0.1.0",
     "@tsconfig/vite-react": "^8.1.2",
     "@types/node": "catalog:",
     "@types/react": "catalog:",

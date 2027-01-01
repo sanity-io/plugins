@@ -715,6 +715,10 @@ snapshots:
 				"ui5": "npm:@sanity/ui@5.0.0-alpha.31",
 			},
 			"devDependencies": {
+				"@rolldown/perf-kit": {
+					"specifier": "^0.1.0",
+					"version": "0.1.0",
+				},
 				"@tsconfig/vite-react": {
 					"specifier": "^8.1.2",
 					"version": "8.1.2",
@@ -15106,6 +15110,12 @@ snapshots:
 
 		"@rolldown/debug@1.6.0": {
 			"integrity": "sha512-Pvam3IBI2aedXct5lG2Zkk8RBZNihRUoXxbcDmPsvAYPVjtvT3+LBb9ioBONbIctcxb4qjFVQ5EeGjylncZq7Q==",
+		},
+
+		"@rolldown/perf-kit@0.1.0": {
+			"integrity": "sha512-QgH/SUqyPcxT2IL+cxGty7U2aYqO1TxqwnnuMZJuTeqWI3Wg9YxonSQNXb5cxiypyZwMemkZjuOGYOzGVIkf5A==",
+			"engines": {"node": ">=22"},
+			"hasBin": true,
 		},
 
 		"@rolldown/plugin-babel@0.3.2": {
