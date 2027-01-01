@@ -341,7 +341,7 @@ snapshots:
 					"version": "4.18.1",
 				},
 				"motion": {
-					"specifier": "^15.0.4",
+					"specifier": "^15.1.0",
 					"version": "15.1.0",
 				},
 				"nanoid": {
