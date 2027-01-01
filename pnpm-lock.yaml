@@ -530,7 +530,7 @@ snapshots:
 				"stylelint": "catalog:",
 				"tsrs": "catalog:",
 				"vercel": {
-					"specifier": "^69.10.0",
+					"specifier": "^69.12.0",
 					"version": "69.12.0",
 				},
 			},
