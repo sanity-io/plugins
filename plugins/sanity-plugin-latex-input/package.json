@@ -42,7 +42,7 @@
     "prepack": "turbo run build"
   },
   "dependencies": {
-    "katex": "^0.19.4"
+    "katex": "^0.19.6"
   },
   "devDependencies": {
     "@sanity/tsconfig": "catalog:",
