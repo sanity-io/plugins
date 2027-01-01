@@ -2526,7 +2526,7 @@ snapshots:
 				"date-fns": "catalog:",
 				"filesize": {
 					"specifier": "^11.0.44",
-					"version": "11.0.44",
+					"version": "11.0.45",
 				},
 				"groq": "catalog:",
 				"is-hotkey-esm": {
@@ -15502,7 +15502,7 @@ snapshots:
 				},
 			},
 			"dependencies": {
-				"parse-duration": "2.3.1",
+				"parse-duration": "2.3.2",
 			},
 		},
 
@@ -15537,7 +15537,7 @@ snapshots:
 				},
 			},
 			"dependencies": {
-				"parse-duration": "2.3.1",
+				"parse-duration": "2.3.2",
 			},
 		},
 
@@ -15572,7 +15572,7 @@ snapshots:
 				},
 			},
 			"dependencies": {
-				"parse-duration": "2.3.1",
+				"parse-duration": "2.3.2",
 			},
 		},
 
@@ -24921,8 +24921,8 @@ snapshots:
 			"integrity": "sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==",
 		},
 
-		"filesize@11.0.44": {
-			"integrity": "sha512-duVD0tMZDkz9jOJFuE/BrfPbCxnCRmK/TBLwh1SkPz4IymroyH1ZMq6pAJ/PxSV8keeYfbCTVV9FvcBBfoKAdA==",
+		"filesize@11.0.45": {
+			"integrity": "sha512-+b3miWAGVjBbPK4FRjRU4tNbqMiRPeWqAKgvZAFHm9GDUJQlFPilIve4Rlz3XBybE5OXnjLnnY5Rzo0eyWlh2A==",
 			"engines": {"node": ">= 10.8.0"},
 		},
 
@@ -29469,8 +29469,8 @@ snapshots:
 			},
 		},
 
-		"parse-duration@2.3.1": {
-			"integrity": "sha512-PR1SF59zBoP9BZ+41QtbZk6rEYm/e+MvDbIXjdq5SuB4ug/GtKcJXtE4SsTn5IIAiIyTQRrx5Jh5WwTe5tMxWA==",
+		"parse-duration@2.3.2": {
+			"integrity": "sha512-jJNCz3KeBObE4wLp2b9wFAdPnhJ0WvlxoSEw887p4sKwgc52V1lI5H5AiWEbCOpwTHAYiz2F4MGtahSnkhQpdA==",
 		},
 
 		"parse-entities@4.0.2": {
