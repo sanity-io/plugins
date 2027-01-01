@@ -1,5 +1,11 @@
 # @sanity/plugin-kit
 
+## 12.4.0
+
+### Minor Changes
+
+- [#2641](https://github.com/sanity-io/plugins/pull/2641) [`f32e7f4`](https://github.com/sanity-io/plugins/commit/f32e7f48a25bbcb1a47d1e160491900150f5ab17) Thanks [@stipsan](https://github.com/stipsan)! - Update the `oxfmt`, `oxlint` and `stylelint` peer dependencies to `^0.85.0`, `^1.100.0` and `^18.3.0`, and the shared stylelint preset to `stylelint-config-recommended` 19, which needs stylelint 18 and Node.js `^22.22.2 || ^24.15.0 || >=26`. Also updates `@oxlint/plugins`, `concurrently`, `execa`, `inquirer` and `nodemon`.
+
 ## 12.3.0
 
 ### Minor Changes

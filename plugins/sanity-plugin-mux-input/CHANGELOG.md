@@ -1,5 +1,11 @@
 # sanity-plugin-mux-input
 
+## 6.0.6
+
+### Patch Changes
+
+- [#2641](https://github.com/sanity-io/plugins/pull/2641) [`f32e7f4`](https://github.com/sanity-io/plugins/commit/f32e7f48a25bbcb1a47d1e160491900150f5ab17) Thanks [@stipsan](https://github.com/stipsan)! - Update the `@videojs/*` packages to `^10.10.0`, `iso-639-1` to `^3.1.7` and `jsonwebtoken-esm` to v2
+
 ## 6.0.5
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @sanity/code-input
 
+## 8.0.5
+
+### Patch Changes
+
+- [#2641](https://github.com/sanity-io/plugins/pull/2641) [`f32e7f4`](https://github.com/sanity-io/plugins/commit/f32e7f48a25bbcb1a47d1e160491900150f5ab17) Thanks [@stipsan](https://github.com/stipsan)! - Update `@uiw/react-codemirror` to `^4.25.18`
+
+- [#2634](https://github.com/sanity-io/plugins/pull/2634) [`b4aa62a`](https://github.com/sanity-io/plugins/commit/b4aa62afefa4019048fecfb01ab707e3a551c686) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - fix(deps): update dependency @uiw/codemirror-themes to ^4.25.18
+
+- [#2656](https://github.com/sanity-io/plugins/pull/2656) [`4ee2274`](https://github.com/sanity-io/plugins/commit/4ee2274208c7539b6123a9fe36ac8e3bb7d2a72a) Thanks [@squiggler-app](https://github.com/apps/squiggler-app)! - Update dependencies.
+
 ## 8.0.4
 
 ### Patch Changes
