@@ -4,7 +4,6 @@
   "description": "Schedule documents for future publishing in Sanity Studio",
   "keywords": [
     "sanity",
-    "sanity-plugin",
     "sanity-studio-plugin",
     "scheduled-publishing"
   ],

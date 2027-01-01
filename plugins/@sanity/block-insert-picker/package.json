@@ -6,7 +6,6 @@
     "block-insert",
     "portable-text",
     "sanity",
-    "sanity-plugin",
     "sanity-studio-plugin",
     "slash-commands"
   ],

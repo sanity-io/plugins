@@ -4,7 +4,6 @@
   "description": "[DEPRECATED] React hooks and UI for reading and managing secrets in a Sanity Studio",
   "keywords": [
     "sanity",
-    "sanity-plugin",
     "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/sanity-io/plugins/tree/main/plugins/@sanity/studio-secrets#readme",
